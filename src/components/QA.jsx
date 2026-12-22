@@ -85,6 +85,10 @@ export default function QA() {
           <Link href={`${REPO}/blob/main/data/LICENSE-lists.md`} isExternalLink>
             ライセンスと変えた点
           </Link>
+          。語源と発音記号の出典: Wiktionary 英語版（CC BY-SA 4.0）。{" "}
+          <Link href={`${REPO}/blob/main/data/LICENSE-wiktionary.md`} isExternalLink>
+            変えた点
+          </Link>
         </Text>
       </Stack>
     </AstryxScope>

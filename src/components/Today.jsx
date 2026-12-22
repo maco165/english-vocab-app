@@ -4,7 +4,7 @@ import { EXAMS, learningOrder } from "../utils/exams";
 import { cardStates, dayOf, dueIds, formFor, isMastered, planToday, studyDaysThisWeek } from "../utils/srs";
 import { getSettings, getWordResults } from "../utils/storage";
 import { shuffleArray } from "../utils/question";
-import { WordLinks, WordTags } from "./WordFacts";
+import { Etymology, Ipa, WordLinks, WordTags } from "./WordFacts";
 import { ArrowIcon, CheckIcon } from "./icons";
 import "./Today.css";
 
@@ -115,6 +115,7 @@ export function NewWords({ words: list, onNext }) {
           <li key={w.id} className="word-card new-word">
             <div className="word-head">
               <span className="word-en">{w.english}</span>
+              <Ipa word={w} />
               <span className="word-ja">{w.japanese}</span>
             </div>
             <WordTags word={w} />
@@ -123,6 +124,7 @@ export function NewWords({ words: list, onNext }) {
               <p className="word-example-ja">{w.exampleJa}</p>
             </div>
             <WordLinks word={w} />
+            <Etymology word={w} />
           </li>
         ))}
       </ol>

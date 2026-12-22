@@ -19,7 +19,7 @@
 - 正解するたびに次は 1・3・7・14・30 日後と間が空き、出題の形も「英→日」「日→英」「例文の穴埋め」と変わる
 
 ### 単語一覧
-- 全1000語の意味・品詞・例文・繋がる単語（似た意味、反対の意味、同じ仲間、つづりが似た語）
+- 全1000語の意味・品詞・発音記号・例文・語源・繋がる単語（似た意味、反対の意味、同じ仲間、つづりが似た語）
 - 英検・TOEIC・TOEFL・学校段階の目安で絞り込み。繋がる単語を押すとその語へ移る
 
 ### 文法一覧
@@ -99,6 +99,11 @@ english-vocab-app/
 │   ├── units.csv             # 10 語までの単元
 │   ├── grammar.csv           # 文法と、学習指導要領での学校段階
 │   ├── grammar_examples.csv  # 文法の例文
+│   ├── etymology.csv         # 語源（英語に入るまでの道筋、もとの意味）
+│   ├── parts.csv             # 語の部品（接頭辞・語根・接尾辞）と意味
+│   ├── word_parts.csv        # どの語がどの部品でできているか
+│   ├── pronunciations.csv    # 発音記号
+│   ├── LICENSE-wiktionary.md # 語源と発音記号の出典とライセンス
 │   ├── LICENSE-lists.md      # 語彙リストの出典とライセンス
 │   └── schema.sql            # 表の決まり（重複・空欄・参照切れを止める）
 ├── guide/                    # ガイドの本文（Markdown）と出典（sources.json）
@@ -133,7 +138,7 @@ english-vocab-app/
     │   ├── Quiz.css
     │   ├── Today.jsx         # ホームの「今日の分」と、新しい単語を見る画面
     │   ├── Question.jsx      # 1 問の出題と採点（クイズ・復習・結果画面で共通）
-    │   ├── WordFacts.jsx     # 品詞・試験の札、繋がる単語、2 つ目からの意味
+    │   ├── WordFacts.jsx     # 品詞・試験の札、発音記号、語源、繋がる単語、2 つ目からの意味
     │   ├── GuideLinks.jsx    # 単語・文法から、触れているガイドの章へのリンク
     │   ├── Settings.jsx      # 設定
     │   ├── QuizEnd.jsx       # クイズ終了画面（結果・セッション復習。Astryx）
@@ -239,7 +244,7 @@ flowchart TD
   Review --> Question
   QuizEnd --> Question
   Question --> Result["Result.jsx<br/>正誤と例文"]
-  Result --> Facts["WordFacts.jsx<br/>札・繋がる単語"]
+  Result --> Facts["WordFacts.jsx<br/>札・語源・繋がる単語"]
   Today --> Facts
   WordList --> Facts
   QuizEnd --> Scope["AstryxScope.jsx<br/>テーマ・CSS・幅"]
@@ -298,6 +303,8 @@ erDiagram
 | `data/links.csv` | 単語どうしの繋がり。1 組 1 行 | 320 組 |
 | `data/lists.csv` | 公開の語彙リストでのレベル（CEFR）と順位 | 1737 件 |
 | `data/units.csv` | 単元。レベルごとに、よく使う語から 10 語までで区切る | 103 単元 |
+| `data/etymology.csv`・`data/word_parts.csv`・`data/parts.csv` | 語源と語の部品。出典に説明の無い語には付けない | 950 語・174 部品 |
+| `data/pronunciations.csv` | 発音記号 | 996 語 |
 | `data/grammar.csv`・`data/grammar_examples.csv` | `GRAMMAR` と例文 | 58 項目（19 カテゴリ） |
 | localStorage の `vocab-quiz-results` | `RESULT` の配列を JSON にしたもの。回答するたびに末尾に 1 件足す | 回答した数だけ増える。上限は無い |
 
@@ -341,7 +348,7 @@ erDiagram
 
 | 決めたこと | 理由 |
 |---|---|
-| Astryx の画面は `React.lazy` で開いたときに読み込む | Astryx の JS と CSS は gzip で約 120 kB ある。最初の読み込み（gzip で JS 約 160 kB・CSS 約 4 kB）を変えないため |
+| Astryx の画面は `React.lazy` で開いたときに読み込む | Astryx の JS と CSS は gzip で約 120 kB ある。最初の読み込み（gzip で JS 約 190 kB・CSS 約 4 kB）を変えないため |
 | Astryx の `reset.css` は全体に読み込まない。部品が前提にする指定だけを `astryx-scope-reset.css` に写し、`@scope ([data-astryx-theme])` で Astryx の画面の中に限る | 全体に読み込むと、行の高さ・見出し・余白・`color-scheme` が変わり、Astryx を使っていない画面の見た目が変わる |
 | テーマは neutral を受け継ぎ、字体だけを丸ゴシックにした `themes/vocab` | 他の画面と字体をそろえるため。`tokens` で字体を上書きしても反映されないので `typography` で指定している |
 | テーマの明暗は、アプリの `data-theme` に合わせる（`utils/theme.js` の `useTheme`） | Astryx の画面だけ明るさが変わるのを防ぐ |
@@ -399,4 +406,4 @@ flowchart LR
 
 ## ライセンス
 
-[MIT](./LICENSE)。ただし、公開の語彙リストから作った `data/lists.csv` と `data/units.csv` は CC BY-SA 4.0 です（出典は [`data/LICENSE-lists.md`](data/LICENSE-lists.md)）
+[MIT](./LICENSE)。ただし、公開の語彙リストから作った `data/lists.csv` と `data/units.csv`（出典は [`data/LICENSE-lists.md`](data/LICENSE-lists.md)）、Wiktionary をもとに作った語源と発音記号の 4 ファイル（出典は [`data/LICENSE-wiktionary.md`](data/LICENSE-wiktionary.md)）は CC BY-SA 4.0 です

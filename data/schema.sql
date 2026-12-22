@@ -75,3 +75,42 @@ CREATE TABLE grammar_examples (
   ja         TEXT NOT NULL CHECK (ja <> ''),
   PRIMARY KEY (grammar_id, no)
 ) STRICT;
+
+-- 語源。path は英語に入るまでの道筋、note は部品を足し合わせたもとの意味。出典は LICENSE-wiktionary.md。
+-- 出典に説明の無い語と、説の分かれる語は書かない (無くてよい)。
+CREATE TABLE etymology (
+  word_id INTEGER PRIMARY KEY REFERENCES words (id),
+  word    TEXT NOT NULL,
+  path    TEXT NOT NULL CHECK (path IN (
+    '古英語', '英語の中で作られた語', '古ノルド語', '古ノルド語 → フランス語', 'フランス語', 'ゲルマン語 → フランス語',
+    'ラテン語', 'ラテン語 → フランス語', 'ラテン語 → イタリア語', 'ラテン語 → スペイン語',
+    'ギリシャ語', 'ギリシャ語 → ラテン語', 'ギリシャ語 → フランス語', 'ギリシャ語 → ラテン語 → フランス語',
+    'ゲルマン語 → ラテン語', 'ギリシャ語 → ラテン語 → イタリア語', 'ラテン語 → ドイツ語',
+    'オランダ語', 'ドイツ語', 'イタリア語', 'アラビア語 → フランス語'
+  )),
+  note    TEXT NOT NULL CHECK (note <> '')
+) STRICT;
+
+-- 語の部品。forms は語の中で見える形 (綴りは後ろの音に合わせて変わる)。
+CREATE TABLE parts (
+  part    TEXT PRIMARY KEY,
+  forms   TEXT NOT NULL CHECK (forms <> ''),
+  kind    TEXT NOT NULL CHECK (kind IN ('prefix', 'root', 'suffix')),
+  meaning TEXT NOT NULL CHECK (meaning <> '')
+) STRICT;
+
+CREATE TABLE word_parts (
+  word_id INTEGER NOT NULL REFERENCES etymology (word_id),
+  word    TEXT NOT NULL,
+  no      INTEGER NOT NULL CHECK (no > 0),
+  part    TEXT NOT NULL REFERENCES parts (part),
+  PRIMARY KEY (word_id, no),
+  UNIQUE (word_id, part)
+) STRICT;
+
+-- 発音記号。最初に出す意味の品詞に合うもので、アメリカ発音があればそれ。
+CREATE TABLE pronunciations (
+  word_id INTEGER PRIMARY KEY REFERENCES words (id),
+  word    TEXT NOT NULL,
+  ipa     TEXT NOT NULL CHECK (ipa GLOB '/?*/')
+) STRICT;

@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { parseCsv } from "./csv.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
-const TABLES = ["words", "senses", "aliases", "links", "lists", "units", "grammar", "grammar_examples"]; // 参照される表を先に入れる
+const TABLES = ["words", "senses", "aliases", "links", "lists", "units", "grammar", "grammar_examples", "etymology", "parts", "word_parts", "pronunciations"]; // 参照される表を先に入れる
 
 function readCsv(path, table) {
   try {
@@ -49,6 +49,8 @@ const RULES = [
     `SELECT c.id, c.word FROM (
        SELECT a_id AS id, a_word AS word FROM links UNION ALL SELECT b_id, b_word FROM links
        UNION ALL SELECT word_id, word FROM lists UNION ALL SELECT word_id, word FROM units
+       UNION ALL SELECT word_id, word FROM etymology UNION ALL SELECT word_id, word FROM word_parts
+       UNION ALL SELECT word_id, word FROM pronunciations
      ) c JOIN words w ON w.id = c.id WHERE w.word <> c.word`,
   ],
   ["1 つの単元にレベルが 2 つある", "SELECT unit FROM units GROUP BY unit HAVING count(DISTINCT level) > 1"],
@@ -62,6 +64,8 @@ const RULES = [
     "似た意味と反対の意味の両方になっている組",
     "SELECT a_word, b_word FROM links WHERE type IN ('synonym', 'antonym') GROUP BY a_id, b_id HAVING count(*) > 1",
   ],
+  ["部品の no が 1 からの連番でない単語", "SELECT word_id, word FROM word_parts GROUP BY word_id HAVING max(no) <> count(*)"],
+  ["どの語にも使われていない部品", "SELECT part FROM parts WHERE part NOT IN (SELECT part FROM word_parts)"],
   ["例文の無い文法", "SELECT id, title FROM grammar WHERE id NOT IN (SELECT grammar_id FROM grammar_examples)"],
   ["意味が 1 つも無い単語", "SELECT id, word FROM words WHERE id NOT IN (SELECT word_id FROM senses)"],
   ["意味の no が 1 からの連番でない単語", "SELECT word_id FROM senses GROUP BY word_id HAVING max(no) <> count(*)"],
@@ -97,6 +101,16 @@ export function buildData(dir = join(ROOT, "data")) {
     }
     const lists = Map.groupBy(db.prepare("SELECT * FROM lists").all(), (l) => l.word_id);
     const unitOf = new Map(db.prepare("SELECT * FROM units").all().map((u) => [u.word_id, u]));
+    const etymology = new Map(
+      db.prepare("SELECT * FROM etymology").all().map((e) => [e.word_id, { path: e.path, note: e.note, parts: [] }])
+    );
+    for (const p of db.prepare("SELECT * FROM word_parts ORDER BY word_id, no").all()) {
+      etymology.get(p.word_id).parts.push(p.part);
+    }
+    const ipa = new Map(db.prepare("SELECT * FROM pronunciations").all().map((p) => [p.word_id, p.ipa]));
+    const parts = Object.fromEntries(
+      db.prepare("SELECT * FROM parts").all().map(({ part, ...rest }) => [part, rest])
+    );
     const words = db.prepare("SELECT * FROM words ORDER BY id").all().map(({ id, word }) => {
       const own = senses.get(id);
       const on = Object.fromEntries((lists.get(id) ?? []).map((l) => [l.list, l.value]));
@@ -115,6 +129,8 @@ export function buildData(dir = join(ROOT, "data")) {
         basic: "NGSL" in on,
         unit,
         position,
+        ipa: ipa.get(id) ?? null,
+        etymology: etymology.get(id) ?? null,
       };
     });
     const examples = Map.groupBy(
@@ -128,7 +144,7 @@ export function buildData(dir = join(ROOT, "data")) {
     const aliases = Object.fromEntries(
       db.prepare("SELECT * FROM aliases").all().map((a) => [a.old_id, a.word_id])
     );
-    return { words, aliases, grammar };
+    return { words, aliases, parts, grammar };
   } finally {
     db.close();
   }

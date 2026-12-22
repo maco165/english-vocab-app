@@ -1,8 +1,64 @@
-import words from "../data/words";
+import words, { parts } from "../data/words";
 import { eikenGrade, LINK_LABEL, POS_LABEL } from "../utils/exams";
 import "./WordFacts.css";
 
 const byId = new Map(words.map((w) => [w.id, w]));
+
+// 語根 → それを含む単語。接頭辞と接尾辞は広すぎるので、たどる先にしない
+const byRoot = Map.groupBy(
+  words.flatMap((w) =>
+    (w.etymology?.parts ?? []).filter((p) => parts[p].kind === "root").map((part) => ({ part, word: w }))
+  ),
+  (x) => x.part
+);
+const MAX_RELATED = 8;
+
+export function Ipa({ word }) {
+  return word.ipa && <span className="word-ipa">{word.ipa}</span>;
+}
+
+// 語源: 道筋、部品、もとの意味、同じ語根の語
+export function Etymology({ word, onPick }) {
+  const e = word.etymology;
+  if (!e) return null;
+  const roots = e.parts.filter((p) => byRoot.has(p));
+  const related = [...new Set(roots.flatMap((p) => byRoot.get(p).map((x) => x.word)))].filter((w) => w !== word);
+  return (
+    <div className="etymology">
+      <p className="etymology-head">
+        <span className="etymology-label">語源</span> {e.path}
+      </p>
+      <p className="etymology-body">
+        {e.parts.length > 0 && (
+          <>
+            {e.parts.map((p, i) => (
+              <span key={i}>
+                {i > 0 && " ＋ "}
+                <b lang="en">{parts[p].forms.split(", ")[0]}</b>（{parts[p].meaning}）
+              </span>
+            ))}
+            {" → "}
+          </>
+        )}
+        「{e.note}」
+      </p>
+      {related.length > 0 && (
+        <p className="etymology-related">
+          同じ語根:{" "}
+          {related.slice(0, MAX_RELATED).map((w) =>
+            onPick ? (
+              <button key={w.id} onClick={() => onPick(w)}>
+                {w.english}
+              </button>
+            ) : (
+              <span key={w.id}>{w.english}</span>
+            )
+          )}
+        </p>
+      )}
+    </div>
+  );
+}
 
 // 品詞と試験の目安の札
 export function WordTags({ word }) {

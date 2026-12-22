@@ -4,7 +4,7 @@ import { EXAMS } from "../utils/exams";
 import { SearchIcon } from "./icons";
 import GuideLinks from "./GuideLinks";
 import { guidesForWord } from "../utils/guides";
-import { MoreSenses, WordLinks, WordTags } from "./WordFacts";
+import { Etymology, Ipa, MoreSenses, WordLinks, WordTags } from "./WordFacts";
 import "./WordList.css";
 
 const sorted = [...words].sort((a, b) => a.english.localeCompare(b.english, "en"));
@@ -28,6 +28,11 @@ export default function WordList({ initialSearch = "" }) {
     setSearch(nextSearch);
     setExam(nextExam);
     setLimit(PAGE);
+  };
+
+  const goTo = (word) => {
+    show(word.english, "all");
+    window.scrollTo(0, 0);
   };
 
   return (
@@ -73,6 +78,7 @@ export default function WordList({ initialSearch = "" }) {
           <li key={w.id} className="word-card wordlist-item">
             <div className="word-head">
               <span className="word-en wordlist-english">{w.english}</span>
+              <Ipa word={w} />
               <span className="word-ja wordlist-japanese">{w.japanese}</span>
             </div>
             <WordTags word={w} />
@@ -81,13 +87,8 @@ export default function WordList({ initialSearch = "" }) {
               <p className="word-example-ja wordlist-example-ja">{w.exampleJa}</p>
               <MoreSenses word={w} />
             </div>
-            <WordLinks
-              word={w}
-              onPick={(other) => {
-                show(other.english, "all");
-                window.scrollTo(0, 0);
-              }}
-            />
+            <WordLinks word={w} onPick={goTo} />
+            <Etymology word={w} onPick={goTo} />
             <GuideLinks chapters={guidesForWord(w.id)} />
           </li>
         ))}
