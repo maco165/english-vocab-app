@@ -2,6 +2,7 @@
 import { cleanSettings } from "./backup";
 
 const SETTINGS_KEY = "vocab-settings";
+const FIND_KEY = "vocab-find";
 
 export function getSettings() {
   try {
@@ -13,4 +14,26 @@ export function getSettings() {
 
 export function saveSettings(settings) {
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+}
+
+// 「どこで詰まっているかを見つける」の前回の結果 (詰まる所の key の配列)。まだなら null
+export function getFind() {
+  try {
+    const walls = JSON.parse(localStorage.getItem(FIND_KEY));
+    return Array.isArray(walls) ? walls : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveFind(walls) {
+  try {
+    localStorage.setItem(FIND_KEY, JSON.stringify(walls));
+  } catch {
+    // 保存できなくても、結果の画面は見せる
+  }
+}
+
+export function clearFind() {
+  localStorage.removeItem(FIND_KEY);
 }

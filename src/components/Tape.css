@@ -1,0 +1,58 @@
+.tape {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  overflow: visible;
+}
+
+.tape-far {
+  stroke: var(--border);
+  stroke-width: 5;
+  stroke-dasharray: 1 13;
+  stroke-linecap: round;
+}
+
+.tape-ink {
+  stroke: var(--accent);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: tape-draw 1.5s 0.4s ease-in-out backwards;
+}
+
+.tape-mark {
+  animation: tape-in 0.4s backwards;
+}
+
+.tape-mark circle {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+
+.tape-mark text {
+  font-family: var(--font-jp);
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+@keyframes tape-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes tape-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tape-ink,
+  .tape-mark {
+    animation: none;
+  }
+}

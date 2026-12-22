@@ -33,7 +33,8 @@ function load() {
 }
 
 // ホームの「今日の分」
-export default function Today({ onStart }) {
+export default function Today({ onStart, titleAs }) {
+  const Title = titleAs;
   const [plan, setPlan] = useState(load);
   // 開いたまま日をまたいだら、画面に戻ったときに作り直す
   useEffect(() => {
@@ -50,7 +51,7 @@ export default function Today({ onStart }) {
   return (
     <section className="today" aria-labelledby="today-title">
       <div className="today-head">
-        <h1 id="today-title">今日の分</h1>
+        <Title id="today-title">今日の分</Title>
         <p className="today-meta">
           {[
             goal && `目標 ${goal}`,

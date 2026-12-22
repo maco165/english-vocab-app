@@ -1,0 +1,51 @@
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scene-who {
+  transition: transform 1.1s cubic-bezier(0.5, 0, 0.2, 1);
+  animation: scene-in 0.7s;
+}
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.scene-label,
+.scene-caption {
+  text-anchor: middle;
+  font-family: var(--font-jp);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--text-sub);
+}
+
+.scene-caption {
+  font-size: 12px;
+  fill: var(--text-muted);
+}
+
+.scene-line,
+.scene-wind {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scene-wind {
+  stroke: var(--border);
+  stroke-width: 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-who {
+    transition: none;
+    animation: none;
+  }
+}

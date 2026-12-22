@@ -4,7 +4,7 @@ import { exportText, isDate, DAILY_CHOICES, MAX_IMPORT_BYTES, parseBackup } from
 import { EXAMS } from "../utils/exams";
 import { studyPlanIcs } from "../utils/ics";
 import { cardStates, isMastered } from "../utils/srs";
-import { getSettings, saveSettings } from "../utils/settings";
+import { clearFind, getSettings, saveSettings } from "../utils/settings";
 import { getResults, getWordResults, replaceAll, resetResults } from "../utils/storage";
 import { applyTheme } from "../utils/theme";
 import { ArrowIcon } from "./icons";
@@ -150,6 +150,7 @@ function RecordsCard({ onReplaced }) {
 
   const reset = () => {
     resetResults();
+    clearFind();
     setResults([]);
     setMessage({ ok: true, text: "記録を消しました。" });
   };
