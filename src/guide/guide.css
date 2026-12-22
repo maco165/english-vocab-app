@@ -79,7 +79,7 @@ a {
 
 .site-nav a[aria-current] {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-deep);
   font-weight: 700;
 }
 

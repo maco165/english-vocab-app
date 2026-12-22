@@ -40,12 +40,15 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
     c.words = new Set();
     for (const id of c.grammar) if (!grammar.has(id)) fail(`文法 ${id} はありません`);
     c.grammar = c.grammar.map((id) => grammar.get(id));
-    for (const [, slug] of c.body.matchAll(/\]\(\.\.\/([^)]*)\/\)/g)) if (!slugs.has(slug)) fail(`章 ${slug} はありません`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(c.updated)) fail("updated は YYYY-MM-DD で書きます");
+    for (const [, to] of c.body.matchAll(/\]\(([^)]*)\)/g)) {
+      if (!slugs.has(/^\.\.\/([^/]+)\/$/.exec(to)?.[1])) fail(`リンク ${to} は開けません (章へは ../章の名前/ と書く)`);
+    }
 
-    // 事実を述べる節には、出典が 1 つ以上要る (「学習に使うと」と注意の節は、書き手の助言なので除く)
+    // 事実を述べる節には、出典が 1 つ以上要る。助言の節と、まとめて末尾に出典を書く部品の表の節は除く
     for (const part of c.body.split(/^## /m).slice(1)) {
       const title = part.split("\n")[0];
-      if (!/^(学習に使うと|頭:|根:|尾:|二つの注意|三段)/.test(title) && !/\[[A-Z]+ [\d-]+\]/.test(part)) {
+      if (!/^(学習に使うと|頭:|根:|尾:|三つの注意)/.test(title) && !/\[[A-Z]+ [\d-]+\]/.test(part)) {
         fail(`「${title}」の節に出典がありません`);
       }
     }
@@ -58,13 +61,16 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
       })
       .replace(/ ?\[([A-Z]+)(?: ([\d-]+))?\](?!\()/g, (_, key, page) => {
         if (!sources[key]) fail(`出典 ${key} はありません`);
+        if (page && page.split("-").some((n) => n < 1 || n > sources[key].pages)) fail(`出典 ${key} に ${page} ページはありません`);
         c.used.add(key);
         return `<a class="cite" href="#source-${key}">[${key}${page ? ` p.${page}` : ""}]</a>`;
       });
     c.html = marked.parse(md)
       .replaceAll("<em>", '<em lang="en">')
-      .replaceAll("<table>", '<div class="table-wrap" tabindex="0"><table>')
+      .replaceAll("<table>", '<div class="table-wrap" tabindex="0" role="region" aria-label="表"><table>')
       .replaceAll("</table>", "</table></div>");
+    // かぎ括弧が太字の端にあると Markdown が太字と見なさず、記号のまま出る
+    if (/\*\*|(^|[^\w])_\w/.test(c.html.replace(/<[^>]*>/g, ""))) fail("太字か斜体の記号が、本文にそのまま残っています");
   }
   return { chapters, sources };
 }
