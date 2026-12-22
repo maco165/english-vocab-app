@@ -9,9 +9,19 @@ import { parseCsv } from "./csv.mjs";
 const ROOT = join(import.meta.dirname, "..");
 const TABLES = ["words", "senses", "aliases"]; // 参照される表を先に入れる
 
+function readCsv(path, table) {
+  try {
+    // fatal: 表計算が Shift_JIS で保存したファイルを、文字化けしたまま通さない
+    return parseCsv(new TextDecoder("utf-8", { fatal: true }).decode(readFileSync(path)));
+  } catch (e) {
+    const reason = e instanceof TypeError ? "UTF-8 で保存してください" : e.message;
+    throw new Error(`${table}.csv: ${reason}`, { cause: e });
+  }
+}
+
 function loadTable(db, dir, table) {
   const columns = db.prepare(`SELECT name FROM pragma_table_info('${table}')`).all().map((c) => c.name);
-  const [header, ...rows] = parseCsv(readFileSync(join(dir, `${table}.csv`), "utf8"));
+  const [header, ...rows] = readCsv(join(dir, `${table}.csv`), table);
   if (header?.cells.join() !== columns.join()) {
     throw new Error(`${table}.csv: 見出しは ${columns.join()} にしてください`);
   }
@@ -20,6 +30,10 @@ function loadTable(db, dir, table) {
     try {
       if (cells.length !== columns.length) {
         throw new Error(`列が ${cells.length} 個あります (正しくは ${columns.length} 個)`);
+      }
+      // SQLite の trim() は半角空白しか見ないので、全角空白などはここで止める
+      if (cells.some((c) => c !== c.trim() || /[\t\r\n]/.test(c))) {
+        throw new Error("前後の空白、タブ、改行を消してください");
       }
       insert.run(...cells);
     } catch (e) {
@@ -32,6 +46,11 @@ function loadTable(db, dir, table) {
 const RULES = [
   ["意味が 1 つも無い単語", "SELECT id, word FROM words WHERE id NOT IN (SELECT word_id FROM senses)"],
   ["意味の no が 1 からの連番でない単語", "SELECT word_id FROM senses GROUP BY word_id HAVING max(no) <> count(*)"],
+  [
+    "words.csv にも aliases.csv にも無い id (消した単語は aliases.csv に足す)",
+    `WITH RECURSIVE n (id) AS (SELECT 1 UNION ALL SELECT id + 1 FROM n WHERE id < (SELECT max(id) FROM words))
+     SELECT id FROM n WHERE id NOT IN (SELECT id FROM words UNION SELECT old_id FROM aliases)`,
+  ],
   ["やめた id が words.csv に残っている", "SELECT old_id FROM aliases WHERE old_id IN (SELECT id FROM words)"],
 ];
 

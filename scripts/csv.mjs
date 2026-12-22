@@ -24,7 +24,12 @@ export function parseCsv(text) {
       else if (src[i + 1] === '"') {
         cell += '"';
         i++;
-      } else quoted = false;
+      } else {
+        quoted = false;
+        if (i + 1 < src.length && !",\r\n".includes(src[i + 1])) {
+          throw new Error(`${rowLine} 行目: 閉じた引用符の後ろに文字があります`);
+        }
+      }
     } else if (c === '"' && cell === "") quoted = true;
     else if (c === ",") {
       row.push(cell);

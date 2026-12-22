@@ -122,7 +122,8 @@ english-vocab-app/
     │   ├── GrammarList.jsx   # 文法一覧（カテゴリ・検索付き）
     │   └── GrammarList.css
     └── utils/
-        └── storage.js        # localStorage操作ユーティリティ
+        ├── aliases.js        # 使うのをやめた id の記録の読み替え
+    └── storage.js        # localStorage操作ユーティリティ
 ```
 
 `.claude/CLAUDE.md` は Claude Code などの AI 向けの説明です。Astryx の部品の一覧と使い方を `astryx init` が書き込み、版を上げたときは `npm run astryx -- upgrade` で直します。
@@ -273,7 +274,7 @@ erDiagram
 ### 単語データの直し方
 
 1. `data/` の CSV を直す。単語を足すときは、`words.csv` に使っていない id で 1 行、`senses.csv` に意味を 1 行以上足す
-2. `npm run data` で検査する。誤りがあれば、ファイル名と行番号を出して止まる
+2. `npm run data` で検査する。誤りがあれば、ファイル名と行番号（行をまたぐ誤りは単語の id）を出して止まる
 
 `npm run data` は、メモリの中に作った SQLite の表（`schema.sql`）に CSV を入れて検査し、`src/data/words.generated.json` を書き出します。`npm run dev` と `npm run build` の前にも自動で動くので、誤ったデータは公開されません。SQLite はこのときだけ使い、ブラウザでは動きません。
 

@@ -3,16 +3,16 @@
 
 CREATE TABLE words (
   id   INTEGER PRIMARY KEY CHECK (id > 0),
-  word TEXT NOT NULL UNIQUE COLLATE NOCASE CHECK (word <> '' AND word = trim(word))
+  word TEXT NOT NULL UNIQUE COLLATE NOCASE CHECK (word <> '')
 ) STRICT;
 
 -- 1 行に 1 つの意味。no は 1 からの連番で、1 が最初に出す意味。
 CREATE TABLE senses (
   word_id    INTEGER NOT NULL REFERENCES words (id),
   no         INTEGER NOT NULL CHECK (no > 0),
-  ja         TEXT NOT NULL CHECK (ja <> '' AND ja = trim(ja)),
-  example    TEXT NOT NULL CHECK (example <> '' AND example = trim(example)),
-  example_ja TEXT NOT NULL CHECK (example_ja <> '' AND example_ja = trim(example_ja)),
+  ja         TEXT NOT NULL CHECK (ja <> ''),
+  example    TEXT NOT NULL CHECK (example <> ''),
+  example_ja TEXT NOT NULL CHECK (example_ja <> ''),
   PRIMARY KEY (word_id, no)
 ) STRICT;
 
