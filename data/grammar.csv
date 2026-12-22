@@ -35,7 +35,7 @@
 34,文型,第5文型 (SVOC),目的語を補語で説明する文型。O = C の関係。,主語 (S) + 動詞 (V) + 目的語 (O) + 補語 (C),junior
 35,分詞,現在分詞 (Present Participle),動詞-ing形で形容詞的に使う。能動的な意味を持つ。,動詞-ing + 名詞 / 名詞 + 動詞-ing,junior
 36,分詞,過去分詞 (Past Participle),受動的・完了の意味を持つ形容詞的用法。,過去分詞 + 名詞 / 名詞 + 過去分詞,junior
-37,分詞,分詞構文 (Participial Construction),分詞を使って副詞節を簡潔に表す。時・理由・付帯状況を表す。,"動詞-ing / 過去分詞, 主節",none
+37,分詞,分詞構文 (Participial Construction),分詞を使って副詞節を簡潔に表す。時・理由・付帯状況を表す。,"動詞-ing / 過去分詞, 主節",high
 38,冠詞,"冠詞 (a, an, the)",名詞の前に置き、不特定(a/an)か特定(the)かを区別する。,a/an + 単数可算名詞 / the + 特定の名詞,none
 39,名詞・代名詞,可算名詞と不可算名詞,数えられる名詞と数えられない名詞の区別。不可算名詞には a/an を付けない。,"可算: a book, two books / 不可算: water, information",none
 40,名詞・代名詞,代名詞 (it / one / that),名詞の繰り返しを避けるために使う代名詞の使い分け。,it = 特定のもの / one = 不特定の1つ / that = 前述と同種の別のもの,junior

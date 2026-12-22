@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { appendFileSync, cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -42,10 +43,36 @@ test("選択肢は同じ品詞の 4 語で、正解が 2 つにならない", ()
   }
 });
 
-// 単元 1 の先頭の 2 語を、類義語として繋ぐ行
-function sameUnit() {
+test("誤答はレベルの近い語から選ぶ", () => {
+  const make = (id, cefr) => ({ id, cefr, japanese: `訳${id}`, senses: [{ pos: "noun" }], links: {} });
+  const near = Array.from({ length: 20 }, (_, i) => make(i + 1, "A1"));
+  const far = Array.from({ length: 200 }, (_, i) => make(i + 100, "C1"));
+  for (let i = 0; i < 50; i++) {
+    assert.ok(makeChoices(make(999, "A1"), [...far, ...near]).every((c) => c.cefr === "A1"));
+  }
+});
+
+test("単元に欠番があっても、足した語が今の単元を上書きしない", () => {
+  const dir = mkdtempSync(join(tmpdir(), "vocab-"));
+  try {
+    cpSync(DATA, dir, { recursive: true });
+    const rows = (name) => parseCsv(readFileSync(join(dir, name), "utf8")).map((r) => r.cells);
+    const [head, ...units] = rows("units.csv");
+    const kept = units.filter((u) => u[0] !== "1"); // 単元 1 を欠番にし、その語を付け直させる
+    writeFileSync(join(dir, "units.csv"), formatCsv(head, kept));
+    execFileSync(process.execPath, [join(import.meta.dirname, "assign-units.mjs"), dir]);
+    const after = new Set(rows("units.csv").map((u) => `${u[0]}:${u[3]}`));
+    assert.ok(kept.every((u) => after.has(`${u[0]}:${u[3]}`)));
+    assert.equal(after.size, units.length + 1); // 見出しの行を含む
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// 単元 1 の先頭の 2 語を繋ぐ行
+function sameUnit(type) {
   const [a, b] = buildData().words.filter((w) => w.unit === 1).slice(0, 2);
-  return `${a.id},${a.english},${b.id},${b.english},synonym\n`;
+  return `${a.id},${a.english},${b.id},${b.english},${type}\n`;
 }
 
 // 1 か所だけ壊したデータで、狙った検査が落ちることを確かめる
@@ -70,7 +97,10 @@ const broken = [
   ["存在しない単語への繋がり", "links", (s) => s + "1,abandon,9999,x,synonym\n", /FOREIGN KEY/],
   ["逆向きの繋がり", "links", (s) => s + "9,adequate,1,abandon,antonym\n", /CHECK/],
   ["繋がりの id と単語の食い違い", "links", (s) => s + "1,ability,9,adequate,antonym\n", /食い違い/],
-  ["同じ単元の類義語", "links", (s) => s + sameUnit(), /同じ単元/],
+  ["同じ単元の類義語", "links", (s) => s + sameUnit("synonym"), /同じ単元/],
+  ["同じ単元の綴りの似た語", "links", (s) => s + sameUnit("confusable"), /同じ単元/],
+  ["似た意味で反対の意味の組", "links", (s) => s.replace(/\n([^\n]*),synonym\n/, "\n$1,synonym\n$1,antonym\n"), /両方になっている/],
+  ["1 つの単元に 2 つのレベル", "units", (s) => s.replace(/\n(\d+),A2,2,/, "\n$1,B1,2,"), /レベルが 2 つ/],
   ["単元の抜け", "units", (s) => s.replace(/\n[^\n]*,abandon\n/, "\n"), /単元に入っていない/],
   ["決めていないレベル", "lists", (s) => s.replace(",B1\n", ",B9\n"), /CHECK/],
   ["例文の無い文法", "grammar_examples", (s) => s.replace(/\n1,\d,[^\n]*/g, ""), /例文の無い文法/],

@@ -131,8 +131,8 @@ english-vocab-app/
     │   └── GrammarList.css
     └── utils/
         ├── aliases.js        # 使うのをやめた id の記録の読み替え
-    ├── question.js       # 4 択の選択肢の作り方
-    └── storage.js        # localStorage操作ユーティリティ
+        ├── question.js       # 4 択の選択肢の作り方
+        └── storage.js        # localStorage操作ユーティリティ
 ```
 
 `.claude/CLAUDE.md` は Claude Code などの AI 向けの説明です。Astryx の部品の一覧と使い方を `astryx init` が書き込み、版を上げたときは `npm run astryx -- upgrade` で直します。
@@ -270,9 +270,9 @@ erDiagram
 
 | 置き場所 | 中身 | 件数 |
 |---|---|---|
-| `data/words.csv`・`data/senses.csv` | `WORDS` と `SENSES` | 1000 語・1038 件 |
+| `data/words.csv`・`data/senses.csv` | `WORDS` と `SENSES` | 1000 語・1037 件 |
 | `data/aliases.csv` | `ALIASES`。古い id で残る回答の記録を、今の単語の記録として数える | 1 件 |
-| `data/links.csv` | 単語どうしの繋がり。1 組 1 行 | 325 組 |
+| `data/links.csv` | 単語どうしの繋がり。1 組 1 行 | 320 組 |
 | `data/lists.csv` | 公開の語彙リストでのレベル（CEFR）と順位 | 1737 件 |
 | `data/units.csv` | 単元。レベルごとに、よく使う語から 10 語までで区切る | 103 単元 |
 | `data/grammar.csv`・`data/grammar_examples.csv` | `GRAMMAR` と例文 | 58 項目（19 カテゴリ） |
@@ -290,7 +290,7 @@ erDiagram
 2. 単語を足したときは `node scripts/assign-lists.mjs` と `node scripts/assign-units.mjs` を走らせ、分類と単元を付ける。決まった割り当ては動かない
 3. `npm run data` で検査する。誤りがあれば、ファイル名と行番号（行をまたぐ誤りは単語の id）を出して止まる
 
-`npm run data` は、メモリの中に作った SQLite の表（`schema.sql`）に CSV を入れて検査し、`src/data/words.generated.json` を書き出します。`npm run dev` と `npm run build` の前にも自動で動くので、誤ったデータは公開されません。SQLite はこのときだけ使い、ブラウザでは動きません。
+`npm run data` は、メモリの中に作った SQLite の表（`schema.sql`）に CSV を入れて検査し、`src/data/` の `words.generated.json` と `grammar.generated.json` を書き出します。`npm run dev` と `npm run build` の前にも自動で動くので、誤ったデータは公開されません。SQLite はこのときだけ使い、ブラウザでは動きません。
 
 分類と単元の決まりは次のとおりです。
 
@@ -307,7 +307,7 @@ erDiagram
 
 | 決めたこと | 理由 |
 |---|---|
-| Astryx の画面は `React.lazy` で開いたときに読み込む | Astryx の JS と CSS は gzip で約 120 kB ある。最初の読み込み（gzip で JS 129 kB・CSS 3.6 kB）を変えないため |
+| Astryx の画面は `React.lazy` で開いたときに読み込む | Astryx の JS と CSS は gzip で約 120 kB ある。最初の読み込み（gzip で JS 約 155 kB・CSS 約 4 kB）を変えないため |
 | Astryx の `reset.css` は全体に読み込まない。部品が前提にする指定だけを `astryx-scope-reset.css` に写し、`@scope ([data-astryx-theme])` で Astryx の画面の中に限る | 全体に読み込むと、行の高さ・見出し・余白・`color-scheme` が変わり、Astryx を使っていない画面の見た目が変わる |
 | テーマは neutral を受け継ぎ、字体だけを丸ゴシックにした `themes/vocab` | 他の画面と字体をそろえるため。`tokens` で字体を上書きしても反映されないので `typography` で指定している |
 | テーマは `mode="light"` に固定する | アプリにダークモードが無く、端末がダーク設定のときに Astryx の画面だけ暗くなるのを防ぐ |
@@ -364,4 +364,4 @@ flowchart LR
 
 ## ライセンス
 
-[MIT](./LICENSE)
+[MIT](./LICENSE)。ただし、公開の語彙リストから作った `data/lists.csv` と `data/units.csv` は CC BY-SA 4.0 です（出典は [`data/LICENSE-lists.md`](data/LICENSE-lists.md)）

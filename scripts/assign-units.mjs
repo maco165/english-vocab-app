@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { formatCsv, parseCsv } from "./csv.mjs";
 
-const DATA = join(import.meta.dirname, "../data");
+const DATA = process.argv[2] ?? join(import.meta.dirname, "../data");
 const SIZE = 10;
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2", "none"];
 
@@ -40,7 +40,11 @@ for (const id of waiting) {
     (u) => u.level === lv && u.ids.length < SIZE && !u.ids.some((x) => clash.get(id)?.has(x))
   );
   if (open) open.ids.push(id);
-  else units.set(String(units.size + 1), { level: lv, ids: [id] });
+  else {
+    // 欠番があっても今ある単元を上書きしないよう、いちばん大きい番号の次を使う
+    const next = Math.max(0, ...[...units.keys()].map(Number)) + 1;
+    units.set(String(next), { level: lv, ids: [id] });
+  }
 }
 const rows = [...units]
   .sort(([a, x], [b, y]) => LEVELS.indexOf(x.level) - LEVELS.indexOf(y.level) || a - b)
