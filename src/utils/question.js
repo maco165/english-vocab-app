@@ -1,0 +1,42 @@
+// 4 択の選択肢を作る。クイズ・復習・結果画面からの復習で共通に使う。
+
+const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+
+export function shuffleArray(array) {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+const glosses = (word) => word.japanese.split("、");
+
+// 誤答にすると正解が 2 つになる語か (類義語、または訳が 1 つでも同じ語)
+export function isAmbiguous(word, other) {
+  return (
+    word.id === other.id ||
+    (word.links.synonym ?? []).includes(other.id) ||
+    glosses(word).some((g) => glosses(other).includes(g))
+  );
+}
+
+// 誤答は、正解と同じ品詞でレベルの近い語から選ぶ。品詞だけで答えが絞れないようにするため。
+export function makeChoices(word, words) {
+  const pos = word.senses[0].pos;
+  const level = LEVELS.indexOf(word.cefr);
+  const distance = (w) =>
+    (w.senses[0].pos === pos ? 0 : 10) +
+    (level < 0 || !w.cefr ? 1 : Math.abs(LEVELS.indexOf(w.cefr) - level));
+  const near = shuffleArray(words.filter((w) => !isAmbiguous(word, w))).sort(
+    (a, b) => distance(a) - distance(b)
+  );
+  // 誤答どうしも、訳が重ならないように選ぶ
+  const wrong = [];
+  for (const w of near) {
+    if (wrong.length === 3) break;
+    if (!wrong.some((x) => isAmbiguous(x, w))) wrong.push(w);
+  }
+  return shuffleArray([word, ...wrong]);
+}

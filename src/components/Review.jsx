@@ -1,19 +1,11 @@
 import { useState, useCallback } from "react";
 import words from "../data/words";
 import { saveResult, getMistakeWordIds, getStats } from "../utils/storage";
+import { makeChoices } from "../utils/question";
 import Result from "./Result";
 import { CheckIcon, CircleIcon, RefreshIcon, XIcon } from "./icons";
 import "./Quiz.css";
 import "./Review.css";
-
-function shuffleArray(array) {
-  const shuffled = [...array];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  return shuffled;
-}
 
 function generateReviewQuestion(reviewWords) {
   if (reviewWords.length === 0) return null;
@@ -21,12 +13,7 @@ function generateReviewQuestion(reviewWords) {
   const correctWord =
     reviewWords[Math.floor(Math.random() * reviewWords.length)];
 
-  // 正解以外からランダムに3つ選ぶ（全単語から）
-  const others = words.filter((w) => w.id !== correctWord.id);
-  const shuffledOthers = shuffleArray(others);
-  const wrongChoices = shuffledOthers.slice(0, 3);
-
-  const choices = shuffleArray([correctWord, ...wrongChoices]);
+  const choices = makeChoices(correctWord, words);
   return { correctWord, choices };
 }
 

@@ -1,1002 +1,1039 @@
-﻿word_id,no,ja,example,example_ja
-1,1,捨てる、放棄する,He decided to abandon the project.,彼はそのプロジェクトを放棄することにした。
-2,1,能力,She has the ability to solve complex problems.,彼女には複雑な問題を解決する能力がある。
-3,1,吸収する,Plants absorb sunlight to grow.,植物は成長するために日光を吸収する。
-4,1,抽象的な,The painting was very abstract.,その絵画はとても抽象的だった。
-5,1,正確な,The report was accurate and detailed.,その報告書は正確で詳細だった。
-6,1,達成する,She worked hard to achieve her goals.,彼女は目標を達成するために一生懸命働いた。
-7,1,獲得する,He acquired new skills through practice.,彼は練習を通じて新しいスキルを獲得した。
-8,1,適応する,Animals adapt to their environment.,動物は環境に適応する。
-9,1,十分な,The food supply was adequate for everyone.,食料の供給は全員にとって十分だった。
-10,1,調整する,Please adjust the volume on the speaker.,スピーカーの音量を調整してください。
-11,1,賞賛する,I admire her dedication to her work.,私は彼女の仕事への献身を賞賛する。
-12,1,採用する,The company adopted a new policy.,その会社は新しい方針を採用した。
-13,1,前進する、進歩,Technology continues to advance rapidly.,テクノロジーは急速に進歩し続けている。
-14,1,利点,Being bilingual is a great advantage.,バイリンガルであることは大きな利点だ。
-15,1,影響を与える,The weather can affect your mood.,天気は気分に影響を与えることがある。
-16,1,余裕がある,I can't afford to buy a new car.,私には新しい車を買う余裕がない。
-17,1,攻撃的な,The dog became aggressive toward strangers.,その犬は見知らぬ人に対して攻撃的になった。
-18,1,農業,Agriculture is the main industry in this region.,この地域では農業が主な産業である。
-19,1,野心的な,She is an ambitious young entrepreneur.,彼女は野心的な若い起業家だ。
-20,1,分析する,Scientists analyze data to find patterns.,科学者はパターンを見つけるためにデータを分析する。
-21,1,古代の,They discovered an ancient temple in the jungle.,彼らはジャングルの中で古代の寺院を発見した。
-22,1,年間の,The annual festival attracts thousands of visitors.,その年次祭りは何千人もの来場者を引きつける。
-23,1,予想する,We anticipate a rise in demand next month.,来月の需要の増加を予想している。
-24,1,明白な,It was apparent that he was lying.,彼が嘘をついているのは明白だった。
-25,1,感謝する,I appreciate your help with this project.,このプロジェクトでのご協力に感謝します。
-26,1,接近する、方法,We need a new approach to this problem.,この問題には新しいアプローチが必要だ。
-27,1,適切な,Please wear appropriate clothing for the event.,そのイベントにふさわしい服装をしてください。
-28,1,承認する,The board approved the budget proposal.,取締役会は予算案を承認した。
-29,1,議論する,They often argue about politics.,彼らはよく政治について議論する。
-30,1,整理する、手配する,She arranged the flowers in a vase.,彼女は花瓶に花を生けた。
-31,1,仮定する,Don't assume everyone agrees with you.,全員があなたに同意していると思い込まないでください。
-32,1,試みる,He attempted to climb the mountain alone.,彼は一人で山に登ろうとした。
-33,1,引きつける,The new museum attracts many tourists.,その新しい博物館は多くの観光客を引きつけている。
-34,1,権威、当局,The authority issued a warning about the storm.,当局は嵐に関する警告を発した。
-35,1,利用可能な,Is this seat available?,この席は空いていますか？
-36,1,障壁,Language can be a barrier to communication.,言語はコミュニケーションの障壁になりうる。
-37,1,代わりに,I'm speaking on behalf of my team.,私はチームを代表して話しています。
-37,2,〜のために,"On behalf of the team, I thank you.",チームを代表して、お礼申し上げます。
-38,1,利益、恩恵,Exercise has many health benefits.,運動には多くの健康上の利点がある。
-39,1,簡潔な,He gave a brief summary of the report.,彼は報告書の簡潔な要約を述べた。
-40,1,有能な,She is capable of handling any challenge.,彼女はどんな課題にも対応できる。
-41,1,容量、能力,"The stadium has a capacity of 50,000 people.",そのスタジアムの収容人数は5万人だ。
-42,1,状況,Under no circumstance should you open that door.,いかなる状況でもそのドアを開けてはいけない。
-43,1,同僚,I discussed the idea with my colleague.,私はそのアイデアについて同僚と話し合った。
-44,1,命令する,The general commanded the troops to advance.,将軍は部隊に前進を命じた。
-45,1,献身、約束,He showed great commitment to the project.,彼はそのプロジェクトへの大きな献身を示した。
-46,1,伝える,It's important to communicate clearly.,明確に伝えることが重要だ。
-47,1,仲間,The dog was her loyal companion.,その犬は彼女の忠実な仲間だった。
-48,1,競争する,Many companies compete for market share.,多くの企業が市場シェアを巡って競争している。
-49,1,複雑な,The issue is more complex than it seems.,その問題は見かけよりも複雑だ。
-50,1,集中する,I need to concentrate on my studies.,私は勉強に集中する必要がある。
-51,1,心配、関心事,Safety is our primary concern.,安全が私たちの最大の関心事だ。
-52,1,結論づける,The study concluded that exercise improves health.,その研究は運動が健康を改善すると結論づけた。
-53,1,行う、行為,They conducted a survey on customer satisfaction.,彼らは顧客満足度に関する調査を行った。
-54,1,自信がある,She felt confident about the exam.,彼女は試験に自信を感じていた。
-55,1,確認する,Please confirm your reservation by email.,メールで予約を確認してください。
-56,1,対立、紛争,The conflict between the two nations lasted years.,二国間の紛争は何年も続いた。
-57,1,結果,Every action has a consequence.,すべての行動には結果が伴う。
-58,1,かなりの,He spent a considerable amount of money.,彼はかなりの金額を使った。
-59,1,一貫した,Her performance has been consistent all year.,彼女のパフォーマンスは一年を通して一貫していた。
-60,1,構成する,Women constitute half of the workforce.,女性は労働力の半分を構成している。
-61,1,建設する,They plan to construct a new bridge.,彼らは新しい橋を建設する計画だ。
-62,1,消費する,Americans consume a lot of energy.,アメリカ人は大量のエネルギーを消費する。
-63,1,含む,This box contains fragile items.,この箱には壊れやすいものが入っている。
-64,1,現代の,She studies contemporary art.,彼女は現代美術を学んでいる。
-65,1,文脈,You need to understand the context of the statement.,その発言の文脈を理解する必要がある。
-66,1,貢献する,Everyone should contribute to the community.,誰もが地域社会に貢献すべきだ。
-67,1,論争,The decision sparked a lot of controversy.,その決定は多くの論争を引き起こした。
-68,1,便利な,The location is convenient for shopping.,その場所は買い物に便利だ。
-69,1,従来の,He prefers conventional teaching methods.,彼は従来の教育方法を好む。
-70,1,納得させる,She convinced him to change his mind.,彼女は彼を説得して考えを変えさせた。
-71,1,協力する,The two companies agreed to cooperate.,二つの会社は協力することに合意した。
-72,1,一致する、通信する,The results correspond with our predictions.,その結果は私たちの予測と一致している。
-73,1,重要な,This is a crucial moment in history.,これは歴史における重要な瞬間だ。
-74,1,好奇心,Children are full of curiosity.,子どもたちは好奇心に満ちている。
-75,1,討論する,They debated the issue for hours.,彼らはその問題について何時間も討論した。
-76,1,10年間,Technology has changed a lot in the last decade.,過去10年間でテクノロジーは大きく変わった。
-77,1,断る、減少する,Sales have declined by 10 percent.,売上は10パーセント減少した。
-78,1,捧げる,She dedicated her life to helping others.,彼女は他者を助けることに人生を捧げた。
-79,1,定義する,How do you define success?,あなたは成功をどう定義しますか？
-80,1,意図的な,It was a deliberate attempt to mislead.,それは意図的な誤解を招く試みだった。
-81,1,実演する、示す,He demonstrated how the machine works.,彼はその機械の仕組みを実演した。
-82,1,否定する,She denied all the accusations.,彼女はすべての告発を否定した。
-83,1,頼る、依存する,Children depend on their parents.,子どもたちは親に頼っている。
-84,1,描写する,The painting depicts a rural landscape.,その絵画は田舎の風景を描写している。
-85,1,由来する,The word derives from Latin.,その単語はラテン語に由来する。
-86,1,望む、欲望,He has a strong desire to succeed.,彼には成功したいという強い欲望がある。
-87,1,〜にもかかわらず,"Despite the rain, they went hiking.",雨にもかかわらず、彼らはハイキングに行った。
-88,1,検出する,The sensor can detect motion.,そのセンサーは動きを検出できる。
-89,1,決定する,We need to determine the cause of the problem.,問題の原因を特定する必要がある。
-90,1,発展させる,The city has developed rapidly.,その都市は急速に発展した。
-91,1,装置,This device measures air quality.,この装置は空気の質を測定する。
-92,1,捧げる,He devoted his time to volunteering.,彼はボランティア活動に時間を捧げた。
-93,1,減少する,His influence has diminished over the years.,彼の影響力は年々減少している。
-94,1,災害,The earthquake was a major disaster.,その地震は大きな災害だった。
-95,1,規律、学問,Self-discipline is key to success.,自己規律は成功の鍵だ。
-96,1,発見する,Scientists discovered a new species.,科学者たちは新種を発見した。
-97,1,区別する,It is hard to distinguish the twins.,その双子を区別するのは難しい。
-98,1,配布する,They distribute food to the homeless.,彼らはホームレスの人々に食料を配布している。
-99,1,多様な,The city has a diverse population.,その都市には多様な人々が住んでいる。
-100,1,国内の,Domestic flights are cheaper than international ones.,国内線は国際線より安い。
-101,1,支配する,The team dominated the entire game.,そのチームは試合全体を支配した。
-102,1,草稿、下書き,She finished the first draft of her novel.,彼女は小説の初稿を書き上げた。
-103,1,劇的な,There was a dramatic change in the weather.,天気に劇的な変化があった。
-104,1,期間,The duration of the course is six months.,そのコースの期間は6か月だ。
-105,1,経済,The economy is growing steadily.,経済は着実に成長している。
-106,1,効率的な,This engine is very fuel efficient.,このエンジンはとても燃費が良い。
-107,1,要素,Trust is a key element of any relationship.,信頼はあらゆる人間関係の重要な要素だ。
-108,1,排除する,We need to eliminate unnecessary costs.,不必要なコストを排除する必要がある。
-109,1,現れる,A new leader emerged from the crisis.,危機の中から新しいリーダーが現れた。
-110,1,感情,She expressed her emotions through music.,彼女は音楽を通じて感情を表現した。
-111,1,強調する,The teacher emphasized the importance of reading.,先生は読書の重要性を強調した。
-112,1,可能にする,Technology enables us to work remotely.,テクノロジーのおかげでリモートワークが可能になった。
-113,1,遭遇する,We encountered several problems along the way.,途中でいくつかの問題に遭遇した。
-114,1,励ます,Parents should encourage their children to read.,親は子どもに読書を勧めるべきだ。
-115,1,従事する、引きつける,The students were fully engaged in the lesson.,生徒たちは授業に完全に集中していた。
-116,1,向上させる,This software enhances image quality.,このソフトウェアは画質を向上させる。
-117,1,巨大な,The project requires an enormous budget.,そのプロジェクトには莫大な予算が必要だ。
-118,1,確保する,Please ensure all doors are locked.,すべてのドアが施錠されているか確認してください。
-119,1,企業、事業,He started a small enterprise in his garage.,彼はガレージで小さな事業を始めた。
-120,1,全体の,The entire team worked on the project.,チーム全体がそのプロジェクトに取り組んだ。
-121,1,環境,We must protect the environment.,私たちは環境を守らなければならない。
-122,1,同等の,One mile is equivalent to 1.6 kilometers.,1マイルは1.6キロメートルに相当する。
-123,1,時代,We are living in the digital era.,私たちはデジタル時代に生きている。
-124,1,不可欠な,Water is essential for life.,水は生命に不可欠だ。
-125,1,設立する,The university was established in 1850.,その大学は1850年に設立された。
-126,1,見積もる,They estimated the cost at ten million yen.,彼らは費用を1000万円と見積もった。
-127,1,評価する,Teachers evaluate student performance regularly.,教師は定期的に生徒の成績を評価する。
-128,1,証拠,There is no evidence to support the claim.,その主張を裏付ける証拠はない。
-129,1,進化する,Languages evolve over time.,言語は時間とともに進化する。
-130,1,超える,Sales exceeded our expectations.,売上は私たちの期待を超えた。
-131,1,除外する,The price excludes tax.,その価格は税抜きだ。
-132,1,展示する,The museum exhibits rare artifacts.,その博物館は珍しい工芸品を展示している。
-133,1,拡大する,The company plans to expand overseas.,その会社は海外進出を計画している。
-134,1,期待する,I expect the package to arrive tomorrow.,荷物は明日届くと思う。
-135,1,費用,Travel expenses will be covered by the company.,旅費は会社が負担する。
-136,1,実験,The scientist conducted an experiment.,その科学者は実験を行った。
-137,1,専門家,She is an expert in artificial intelligence.,彼女は人工知能の専門家だ。
-138,1,明示的な,The instructions were explicit and clear.,その指示は明確でわかりやすかった。
-139,1,利用する,They exploit natural resources carelessly.,彼らは天然資源を無計画に利用している。
-140,1,さらす、暴露する,The journalist exposed the corruption scandal.,そのジャーナリストは汚職スキャンダルを暴露した。
-141,1,伸ばす、延長する,They extended the deadline by one week.,彼らは締め切りを1週間延長した。
-142,1,広範な,She has extensive knowledge of history.,彼女は歴史について広範な知識を持っている。
-143,1,外部の,External factors affected the company's growth.,外部要因がその会社の成長に影響を与えた。
-144,1,並外れた,She has extraordinary talent in music.,彼女は音楽において並外れた才能を持っている。
-145,1,施設,The sports facility is open to the public.,そのスポーツ施設は一般に開放されている。
-146,1,要因,Cost is a major factor in the decision.,コストはその決定における主要な要因だ。
-147,1,信仰、信頼,She has strong faith in her team.,彼女はチームに強い信頼を寄せている。
-148,1,よく知っている,Are you familiar with this software?,このソフトウェアに詳しいですか？
-149,1,特徴,The phone has many useful features.,その電話には便利な機能がたくさんある。
-150,1,柔軟な,We need a more flexible schedule.,もっと柔軟なスケジュールが必要だ。
-151,1,変動する,Oil prices fluctuate throughout the year.,石油価格は一年を通して変動する。
-152,1,焦点を合わせる,Let's focus on the main issue.,主な問題に集中しよう。
-153,1,禁止する,Smoking is forbidden in this building.,この建物内は禁煙だ。
-154,1,予測する,The weather forecast predicts rain tomorrow.,天気予報は明日の雨を予測している。
-155,1,前の,The former president attended the ceremony.,前大統領がその式典に出席した。
-156,1,財産、運,He made a fortune in real estate.,彼は不動産で財を成した。
-157,1,基礎、財団,Education is the foundation of society.,教育は社会の基盤だ。
-158,1,頻繁な,Frequent exercise is good for your health.,頻繁な運動は健康に良い。
-159,1,基本的な,Freedom is a fundamental human right.,自由は基本的な人権だ。
-160,1,生み出す,Solar panels generate electricity.,ソーラーパネルは電気を生み出す。
-161,1,本物の,Is this a genuine Picasso painting?,これは本物のピカソの絵ですか？
-162,1,世界的な,Climate change is a global issue.,気候変動は世界的な問題だ。
-163,1,統治する,Laws govern how society functions.,法律は社会の仕組みを統治している。
-164,1,徐々の,There was a gradual improvement in her condition.,彼女の状態には徐々に改善が見られた。
-165,1,与える、助成金,The university granted him a scholarship.,大学は彼に奨学金を授与した。
-166,1,保証する,We guarantee the quality of our products.,私たちは製品の品質を保証します。
-167,1,生息地,Deforestation destroys animal habitats.,森林伐採は動物の生息地を破壊する。
-168,1,厳しい,The winter weather was extremely harsh.,冬の天候は非常に厳しかった。
-169,1,したがって,"He was tired, hence the mistakes.",彼は疲れていた、したがってミスが出た。
-170,1,ためらう,Don't hesitate to ask for help.,遠慮なく助けを求めてください。
-171,1,強調する,The report highlights key findings.,その報告書は主要な発見を強調している。
-172,1,仮説,The scientist tested her hypothesis.,その科学者は自分の仮説を検証した。
-173,1,特定する,Police identified the suspect from CCTV footage.,警察は防犯カメラの映像から容疑者を特定した。
-174,1,無知,Ignorance of the law is no excuse.,法律を知らないことは言い訳にならない。
-175,1,説明する、図示する,The diagram illustrates the process clearly.,その図はプロセスを明確に示している。
-176,1,移民,Immigration policy is a hot topic.,移民政策は注目の話題だ。
-177,1,影響、衝撃,Technology has a huge impact on education.,テクノロジーは教育に大きな影響を与えている。
-178,1,実施する,The government will implement new regulations.,政府は新しい規制を実施する予定だ。
-179,1,暗示する,Are you implying that I'm wrong?,私が間違っていると暗示しているのですか？
-180,1,課す,The government imposed a new tax.,政府は新しい税を課した。
-181,1,改善する,She wants to improve her English skills.,彼女は英語力を向上させたいと思っている。
-182,1,出来事、事件,The police investigated the incident.,警察はその事件を捜査した。
-183,1,含む,The price includes breakfast.,その料金には朝食が含まれている。
-184,1,示す,The data indicates a positive trend.,データは良い傾向を示している。
-185,1,個人の,Each individual has unique strengths.,それぞれの個人には独自の強みがある。
-186,1,産業,The tourism industry is booming.,観光産業は急成長している。
-187,1,避けられない,Change is inevitable in any organization.,どんな組織でも変化は避けられない。
-188,1,影響,Social media has a strong influence on youth.,ソーシャルメディアは若者に強い影響を与えている。
-189,1,インフラ,The city invested in new infrastructure.,その都市は新しいインフラに投資した。
-190,1,最初の,The initial response was positive.,最初の反応は好意的だった。
-191,1,革新,Innovation drives economic growth.,革新は経済成長を推進する。
-192,1,鼓舞する,Her story inspired millions of people.,彼女の物語は何百万人もの人々を鼓舞した。
-193,1,機関、設立する,The research institute published its findings.,その研究機関は調査結果を発表した。
-194,1,統合する,We need to integrate the two systems.,二つのシステムを統合する必要がある。
-195,1,知的な,The book offers great intellectual stimulation.,その本は素晴らしい知的刺激を与えてくれる。
-196,1,激しい,The competition was intense.,その競争は激しかった。
-197,1,意図,He had no intention of leaving.,彼には去るつもりはなかった。
-198,1,交流する,Children learn by interacting with others.,子どもたちは他者と交流することで学ぶ。
-199,1,解釈する,Different people interpret art differently.,人によって芸術の解釈は異なる。
-200,1,介入する,The government decided to intervene in the crisis.,政府はその危機に介入することを決定した。
-201,1,調査する,Police are investigating the crime.,警察はその犯罪を調査している。
-202,1,含む、巻き込む,The job involves a lot of travel.,その仕事には多くの出張が含まれる。
-203,1,隔離する,They isolated the infected patients.,彼らは感染した患者を隔離した。
-204,1,問題、発行する,We need to address this issue immediately.,この問題にすぐに対処する必要がある。
-205,1,正当化する,How can you justify such behavior?,そのような行動をどう正当化できるのですか？
-206,1,熱心な,She is keen on learning new languages.,彼女は新しい言語を学ぶことに熱心だ。
-207,1,労働,The project required a lot of manual labor.,そのプロジェクトには多くの肉体労働が必要だった。
-208,1,発売する、打ち上げる,The company launched a new product.,その会社は新製品を発売した。
-209,1,層,Apply a thin layer of paint.,薄くペンキを塗ってください。
-210,1,法律,New legislation was introduced to protect workers.,労働者を保護するための新しい法律が導入された。
-211,1,正当な,He raised a legitimate concern.,彼は正当な懸念を提起した。
-212,1,自由な、寛大な,She holds liberal political views.,彼女はリベラルな政治的見解を持っている。
-213,1,ありそうな,Rain is likely tomorrow.,明日は雨が降りそうだ。
-214,1,制限する,We need to limit our spending.,私たちは支出を制限する必要がある。
-215,1,維持する,It's important to maintain a healthy lifestyle.,健康的な生活習慣を維持することが大切だ。
-216,1,主要な,This is a major achievement for the team.,これはチームにとって大きな成果だ。
-217,1,操作する,He tried to manipulate the results.,彼は結果を操作しようとした。
-218,1,製造する,The factory manufactures electronic components.,その工場は電子部品を製造している。
-219,1,余白、差,She won the election by a narrow margin.,彼女は僅差で選挙に勝った。
-220,1,成熟した,He is very mature for his age.,彼は年齢のわりにとても成熟している。
-221,1,仕組み,The clock has a complex mechanism.,その時計は複雑な仕組みを持っている。
-222,1,メディア,The media covered the event extensively.,メディアはそのイベントを広く報道した。
-223,1,精神的な,Mental health is just as important as physical health.,精神的な健康は身体的な健康と同じくらい重要だ。
-224,1,方法,This method is more efficient.,この方法のほうが効率的だ。
-225,1,移住する,Birds migrate south in the winter.,鳥は冬に南へ渡る。
-226,1,最小限にする,We should minimize waste.,私たちは無駄を最小限にすべきだ。
-227,1,小さな、未成年の,It was only a minor injury.,それは軽い怪我にすぎなかった。
-228,1,修正する,We need to modify the design slightly.,デザインを少し修正する必要がある。
-229,1,監視する,Nurses monitor the patient's condition.,看護師が患者の状態を監視している。
-230,1,道徳的な,It was a moral dilemma.,それは道徳的なジレンマだった。
-231,1,動機づける,Good leaders motivate their teams.,良いリーダーはチームのやる気を引き出す。
-232,1,相互の,They have mutual respect for each other.,彼らはお互いに尊敬し合っている。
-233,1,交渉する,They negotiated a peace agreement.,彼らは和平協定を交渉した。
-234,1,中立の,Switzerland remained neutral during the war.,スイスは戦争中、中立を保った。
-235,1,それにもかかわらず,"It was raining; nevertheless, they went out.",雨が降っていた。それにもかかわらず、彼らは外出した。
-236,1,概念、考え,He rejected the notion that money brings happiness.,彼はお金が幸福をもたらすという考えを否定した。
-237,1,核の,Nuclear energy is a controversial topic.,原子力エネルギーは議論の多いテーマだ。
-238,1,義務づける,The law obliges employers to pay minimum wage.,法律は雇用主に最低賃金の支払いを義務づけている。
-239,1,観察する,Scientists observe the behavior of animals.,科学者は動物の行動を観察する。
-240,1,入手する,She obtained a degree in engineering.,彼女は工学の学位を取得した。
-241,1,明らかな,The answer is obvious.,その答えは明らかだ。
-242,1,占める,The building is occupied by a law firm.,そのビルは法律事務所が入居している。
-243,1,起こる,Earthquakes occur frequently in Japan.,日本では地震が頻繁に起こる。
-244,1,怒らせる,I didn't mean to offend you.,あなたを怒らせるつもりはなかった。
-245,1,操作する、運営する,The machine operates automatically.,その機械は自動で作動する。
-246,1,反対する,Many people oppose the new law.,多くの人がその新しい法律に反対している。
-247,1,選択肢,We have several options to consider.,検討すべき選択肢がいくつかある。
-248,1,普通の,It was just an ordinary day.,ただの普通の日だった。
-249,1,組織する,She organized a charity event.,彼女はチャリティーイベントを企画した。
-250,1,起源,The origin of the word is unknown.,その言葉の起源は不明だ。
-251,1,結果,The outcome of the election surprised everyone.,選挙の結果は皆を驚かせた。
-252,1,克服する,She overcame many obstacles in her life.,彼女は人生で多くの障害を克服した。
-253,1,見落とす,Don't overlook the small details.,小さな細部を見落とさないでください。
-254,1,参加する,Everyone is encouraged to participate.,皆さんの参加が奨励されている。
-255,1,知覚する、認識する,How do you perceive the situation?,あなたはその状況をどう認識していますか？
-256,1,期間,The training period lasts three months.,研修期間は3か月間だ。
-257,1,永久の,He got a permanent job at the company.,彼はその会社で正社員の職を得た。
-258,1,許可する,Photography is not permitted inside.,館内での写真撮影は許可されていない。
-259,1,持続する、固執する,"If symptoms persist, see a doctor.",症状が続く場合は医師に診てもらってください。
-260,1,視点,Try to see it from a different perspective.,違う視点から見てみてください。
-261,1,現象,Global warming is a serious phenomenon.,地球温暖化は深刻な現象だ。
-262,1,哲学,She studied philosophy at university.,彼女は大学で哲学を学んだ。
-263,1,方針、政策,The company changed its return policy.,その会社は返品ポリシーを変更した。
-264,1,部分、一人前,A large portion of the budget goes to education.,予算の大部分が教育に充てられている。
-265,1,潜在的な、可能性,She has great potential as a leader.,彼女にはリーダーとしての大きな可能性がある。
-266,1,正確な,Please give me the precise measurements.,正確な寸法を教えてください。
-267,1,予測する,It is difficult to predict the future.,未来を予測するのは難しい。
-268,1,好む,I prefer coffee to tea.,私は紅茶よりコーヒーのほうが好きだ。
-269,1,保存する,We must preserve our cultural heritage.,私たちは文化遺産を保存しなければならない。
-270,1,防ぐ,Vaccines prevent many diseases.,ワクチンは多くの病気を防ぐ。
-271,1,以前の,I had no previous experience in this field.,この分野での以前の経験はなかった。
-272,1,原則,He is a man of strong principles.,彼は強い信念を持った人だ。
-273,1,優先事項,Education is my top priority.,教育は私の最優先事項だ。
-274,1,手続き,Please follow the standard procedure.,標準的な手続きに従ってください。
-275,1,進む,You may proceed to the next step.,次のステップに進んでかまいません。
-276,1,過程、処理する,The application process takes two weeks.,申請手続きには2週間かかる。
-277,1,生産する,"The factory produces 1,000 units per day.","その工場は1日に1,000個を生産している。"
-278,1,職業,Teaching is a noble profession.,教職は崇高な職業だ。
-279,1,深い、重大な,The book had a profound impact on me.,その本は私に深い影響を与えた。
-280,1,促進する、昇進させる,She was promoted to manager.,彼女はマネージャーに昇進した。
-281,1,割合,A high proportion of students passed the exam.,高い割合の学生が試験に合格した。
-282,1,見込み,The prospects for recovery look good.,回復の見込みは良好だ。
-283,1,抗議する,Citizens protested against the new law.,市民はその新しい法律に抗議した。
-284,1,提供する,The hotel provides free Wi-Fi.,そのホテルは無料Wi-Fiを提供している。
-285,1,追求する,He decided to pursue a career in medicine.,彼は医学のキャリアを追求することに決めた。
-286,1,資格を得る,She qualified as a doctor last year.,彼女は昨年、医師の資格を取得した。
-287,1,急進的な,The plan proposed radical changes.,その計画は急進的な変革を提案した。
-288,1,範囲,We offer a wide range of products.,私たちは幅広い製品を提供している。
-289,1,合理的な,Let's make a rational decision.,合理的な判断をしましょう。
-290,1,反応する,How did she react to the news?,彼女はその知らせにどう反応しましたか？
-291,1,回復する,He is recovering from surgery.,彼は手術から回復しているところだ。
-292,1,減らす,We need to reduce carbon emissions.,私たちは炭素排出量を減らす必要がある。
-293,1,参照する、言及する,Please refer to the manual for details.,詳細についてはマニュアルを参照してください。
-294,1,反映する、反射する,The results reflect months of hard work.,その結果は数か月の努力を反映している。
-295,1,改革する,The government plans to reform the tax system.,政府は税制を改革する計画だ。
-296,1,地域,The northern region receives more rainfall.,北部地域はより多くの降雨がある。
-297,1,登録する,You need to register before the deadline.,締め切りまでに登録する必要がある。
-298,1,規制する,The government regulates the banking industry.,政府は銀行業界を規制している。
-299,1,強化する,The walls were reinforced with steel.,壁は鉄鋼で補強された。
-300,1,拒否する,The committee rejected the proposal.,委員会はその提案を却下した。
-301,1,関連づける,Can you relate this theory to practice?,この理論を実践に結びつけられますか？
-302,1,解放する、公開する,The company released a new version of the app.,その会社はアプリの新バージョンを公開した。
-303,1,関連のある,Please provide only relevant information.,関連のある情報のみを提供してください。
-304,1,安心、救援,It was a relief to hear the good news.,その良い知らせを聞いて安心した。
-305,1,頼る,You can rely on me for support.,サポートについては私を頼ってください。
-306,1,残る,A few questions remain unanswered.,いくつかの質問が未回答のままだ。
-307,1,注目すべき,She made remarkable progress in a short time.,彼女は短期間で目覚ましい進歩を遂げた。
-308,1,治療法、改善策,There is no simple remedy for this problem.,この問題に対する簡単な解決策はない。
-309,1,遠隔の,He works from a remote location.,彼は遠隔地から働いている。
-310,1,取り除く,Please remove your shoes before entering.,入る前に靴を脱いでください。
-311,1,〜にする、提供する,The accident rendered him unable to walk.,その事故で彼は歩けなくなった。
-312,1,更新する,I need to renew my passport.,パスポートを更新する必要がある。
-313,1,取り替える,We need to replace the broken window.,割れた窓を取り替える必要がある。
-314,1,代表する,She represents her country at the Olympics.,彼女はオリンピックで自国を代表している。
-315,1,再現する、繁殖する,Scientists could not reproduce the results.,科学者たちはその結果を再現できなかった。
-316,1,評判,The restaurant has an excellent reputation.,そのレストランは素晴らしい評判がある。
-317,1,要求する,He requested a meeting with the manager.,彼はマネージャーとの面会を要請した。
-318,1,必要とする,This job requires strong communication skills.,この仕事には高いコミュニケーション能力が必要だ。
-319,1,研究,She conducts research on climate change.,彼女は気候変動に関する研究を行っている。
-320,1,似ている,She resembles her mother.,彼女は母親に似ている。
-321,1,予約する、保存する,I reserved a table for two.,2名分のテーブルを予約した。
-322,1,居住する,They reside in a small town.,彼らは小さな町に住んでいる。
-323,1,辞任する,The CEO resigned from the company.,CEOは会社を辞任した。
-324,1,抵抗する,She could not resist the temptation.,彼女はその誘惑に抵抗できなかった。
-325,1,解決する、決意する,They resolved the dispute peacefully.,彼らはその紛争を平和的に解決した。
-326,1,資源,Water is a precious natural resource.,水は貴重な天然資源だ。
-327,1,応答する,He responded to the email immediately.,彼はすぐにそのメールに返信した。
-328,1,復元する,They restored the old building to its original state.,彼らはその古い建物を元の状態に復元した。
-329,1,制限する,Access is restricted to authorized personnel.,立ち入りは許可された職員に制限されている。
-330,1,保持する,The company wants to retain talented employees.,その会社は優秀な社員を引き留めたいと考えている。
-331,1,引退する,He plans to retire at age 65.,彼は65歳で引退する予定だ。
-332,1,取り戻す,She retrieved her luggage from the carousel.,彼女はターンテーブルから荷物を受け取った。
-333,1,明らかにする,The investigation revealed the truth.,調査によって真実が明らかになった。
-334,1,収入、歳入,The company's revenue increased by 20 percent.,その会社の収益は20パーセント増加した。
-335,1,逆にする,They reversed the decision.,彼らはその決定を覆した。
-336,1,修正する、復習する,I need to revise my essay before submitting.,提出前にエッセイを修正する必要がある。
-337,1,革命,The industrial revolution changed the world.,産業革命は世界を変えた。
-338,1,報酬,Hard work brings its own reward.,努力はそれ自体が報われる。
-339,1,厳格な、硬い,The school has rigid rules.,その学校には厳格な規則がある。
-340,1,役割,She plays an important role in the team.,彼女はチームで重要な役割を果たしている。
-341,1,粗い、大まかな,The road was rough and bumpy.,その道は粗くてでこぼこだった。
-342,1,日課,Exercise is part of my daily routine.,運動は私の日課の一部だ。
-343,1,田舎の,Life in rural areas is peaceful.,田舎での生活は穏やかだ。
-344,1,犠牲にする,She sacrificed her free time for work.,彼女は仕事のために自由な時間を犠牲にした。
-345,1,ため,He did it for the sake of his family.,彼は家族のためにそれをした。
-346,1,見本、サンプル,Can I have a free sample?,無料のサンプルをもらえますか？
-347,1,衛星,The satellite orbits the Earth.,その衛星は地球の周りを回っている。
-348,1,満足させる,The meal satisfied everyone's appetite.,その食事は皆の食欲を満足させた。
-349,1,規模、スケール,The project was on a massive scale.,そのプロジェクトは大規模だった。
-350,1,散らばる,Papers were scattered across the desk.,書類が机の上に散らばっていた。
-351,1,計画、策略,They devised a scheme to save money.,彼らはお金を節約するための計画を考案した。
-352,1,学者,He is a well-known scholar of history.,彼は有名な歴史学者だ。
-353,1,範囲,The scope of the project is very broad.,そのプロジェクトの範囲は非常に広い。
-354,1,部門,The technology sector is growing rapidly.,テクノロジー部門は急速に成長している。
-355,1,安全な、確保する,Make sure the door is secure.,ドアがしっかり閉まっているか確認してください。
-356,1,探し求める,She is seeking a new job opportunity.,彼女は新しい仕事の機会を探している。
-357,1,選ぶ,Please select your preferred language.,ご希望の言語を選んでください。
-358,1,上級の、年上の,He is a senior manager at the firm.,彼はその会社の上級マネージャーだ。
-359,1,順序、連続,The numbers are in a specific sequence.,その数字は特定の順序で並んでいる。
-360,1,会議、授業,The training session lasted two hours.,研修は2時間続いた。
-361,1,厳しい、深刻な,The region suffered severe flooding.,その地域は深刻な洪水に見舞われた。
-362,1,移す、変える,Public opinion has shifted recently.,世論は最近変化した。
-363,1,縮む,The sweater shrank after washing.,そのセーターは洗濯後に縮んだ。
-364,1,信号、合図,The traffic signal turned red.,交通信号が赤に変わった。
-365,1,重要な、著しい,There was a significant improvement.,著しい改善が見られた。
-366,1,似ている,The two paintings are very similar.,その2つの絵画はとてもよく似ている。
-367,1,模擬する,The program simulates real-world conditions.,そのプログラムは現実世界の状況を模擬する。
-368,1,同時の,There were simultaneous explosions.,同時に爆発が起きた。
-369,1,誠実な,She gave a sincere apology.,彼女は誠実な謝罪をした。
-370,1,場所、用地,The construction site is very large.,その建設現場はとても広い。
-371,1,懐疑的な,I am skeptical about his claims.,私は彼の主張に懐疑的だ。
-372,1,わずかな,There was a slight delay.,わずかな遅延があった。
-373,1,唯一の,He was the sole survivor of the crash.,彼はその墜落事故の唯一の生存者だった。
-374,1,解決策,We found a creative solution to the problem.,私たちはその問題に対する創造的な解決策を見つけた。
-375,1,洗練された,The technology is highly sophisticated.,その技術は非常に洗練されている。
-376,1,源、情報源,What is your source for this information?,この情報の出典は何ですか？
-377,1,具体的な,Please give me specific examples.,具体的な例を挙げてください。
-378,1,範囲、スペクトル,The issue covers a broad spectrum of topics.,その問題は幅広いテーマにわたっている。
-379,1,推測する,People speculated about the cause of the fire.,人々はその火災の原因について推測した。
-380,1,安定した,The economy is relatively stable.,経済は比較的安定している。
-381,1,基準,The product meets international standards.,その製品は国際基準を満たしている。
-382,1,統計,Statistics show a decline in crime.,統計は犯罪の減少を示している。
-383,1,地位、状態,What is the current status of the project?,プロジェクトの現在の状況はどうですか？
-384,1,安定した、着実な,The company has shown steady growth.,その会社は着実な成長を見せている。
-385,1,刺激する,Coffee stimulates the nervous system.,コーヒーは神経系を刺激する。
-386,1,戦略,We need a new marketing strategy.,新しいマーケティング戦略が必要だ。
-387,1,ストレス、強調する,She stressed the importance of teamwork.,彼女はチームワークの重要性を強調した。
-388,1,厳しい,The teacher is very strict about deadlines.,その先生は締め切りにとても厳しい。
-389,1,構造,The building has a steel structure.,その建物は鉄骨構造だ。
-390,1,主題、教科,History is my favorite subject.,歴史は私の好きな教科だ。
-391,1,提出する,Please submit your report by Friday.,金曜日までにレポートを提出してください。
-392,1,物質,This substance is harmful to health.,この物質は健康に有害だ。
-393,1,代替する,You can substitute butter with olive oil.,バターをオリーブオイルで代用できます。
-394,1,微妙な,There is a subtle difference between the two.,その2つには微妙な違いがある。
-395,1,成功する,She succeeded in passing the exam.,彼女は試験に合格することに成功した。
-396,1,十分な,Is the evidence sufficient to convict?,有罪にするのに十分な証拠はありますか？
-397,1,提案する,I suggest we take a different approach.,別のアプローチを取ることを提案します。
-398,1,要約,Please write a brief summary.,簡潔な要約を書いてください。
-399,1,優れた,This brand offers superior quality.,このブランドは優れた品質を提供している。
-400,1,補足する,He takes vitamin supplements daily.,彼は毎日ビタミンのサプリメントを摂取している。
-401,1,供給する,The company supplies parts to manufacturers.,その会社は製造業者に部品を供給している。
-402,1,支援する,We support local charities.,私たちは地元の慈善団体を支援している。
-403,1,抑制する,The government suppressed the protest.,政府は抗議活動を抑制した。
-404,1,手術,She underwent heart surgery.,彼女は心臓の手術を受けた。
-405,1,余剰,The country has a trade surplus.,その国は貿易黒字である。
-406,1,囲む,Mountains surround the valley.,山々が谷を囲んでいる。
-407,1,調査,"We conducted a survey of 1,000 people.","私たちは1,000人を対象に調査を実施した。"
-408,1,生き残る,Only a few plants survived the drought.,干ばつを生き延びた植物はわずかだった。
-409,1,疑う、容疑者,Police suspect he was involved in the crime.,警察は彼が犯罪に関与していたと疑っている。
-410,1,一時停止する,The company suspended operations temporarily.,その会社は一時的に業務を停止した。
-411,1,維持する,We need to sustain economic growth.,私たちは経済成長を維持する必要がある。
-412,1,象徴,The dove is a symbol of peace.,鳩は平和の象徴である。
-413,1,同情,She expressed sympathy for the victims.,彼女は被害者に同情を表した。
-414,1,症状,Fever is a common symptom of the flu.,発熱はインフルエンザの一般的な症状である。
-415,1,目標、標的,We need to reach our sales target.,私たちは販売目標を達成する必要がある。
-416,1,任務、課題,Completing this task requires patience.,この課題を完了するには忍耐が必要だ。
-417,1,技術、技法,She mastered a new painting technique.,彼女は新しい絵画の技法を習得した。
-418,1,一時的な,This is only a temporary solution.,これは一時的な解決策にすぎない。
-419,1,傾向がある,Children tend to learn languages quickly.,子供は言語を速く覚える傾向がある。
-420,1,緊張,There is growing tension between the two countries.,両国間の緊張が高まっている。
-421,1,用語、期間,What does this technical term mean?,この専門用語はどういう意味ですか？
-422,1,領土,The army defended its territory.,軍隊は自国の領土を守った。
-423,1,理論,Einstein's theory of relativity changed physics.,アインシュタインの相対性理論は物理学を変えた。
-424,1,療法,Physical therapy helped her recover.,理学療法が彼女の回復を助けた。
-425,1,したがって,"He was sick; therefore, he stayed home.",彼は体調が悪かった。したがって、家にいた。
-426,1,徹底的な,The police conducted a thorough investigation.,警察は徹底的な捜査を行った。
-427,1,脅威,Pollution is a serious threat to wildlife.,汚染は野生生物にとって深刻な脅威である。
-428,1,繁栄する,Plants thrive in warm climates.,植物は温暖な気候で良く育つ。
-429,1,組織、ティッシュ,Muscle tissue repairs itself over time.,筋肉組織は時間とともに自己修復する。
-430,1,寛容,Society needs more tolerance and understanding.,社会にはもっと寛容さと理解が必要だ。
-431,1,話題,Climate change is a popular topic.,気候変動はよく取り上げられる話題だ。
-432,1,跡、追跡する,Police traced the call to a phone booth.,警察はその通話を公衆電話まで追跡した。
-433,1,伝統,It is a tradition to eat turkey on Thanksgiving.,感謝祭に七面鳥を食べるのは伝統である。
-434,1,移す、転送する,She transferred to another department.,彼女は別の部署に異動した。
-435,1,変換する,Technology has transformed modern life.,テクノロジーは現代の生活を一変させた。
-436,1,移行,The transition to remote work was smooth.,リモートワークへの移行はスムーズだった。
-437,1,伝える、送信する,The virus can be transmitted through the air.,そのウイルスは空気を介して伝染する可能性がある。
-438,1,透明な,The government should be more transparent.,政府はもっと透明性を高めるべきだ。
-439,1,輸送する,Goods are transported by truck.,商品はトラックで輸送される。
-440,1,罠、捕らえる,They set a trap for the mouse.,彼らはネズミに罠を仕掛けた。
-441,1,傾向,There is a growing trend toward online shopping.,オンラインショッピングへの傾向が高まっている。
-442,1,裁判、試行,The trial lasted for three weeks.,裁判は3週間続いた。
-443,1,引き起こす,The earthquake triggered a tsunami.,地震が津波を引き起こした。
-444,1,勝利,It was a triumph of science over disease.,それは科学が病気に勝利した瞬間だった。
-445,1,熱帯の,Tropical forests are rich in biodiversity.,熱帯林は生物多様性に富んでいる。
-446,1,信頼できる,He is a trustworthy colleague.,彼は信頼できる同僚だ。
-447,1,究極の,Their ultimate goal is world peace.,彼らの究極の目標は世界平和である。
-448,1,経験する,He underwent major surgery last month.,彼は先月大きな手術を受けた。
-449,1,下線を引く、強調する,She underlined the key points in the text.,彼女はテキストの重要なポイントに下線を引いた。
-450,1,引き受ける,She undertook the responsibility of leading the team.,彼女はチームを率いる責任を引き受けた。
-451,1,失業,Unemployment rates dropped this quarter.,今四半期の失業率は低下した。
-452,1,展開する,The story unfolds gradually.,物語は徐々に展開していく。
-453,1,均一の、制服,Students must wear a uniform.,生徒は制服を着用しなければならない。
-454,1,独特の,Every person has a unique fingerprint.,すべての人は独自の指紋を持っている。
-455,1,団結する,The community united to help the victims.,地域社会は被害者を助けるために団結した。
-456,1,普遍的な,Music is a universal language.,音楽は普遍的な言語である。
-457,1,強く促す,Doctors urge people to exercise regularly.,医師は定期的に運動するよう強く勧めている。
-458,1,活用する,We should utilize all available resources.,私たちは利用可能なすべての資源を活用すべきだ。
-459,1,空いている,The position has been vacant for months.,そのポストは何か月も空いたままだ。
-460,1,有効な,Your passport must be valid for six months.,パスポートは6か月間有効でなければならない。
-461,1,消える,The magician made the rabbit vanish.,マジシャンはウサギを消してみせた。
-462,1,変わりやすい、変数,The weather is highly variable in spring.,春の天気は非常に変わりやすい。
-463,1,広大な,The Sahara is a vast desert.,サハラは広大な砂漠である。
-464,1,乗り物,Electric vehicles are becoming more popular.,電気自動車はますます普及している。
-465,1,冒険的事業,Starting a business is a risky venture.,起業はリスクの高い冒険的事業だ。
-466,1,確認する,Please verify your email address.,メールアドレスを確認してください。
-467,1,版、バージョン,This is the latest version of the software.,これはそのソフトウェアの最新バージョンです。
-468,1,〜経由で,We traveled to Paris via London.,私たちはロンドン経由でパリへ旅行した。
-469,1,被害者,The victims received medical treatment.,被害者たちは医療処置を受けた。
-470,1,違反する,He violated the terms of the contract.,彼は契約条件に違反した。
-471,1,仮想の,The conference was held in a virtual format.,会議はオンライン形式で開催された。
-472,1,美徳,Patience is a virtue.,忍耐は美徳である。
-473,1,目に見える,The mountain is visible from the city.,その山は街から見える。
-474,1,視力、ビジョン,The leader shared his vision for the future.,そのリーダーは将来のビジョンを語った。
-475,1,不可欠な,Clean water is vital for human survival.,きれいな水は人間の生存に不可欠だ。
-476,1,鮮明な,She gave a vivid description of the event.,彼女はその出来事を鮮明に描写した。
-477,1,量、音量,Please turn down the volume.,音量を下げてください。
-478,1,自発的な,Participation is entirely voluntary.,参加は完全に自由意志です。
-479,1,脆弱な,Children are vulnerable to infections.,子供は感染症にかかりやすい。
-480,1,賃金,The minimum wage was raised this year.,今年、最低賃金が引き上げられた。
-481,1,富,He accumulated great wealth over his career.,彼はキャリアを通じて大きな富を築いた。
-482,1,福祉,The government invests in social welfare programs.,政府は社会福祉プログラムに投資している。
-483,1,一方で,"She likes coffee, whereas he prefers tea.",彼女はコーヒーが好きだが、一方で彼は紅茶を好む。
-484,1,広範囲の,The disease is widespread in the region.,その病気はその地域で広く蔓延している。
-485,1,進んで〜する,She is willing to help anyone in need.,彼女は困っている人を進んで助ける。
-486,1,知恵,With age comes wisdom.,年齢とともに知恵がつく。
-487,1,撤退する、引き出す,He withdrew money from the ATM.,彼はATMからお金を引き出した。
-488,1,目撃者、証人,The witness described what he saw.,目撃者は自分が見たことを説明した。
-489,1,生み出す、譲る,The farm yields a good harvest every year.,その農場は毎年豊作をもたらす。
-490,1,地帯,This is a no-parking zone.,ここは駐車禁止区域です。
-491,1,廃止する,The country abolished slavery in the 19th century.,その国は19世紀に奴隷制を廃止した。
-492,1,不在,His absence was noticed by everyone.,彼の不在は全員に気づかれた。
-493,1,絶対的な,He has absolute confidence in his team.,彼はチームに絶対的な自信を持っている。
-494,1,豊富,There is an abundance of fresh fruit here.,ここには新鮮な果物が豊富にある。
-495,1,乱用、虐待,Drug abuse is a serious social problem.,薬物乱用は深刻な社会問題だ。
-496,1,学院,She graduated from the naval academy.,彼女は海軍士官学校を卒業した。
-497,1,加速する,The car accelerated quickly.,車は素早く加速した。
-498,1,アクセス、利用,Students have access to the library 24 hours.,学生は24時間図書館を利用できる。
-499,1,収容する、対応する,The hotel can accommodate up to 200 guests.,そのホテルは最大200人の宿泊客を収容できる。
-500,1,達成する,She accomplished her goals ahead of schedule.,彼女は予定より早く目標を達成した。
-501,1,蓄積する,Dust accumulates quickly in this room.,この部屋にはすぐにほこりがたまる。
-502,1,告発する,He was accused of theft.,彼は窃盗で告発された。
-503,1,認める,She acknowledged her mistake.,彼女は自分の間違いを認めた。
-504,1,青年期の,Adolescent behavior can be unpredictable.,思春期の行動は予測できないことがある。
-505,1,提唱する,She advocates for equal rights.,彼女は平等な権利を提唱している。
-506,1,美的な,The building has great aesthetic appeal.,その建物は優れた美的魅力を持っている。
-507,1,議題,What is on today's agenda?,今日の議題は何ですか？
-508,1,集合的な、合計,The aggregate score determines the winner.,合計得点が勝者を決定する。
-509,1,援助,The organization provides aid to refugees.,その組織は難民に援助を提供している。
-510,1,割り当てる,The budget was allocated to different departments.,予算は各部署に割り当てられた。
-511,1,同盟国、味方,The two countries became allies.,両国は同盟国となった。
-512,1,変更する,We need to alter our plans slightly.,私たちは計画を少し変更する必要がある。
-513,1,曖昧な,The instructions were ambiguous.,その指示は曖昧だった。
-514,1,修正する,They amended the constitution.,彼らは憲法を修正した。
-515,1,類似、類推,He drew an analogy between life and a journey.,彼は人生と旅の類似性を示した。
-516,1,祖先,Our ancestors lived in caves.,私たちの祖先は洞窟に住んでいた。
-517,1,いらだたせる,The noise annoyed everyone in the office.,その騒音はオフィスの全員をいらだたせた。
-518,1,匿名の,The donation was made by an anonymous donor.,その寄付は匿名の寄付者によるものだった。
-519,1,食欲,She lost her appetite due to stress.,彼女はストレスで食欲をなくした。
-520,1,家電製品,Modern appliances make life easier.,現代の家電製品は生活を便利にする。
-521,1,任命する,The president appointed a new ambassador.,大統領は新しい大使を任命した。
-522,1,任意の、恣意的な,The decision seemed arbitrary.,その決定は恣意的に思えた。
-523,1,記録保管所,The documents are stored in the national archive.,文書は国立公文書館に保管されている。
-524,1,競技場、分野,The political arena is full of surprises.,政治の世界は驚きに満ちている。
-525,1,生じる,Problems may arise during the process.,過程で問題が生じる可能性がある。
-526,1,配列、多数,There is a wide array of choices.,幅広い選択肢がある。
-527,1,はっきり述べる,She articulated her views clearly.,彼女は自分の意見を明確に述べた。
-528,1,熱望する,He aspires to become a doctor.,彼は医者になることを熱望している。
-529,1,攻撃,The soldier survived the assault.,その兵士は攻撃を生き延びた。
-530,1,組み立てる、集まる,Workers assemble cars at the factory.,作業員が工場で車を組み立てている。
-531,1,主張する,He asserted his innocence.,彼は自分の無実を主張した。
-532,1,評価する,Teachers assess students through exams.,教師は試験を通じて生徒を評価する。
-533,1,資産,Skilled workers are a valuable asset.,熟練した労働者は貴重な資産だ。
-534,1,割り当てる,The teacher assigned homework to the class.,先生はクラスに宿題を出した。
-535,1,手伝う,Can I assist you with anything?,何かお手伝いできることはありますか？
-536,1,関連づける、仲間,People often associate rain with sadness.,人々はよく雨を悲しみと結びつける。
-537,1,保証する,I assure you everything will be fine.,すべてうまくいくと保証します。
-538,1,宇宙飛行士,The astronaut spent six months in space.,その宇宙飛行士は6か月間宇宙で過ごした。
-539,1,雰囲気、大気,The restaurant has a cozy atmosphere.,そのレストランは居心地の良い雰囲気がある。
-540,1,取り付ける,Please attach the file to the email.,メールにファイルを添付してください。
-541,1,達成する,She attained the highest score in the class.,彼女はクラスで最高点を獲得した。
-542,1,属性、〜のせいにする,He attributed his success to hard work.,彼は自分の成功を努力のおかげだとした。
-543,1,本物の,The restaurant serves authentic Italian food.,そのレストランは本格的なイタリア料理を提供している。
-544,1,権限を与える,Only the manager can authorize this payment.,この支払いを承認できるのはマネージャーだけだ。
-545,1,自動の,The doors open automatically.,ドアは自動的に開く。
-546,1,自治、自律,The region has significant autonomy.,その地域はかなりの自治権を持っている。
-547,1,気づいている,Are you aware of the new policy?,新しい方針をご存知ですか？
-548,1,気まずい、不器用な,There was an awkward silence.,気まずい沈黙が流れた。
-549,1,細菌,Bacteria can cause infections.,細菌は感染症を引き起こすことがある。
-550,1,破産した,The company went bankrupt last year.,その会社は昨年倒産した。
-551,1,かろうじて,He barely passed the exam.,彼はかろうじて試験に合格した。
-552,1,お買い得品、交渉する,I found a great bargain at the store.,その店でとてもお買い得な品を見つけた。
-553,1,光線、梁,A beam of light shone through the window.,一筋の光が窓から差し込んだ。
-555,1,賭ける,I bet he will arrive late.,きっと彼は遅刻するだろう。
-556,1,偏見,The report was free from bias.,その報告書には偏りがなかった。
-557,1,入札する,Several companies bid for the contract.,数社がその契約に入札した。
-558,1,縛る、結びつける,The contract binds both parties.,その契約は双方を拘束する。
-559,1,混ぜる,Blend the ingredients until smooth.,材料を滑らかになるまで混ぜてください。
-560,1,花が咲く,Cherry blossoms bloom in spring.,桜は春に咲く。
-561,1,大胆な,She made a bold decision.,彼女は大胆な決断を下した。
-562,1,絆、債券,There is a strong bond between the sisters.,姉妹の間には強い絆がある。
-563,1,高める,The new campaign boosted sales.,新しいキャンペーンが売り上げを押し上げた。
-564,1,境界,The river forms the boundary between the two states.,その川は二つの州の境界を形成している。
-565,1,品種、繁殖する,This breed of dog is very friendly.,この犬種はとても人懐っこい。
-566,1,放送する,The news was broadcast worldwide.,そのニュースは世界中に放送された。
-567,1,大量,We buy in bulk to save money.,私たちは節約のためにまとめ買いをしている。
-568,1,負担,The debt was a heavy burden.,その借金は重い負担だった。
-569,1,局、事務局,He works at the Federal Bureau of Investigation.,彼は連邦捜査局で働いている。
-570,1,運動、キャンペーン,The election campaign started early.,選挙運動は早くから始まった。
-571,1,候補者,She is a strong candidate for the position.,彼女はそのポストの有力候補だ。
-572,1,捕らえる,The photographer captured a beautiful sunset.,写真家は美しい夕日を撮影した。
-573,1,貨物,The ship carries heavy cargo.,その船は重い貨物を運んでいる。
-574,1,カジュアルな、偶然の,The restaurant has a casual dress code.,そのレストランはカジュアルなドレスコードだ。
-575,1,カタログ,She browsed through the product catalog.,彼女は商品カタログに目を通した。
-576,1,カテゴリー,Books are sorted by category.,本はカテゴリー別に分類されている。
-577,1,注意,Proceed with caution on wet roads.,濡れた道路では注意して進んでください。
-578,1,やめる,Hostilities ceased after the agreement.,合意後、敵対行為は停止した。
-579,1,祝う,They celebrated their anniversary.,彼らは記念日を祝った。
-580,1,国勢調査,A census is conducted every ten years.,国勢調査は10年ごとに実施される。
-581,1,式典,The graduation ceremony was held outdoors.,卒業式は屋外で行われた。
-582,1,証明書,She received a certificate of completion.,彼女は修了証を受け取った。
-583,1,挑戦,Learning a new language is a challenge.,新しい言語を学ぶのは挑戦だ。
-584,1,優勝者,He became the world champion.,彼は世界チャンピオンになった。
-585,1,チャンネル、経路,They communicated through official channels.,彼らは公式の経路を通じて連絡を取った。
-586,1,章,Read chapter five for homework.,宿題として第5章を読んでください。
-587,1,特徴,Honesty is her most notable characteristic.,誠実さは彼女の最も顕著な特徴だ。
-588,1,慈善,She donated money to charity.,彼女は慈善団体にお金を寄付した。
-589,1,図表,The chart shows sales data.,その図表は売上データを示している。
-590,1,慢性的な,He suffers from chronic back pain.,彼は慢性的な腰痛に悩んでいる。
-591,1,回路,The electrical circuit was broken.,電気回路が断線していた。
-592,1,循環する,Blood circulates through the body.,血液は体内を循環する。
-593,1,引用する,She cited several studies in her paper.,彼女は論文でいくつかの研究を引用した。
-594,1,民間人,Civilians were evacuated from the area.,民間人はその地域から避難した。
-595,1,主張する,He claims to have seen the accident.,彼はその事故を目撃したと主張している。
-596,1,明確にする,Could you clarify your question?,質問を明確にしていただけますか？
-597,1,分類する,Scientists classify animals into groups.,科学者は動物をグループに分類する。
-598,1,顧客,The lawyer met with her client.,弁護士は依頼人と面会した。
-599,1,気候,The climate here is mild.,ここの気候は温暖だ。
-600,1,診療所,She visited the clinic for a check-up.,彼女は健康診断のために診療所を訪れた。
-601,1,群れ、集団,A cluster of stars lit up the sky.,星の群れが空を照らした。
-602,1,連合,The parties formed a coalition government.,各党は連立政権を結成した。
-603,1,認知の,Cognitive skills develop during childhood.,認知能力は幼少期に発達する。
-604,1,一致する,The holiday coincides with the festival.,その祝日はお祭りと重なっている。
-605,1,崩壊する,The old bridge collapsed during the storm.,古い橋が嵐の最中に崩壊した。
-606,1,植民地の,The city has many colonial-era buildings.,その都市には植民地時代の建物が多くある。
-607,1,戦闘、戦う,Soldiers were sent into combat.,兵士たちは戦闘に送られた。
-608,1,開始する,The ceremony will commence at noon.,式典は正午に開始される。
-609,1,商業,E-commerce has grown significantly.,電子商取引は著しく成長した。
-610,1,委員会、手数料,The commission investigated the incident.,委員会はその事件を調査した。
-611,1,商品、日用品,Oil is a valuable commodity.,石油は貴重な商品である。
-612,1,小型の、コンパクトな,This compact camera fits in your pocket.,このコンパクトカメラはポケットに入る。
-613,1,比較できる,The two products are comparable in quality.,その二つの製品は品質が同等である。
-614,1,強制する,The evidence compelled him to confess.,証拠が彼に自白を強いた。
-615,1,補償する,The company compensated victims for damages.,会社は被害者に損害を補償した。
-616,1,編集する,She compiled a list of references.,彼女は参考文献のリストを編集した。
-617,1,補完する,The wine complements the meal perfectly.,そのワインは食事を完璧に引き立てる。
-618,1,従う,All employees must comply with safety rules.,全従業員は安全規則に従わなければならない。
-619,1,構成要素,Each component must be tested individually.,各構成要素は個別にテストされなければならない。
-620,1,構成する、作曲する,The team is composed of five members.,そのチームは5人のメンバーで構成されている。
-621,1,包括的な,The report provides a comprehensive analysis.,その報告書は包括的な分析を提供している。
-622,1,構成する,The committee comprises ten members.,その委員会は10人のメンバーで構成されている。
-623,1,妥協する,Both sides agreed to compromise.,双方が妥協に同意した。
-624,1,義務的な,Education is compulsory until age 16.,教育は16歳まで義務である。
-625,1,計算する,The software can compute complex equations.,そのソフトウェアは複雑な方程式を計算できる。
-626,1,隠す,He tried to conceal the evidence.,彼は証拠を隠そうとした。
-627,1,思いつく、妊娠する,She conceived a brilliant plan.,彼女は素晴らしい計画を思いついた。
-628,1,会議,The international conference was held in Tokyo.,国際会議が東京で開催された。
-629,1,告白する,He confessed to the crime.,彼はその犯罪を自白した。
-630,1,閉じ込める,The prisoners were confined to their cells.,囚人たちは独房に閉じ込められた。
-631,1,立ち向かう,She confronted him about his behavior.,彼女は彼の行動について問い詰めた。
-632,1,議会,Congress passed the new law.,議会は新しい法律を可決した。
-633,1,結合、接続詞,The event was held in conjunction with the festival.,そのイベントはお祭りと合わせて開催された。
-634,1,良心,His conscience told him to do the right thing.,彼の良心が正しいことをするよう促した。
-635,1,意識している,She is conscious of her responsibilities.,彼女は自分の責任を意識している。
-636,1,合意,The group reached a consensus.,グループは合意に達した。
-637,1,同意する,She gave her consent to the procedure.,彼女はその手続きに同意した。
-638,1,保全する,We must conserve water resources.,私たちは水資源を保全しなければならない。
-639,1,目立つ,His absence was conspicuous.,彼の不在は目立っていた。
-640,1,絶え間ない,There is constant noise from the construction.,工事からの絶え間ない騒音がある。
-641,1,制約,Budget constraints limit our options.,予算の制約が選択肢を限定している。
-642,1,相談する,You should consult a doctor.,医者に相談すべきだ。
-643,1,熟考する,She contemplated her future career.,彼女は将来のキャリアについて熟考した。
-644,1,軽蔑,He showed contempt for the rules.,彼は規則に対して軽蔑を示した。
-645,1,競う、主張する,Several companies contend for the market.,いくつかの企業が市場をめぐって競い合っている。
-646,1,大陸,Africa is the second largest continent.,アフリカは2番目に大きい大陸である。
-647,1,契約,They signed a two-year contract.,彼らは2年間の契約を結んだ。
-648,1,矛盾する,His actions contradict his words.,彼の行動は彼の言葉と矛盾している。
-649,1,反対の,"Contrary to popular belief, the Earth is not flat.",一般的な考えに反して、地球は平らではない。
-650,1,対比,There is a sharp contrast between the two styles.,その二つのスタイルの間には鮮明な対比がある。
-651,1,転換,The conversion to digital took several years.,デジタルへの転換には数年かかった。
-652,1,伝える,Words cannot convey how grateful I am.,どれほど感謝しているか言葉では伝えきれない。
-653,1,調整する,She coordinates events for the company.,彼女は会社のイベントを調整している。
-654,1,対処する,She learned to cope with stress.,彼女はストレスに対処することを学んだ。
-655,1,核心、中心部,Innovation is at the core of our business.,革新は私たちのビジネスの核心にある。
-656,1,企業の,Corporate profits increased this quarter.,今四半期、企業の利益が増加した。
-657,1,相関する,Exercise correlates with better health.,運動はより良い健康と相関している。
-658,1,腐敗した,The corrupt official was arrested.,その腐敗した役人は逮捕された。
-659,1,議会、評議会,The city council approved the plan.,市議会はその計画を承認した。
-660,1,助言する,The therapist counseled the patient.,セラピストは患者に助言した。
-661,1,対応するもの,She met with her Japanese counterpart.,彼女は日本側の対応者と会った。
-662,1,郡,He lives in Orange County.,彼はオレンジ郡に住んでいる。
-663,1,勇気,It takes courage to speak the truth.,真実を語るには勇気が必要だ。
-664,1,礼儀,He showed great courtesy to his guests.,彼はお客様に大変な礼儀を示した。
-665,1,工芸、技術,She learned the craft of pottery.,彼女は陶芸の技術を学んだ。
-666,1,衝突する,The plane crashed in the mountains.,飛行機が山中に墜落した。
-667,1,這う,The baby started to crawl.,赤ちゃんがハイハイを始めた。
-668,1,信頼できる,The witness gave a credible testimony.,その証人は信頼できる証言をした。
-669,1,乗組員,The ship's crew prepared for departure.,船の乗組員は出発の準備をした。
-670,1,犯罪者,The criminal was sentenced to prison.,その犯罪者は懲役を言い渡された。
-671,1,危機,The country faced an economic crisis.,その国は経済危機に直面した。
-672,1,基準（複数）,What are the criteria for selection?,選考基準は何ですか？
-673,1,批判的な、重要な,The situation is critical.,状況は深刻である。
-674,1,作物,Wheat is the main crop in this area.,小麦はこの地域の主要な作物である。
-675,1,粗い、未精製の,Crude oil prices fluctuate daily.,原油価格は日々変動する。
-676,1,押しつぶす,The machine crushes rocks into gravel.,その機械は岩を砕いて砂利にする。
-677,1,耕す、育てる,Farmers cultivate rice in paddies.,農家は水田で米を栽培する。
-678,1,治す、治療法,Scientists are searching for a cure for cancer.,科学者たちはがんの治療法を探している。
-679,1,通貨,The local currency is the yen.,現地の通貨は円である。
-680,1,カリキュラム,The school updated its curriculum.,学校はカリキュラムを更新した。
-681,1,保護、拘留,The suspect is in police custody.,容疑者は警察に拘留されている。
-682,1,慣習,It is a local custom to bow when greeting.,挨拶の際にお辞儀をするのは地元の慣習である。
-683,1,周期、サイクル,The business cycle affects employment.,景気循環は雇用に影響を与える。
-684,1,データベース,The information is stored in a database.,その情報はデータベースに保存されている。
-685,1,締め切り,The deadline for submissions is next Monday.,提出の締め切りは来週の月曜日です。
-686,1,取引する,We made a deal with the supplier.,私たちは仕入先と取引を結んだ。
-687,1,腐敗する,Tooth decay is caused by sugar.,虫歯は砂糖が原因で起こる。
-688,1,欺く,He deceived everyone with his lies.,彼は嘘で皆を欺いた。
-689,1,まともな、適切な,He earns a decent salary.,彼はまともな給料を稼いでいる。
-690,1,宣言する,The country declared independence.,その国は独立を宣言した。
-691,1,行為、証書,She is remembered for her good deeds.,彼女は善行で記憶されている。
-692,1,債務不履行、初期設定,The computer uses the default settings.,コンピューターは初期設定を使用している。
-693,1,打ち負かす,They defeated the opposing team.,彼らは相手チームを打ち負かした。
-694,1,欠陥,The product was returned due to a defect.,その製品は欠陥のために返品された。
-695,1,守る,Soldiers defend their country.,兵士たちは国を守る。
-696,1,赤字,The government faces a budget deficit.,政府は財政赤字に直面している。
-697,1,遅らせる,The flight was delayed by two hours.,フライトは2時間遅延した。
-698,1,委任する、代表者,She delegated tasks to her team members.,彼女はチームメンバーに業務を委任した。
-699,1,審議,"After long deliberation, they reached a verdict.",長い審議の末、彼らは評決に達した。
-700,1,繊細な,The flower has delicate petals.,その花は繊細な花びらを持っている。
-701,1,届ける,The package was delivered this morning.,荷物は今朝届けられた。
-702,1,要求する、需要,Demand for electric cars is increasing.,電気自動車の需要が増加している。
-703,1,民主主義,Democracy allows people to vote freely.,民主主義は人々が自由に投票することを可能にする。
-704,1,人口統計の,The demographic data revealed interesting trends.,人口統計データは興味深い傾向を明らかにした。
-705,1,否定,His denial of the charges was unconvincing.,彼の容疑の否定は説得力がなかった。
-706,1,密集した,The forest is very dense.,その森はとても密集している。
-707,1,出発する,The train departs at 10 a.m.,電車は午前10時に出発する。
-708,1,依存している,Children are dependent on their parents.,子供たちは親に依存している。
-709,1,配備する,The army deployed troops to the border.,軍は国境に部隊を配備した。
-710,1,預金する、保証金,She deposited money into her savings account.,彼女は貯金口座にお金を預けた。
-711,1,落ち込ませる,The news depressed everyone.,そのニュースは皆を落ち込ませた。
-712,1,代理人、副,The deputy mayor attended the meeting.,副市長が会議に出席した。
-713,1,値する,You deserve a promotion for your hard work.,あなたは努力に対して昇進に値する。
-714,1,指定する,This area is designated as a nature reserve.,この地域は自然保護区に指定されている。
-715,1,必死の,They were desperate for help.,彼らは必死に助けを求めていた。
-716,1,目的地,We arrived at our destination safely.,私たちは無事に目的地に到着した。
-717,1,破壊,The war caused widespread destruction.,戦争は広範囲にわたる破壊を引き起こした。
-718,1,詳細,She explained the plan in detail.,彼女はその計画を詳しく説明した。
-719,1,拘留,The student was given detention after school.,その生徒は放課後に居残りを課された。
-720,1,診断する,The doctor diagnosed the illness early.,医者はその病気を早期に診断した。
-721,1,図、図表,The diagram shows how the system works.,その図はシステムの仕組みを示している。
-722,1,方言,Each region has its own dialect.,各地域には独自の方言がある。
-723,1,対話,Dialogue is essential for peace.,対話は平和に不可欠である。
-724,1,命令する、書き取らせる,The manager dictated the terms of the agreement.,マネージャーが契約の条件を指示した。
-725,1,尊厳,Everyone deserves to be treated with dignity.,誰もが尊厳をもって扱われるべきである。
-726,1,ジレンマ,She faced a moral dilemma.,彼女は道徳的なジレンマに直面した。
-727,1,次元、寸法,The room has unusual dimensions.,その部屋は変わった寸法をしている。
-728,1,外交官,The diplomat negotiated a trade deal.,外交官は貿易協定を交渉した。
-729,1,捨てる,Discard any expired food items.,期限切れの食品は捨ててください。
-730,1,放出する、退院させる,The patient was discharged from the hospital.,患者は病院から退院した。
-731,1,開示する,The company must disclose its financial records.,会社は財務記録を開示しなければならない。
-732,1,割引,Students get a 10 percent discount.,学生は10パーセントの割引を受けられる。
-733,1,談話、論述,Political discourse has become heated.,政治的な議論は白熱している。
-734,1,個別の,The project has several discrete phases.,そのプロジェクトにはいくつかの個別の段階がある。
-735,1,差別,Discrimination based on race is illegal.,人種に基づく差別は違法である。
-736,1,解雇する、退ける,The judge dismissed the case.,裁判官はその訴訟を棄却した。
-737,1,障害、混乱,She was diagnosed with a sleep disorder.,彼女は睡眠障害と診断された。
-738,1,派遣する,Emergency services were dispatched to the scene.,緊急サービスが現場に派遣された。
-739,1,立ち退かせる,Thousands of people were displaced by the flood.,何千人もの人々が洪水で立ち退かされた。
-740,1,展示する、表示,The artwork is on display at the gallery.,その美術作品はギャラリーに展示されている。
-741,1,処分する,Dispose of waste properly.,廃棄物は適切に処分してください。
-742,1,紛争、論争する,The land dispute lasted for years.,その土地紛争は何年も続いた。
-743,1,混乱させる,The protest disrupted traffic.,抗議活動が交通を混乱させた。
-744,1,溶かす、解散する,Sugar dissolves in water.,砂糖は水に溶ける。
-745,1,明確な、異なる,The two species are distinctly different.,その二つの種は明らかに異なっている。
-746,1,歪める,The mirror distorted his reflection.,鏡が彼の姿を歪めた。
-747,1,気を散らす,Loud music distracts me from studying.,大音量の音楽が勉強の邪魔になる。
-748,1,配当金,Shareholders received a generous dividend.,株主たちは多額の配当金を受け取った。
-749,1,教義、主義,The doctrine guided foreign policy.,その主義が外交政策を導いた。
-750,1,文書、記録する,Please sign the document.,その文書に署名してください。
-751,1,領域,Artificial intelligence is a rapidly growing domain.,人工知能は急速に成長している領域である。
-752,1,支配的な,English is the dominant language in business.,英語はビジネスにおいて支配的な言語である。
-753,1,寄付する,She donated blood at the hospital.,彼女は病院で献血した。
-754,1,投与量,Take one dose of medicine after each meal.,毎食後に1回分の薬を服用してください。
-755,1,排水する、消耗する,The bathtub took a while to drain.,浴槽の水が抜けるのに時間がかかった。
-756,1,漂流する,The boat drifted out to sea.,ボートは沖へ漂流した。
-757,1,干ばつ,The drought destroyed many crops.,干ばつが多くの作物を壊滅させた。
-758,1,耐久性のある,This material is very durable.,この素材はとても耐久性がある。
-759,1,動的な、活動的な,She is a dynamic leader.,彼女は活動的なリーダーである。
-760,1,熱心な,Students were eager to learn.,学生たちは学ぶことに熱心だった。
-761,1,生態系,Coral reefs are complex ecosystems.,サンゴ礁は複雑な生態系である。
-762,1,精巧な、詳述する,Could you elaborate on that point?,その点について詳しく説明していただけますか？
-763,1,選挙,The election will be held next month.,選挙は来月行われる。
-764,1,優雅な,She wore an elegant dress to the party.,彼女はパーティーに優雅なドレスを着て行った。
-765,1,資格がある,Only members are eligible to vote.,会員のみが投票の資格がある。
-766,1,抱擁する、受け入れる,The company embraced new technology.,その会社は新しい技術を受け入れた。
-767,1,排出,Carbon emissions must be reduced.,二酸化炭素の排出量を削減しなければならない。
-768,1,帝国,The Roman Empire lasted for centuries.,ローマ帝国は何世紀も続いた。
-769,1,実証的な,The theory is supported by empirical evidence.,その理論は実証的な証拠に裏付けられている。
-770,1,耐える,She endured years of hardship.,彼女は何年もの苦難に耐えた。
-771,1,施行する,Police enforce the law.,警察は法律を施行する。
-772,1,豊かにする,Travel enriches your perspective.,旅行はあなたの視野を豊かにする。
-773,1,登録する、入学する,She enrolled in a yoga class.,彼女はヨガ教室に登録した。
-774,1,実体、法人,The company is a legal entity.,その会社は法人である。
-775,1,起業家,The young entrepreneur started a tech company.,その若い起業家はテクノロジー企業を立ち上げた。
-776,1,封筒,Put the letter in an envelope.,手紙を封筒に入れてください。
-777,1,エピソード、出来事,Did you watch the latest episode?,最新のエピソードを見ましたか？
-778,1,方程式,Solve the equation for x.,xについてその方程式を解きなさい。
-779,1,装備する,The lab is equipped with modern tools.,その研究室は最新の機器を備えている。
-780,1,公正、株式,The company raised equity capital.,その会社は株式資本を調達した。
-781,1,侵食する,Wind and rain erode the rocks.,風と雨が岩を侵食する。
-782,1,誤り,The report contains several errors.,その報告書にはいくつかの誤りがある。
-783,1,逃げる,The prisoners escaped from jail.,囚人たちは刑務所から脱獄した。
-784,1,エッセイ,She wrote an essay on climate change.,彼女は気候変動についてのエッセイを書いた。
-785,1,永遠の,Their love seemed eternal.,彼らの愛は永遠のように思えた。
-786,1,民族の,The country has diverse ethnic groups.,その国には多様な民族集団がある。
-787,1,避難させる,Residents were evacuated before the storm.,住民たちは嵐の前に避難させられた。
-788,1,明らかな,It is evident that he was wrong.,彼が間違っていたことは明らかである。
-789,1,呼び起こす,The song evoked memories of childhood.,その歌は子供時代の記憶を呼び起こした。
-790,1,誇張する,Don't exaggerate the problem.,問題を誇張しないでください。
-791,1,調べる,The doctor examined the patient carefully.,医者は患者を慎重に診察した。
-792,1,例外的な,She showed exceptional talent.,彼女は並外れた才能を見せた。
-793,1,過剰,Excess sugar is bad for your health.,過剰な砂糖は健康に悪い。
-794,1,交換する,They exchanged phone numbers.,彼らは電話番号を交換した。
-795,1,叫ぶ,She exclaimed with surprise.,彼女は驚いて叫んだ。
-796,1,実行する,The plan was executed flawlessly.,その計画は完璧に実行された。
-797,1,免除する,Students are exempt from the tax.,学生はその税金を免除されている。
-798,1,疲弊させる、排気,The long journey exhausted everyone.,長旅で皆が疲弊した。
-799,1,追放、亡命,He lived in exile for ten years.,彼は10年間亡命生活を送った。
-800,1,異国の,They visited exotic islands in Southeast Asia.,彼らは東南アジアの異国情緒あふれる島々を訪れた。
-801,1,遠征,They organized an expedition to the Arctic.,彼らは北極への遠征を計画した。
-802,1,追放する,The student was expelled from school.,その生徒は学校から退学させられた。
-803,1,専門知識,Her expertise in finance is invaluable.,彼女の金融に関する専門知識は非常に貴重だ。
-804,1,輸出する,Japan exports cars to many countries.,日本は多くの国に自動車を輸出している。
-805,1,抽出する,They extract oil from the ground.,彼らは地中から石油を抽出する。
-806,1,極端な,The desert has extreme temperatures.,砂漠は極端な気温になる。
-807,1,布、構造,The dress is made of silk fabric.,そのドレスは絹の布で作られている。
-808,1,名声,The actor achieved worldwide fame.,その俳優は世界的な名声を得た。
-809,1,飢饉,Famine struck the region after the drought.,干ばつの後、その地域を飢饉が襲った。
-810,1,空想,The book is a fantasy novel.,その本はファンタジー小説だ。
-811,1,運賃,The bus fare is 200 yen.,バスの運賃は200円だ。
-812,1,魅了する,The documentary fascinated viewers.,そのドキュメンタリーは視聴者を魅了した。
-813,1,致命的な,The accident was nearly fatal.,その事故はほぼ致命的だった。
-814,1,運命,He accepted his fate calmly.,彼は自分の運命を穏やかに受け入れた。
-815,1,欠点、過失,It was not her fault.,それは彼女のせいではなかった。
-816,1,実行可能な,Is this plan feasible within the budget?,この計画は予算内で実行可能ですか？
-817,1,連邦の,The federal government passed the law.,連邦政府はその法律を可決した。
-818,1,肥沃な,The soil in this region is very fertile.,この地域の土壌はとても肥沃だ。
-819,1,激しい,The competition was fierce.,競争は激しかった。
-820,1,財政、資金調達する,She works in finance.,彼女は金融業界で働いている。
-821,1,罰金、細かい,He received a fine for speeding.,彼はスピード違反で罰金を受けた。
-822,1,会社、堅い,She works at a law firm.,彼女は法律事務所で働いている。
-823,1,財政の,The fiscal year ends in March.,会計年度は3月に終わる。
-824,1,欠陥,The plan has a major flaw.,その計画には大きな欠陥がある。
-825,1,逃げる,Residents fled the city during the war.,住民たちは戦時中に街から逃げた。
-826,1,繁栄する,The business flourished under new management.,その事業は新しい経営陣のもとで繁栄した。
-827,1,敵,"They are friends, not foes.",彼らは敵ではなく友人だ。
-828,1,育てる、促進する,The program fosters creativity in children.,そのプログラムは子どもたちの創造性を育てる。
-829,1,一部、分数,Only a fraction of the population voted.,人口のほんの一部しか投票しなかった。
-830,1,断片,Fragments of the vase were found.,花瓶の断片が見つかった。
-831,1,枠組み,The new framework guides policy decisions.,新しい枠組みが政策決定を導く。
-832,1,フランチャイズ,The restaurant is part of a large franchise.,そのレストランは大きなフランチャイズの一部だ。
-833,1,詐欺,He was convicted of tax fraud.,彼は脱税詐欺で有罪判決を受けた。
-834,1,摩擦,Friction between the departments increased.,部門間の摩擦が増大した。
-835,1,国境、最前線,Space is the final frontier.,宇宙は最後のフロンティアだ。
-836,1,果たす,She fulfilled her promise.,彼女は約束を果たした。
-837,1,機能、関数,What is the function of this button?,このボタンの機能は何ですか？
-838,1,資金,The project is funded by the government.,そのプロジェクトは政府から資金提供を受けている。
-839,1,葬式,The funeral was held on Saturday.,葬式は土曜日に行われた。
-840,1,毛皮,The cat has soft fur.,その猫は柔らかい毛並みをしている。
-841,1,銀河,Our solar system is in the Milky Way galaxy.,私たちの太陽系は天の川銀河の中にある。
-842,1,隙間、格差,The gap between rich and poor is widening.,貧富の格差が広がっている。
-843,1,ギア、装備,Pack your camping gear.,キャンプの装備を荷造りしなさい。
-844,1,性別,Gender equality is an important issue.,ジェンダーの平等は重要な問題だ。
-845,1,寛大な,She is very generous with her time.,彼女は自分の時間をとても惜しみなく使う。
-846,1,遺伝の,The disease has a genetic component.,その病気には遺伝的な要因がある。
-847,1,天才,Einstein was a genius.,アインシュタインは天才だった。
-848,1,ジャンル,What genre of music do you prefer?,どのジャンルの音楽が好きですか？
-849,1,身振り,He made a friendly gesture.,彼は親しみのある身振りをした。
-850,1,ちらりと見る,She caught a glimpse of the sunset.,彼女は夕日をちらりと見た。
-851,1,地球、球体,News travels around the globe instantly.,ニュースは瞬時に世界中を駆け巡る。
-852,1,栄光,The team achieved glory by winning the cup.,そのチームはカップ優勝で栄光を手にした。
-853,1,優雅さ,She moved with natural grace.,彼女は自然な優雅さで動いた。
-854,1,つかむ、理解する,She quickly grasped the concept.,彼女はその概念をすぐに理解した。
-855,1,墓、重大な,This is a grave situation.,これは重大な状況だ。
-856,1,重力,Gravity pulls objects toward the Earth.,重力は物体を地球の方へ引き寄せる。
-857,1,貪欲,Greed led to his downfall.,貪欲が彼の没落を招いた。
-858,1,悲嘆,She was overcome with grief.,彼女は悲しみに打ちひしがれた。
-859,1,食料品,I went to the grocery store.,私は食料品店に行った。
-860,1,総計の、粗い,The company's gross revenue was high.,その会社の総収入は高かった。
-861,1,地面、根拠,On what grounds do you make this claim?,どのような根拠でこの主張をしているのですか？
-862,1,保護者,The child's guardian signed the form.,その子どもの保護者が書類に署名した。
-863,1,指針,Follow the safety guidelines.,安全指針に従ってください。
-864,1,罪悪感,He felt guilt about his actions.,彼は自分の行動に罪悪感を感じた。
-865,1,湾、大きな隔たり,There is a gulf between theory and practice.,理論と実践の間には大きな隔たりがある。
-866,1,停止する,Production was halted due to a shortage.,不足のため生産が停止された。
-867,1,ハンデ、障害,His injury was a serious handicap.,彼の怪我は深刻なハンデだった。
-868,1,港,Ships docked in the harbor.,船が港に停泊した。
-869,1,収穫する,Farmers harvest rice in autumn.,農家は秋に米を収穫する。
-870,1,危険,Smoking is a health hazard.,喫煙は健康上の危険だ。
-871,1,癒す,Time heals all wounds.,時間がすべての傷を癒す。
-872,1,半球,Australia is in the Southern Hemisphere.,オーストラリアは南半球にある。
-873,1,遺産,We must protect our cultural heritage.,私たちは文化遺産を守らなければならない。
-874,1,階層,The company has a strict hierarchy.,その会社には厳格な階層構造がある。
-875,1,妨げる,Bad weather hindered the rescue efforts.,悪天候が救助活動を妨げた。
-876,1,地平線、視野,The sun set below the horizon.,太陽が地平線の下に沈んだ。
-877,1,ホルモン,Hormones regulate many body functions.,ホルモンは多くの体の機能を調節する。
-878,1,敵意のある,The crowd became hostile.,群衆は敵意を示すようになった。
-879,1,世帯,The average household has two cars.,平均的な世帯は車を2台持っている。
-880,1,謙虚な,"Despite his success, he remained humble.",成功にもかかわらず、彼は謙虚なままだった。
-881,1,イデオロギー,Political ideology shapes government policy.,政治的イデオロギーが政府の政策を形作る。
-882,1,幻想,The magician created an optical illusion.,その手品師は目の錯覚を作り出した。
-883,1,移民,Immigrants contribute to the economy.,移民は経済に貢献している。
-884,1,免疫のある,Vaccination makes you immune to certain diseases.,ワクチン接種により特定の病気に免疫ができる。
-885,1,帝国の,The imperial palace is open to visitors.,皇居は来訪者に公開されている。
-886,1,暗黙の,There was an implicit agreement between them.,彼らの間には暗黙の合意があった。
-887,1,輸入する,Japan imports a lot of natural gas.,日本は多くの天然ガスを輸入している。
-888,1,衝動,She bought the dress on impulse.,彼女は衝動的にそのドレスを買った。
-889,1,動機、報奨金,The company offers incentives to top performers.,その会社は優秀な社員に報奨金を提供している。
-890,1,発生率,The incidence of heart disease is rising.,心臓病の発生率が上昇している。
-891,1,傾ける、傾向がある,I'm inclined to agree with you.,私はあなたに同意する傾向がある。
-892,1,組み込む,We incorporated feedback into the design.,私たちはフィードバックをデザインに組み込んだ。
-893,1,信じられない,The view from the top was incredible.,頂上からの眺めは信じられないほど素晴らしかった。
-894,1,索引、指標,Check the index at the back of the book.,本の巻末の索引を確認してください。
-895,1,先住民の,The indigenous people have lived here for centuries.,先住民は何世紀もの間ここに住んでいる。
-896,1,引き起こす、誘導する,Stress can induce health problems.,ストレスは健康問題を引き起こすことがある。
-897,1,乳児,The infant was sleeping peacefully.,その乳児は穏やかに眠っていた。
-898,1,インフレ,Inflation has been rising steadily.,インフレは着実に上昇している。
-899,1,材料,What are the ingredients for this recipe?,このレシピの材料は何ですか？
-900,1,住む,Many species inhabit the rainforest.,多くの種が熱帯雨林に生息している。
-901,1,相続する,She inherited the house from her grandmother.,彼女は祖母からその家を相続した。
-902,1,抑制する,Fear can inhibit creativity.,恐怖は創造性を抑制することがある。
-903,1,注射する,The nurse injected the vaccine.,看護師がワクチンを注射した。
-904,1,無実の,He was found innocent of all charges.,彼はすべての容疑について無罪と認定された。
-905,1,問い合わせる,She inquired about the job opening.,彼女は求人について問い合わせた。
-906,1,挿入する,Insert your card into the machine.,カードを機械に挿入してください。
-907,1,洞察,The book offers valuable insights.,その本は貴重な洞察を提供している。
-908,1,検査する,Officials inspected the factory.,役人が工場を検査した。
-909,1,例、場合,"For instance, consider this example.",例えば、この例を考えてみてください。
-910,1,本能,Animals rely on instinct for survival.,動物は生存のために本能に頼る。
-911,1,機関、制度,Marriage is a social institution.,結婚は社会制度の一つだ。
-912,1,指示する,The teacher instructed the students to sit down.,先生は生徒たちに座るよう指示した。
-913,1,楽器、道具,She plays several musical instruments.,彼女はいくつかの楽器を演奏する。
-914,1,侮辱する,He felt insulted by the comment.,彼はその発言に侮辱されたと感じた。
-915,1,保険,Health insurance is mandatory.,健康保険は義務だ。
-916,1,無傷の,The building remained intact after the earthquake.,その建物は地震の後も無傷のままだった。
-917,1,誠実さ、完全性,She is a person of great integrity.,彼女は非常に誠実な人だ。
-918,1,知能、情報,Artificial intelligence is advancing rapidly.,人工知能は急速に進歩している。
-919,1,干渉する,Don't interfere with my work.,私の仕事に干渉しないでください。
-920,1,内部の,The interior design of the house is modern.,その家のインテリアデザインはモダンだ。
-921,1,中間の,She is at an intermediate level of English.,彼女は英語の中級レベルだ。
-922,1,内部の,The company conducted an internal investigation.,その会社は内部調査を実施した。
-923,1,間隔,Trains arrive at 10-minute intervals.,電車は10分間隔で到着する。
-924,1,親密な,They had an intimate conversation.,彼らは親密な会話をした。
-925,1,複雑な,The design features intricate patterns.,そのデザインには複雑な模様が施されている。
-926,1,本質的な,Curiosity is intrinsic to human nature.,好奇心は人間の本質に備わっている。
-927,1,侵略する,The army invaded the neighboring country.,軍隊が隣国を侵略した。
-928,1,投資する,She invested in real estate.,彼女は不動産に投資した。
-929,1,目に見えない,Germs are invisible to the naked eye.,細菌は肉眼では見えない。
-930,1,呼び起こす、行使する,He invoked his right to remain silent.,彼は黙秘権を行使した。
-931,1,鉄、アイロン,The gate is made of iron.,その門は鉄で作られている。
-932,1,皮肉,The irony of the situation was not lost on her.,その状況の皮肉さを彼女は見逃さなかった。
-933,1,灌漑,Irrigation systems help farmers water their crops.,灌漑システムは農家が作物に水をやるのを助ける。
-934,1,島,They visited a small isle in the Pacific.,彼らは太平洋の小さな島を訪れた。
-935,1,嫉妬深い,She was jealous of her friend's success.,彼女は友人の成功を嫉妬した。
-936,1,日記、学術誌,She published her findings in a scientific journal.,彼女は研究結果を科学雑誌に発表した。
-937,1,判断,Good judgment is essential in this role.,この役割には的確な判断力が不可欠だ。
-938,1,合流点,Turn left at the junction.,交差点で左に曲がってください。
-939,1,管轄権,This matter falls under federal jurisdiction.,この件は連邦の管轄権に属する。
-940,1,陪審員,The jury delivered a guilty verdict.,陪審員は有罪の評決を下した。
-941,1,幼稚園,My daughter starts kindergarten next year.,私の娘は来年幼稚園に入る。
-942,1,王国,The United Kingdom consists of four countries.,イギリスは4つの国で構成されている。
-943,1,ひざまずく,He knelt down to tie his shoe.,彼は靴ひもを結ぶためにひざまずいた。
-944,1,遅れ,There is a lag between cause and effect.,原因と結果の間には遅れがある。
-945,1,風景,The landscape was breathtaking.,その風景は息をのむほど美しかった。
-946,1,緯度,Tokyo is at approximately 35 degrees north latitude.,東京は北緯約35度に位置している。
-947,1,後者の,"Between tea and coffee, I prefer the latter.",お茶とコーヒーでは、私は後者を好む。
-948,1,訴訟,She filed a lawsuit against the company.,彼女はその会社に対して訴訟を起こした。
-949,1,リーグ、同盟,The team joined the premier league.,そのチームはプレミアリーグに加入した。
-950,1,賃貸借,They signed a one-year lease for the apartment.,彼らはそのアパートの1年間の賃貸契約に署名した。
-951,1,講義,The professor gave an interesting lecture.,教授は興味深い講義を行った。
-952,1,遺産,His legacy lives on through his work.,彼の遺産は彼の作品を通じて生き続けている。
-953,1,伝説,The legend of King Arthur is well known.,アーサー王の伝説はよく知られている。
-954,1,余暇,She enjoys reading in her leisure time.,彼女は余暇に読書を楽しんでいる。
-955,1,レンズ,The camera has a high-quality lens.,そのカメラには高品質のレンズが付いている。
-956,1,課す,The government levied a new tax.,政府は新しい税金を課した。
-957,1,責任、負債,The company has limited liability.,その会社は有限責任だ。
-958,1,自由,The statue symbolizes liberty.,その像は自由を象徴している。
-959,1,免許,You need a license to drive.,運転するには免許が必要だ。
-960,1,長居する,The smell of food lingered in the air.,食べ物の匂いが空気中に漂い続けた。
-961,1,読み書き能力,The literacy rate has improved significantly.,識字率は大幅に向上した。
-962,1,文字通りの,I meant it in a literal sense.,私は文字通りの意味で言った。
-963,1,文学,She studied English literature at university.,彼女は大学で英文学を学んだ。
-964,1,活気のある,The market was lively and colorful.,その市場は活気があり色彩豊かだった。
-965,1,ローン、貸付,She took out a loan to buy a house.,彼女は家を買うためにローンを組んだ。
-966,1,ロビー、働きかける,They lobbied the government for change.,彼らは変革を求めて政府に働きかけた。
-967,1,論理,His argument lacks logic.,彼の主張には論理性が欠けている。
-968,1,経度,The city is located at 139 degrees east longitude.,その都市は東経139度に位置している。
-969,1,輪,The road makes a loop around the lake.,その道は湖の周りを一周している。
-970,1,宝くじ,He won the lottery.,彼は宝くじに当たった。
-971,1,忠実な,She has been a loyal customer for years.,彼女は長年の忠実な顧客だ。
-972,1,贅沢,Staying at a five-star hotel is a luxury.,五つ星ホテルに泊まるのは贅沢だ。
-973,1,大きさ、重要性,The magnitude of the earthquake was 7.0.,その地震の規模はマグニチュード7.0だった。
-974,1,主流の,The idea has entered mainstream culture.,その考えは主流の文化に浸透した。
-975,1,命令、権限,The president has a mandate to reform.,大統領には改革の権限がある。
-976,1,明らかにする,Stress can manifest as physical symptoms.,ストレスは身体的な症状として現れることがある。
-977,1,原稿,She submitted the manuscript to the publisher.,彼女は原稿を出版社に提出した。
-978,1,海の,Marine life is affected by pollution.,海洋生物は汚染の影響を受けている。
-979,1,大規模な,A massive earthquake struck the region.,大規模な地震がその地域を襲った。
-980,1,中世の,The castle dates back to medieval times.,その城は中世の時代にさかのぼる。
-981,1,媒体、中間の,Social media is a powerful communication medium.,ソーシャルメディアは強力なコミュニケーション媒体だ。
-982,1,回想録,She published her memoir last year.,彼女は昨年回想録を出版した。
-983,1,記念碑,They built a memorial for the victims.,彼らは犠牲者のための記念碑を建てた。
-984,1,言及する,He didn't mention the meeting.,彼はその会議について言及しなかった。
-985,1,商人,The merchant sold spices from the East.,その商人は東方から来た香辛料を売った。
-986,1,慈悲,The prisoner begged for mercy.,囚人は慈悲を乞うた。
-987,1,合併する,The two companies merged.,その2つの会社は合併した。
-988,1,長所、功績,The plan has considerable merit.,その計画にはかなりの長所がある。
-989,1,比喩,Life is often used as a metaphor for a journey.,人生はしばしば旅の比喩として使われる。
-990,1,顕微鏡,She examined the cells under a microscope.,彼女は顕微鏡で細胞を調べた。
-991,1,節目、画期的出来事,Graduating was a major milestone in her life.,卒業は彼女の人生における大きな節目だった。
-992,1,軍の,He served in the military for ten years.,彼は10年間軍に勤務した。
-993,1,鉱物,The region is rich in minerals.,その地域は鉱物資源が豊富だ。
-994,1,省庁,The Ministry of Education oversees schools.,文部科学省が学校を管轄している。
-995,1,奇跡,It was a miracle that no one was hurt.,誰も怪我をしなかったのは奇跡だった。
-996,1,悲惨さ,War brings nothing but misery.,戦争は悲惨さしかもたらさない。
-997,1,使命、任務,Their mission is to help the poor.,彼らの使命は貧しい人々を助けることだ。
-998,1,移動性,Social mobility has decreased in recent years.,近年、社会的流動性が低下している。
-999,1,適度な、穏健な,Exercise at a moderate pace.,適度なペースで運動してください。
-1000,1,勢い,The campaign gained momentum.,その運動は勢いを増した。
-1001,1,請求書,Please send the invoice by Friday.,金曜日までに請求書を送ってください。
+﻿word_id,no,pos,ja,example,example_ja
+1,1,verb,捨てる、放棄する,He decided to abandon the project.,彼はそのプロジェクトを放棄することにした。
+2,1,noun,能力,She has the ability to solve complex problems.,彼女には複雑な問題を解決する能力がある。
+3,1,verb,吸収する,Plants absorb sunlight to grow.,植物は成長するために日光を吸収する。
+4,1,adjective,抽象的な,The painting was very abstract.,その絵画はとても抽象的だった。
+5,1,adjective,正確な,The report was accurate and detailed.,その報告書は正確で詳細だった。
+6,1,verb,達成する,She worked hard to achieve her goals.,彼女は目標を達成するために一生懸命働いた。
+7,1,verb,獲得する,He acquired new skills through practice.,彼は練習を通じて新しいスキルを獲得した。
+8,1,verb,適応する,Animals adapt to their environment.,動物は環境に適応する。
+9,1,adjective,十分な,The food supply was adequate for everyone.,食料の供給は全員にとって十分だった。
+10,1,verb,調整する,Please adjust the volume on the speaker.,スピーカーの音量を調整してください。
+11,1,verb,賞賛する,I admire her dedication to her work.,私は彼女の仕事への献身を賞賛する。
+12,1,verb,採用する,The company adopted a new policy.,その会社は新しい方針を採用した。
+13,1,verb,前進する、進歩する,Technology continues to advance rapidly.,テクノロジーは急速に進歩し続けている。
+13,2,noun,進歩,Advances in medicine save many lives.,医学の進歩は多くの命を救っている。
+14,1,noun,利点,Being bilingual is a great advantage.,バイリンガルであることは大きな利点だ。
+15,1,verb,影響を与える,The weather can affect your mood.,天気は気分に影響を与えることがある。
+16,1,verb,余裕がある,I can't afford to buy a new car.,私には新しい車を買う余裕がない。
+17,1,adjective,攻撃的な,The dog became aggressive toward strangers.,その犬は見知らぬ人に対して攻撃的になった。
+18,1,noun,農業,Agriculture is the main industry in this region.,この地域では農業が主な産業である。
+19,1,adjective,野心的な,She is an ambitious young entrepreneur.,彼女は野心的な若い起業家だ。
+20,1,verb,分析する,Scientists analyze data to find patterns.,科学者はパターンを見つけるためにデータを分析する。
+21,1,adjective,古代の,They discovered an ancient temple in the jungle.,彼らはジャングルの中で古代の寺院を発見した。
+22,1,adjective,年間の,The annual festival attracts thousands of visitors.,その年次祭りは何千人もの来場者を引きつける。
+23,1,verb,予想する,We anticipate a rise in demand next month.,来月の需要の増加を予想している。
+24,1,adjective,明白な,It was apparent that he was lying.,彼が嘘をついているのは明白だった。
+25,1,verb,感謝する,I appreciate your help with this project.,このプロジェクトでのご協力に感謝します。
+26,1,noun,方法,We need a new approach to this problem.,この問題には新しいアプローチが必要だ。
+26,2,verb,接近する,A stranger approached us at the station.,駅で見知らぬ人が私たちに近づいてきた。
+27,1,adjective,適切な,Please wear appropriate clothing for the event.,そのイベントにふさわしい服装をしてください。
+28,1,verb,承認する,The board approved the budget proposal.,取締役会は予算案を承認した。
+29,1,verb,議論する,They often argue about politics.,彼らはよく政治について議論する。
+30,1,verb,整理する、手配する,She arranged the flowers in a vase.,彼女は花瓶に花を生けた。
+31,1,verb,仮定する,Don't assume everyone agrees with you.,全員があなたに同意していると思い込まないでください。
+32,1,verb,試みる,He attempted to climb the mountain alone.,彼は一人で山に登ろうとした。
+33,1,verb,引きつける,The new museum attracts many tourists.,その新しい博物館は多くの観光客を引きつけている。
+34,1,noun,権威、当局,The authority issued a warning about the storm.,当局は嵐に関する警告を発した。
+35,1,adjective,利用可能な,Is this seat available?,この席は空いていますか？
+36,1,noun,障壁,Language can be a barrier to communication.,言語はコミュニケーションの障壁になりうる。
+37,1,noun,代わりに,I'm speaking on behalf of my team.,私はチームを代表して話しています。
+37,2,noun,〜のために,"On behalf of the team, I thank you.",チームを代表して、お礼申し上げます。
+38,1,noun,利益、恩恵,Exercise has many health benefits.,運動には多くの健康上の利点がある。
+39,1,adjective,簡潔な,He gave a brief summary of the report.,彼は報告書の簡潔な要約を述べた。
+40,1,adjective,有能な,She is capable of handling any challenge.,彼女はどんな課題にも対応できる。
+41,1,noun,容量、能力,"The stadium has a capacity of 50,000 people.",そのスタジアムの収容人数は5万人だ。
+42,1,noun,状況,Under no circumstance should you open that door.,いかなる状況でもそのドアを開けてはいけない。
+43,1,noun,同僚,I discussed the idea with my colleague.,私はそのアイデアについて同僚と話し合った。
+44,1,verb,命令する,The general commanded the troops to advance.,将軍は部隊に前進を命じた。
+45,1,noun,献身、約束,He showed great commitment to the project.,彼はそのプロジェクトへの大きな献身を示した。
+46,1,verb,伝える,It's important to communicate clearly.,明確に伝えることが重要だ。
+47,1,noun,仲間,The dog was her loyal companion.,その犬は彼女の忠実な仲間だった。
+48,1,verb,競争する,Many companies compete for market share.,多くの企業が市場シェアを巡って競争している。
+49,1,adjective,複雑な,The issue is more complex than it seems.,その問題は見かけよりも複雑だ。
+50,1,verb,集中する,I need to concentrate on my studies.,私は勉強に集中する必要がある。
+51,1,noun,心配、関心事,Safety is our primary concern.,安全が私たちの最大の関心事だ。
+52,1,verb,結論づける,The study concluded that exercise improves health.,その研究は運動が健康を改善すると結論づけた。
+53,1,verb,行う,They conducted a survey on customer satisfaction.,彼らは顧客満足度に関する調査を行った。
+53,2,noun,行為,The players were praised for their good conduct.,選手たちは立派な行いをほめられた。
+54,1,adjective,自信がある,She felt confident about the exam.,彼女は試験に自信を感じていた。
+55,1,verb,確認する,Please confirm your reservation by email.,メールで予約を確認してください。
+56,1,noun,対立、紛争,The conflict between the two nations lasted years.,二国間の紛争は何年も続いた。
+57,1,noun,結果,Every action has a consequence.,すべての行動には結果が伴う。
+58,1,adjective,かなりの,He spent a considerable amount of money.,彼はかなりの金額を使った。
+59,1,adjective,一貫した,Her performance has been consistent all year.,彼女のパフォーマンスは一年を通して一貫していた。
+60,1,verb,構成する,Women constitute half of the workforce.,女性は労働力の半分を構成している。
+61,1,verb,建設する,They plan to construct a new bridge.,彼らは新しい橋を建設する計画だ。
+62,1,verb,消費する,Americans consume a lot of energy.,アメリカ人は大量のエネルギーを消費する。
+63,1,verb,含む,This box contains fragile items.,この箱には壊れやすいものが入っている。
+64,1,adjective,現代の,She studies contemporary art.,彼女は現代美術を学んでいる。
+65,1,noun,文脈,You need to understand the context of the statement.,その発言の文脈を理解する必要がある。
+66,1,verb,貢献する,Everyone should contribute to the community.,誰もが地域社会に貢献すべきだ。
+67,1,noun,論争,The decision sparked a lot of controversy.,その決定は多くの論争を引き起こした。
+68,1,adjective,便利な,The location is convenient for shopping.,その場所は買い物に便利だ。
+69,1,adjective,従来の,He prefers conventional teaching methods.,彼は従来の教育方法を好む。
+70,1,verb,納得させる,She convinced him to change his mind.,彼女は彼を説得して考えを変えさせた。
+71,1,verb,協力する,The two companies agreed to cooperate.,二つの会社は協力することに合意した。
+72,1,verb,一致する、通信する,The results correspond with our predictions.,その結果は私たちの予測と一致している。
+73,1,adjective,重要な,This is a crucial moment in history.,これは歴史における重要な瞬間だ。
+74,1,noun,好奇心,Children are full of curiosity.,子どもたちは好奇心に満ちている。
+75,1,verb,討論する,They debated the issue for hours.,彼らはその問題について何時間も討論した。
+76,1,noun,10年間,Technology has changed a lot in the last decade.,過去10年間でテクノロジーは大きく変わった。
+77,1,verb,断る、減少する,Sales have declined by 10 percent.,売上は10パーセント減少した。
+78,1,verb,捧げる,She dedicated her life to helping others.,彼女は他者を助けることに人生を捧げた。
+79,1,verb,定義する,How do you define success?,あなたは成功をどう定義しますか？
+80,1,adjective,意図的な,It was a deliberate attempt to mislead.,それは意図的な誤解を招く試みだった。
+81,1,verb,実演する、示す,He demonstrated how the machine works.,彼はその機械の仕組みを実演した。
+82,1,verb,否定する,She denied all the accusations.,彼女はすべての告発を否定した。
+83,1,verb,頼る、依存する,Children depend on their parents.,子どもたちは親に頼っている。
+84,1,verb,描写する,The painting depicts a rural landscape.,その絵画は田舎の風景を描写している。
+85,1,verb,由来する,The word derives from Latin.,その単語はラテン語に由来する。
+86,1,noun,欲望,He has a strong desire to succeed.,彼には成功したいという強い欲望がある。
+86,2,verb,望む,Most people desire a peaceful life.,ほとんどの人は平和な生活を望む。
+87,1,preposition,〜にもかかわらず,"Despite the rain, they went hiking.",雨にもかかわらず、彼らはハイキングに行った。
+88,1,verb,検出する,The sensor can detect motion.,そのセンサーは動きを検出できる。
+89,1,verb,決定する,We need to determine the cause of the problem.,問題の原因を特定する必要がある。
+90,1,verb,発展させる,The city has developed rapidly.,その都市は急速に発展した。
+91,1,noun,装置,This device measures air quality.,この装置は空気の質を測定する。
+92,1,verb,捧げる,He devoted his time to volunteering.,彼はボランティア活動に時間を捧げた。
+93,1,verb,減少する,His influence has diminished over the years.,彼の影響力は年々減少している。
+94,1,noun,災害,The earthquake was a major disaster.,その地震は大きな災害だった。
+95,1,noun,規律、学問,Self-discipline is key to success.,自己規律は成功の鍵だ。
+96,1,verb,発見する,Scientists discovered a new species.,科学者たちは新種を発見した。
+97,1,verb,区別する,It is hard to distinguish the twins.,その双子を区別するのは難しい。
+98,1,verb,配布する,They distribute food to the homeless.,彼らはホームレスの人々に食料を配布している。
+99,1,adjective,多様な,The city has a diverse population.,その都市には多様な人々が住んでいる。
+100,1,adjective,国内の,Domestic flights are cheaper than international ones.,国内線は国際線より安い。
+101,1,verb,支配する,The team dominated the entire game.,そのチームは試合全体を支配した。
+102,1,noun,草稿、下書き,She finished the first draft of her novel.,彼女は小説の初稿を書き上げた。
+103,1,adjective,劇的な,There was a dramatic change in the weather.,天気に劇的な変化があった。
+104,1,noun,期間,The duration of the course is six months.,そのコースの期間は6か月だ。
+105,1,noun,経済,The economy is growing steadily.,経済は着実に成長している。
+106,1,adjective,効率的な,This engine is very fuel efficient.,このエンジンはとても燃費が良い。
+107,1,noun,要素,Trust is a key element of any relationship.,信頼はあらゆる人間関係の重要な要素だ。
+108,1,verb,排除する,We need to eliminate unnecessary costs.,不必要なコストを排除する必要がある。
+109,1,verb,現れる,A new leader emerged from the crisis.,危機の中から新しいリーダーが現れた。
+110,1,noun,感情,She expressed her emotions through music.,彼女は音楽を通じて感情を表現した。
+111,1,verb,強調する,The teacher emphasized the importance of reading.,先生は読書の重要性を強調した。
+112,1,verb,可能にする,Technology enables us to work remotely.,テクノロジーのおかげでリモートワークが可能になった。
+113,1,verb,遭遇する,We encountered several problems along the way.,途中でいくつかの問題に遭遇した。
+114,1,verb,励ます,Parents should encourage their children to read.,親は子どもに読書を勧めるべきだ。
+115,1,verb,従事する、引きつける,The students were fully engaged in the lesson.,生徒たちは授業に完全に集中していた。
+116,1,verb,向上させる,This software enhances image quality.,このソフトウェアは画質を向上させる。
+117,1,adjective,巨大な,The project requires an enormous budget.,そのプロジェクトには莫大な予算が必要だ。
+118,1,verb,確保する,Please ensure all doors are locked.,すべてのドアが施錠されているか確認してください。
+119,1,noun,企業、事業,He started a small enterprise in his garage.,彼はガレージで小さな事業を始めた。
+120,1,adjective,全体の,The entire team worked on the project.,チーム全体がそのプロジェクトに取り組んだ。
+121,1,noun,環境,We must protect the environment.,私たちは環境を守らなければならない。
+122,1,adjective,同等の,One mile is equivalent to 1.6 kilometers.,1マイルは1.6キロメートルに相当する。
+123,1,noun,時代,We are living in the digital era.,私たちはデジタル時代に生きている。
+124,1,adjective,不可欠な,Water is essential for life.,水は生命に不可欠だ。
+125,1,verb,設立する,The university was established in 1850.,その大学は1850年に設立された。
+126,1,verb,見積もる,They estimated the cost at ten million yen.,彼らは費用を1000万円と見積もった。
+127,1,verb,評価する,Teachers evaluate student performance regularly.,教師は定期的に生徒の成績を評価する。
+128,1,noun,証拠,There is no evidence to support the claim.,その主張を裏付ける証拠はない。
+129,1,verb,進化する,Languages evolve over time.,言語は時間とともに進化する。
+130,1,verb,超える,Sales exceeded our expectations.,売上は私たちの期待を超えた。
+131,1,verb,除外する,The price excludes tax.,その価格は税抜きだ。
+132,1,verb,展示する,The museum exhibits rare artifacts.,その博物館は珍しい工芸品を展示している。
+133,1,verb,拡大する,The company plans to expand overseas.,その会社は海外進出を計画している。
+134,1,verb,期待する,I expect the package to arrive tomorrow.,荷物は明日届くと思う。
+135,1,noun,費用,Travel expenses will be covered by the company.,旅費は会社が負担する。
+136,1,noun,実験,The scientist conducted an experiment.,その科学者は実験を行った。
+137,1,noun,専門家,She is an expert in artificial intelligence.,彼女は人工知能の専門家だ。
+138,1,adjective,明示的な,The instructions were explicit and clear.,その指示は明確でわかりやすかった。
+139,1,verb,利用する,They exploit natural resources carelessly.,彼らは天然資源を無計画に利用している。
+140,1,verb,さらす、暴露する,The journalist exposed the corruption scandal.,そのジャーナリストは汚職スキャンダルを暴露した。
+141,1,verb,伸ばす、延長する,They extended the deadline by one week.,彼らは締め切りを1週間延長した。
+142,1,adjective,広範な,She has extensive knowledge of history.,彼女は歴史について広範な知識を持っている。
+143,1,adjective,外部の,External factors affected the company's growth.,外部要因がその会社の成長に影響を与えた。
+144,1,adjective,並外れた,She has extraordinary talent in music.,彼女は音楽において並外れた才能を持っている。
+145,1,noun,施設,The sports facility is open to the public.,そのスポーツ施設は一般に開放されている。
+146,1,noun,要因,Cost is a major factor in the decision.,コストはその決定における主要な要因だ。
+147,1,noun,信仰、信頼,She has strong faith in her team.,彼女はチームに強い信頼を寄せている。
+148,1,adjective,よく知っている,Are you familiar with this software?,このソフトウェアに詳しいですか？
+149,1,noun,特徴,The phone has many useful features.,その電話には便利な機能がたくさんある。
+150,1,adjective,柔軟な,We need a more flexible schedule.,もっと柔軟なスケジュールが必要だ。
+151,1,verb,変動する,Oil prices fluctuate throughout the year.,石油価格は一年を通して変動する。
+152,1,verb,焦点を合わせる,Let's focus on the main issue.,主な問題に集中しよう。
+153,1,verb,禁止する,Smoking is forbidden in this building.,この建物内は禁煙だ。
+154,1,verb,予測する,The weather forecast predicts rain tomorrow.,天気予報は明日の雨を予測している。
+155,1,adjective,前の,The former president attended the ceremony.,前大統領がその式典に出席した。
+156,1,noun,財産、運,He made a fortune in real estate.,彼は不動産で財を成した。
+157,1,noun,基礎、財団,Education is the foundation of society.,教育は社会の基盤だ。
+158,1,adjective,頻繁な,Frequent exercise is good for your health.,頻繁な運動は健康に良い。
+159,1,adjective,基本的な,Freedom is a fundamental human right.,自由は基本的な人権だ。
+160,1,verb,生み出す,Solar panels generate electricity.,ソーラーパネルは電気を生み出す。
+161,1,adjective,本物の,Is this a genuine Picasso painting?,これは本物のピカソの絵ですか？
+162,1,adjective,世界的な,Climate change is a global issue.,気候変動は世界的な問題だ。
+163,1,verb,統治する,Laws govern how society functions.,法律は社会の仕組みを統治している。
+164,1,adjective,徐々の,There was a gradual improvement in her condition.,彼女の状態には徐々に改善が見られた。
+165,1,verb,与える,The university granted him a scholarship.,大学は彼に奨学金を授与した。
+165,2,noun,助成金,Our school received a grant for new computers.,私たちの学校は新しいコンピューターのための助成金を受けた。
+166,1,verb,保証する,We guarantee the quality of our products.,私たちは製品の品質を保証します。
+167,1,noun,生息地,Deforestation destroys animal habitats.,森林伐採は動物の生息地を破壊する。
+168,1,adjective,厳しい,The winter weather was extremely harsh.,冬の天候は非常に厳しかった。
+169,1,adverb,したがって,"He was tired, hence the mistakes.",彼は疲れていた、したがってミスが出た。
+170,1,verb,ためらう,Don't hesitate to ask for help.,遠慮なく助けを求めてください。
+171,1,verb,強調する,The report highlights key findings.,その報告書は主要な発見を強調している。
+172,1,noun,仮説,The scientist tested her hypothesis.,その科学者は自分の仮説を検証した。
+173,1,verb,特定する,Police identified the suspect from CCTV footage.,警察は防犯カメラの映像から容疑者を特定した。
+174,1,noun,無知,Ignorance of the law is no excuse.,法律を知らないことは言い訳にならない。
+175,1,verb,説明する、図示する,The diagram illustrates the process clearly.,その図はプロセスを明確に示している。
+176,1,noun,移民,Immigration policy is a hot topic.,移民政策は注目の話題だ。
+177,1,noun,影響、衝撃,Technology has a huge impact on education.,テクノロジーは教育に大きな影響を与えている。
+178,1,verb,実施する,The government will implement new regulations.,政府は新しい規制を実施する予定だ。
+179,1,verb,暗示する,Are you implying that I'm wrong?,私が間違っていると暗示しているのですか？
+180,1,verb,課す,The government imposed a new tax.,政府は新しい税を課した。
+181,1,verb,改善する,She wants to improve her English skills.,彼女は英語力を向上させたいと思っている。
+182,1,noun,出来事、事件,The police investigated the incident.,警察はその事件を捜査した。
+183,1,verb,含む,The price includes breakfast.,その料金には朝食が含まれている。
+184,1,verb,示す,The data indicates a positive trend.,データは良い傾向を示している。
+185,1,adjective,個人の,Each individual has unique strengths.,それぞれの個人には独自の強みがある。
+186,1,noun,産業,The tourism industry is booming.,観光産業は急成長している。
+187,1,adjective,避けられない,Change is inevitable in any organization.,どんな組織でも変化は避けられない。
+188,1,noun,影響,Social media has a strong influence on youth.,ソーシャルメディアは若者に強い影響を与えている。
+189,1,noun,インフラ,The city invested in new infrastructure.,その都市は新しいインフラに投資した。
+190,1,adjective,最初の,The initial response was positive.,最初の反応は好意的だった。
+191,1,noun,革新,Innovation drives economic growth.,革新は経済成長を推進する。
+192,1,verb,鼓舞する,Her story inspired millions of people.,彼女の物語は何百万人もの人々を鼓舞した。
+193,1,noun,機関,The research institute published its findings.,その研究機関は調査結果を発表した。
+193,2,verb,設立する、設ける,The city instituted a new recycling system.,市は新しいリサイクルの制度を設けた。
+194,1,verb,統合する,We need to integrate the two systems.,二つのシステムを統合する必要がある。
+195,1,adjective,知的な,The book offers great intellectual stimulation.,その本は素晴らしい知的刺激を与えてくれる。
+196,1,adjective,激しい,The competition was intense.,その競争は激しかった。
+197,1,noun,意図,He had no intention of leaving.,彼には去るつもりはなかった。
+198,1,verb,交流する,Children learn by interacting with others.,子どもたちは他者と交流することで学ぶ。
+199,1,verb,解釈する,Different people interpret art differently.,人によって芸術の解釈は異なる。
+200,1,verb,介入する,The government decided to intervene in the crisis.,政府はその危機に介入することを決定した。
+201,1,verb,調査する,Police are investigating the crime.,警察はその犯罪を調査している。
+202,1,verb,含む、巻き込む,The job involves a lot of travel.,その仕事には多くの出張が含まれる。
+203,1,verb,隔離する,They isolated the infected patients.,彼らは感染した患者を隔離した。
+204,1,noun,問題,We need to address this issue immediately.,この問題にすぐに対処する必要がある。
+204,2,verb,発行する,The office issues passports within a week.,その事務所は 1 週間以内にパスポートを発行する。
+205,1,verb,正当化する,How can you justify such behavior?,そのような行動をどう正当化できるのですか？
+206,1,adjective,熱心な,She is keen on learning new languages.,彼女は新しい言語を学ぶことに熱心だ。
+207,1,noun,労働,The project required a lot of manual labor.,そのプロジェクトには多くの肉体労働が必要だった。
+208,1,verb,発売する、打ち上げる,The company launched a new product.,その会社は新製品を発売した。
+209,1,noun,層,Apply a thin layer of paint.,薄くペンキを塗ってください。
+210,1,noun,法律,New legislation was introduced to protect workers.,労働者を保護するための新しい法律が導入された。
+211,1,adjective,正当な,He raised a legitimate concern.,彼は正当な懸念を提起した。
+212,1,adjective,自由な、寛大な,She holds liberal political views.,彼女はリベラルな政治的見解を持っている。
+213,1,adjective,ありそうな,Rain is likely tomorrow.,明日は雨が降りそうだ。
+214,1,verb,制限する,We need to limit our spending.,私たちは支出を制限する必要がある。
+215,1,verb,維持する,It's important to maintain a healthy lifestyle.,健康的な生活習慣を維持することが大切だ。
+216,1,adjective,主要な,This is a major achievement for the team.,これはチームにとって大きな成果だ。
+217,1,verb,操作する,He tried to manipulate the results.,彼は結果を操作しようとした。
+218,1,verb,製造する,The factory manufactures electronic components.,その工場は電子部品を製造している。
+219,1,noun,余白、差,She won the election by a narrow margin.,彼女は僅差で選挙に勝った。
+220,1,adjective,成熟した,He is very mature for his age.,彼は年齢のわりにとても成熟している。
+221,1,noun,仕組み,The clock has a complex mechanism.,その時計は複雑な仕組みを持っている。
+222,1,noun,メディア,The media covered the event extensively.,メディアはそのイベントを広く報道した。
+223,1,adjective,精神的な,Mental health is just as important as physical health.,精神的な健康は身体的な健康と同じくらい重要だ。
+224,1,noun,方法,This method is more efficient.,この方法のほうが効率的だ。
+225,1,verb,移住する,Birds migrate south in the winter.,鳥は冬に南へ渡る。
+226,1,verb,最小限にする,We should minimize waste.,私たちは無駄を最小限にすべきだ。
+227,1,adjective,小さな、未成年の,It was only a minor injury.,それは軽い怪我にすぎなかった。
+228,1,verb,修正する,We need to modify the design slightly.,デザインを少し修正する必要がある。
+229,1,verb,監視する,Nurses monitor the patient's condition.,看護師が患者の状態を監視している。
+230,1,adjective,道徳的な,It was a moral dilemma.,それは道徳的なジレンマだった。
+231,1,verb,動機づける,Good leaders motivate their teams.,良いリーダーはチームのやる気を引き出す。
+232,1,adjective,相互の,They have mutual respect for each other.,彼らはお互いに尊敬し合っている。
+233,1,verb,交渉する,They negotiated a peace agreement.,彼らは和平協定を交渉した。
+234,1,adjective,中立の,Switzerland remained neutral during the war.,スイスは戦争中、中立を保った。
+235,1,adverb,それにもかかわらず,"It was raining; nevertheless, they went out.",雨が降っていた。それにもかかわらず、彼らは外出した。
+236,1,noun,概念、考え,He rejected the notion that money brings happiness.,彼はお金が幸福をもたらすという考えを否定した。
+237,1,adjective,核の,Nuclear energy is a controversial topic.,原子力エネルギーは議論の多いテーマだ。
+238,1,verb,義務づける,The law obliges employers to pay minimum wage.,法律は雇用主に最低賃金の支払いを義務づけている。
+239,1,verb,観察する,Scientists observe the behavior of animals.,科学者は動物の行動を観察する。
+240,1,verb,入手する,She obtained a degree in engineering.,彼女は工学の学位を取得した。
+241,1,adjective,明らかな,The answer is obvious.,その答えは明らかだ。
+242,1,verb,占める,The building is occupied by a law firm.,そのビルは法律事務所が入居している。
+243,1,verb,起こる,Earthquakes occur frequently in Japan.,日本では地震が頻繁に起こる。
+244,1,verb,怒らせる,I didn't mean to offend you.,あなたを怒らせるつもりはなかった。
+245,1,verb,操作する、運営する,The machine operates automatically.,その機械は自動で作動する。
+246,1,verb,反対する,Many people oppose the new law.,多くの人がその新しい法律に反対している。
+247,1,noun,選択肢,We have several options to consider.,検討すべき選択肢がいくつかある。
+248,1,adjective,普通の,It was just an ordinary day.,ただの普通の日だった。
+249,1,verb,組織する,She organized a charity event.,彼女はチャリティーイベントを企画した。
+250,1,noun,起源,The origin of the word is unknown.,その言葉の起源は不明だ。
+251,1,noun,結果,The outcome of the election surprised everyone.,選挙の結果は皆を驚かせた。
+252,1,verb,克服する,She overcame many obstacles in her life.,彼女は人生で多くの障害を克服した。
+253,1,verb,見落とす,Don't overlook the small details.,小さな細部を見落とさないでください。
+254,1,verb,参加する,Everyone is encouraged to participate.,皆さんの参加が奨励されている。
+255,1,verb,知覚する、認識する,How do you perceive the situation?,あなたはその状況をどう認識していますか？
+256,1,noun,期間,The training period lasts three months.,研修期間は3か月間だ。
+257,1,adjective,永久の,He got a permanent job at the company.,彼はその会社で正社員の職を得た。
+258,1,verb,許可する,Photography is not permitted inside.,館内での写真撮影は許可されていない。
+259,1,verb,持続する、固執する,"If symptoms persist, see a doctor.",症状が続く場合は医師に診てもらってください。
+260,1,noun,視点,Try to see it from a different perspective.,違う視点から見てみてください。
+261,1,noun,現象,Global warming is a serious phenomenon.,地球温暖化は深刻な現象だ。
+262,1,noun,哲学,She studied philosophy at university.,彼女は大学で哲学を学んだ。
+263,1,noun,方針、政策,The company changed its return policy.,その会社は返品ポリシーを変更した。
+264,1,noun,部分、一人前,A large portion of the budget goes to education.,予算の大部分が教育に充てられている。
+265,1,noun,可能性,She has great potential as a leader.,彼女にはリーダーとしての大きな可能性がある。
+265,2,adjective,潜在的な,We talked about the potential risks of the plan.,私たちはその計画の潜在的な危険について話した。
+266,1,adjective,正確な,Please give me the precise measurements.,正確な寸法を教えてください。
+267,1,verb,予測する,It is difficult to predict the future.,未来を予測するのは難しい。
+268,1,verb,好む,I prefer coffee to tea.,私は紅茶よりコーヒーのほうが好きだ。
+269,1,verb,保存する,We must preserve our cultural heritage.,私たちは文化遺産を保存しなければならない。
+270,1,verb,防ぐ,Vaccines prevent many diseases.,ワクチンは多くの病気を防ぐ。
+271,1,adjective,以前の,I had no previous experience in this field.,この分野での以前の経験はなかった。
+272,1,noun,原則,He is a man of strong principles.,彼は強い信念を持った人だ。
+273,1,noun,優先事項,Education is my top priority.,教育は私の最優先事項だ。
+274,1,noun,手続き,Please follow the standard procedure.,標準的な手続きに従ってください。
+275,1,verb,進む,You may proceed to the next step.,次のステップに進んでかまいません。
+276,1,noun,過程,The application process takes two weeks.,申請手続きには2週間かかる。
+276,2,verb,処理する,The machine processes 500 orders an hour.,その機械は 1 時間に 500 件の注文を処理する。
+277,1,verb,生産する,"The factory produces 1,000 units per day.","その工場は1日に1,000個を生産している。"
+278,1,noun,職業,Teaching is a noble profession.,教職は崇高な職業だ。
+279,1,adjective,深い、重大な,The book had a profound impact on me.,その本は私に深い影響を与えた。
+280,1,verb,促進する、昇進させる,She was promoted to manager.,彼女はマネージャーに昇進した。
+281,1,noun,割合,A high proportion of students passed the exam.,高い割合の学生が試験に合格した。
+282,1,noun,見込み,The prospects for recovery look good.,回復の見込みは良好だ。
+283,1,verb,抗議する,Citizens protested against the new law.,市民はその新しい法律に抗議した。
+284,1,verb,提供する,The hotel provides free Wi-Fi.,そのホテルは無料Wi-Fiを提供している。
+285,1,verb,追求する,He decided to pursue a career in medicine.,彼は医学のキャリアを追求することに決めた。
+286,1,verb,資格を得る,She qualified as a doctor last year.,彼女は昨年、医師の資格を取得した。
+287,1,adjective,急進的な,The plan proposed radical changes.,その計画は急進的な変革を提案した。
+288,1,noun,範囲,We offer a wide range of products.,私たちは幅広い製品を提供している。
+289,1,adjective,合理的な,Let's make a rational decision.,合理的な判断をしましょう。
+290,1,verb,反応する,How did she react to the news?,彼女はその知らせにどう反応しましたか？
+291,1,verb,回復する,He is recovering from surgery.,彼は手術から回復しているところだ。
+292,1,verb,減らす,We need to reduce carbon emissions.,私たちは炭素排出量を減らす必要がある。
+293,1,verb,参照する、言及する,Please refer to the manual for details.,詳細についてはマニュアルを参照してください。
+294,1,verb,反映する、反射する,The results reflect months of hard work.,その結果は数か月の努力を反映している。
+295,1,verb,改革する,The government plans to reform the tax system.,政府は税制を改革する計画だ。
+296,1,noun,地域,The northern region receives more rainfall.,北部地域はより多くの降雨がある。
+297,1,verb,登録する,You need to register before the deadline.,締め切りまでに登録する必要がある。
+298,1,verb,規制する,The government regulates the banking industry.,政府は銀行業界を規制している。
+299,1,verb,強化する,The walls were reinforced with steel.,壁は鉄鋼で補強された。
+300,1,verb,拒否する,The committee rejected the proposal.,委員会はその提案を却下した。
+301,1,verb,関連づける,Can you relate this theory to practice?,この理論を実践に結びつけられますか？
+302,1,verb,解放する、公開する,The company released a new version of the app.,その会社はアプリの新バージョンを公開した。
+303,1,adjective,関連のある,Please provide only relevant information.,関連のある情報のみを提供してください。
+304,1,noun,安心、救援,It was a relief to hear the good news.,その良い知らせを聞いて安心した。
+305,1,verb,頼る,You can rely on me for support.,サポートについては私を頼ってください。
+306,1,verb,残る,A few questions remain unanswered.,いくつかの質問が未回答のままだ。
+307,1,adjective,注目すべき,She made remarkable progress in a short time.,彼女は短期間で目覚ましい進歩を遂げた。
+308,1,noun,治療法、改善策,There is no simple remedy for this problem.,この問題に対する簡単な解決策はない。
+309,1,adjective,遠隔の,He works from a remote location.,彼は遠隔地から働いている。
+310,1,verb,取り除く,Please remove your shoes before entering.,入る前に靴を脱いでください。
+311,1,verb,〜にする、提供する,The accident rendered him unable to walk.,その事故で彼は歩けなくなった。
+312,1,verb,更新する,I need to renew my passport.,パスポートを更新する必要がある。
+313,1,verb,取り替える,We need to replace the broken window.,割れた窓を取り替える必要がある。
+314,1,verb,代表する,She represents her country at the Olympics.,彼女はオリンピックで自国を代表している。
+315,1,verb,再現する、繁殖する,Scientists could not reproduce the results.,科学者たちはその結果を再現できなかった。
+316,1,noun,評判,The restaurant has an excellent reputation.,そのレストランは素晴らしい評判がある。
+317,1,verb,要求する,He requested a meeting with the manager.,彼はマネージャーとの面会を要請した。
+318,1,verb,必要とする,This job requires strong communication skills.,この仕事には高いコミュニケーション能力が必要だ。
+319,1,noun,研究,She conducts research on climate change.,彼女は気候変動に関する研究を行っている。
+320,1,verb,似ている,She resembles her mother.,彼女は母親に似ている。
+321,1,verb,予約する、保存する,I reserved a table for two.,2名分のテーブルを予約した。
+322,1,verb,居住する,They reside in a small town.,彼らは小さな町に住んでいる。
+323,1,verb,辞任する,The CEO resigned from the company.,CEOは会社を辞任した。
+324,1,verb,抵抗する,She could not resist the temptation.,彼女はその誘惑に抵抗できなかった。
+325,1,verb,解決する、決意する,They resolved the dispute peacefully.,彼らはその紛争を平和的に解決した。
+326,1,noun,資源,Water is a precious natural resource.,水は貴重な天然資源だ。
+327,1,verb,応答する,He responded to the email immediately.,彼はすぐにそのメールに返信した。
+328,1,verb,復元する,They restored the old building to its original state.,彼らはその古い建物を元の状態に復元した。
+329,1,verb,制限する,Access is restricted to authorized personnel.,立ち入りは許可された職員に制限されている。
+330,1,verb,保持する,The company wants to retain talented employees.,その会社は優秀な社員を引き留めたいと考えている。
+331,1,verb,引退する,He plans to retire at age 65.,彼は65歳で引退する予定だ。
+332,1,verb,取り戻す,She retrieved her luggage from the carousel.,彼女はターンテーブルから荷物を受け取った。
+333,1,verb,明らかにする,The investigation revealed the truth.,調査によって真実が明らかになった。
+334,1,noun,収入、歳入,The company's revenue increased by 20 percent.,その会社の収益は20パーセント増加した。
+335,1,verb,逆にする,They reversed the decision.,彼らはその決定を覆した。
+336,1,verb,修正する、復習する,I need to revise my essay before submitting.,提出前にエッセイを修正する必要がある。
+337,1,noun,革命,The industrial revolution changed the world.,産業革命は世界を変えた。
+338,1,noun,報酬,Hard work brings its own reward.,努力はそれ自体が報われる。
+339,1,adjective,厳格な、硬い,The school has rigid rules.,その学校には厳格な規則がある。
+340,1,noun,役割,She plays an important role in the team.,彼女はチームで重要な役割を果たしている。
+341,1,adjective,粗い、大まかな,The road was rough and bumpy.,その道は粗くてでこぼこだった。
+342,1,noun,日課,Exercise is part of my daily routine.,運動は私の日課の一部だ。
+343,1,adjective,田舎の,Life in rural areas is peaceful.,田舎での生活は穏やかだ。
+344,1,verb,犠牲にする,She sacrificed her free time for work.,彼女は仕事のために自由な時間を犠牲にした。
+345,1,noun,ため,He did it for the sake of his family.,彼は家族のためにそれをした。
+346,1,noun,見本、サンプル,Can I have a free sample?,無料のサンプルをもらえますか？
+347,1,noun,衛星,The satellite orbits the Earth.,その衛星は地球の周りを回っている。
+348,1,verb,満足させる,The meal satisfied everyone's appetite.,その食事は皆の食欲を満足させた。
+349,1,noun,規模、スケール,The project was on a massive scale.,そのプロジェクトは大規模だった。
+350,1,verb,散らばる,Papers were scattered across the desk.,書類が机の上に散らばっていた。
+351,1,noun,計画、策略,They devised a scheme to save money.,彼らはお金を節約するための計画を考案した。
+352,1,noun,学者,He is a well-known scholar of history.,彼は有名な歴史学者だ。
+353,1,noun,範囲,The scope of the project is very broad.,そのプロジェクトの範囲は非常に広い。
+354,1,noun,部門,The technology sector is growing rapidly.,テクノロジー部門は急速に成長している。
+355,1,adjective,安全な,Make sure the door is secure.,ドアがしっかり閉まっているか確認してください。
+355,2,verb,確保する,He secured a seat near the window.,彼は窓の近くの席を確保した。
+356,1,verb,探し求める,She is seeking a new job opportunity.,彼女は新しい仕事の機会を探している。
+357,1,verb,選ぶ,Please select your preferred language.,ご希望の言語を選んでください。
+358,1,adjective,上級の、年上の,He is a senior manager at the firm.,彼はその会社の上級マネージャーだ。
+359,1,noun,順序、連続,The numbers are in a specific sequence.,その数字は特定の順序で並んでいる。
+360,1,noun,会議、授業,The training session lasted two hours.,研修は2時間続いた。
+361,1,adjective,厳しい、深刻な,The region suffered severe flooding.,その地域は深刻な洪水に見舞われた。
+362,1,verb,移す、変える,Public opinion has shifted recently.,世論は最近変化した。
+363,1,verb,縮む,The sweater shrank after washing.,そのセーターは洗濯後に縮んだ。
+364,1,noun,信号、合図,The traffic signal turned red.,交通信号が赤に変わった。
+365,1,adjective,重要な、著しい,There was a significant improvement.,著しい改善が見られた。
+366,1,adjective,似ている,The two paintings are very similar.,その2つの絵画はとてもよく似ている。
+367,1,verb,模擬する,The program simulates real-world conditions.,そのプログラムは現実世界の状況を模擬する。
+368,1,adjective,同時の,There were simultaneous explosions.,同時に爆発が起きた。
+369,1,adjective,誠実な,She gave a sincere apology.,彼女は誠実な謝罪をした。
+370,1,noun,場所、用地,The construction site is very large.,その建設現場はとても広い。
+371,1,adjective,懐疑的な,I am skeptical about his claims.,私は彼の主張に懐疑的だ。
+372,1,adjective,わずかな,There was a slight delay.,わずかな遅延があった。
+373,1,adjective,唯一の,He was the sole survivor of the crash.,彼はその墜落事故の唯一の生存者だった。
+374,1,noun,解決策,We found a creative solution to the problem.,私たちはその問題に対する創造的な解決策を見つけた。
+375,1,adjective,洗練された,The technology is highly sophisticated.,その技術は非常に洗練されている。
+376,1,noun,源、情報源,What is your source for this information?,この情報の出典は何ですか？
+377,1,adjective,具体的な,Please give me specific examples.,具体的な例を挙げてください。
+378,1,noun,範囲、スペクトル,The issue covers a broad spectrum of topics.,その問題は幅広いテーマにわたっている。
+379,1,verb,推測する,People speculated about the cause of the fire.,人々はその火災の原因について推測した。
+380,1,adjective,安定した,The economy is relatively stable.,経済は比較的安定している。
+381,1,noun,基準,The product meets international standards.,その製品は国際基準を満たしている。
+382,1,noun,統計,Statistics show a decline in crime.,統計は犯罪の減少を示している。
+383,1,noun,地位、状態,What is the current status of the project?,プロジェクトの現在の状況はどうですか？
+384,1,adjective,安定した、着実な,The company has shown steady growth.,その会社は着実な成長を見せている。
+385,1,verb,刺激する,Coffee stimulates the nervous system.,コーヒーは神経系を刺激する。
+386,1,noun,戦略,We need a new marketing strategy.,新しいマーケティング戦略が必要だ。
+387,1,verb,強調する,She stressed the importance of teamwork.,彼女はチームワークの重要性を強調した。
+387,2,noun,ストレス,Too much stress is bad for your health.,ストレスが多すぎるのは健康に悪い。
+388,1,adjective,厳しい,The teacher is very strict about deadlines.,その先生は締め切りにとても厳しい。
+389,1,noun,構造,The building has a steel structure.,その建物は鉄骨構造だ。
+390,1,noun,主題、教科,History is my favorite subject.,歴史は私の好きな教科だ。
+391,1,verb,提出する,Please submit your report by Friday.,金曜日までにレポートを提出してください。
+392,1,noun,物質,This substance is harmful to health.,この物質は健康に有害だ。
+393,1,verb,代替する,You can substitute butter with olive oil.,バターをオリーブオイルで代用できます。
+394,1,adjective,微妙な,There is a subtle difference between the two.,その2つには微妙な違いがある。
+395,1,verb,成功する,She succeeded in passing the exam.,彼女は試験に合格することに成功した。
+396,1,adjective,十分な,Is the evidence sufficient to convict?,有罪にするのに十分な証拠はありますか？
+397,1,verb,提案する,I suggest we take a different approach.,別のアプローチを取ることを提案します。
+398,1,noun,要約,Please write a brief summary.,簡潔な要約を書いてください。
+399,1,adjective,優れた,This brand offers superior quality.,このブランドは優れた品質を提供している。
+400,1,verb,補足する,He takes vitamin supplements daily.,彼は毎日ビタミンのサプリメントを摂取している。
+401,1,verb,供給する,The company supplies parts to manufacturers.,その会社は製造業者に部品を供給している。
+402,1,verb,支援する,We support local charities.,私たちは地元の慈善団体を支援している。
+403,1,verb,抑制する,The government suppressed the protest.,政府は抗議活動を抑制した。
+404,1,noun,手術,She underwent heart surgery.,彼女は心臓の手術を受けた。
+405,1,noun,余剰,The country has a trade surplus.,その国は貿易黒字である。
+406,1,verb,囲む,Mountains surround the valley.,山々が谷を囲んでいる。
+407,1,noun,調査,"We conducted a survey of 1,000 people.","私たちは1,000人を対象に調査を実施した。"
+408,1,verb,生き残る,Only a few plants survived the drought.,干ばつを生き延びた植物はわずかだった。
+409,1,verb,疑う,Police suspect he was involved in the crime.,警察は彼が犯罪に関与していたと疑っている。
+409,2,noun,容疑者,The suspect was arrested last night.,容疑者は昨夜逮捕された。
+410,1,verb,一時停止する,The company suspended operations temporarily.,その会社は一時的に業務を停止した。
+411,1,verb,維持する,We need to sustain economic growth.,私たちは経済成長を維持する必要がある。
+412,1,noun,象徴,The dove is a symbol of peace.,鳩は平和の象徴である。
+413,1,noun,同情,She expressed sympathy for the victims.,彼女は被害者に同情を表した。
+414,1,noun,症状,Fever is a common symptom of the flu.,発熱はインフルエンザの一般的な症状である。
+415,1,noun,目標、標的,We need to reach our sales target.,私たちは販売目標を達成する必要がある。
+416,1,noun,任務、課題,Completing this task requires patience.,この課題を完了するには忍耐が必要だ。
+417,1,noun,技術、技法,She mastered a new painting technique.,彼女は新しい絵画の技法を習得した。
+418,1,adjective,一時的な,This is only a temporary solution.,これは一時的な解決策にすぎない。
+419,1,verb,傾向がある,Children tend to learn languages quickly.,子供は言語を速く覚える傾向がある。
+420,1,noun,緊張,There is growing tension between the two countries.,両国間の緊張が高まっている。
+421,1,noun,用語、期間,What does this technical term mean?,この専門用語はどういう意味ですか？
+422,1,noun,領土,The army defended its territory.,軍隊は自国の領土を守った。
+423,1,noun,理論,Einstein's theory of relativity changed physics.,アインシュタインの相対性理論は物理学を変えた。
+424,1,noun,療法,Physical therapy helped her recover.,理学療法が彼女の回復を助けた。
+425,1,adverb,したがって,"He was sick; therefore, he stayed home.",彼は体調が悪かった。したがって、家にいた。
+426,1,adjective,徹底的な,The police conducted a thorough investigation.,警察は徹底的な捜査を行った。
+427,1,noun,脅威,Pollution is a serious threat to wildlife.,汚染は野生生物にとって深刻な脅威である。
+428,1,verb,繁栄する,Plants thrive in warm climates.,植物は温暖な気候で良く育つ。
+429,1,noun,組織、ティッシュ,Muscle tissue repairs itself over time.,筋肉組織は時間とともに自己修復する。
+430,1,noun,寛容,Society needs more tolerance and understanding.,社会にはもっと寛容さと理解が必要だ。
+431,1,noun,話題,Climate change is a popular topic.,気候変動はよく取り上げられる話題だ。
+432,1,verb,追跡する,Police traced the call to a phone booth.,警察はその通話を公衆電話まで追跡した。
+432,2,noun,跡,The thief disappeared without a trace.,泥棒は跡も残さずに消えた。
+433,1,noun,伝統,It is a tradition to eat turkey on Thanksgiving.,感謝祭に七面鳥を食べるのは伝統である。
+434,1,verb,移す、転送する,She transferred to another department.,彼女は別の部署に異動した。
+435,1,verb,変換する,Technology has transformed modern life.,テクノロジーは現代の生活を一変させた。
+436,1,noun,移行,The transition to remote work was smooth.,リモートワークへの移行はスムーズだった。
+437,1,verb,伝える、送信する,The virus can be transmitted through the air.,そのウイルスは空気を介して伝染する可能性がある。
+438,1,adjective,透明な,The government should be more transparent.,政府はもっと透明性を高めるべきだ。
+439,1,verb,輸送する,Goods are transported by truck.,商品はトラックで輸送される。
+440,1,noun,罠,They set a trap for the mouse.,彼らはネズミに罠を仕掛けた。
+440,2,verb,捕らえる,The heavy snow trapped dozens of drivers.,大雪で何十人もの運転手が閉じ込められた。
+441,1,noun,傾向,There is a growing trend toward online shopping.,オンラインショッピングへの傾向が高まっている。
+442,1,noun,裁判、試行,The trial lasted for three weeks.,裁判は3週間続いた。
+443,1,verb,引き起こす,The earthquake triggered a tsunami.,地震が津波を引き起こした。
+444,1,noun,勝利,It was a triumph of science over disease.,それは科学が病気に勝利した瞬間だった。
+445,1,adjective,熱帯の,Tropical forests are rich in biodiversity.,熱帯林は生物多様性に富んでいる。
+446,1,adjective,信頼できる,He is a trustworthy colleague.,彼は信頼できる同僚だ。
+447,1,adjective,究極の,Their ultimate goal is world peace.,彼らの究極の目標は世界平和である。
+448,1,verb,経験する,He underwent major surgery last month.,彼は先月大きな手術を受けた。
+449,1,verb,下線を引く、強調する,She underlined the key points in the text.,彼女はテキストの重要なポイントに下線を引いた。
+450,1,verb,引き受ける,She undertook the responsibility of leading the team.,彼女はチームを率いる責任を引き受けた。
+451,1,noun,失業,Unemployment rates dropped this quarter.,今四半期の失業率は低下した。
+452,1,verb,展開する,The story unfolds gradually.,物語は徐々に展開していく。
+453,1,noun,制服,Students must wear a uniform.,生徒は制服を着用しなければならない。
+453,2,adjective,均一の,The bricks are uniform in size.,そのれんがは大きさが均一だ。
+454,1,adjective,独特の,Every person has a unique fingerprint.,すべての人は独自の指紋を持っている。
+455,1,verb,団結する,The community united to help the victims.,地域社会は被害者を助けるために団結した。
+456,1,adjective,普遍的な,Music is a universal language.,音楽は普遍的な言語である。
+457,1,verb,強く促す,Doctors urge people to exercise regularly.,医師は定期的に運動するよう強く勧めている。
+458,1,verb,活用する,We should utilize all available resources.,私たちは利用可能なすべての資源を活用すべきだ。
+459,1,adjective,空いている,The position has been vacant for months.,そのポストは何か月も空いたままだ。
+460,1,adjective,有効な,Your passport must be valid for six months.,パスポートは6か月間有効でなければならない。
+461,1,verb,消える,The magician made the rabbit vanish.,マジシャンはウサギを消してみせた。
+462,1,adjective,変わりやすい,The weather is highly variable in spring.,春の天気は非常に変わりやすい。
+462,2,noun,変数,The program stores the score in a variable.,そのプログラムは得点を変数に入れる。
+463,1,adjective,広大な,The Sahara is a vast desert.,サハラは広大な砂漠である。
+464,1,noun,乗り物,Electric vehicles are becoming more popular.,電気自動車はますます普及している。
+465,1,noun,冒険的事業,Starting a business is a risky venture.,起業はリスクの高い冒険的事業だ。
+466,1,verb,確認する,Please verify your email address.,メールアドレスを確認してください。
+467,1,noun,版、バージョン,This is the latest version of the software.,これはそのソフトウェアの最新バージョンです。
+468,1,preposition,〜経由で,We traveled to Paris via London.,私たちはロンドン経由でパリへ旅行した。
+469,1,noun,被害者,The victims received medical treatment.,被害者たちは医療処置を受けた。
+470,1,verb,違反する,He violated the terms of the contract.,彼は契約条件に違反した。
+471,1,adjective,仮想の,The conference was held in a virtual format.,会議はオンライン形式で開催された。
+472,1,noun,美徳,Patience is a virtue.,忍耐は美徳である。
+473,1,adjective,目に見える,The mountain is visible from the city.,その山は街から見える。
+474,1,noun,視力、ビジョン,The leader shared his vision for the future.,そのリーダーは将来のビジョンを語った。
+475,1,adjective,不可欠な,Clean water is vital for human survival.,きれいな水は人間の生存に不可欠だ。
+476,1,adjective,鮮明な,She gave a vivid description of the event.,彼女はその出来事を鮮明に描写した。
+477,1,noun,量、音量,Please turn down the volume.,音量を下げてください。
+478,1,adjective,自発的な,Participation is entirely voluntary.,参加は完全に自由意志です。
+479,1,adjective,脆弱な,Children are vulnerable to infections.,子供は感染症にかかりやすい。
+480,1,noun,賃金,The minimum wage was raised this year.,今年、最低賃金が引き上げられた。
+481,1,noun,富,He accumulated great wealth over his career.,彼はキャリアを通じて大きな富を築いた。
+482,1,noun,福祉,The government invests in social welfare programs.,政府は社会福祉プログラムに投資している。
+483,1,conjunction,一方で,"She likes coffee, whereas he prefers tea.",彼女はコーヒーが好きだが、一方で彼は紅茶を好む。
+484,1,adjective,広範囲の,The disease is widespread in the region.,その病気はその地域で広く蔓延している。
+485,1,adjective,進んで〜する,She is willing to help anyone in need.,彼女は困っている人を進んで助ける。
+486,1,noun,知恵,With age comes wisdom.,年齢とともに知恵がつく。
+487,1,verb,撤退する、引き出す,He withdrew money from the ATM.,彼はATMからお金を引き出した。
+488,1,noun,目撃者、証人,The witness described what he saw.,目撃者は自分が見たことを説明した。
+489,1,verb,生み出す、譲る,The farm yields a good harvest every year.,その農場は毎年豊作をもたらす。
+490,1,noun,地帯,This is a no-parking zone.,ここは駐車禁止区域です。
+491,1,verb,廃止する,The country abolished slavery in the 19th century.,その国は19世紀に奴隷制を廃止した。
+492,1,noun,不在,His absence was noticed by everyone.,彼の不在は全員に気づかれた。
+493,1,adjective,絶対的な,He has absolute confidence in his team.,彼はチームに絶対的な自信を持っている。
+494,1,noun,豊富,There is an abundance of fresh fruit here.,ここには新鮮な果物が豊富にある。
+495,1,noun,乱用、虐待,Drug abuse is a serious social problem.,薬物乱用は深刻な社会問題だ。
+496,1,noun,学院,She graduated from the naval academy.,彼女は海軍士官学校を卒業した。
+497,1,verb,加速する,The car accelerated quickly.,車は素早く加速した。
+498,1,noun,アクセス、利用,Students have access to the library 24 hours.,学生は24時間図書館を利用できる。
+499,1,verb,収容する、対応する,The hotel can accommodate up to 200 guests.,そのホテルは最大200人の宿泊客を収容できる。
+500,1,verb,達成する,She accomplished her goals ahead of schedule.,彼女は予定より早く目標を達成した。
+501,1,verb,蓄積する,Dust accumulates quickly in this room.,この部屋にはすぐにほこりがたまる。
+502,1,verb,告発する,He was accused of theft.,彼は窃盗で告発された。
+503,1,verb,認める,She acknowledged her mistake.,彼女は自分の間違いを認めた。
+504,1,adjective,青年期の,Adolescent behavior can be unpredictable.,思春期の行動は予測できないことがある。
+505,1,verb,提唱する,She advocates for equal rights.,彼女は平等な権利を提唱している。
+506,1,adjective,美的な,The building has great aesthetic appeal.,その建物は優れた美的魅力を持っている。
+507,1,noun,議題,What is on today's agenda?,今日の議題は何ですか？
+508,1,adjective,集合的な、合計の,The aggregate score determines the winner.,合計得点が勝者を決定する。
+508,2,noun,合計,The team won by an aggregate of five goals to three.,そのチームは合計 5 対 3 で勝った。
+509,1,noun,援助,The organization provides aid to refugees.,その組織は難民に援助を提供している。
+510,1,verb,割り当てる,The budget was allocated to different departments.,予算は各部署に割り当てられた。
+511,1,noun,同盟国、味方,The two countries became allies.,両国は同盟国となった。
+512,1,verb,変更する,We need to alter our plans slightly.,私たちは計画を少し変更する必要がある。
+513,1,adjective,曖昧な,The instructions were ambiguous.,その指示は曖昧だった。
+514,1,verb,修正する,They amended the constitution.,彼らは憲法を修正した。
+515,1,noun,類似、類推,He drew an analogy between life and a journey.,彼は人生と旅の類似性を示した。
+516,1,noun,祖先,Our ancestors lived in caves.,私たちの祖先は洞窟に住んでいた。
+517,1,verb,いらだたせる,The noise annoyed everyone in the office.,その騒音はオフィスの全員をいらだたせた。
+518,1,adjective,匿名の,The donation was made by an anonymous donor.,その寄付は匿名の寄付者によるものだった。
+519,1,noun,食欲,She lost her appetite due to stress.,彼女はストレスで食欲をなくした。
+520,1,noun,家電製品,Modern appliances make life easier.,現代の家電製品は生活を便利にする。
+521,1,verb,任命する,The president appointed a new ambassador.,大統領は新しい大使を任命した。
+522,1,adjective,任意の、恣意的な,The decision seemed arbitrary.,その決定は恣意的に思えた。
+523,1,noun,記録保管所,The documents are stored in the national archive.,文書は国立公文書館に保管されている。
+524,1,noun,競技場、分野,The political arena is full of surprises.,政治の世界は驚きに満ちている。
+525,1,verb,生じる,Problems may arise during the process.,過程で問題が生じる可能性がある。
+526,1,noun,配列、多数,There is a wide array of choices.,幅広い選択肢がある。
+527,1,verb,はっきり述べる,She articulated her views clearly.,彼女は自分の意見を明確に述べた。
+528,1,verb,熱望する,He aspires to become a doctor.,彼は医者になることを熱望している。
+529,1,noun,攻撃,The soldier survived the assault.,その兵士は攻撃を生き延びた。
+530,1,verb,組み立てる、集まる,Workers assemble cars at the factory.,作業員が工場で車を組み立てている。
+531,1,verb,主張する,He asserted his innocence.,彼は自分の無実を主張した。
+532,1,verb,評価する,Teachers assess students through exams.,教師は試験を通じて生徒を評価する。
+533,1,noun,資産,Skilled workers are a valuable asset.,熟練した労働者は貴重な資産だ。
+534,1,verb,割り当てる,The teacher assigned homework to the class.,先生はクラスに宿題を出した。
+535,1,verb,手伝う,Can I assist you with anything?,何かお手伝いできることはありますか？
+536,1,verb,関連づける,People often associate rain with sadness.,人々はよく雨を悲しみと結びつける。
+536,2,noun,仲間,She started the firm with two business associates.,彼女は 2 人の仕事仲間と会社を始めた。
+537,1,verb,保証する,I assure you everything will be fine.,すべてうまくいくと保証します。
+538,1,noun,宇宙飛行士,The astronaut spent six months in space.,その宇宙飛行士は6か月間宇宙で過ごした。
+539,1,noun,雰囲気、大気,The restaurant has a cozy atmosphere.,そのレストランは居心地の良い雰囲気がある。
+540,1,verb,取り付ける,Please attach the file to the email.,メールにファイルを添付してください。
+541,1,verb,達成する,She attained the highest score in the class.,彼女はクラスで最高点を獲得した。
+542,1,verb,〜のせいにする,He attributed his success to hard work.,彼は自分の成功を努力のおかげだとした。
+542,2,noun,属性、特性,Patience is an important attribute of a good teacher.,忍耐はよい教師の大切な特性だ。
+543,1,adjective,本物の,The restaurant serves authentic Italian food.,そのレストランは本格的なイタリア料理を提供している。
+544,1,verb,権限を与える,Only the manager can authorize this payment.,この支払いを承認できるのはマネージャーだけだ。
+545,1,adjective,自動の,The doors open automatically.,ドアは自動的に開く。
+546,1,noun,自治、自律,The region has significant autonomy.,その地域はかなりの自治権を持っている。
+547,1,adjective,気づいている,Are you aware of the new policy?,新しい方針をご存知ですか？
+548,1,adjective,気まずい、不器用な,There was an awkward silence.,気まずい沈黙が流れた。
+549,1,noun,細菌,Bacteria can cause infections.,細菌は感染症を引き起こすことがある。
+550,1,adjective,破産した,The company went bankrupt last year.,その会社は昨年倒産した。
+551,1,adverb,かろうじて,He barely passed the exam.,彼はかろうじて試験に合格した。
+552,1,noun,お買い得品,I found a great bargain at the store.,その店でとてもお買い得な品を見つけた。
+552,2,verb,交渉する,He bargained with the seller over the price.,彼は売り手と値段の交渉をした。
+553,1,noun,光線、梁,A beam of light shone through the window.,一筋の光が窓から差し込んだ。
+555,1,verb,賭ける,I bet he will arrive late.,きっと彼は遅刻するだろう。
+556,1,noun,偏見,The report was free from bias.,その報告書には偏りがなかった。
+557,1,verb,入札する,Several companies bid for the contract.,数社がその契約に入札した。
+558,1,verb,縛る、結びつける,The contract binds both parties.,その契約は双方を拘束する。
+559,1,verb,混ぜる,Blend the ingredients until smooth.,材料を滑らかになるまで混ぜてください。
+560,1,verb,花が咲く,Cherry blossoms bloom in spring.,桜は春に咲く。
+561,1,adjective,大胆な,She made a bold decision.,彼女は大胆な決断を下した。
+562,1,noun,絆、債券,There is a strong bond between the sisters.,姉妹の間には強い絆がある。
+563,1,verb,高める,The new campaign boosted sales.,新しいキャンペーンが売り上げを押し上げた。
+564,1,noun,境界,The river forms the boundary between the two states.,その川は二つの州の境界を形成している。
+565,1,noun,品種,This breed of dog is very friendly.,この犬種はとても人懐っこい。
+565,2,verb,繁殖する,These birds breed in early spring.,これらの鳥は早春に繁殖する。
+566,1,verb,放送する,The news was broadcast worldwide.,そのニュースは世界中に放送された。
+567,1,noun,大量,We buy in bulk to save money.,私たちは節約のためにまとめ買いをしている。
+568,1,noun,負担,The debt was a heavy burden.,その借金は重い負担だった。
+569,1,noun,局、事務局,He works at the Federal Bureau of Investigation.,彼は連邦捜査局で働いている。
+570,1,noun,運動、キャンペーン,The election campaign started early.,選挙運動は早くから始まった。
+571,1,noun,候補者,She is a strong candidate for the position.,彼女はそのポストの有力候補だ。
+572,1,verb,捕らえる,The photographer captured a beautiful sunset.,写真家は美しい夕日を撮影した。
+573,1,noun,貨物,The ship carries heavy cargo.,その船は重い貨物を運んでいる。
+574,1,adjective,カジュアルな、偶然の,The restaurant has a casual dress code.,そのレストランはカジュアルなドレスコードだ。
+575,1,noun,カタログ,She browsed through the product catalog.,彼女は商品カタログに目を通した。
+576,1,noun,カテゴリー,Books are sorted by category.,本はカテゴリー別に分類されている。
+577,1,noun,注意,Proceed with caution on wet roads.,濡れた道路では注意して進んでください。
+578,1,verb,やめる,Hostilities ceased after the agreement.,合意後、敵対行為は停止した。
+579,1,verb,祝う,They celebrated their anniversary.,彼らは記念日を祝った。
+580,1,noun,国勢調査,A census is conducted every ten years.,国勢調査は10年ごとに実施される。
+581,1,noun,式典,The graduation ceremony was held outdoors.,卒業式は屋外で行われた。
+582,1,noun,証明書,She received a certificate of completion.,彼女は修了証を受け取った。
+583,1,noun,挑戦,Learning a new language is a challenge.,新しい言語を学ぶのは挑戦だ。
+584,1,noun,優勝者,He became the world champion.,彼は世界チャンピオンになった。
+585,1,noun,チャンネル、経路,They communicated through official channels.,彼らは公式の経路を通じて連絡を取った。
+586,1,noun,章,Read chapter five for homework.,宿題として第5章を読んでください。
+587,1,noun,特徴,Honesty is her most notable characteristic.,誠実さは彼女の最も顕著な特徴だ。
+588,1,noun,慈善,She donated money to charity.,彼女は慈善団体にお金を寄付した。
+589,1,noun,図表,The chart shows sales data.,その図表は売上データを示している。
+590,1,adjective,慢性的な,He suffers from chronic back pain.,彼は慢性的な腰痛に悩んでいる。
+591,1,noun,回路,The electrical circuit was broken.,電気回路が断線していた。
+592,1,verb,循環する,Blood circulates through the body.,血液は体内を循環する。
+593,1,verb,引用する,She cited several studies in her paper.,彼女は論文でいくつかの研究を引用した。
+594,1,noun,民間人,Civilians were evacuated from the area.,民間人はその地域から避難した。
+595,1,verb,主張する,He claims to have seen the accident.,彼はその事故を目撃したと主張している。
+596,1,verb,明確にする,Could you clarify your question?,質問を明確にしていただけますか？
+597,1,verb,分類する,Scientists classify animals into groups.,科学者は動物をグループに分類する。
+598,1,noun,顧客,The lawyer met with her client.,弁護士は依頼人と面会した。
+599,1,noun,気候,The climate here is mild.,ここの気候は温暖だ。
+600,1,noun,診療所,She visited the clinic for a check-up.,彼女は健康診断のために診療所を訪れた。
+601,1,noun,群れ、集団,A cluster of stars lit up the sky.,星の群れが空を照らした。
+602,1,noun,連合,The parties formed a coalition government.,各党は連立政権を結成した。
+603,1,adjective,認知の,Cognitive skills develop during childhood.,認知能力は幼少期に発達する。
+604,1,verb,一致する,The holiday coincides with the festival.,その祝日はお祭りと重なっている。
+605,1,verb,崩壊する,The old bridge collapsed during the storm.,古い橋が嵐の最中に崩壊した。
+606,1,adjective,植民地の,The city has many colonial-era buildings.,その都市には植民地時代の建物が多くある。
+607,1,noun,戦闘,Soldiers were sent into combat.,兵士たちは戦闘に送られた。
+607,2,verb,戦う,The government took steps to combat crime.,政府は犯罪と戦う対策を取った。
+608,1,verb,開始する,The ceremony will commence at noon.,式典は正午に開始される。
+609,1,noun,商業,E-commerce has grown significantly.,電子商取引は著しく成長した。
+610,1,noun,委員会、手数料,The commission investigated the incident.,委員会はその事件を調査した。
+611,1,noun,商品、日用品,Oil is a valuable commodity.,石油は貴重な商品である。
+612,1,adjective,小型の、コンパクトな,This compact camera fits in your pocket.,このコンパクトカメラはポケットに入る。
+613,1,adjective,比較できる,The two products are comparable in quality.,その二つの製品は品質が同等である。
+614,1,verb,強制する,The evidence compelled him to confess.,証拠が彼に自白を強いた。
+615,1,verb,補償する,The company compensated victims for damages.,会社は被害者に損害を補償した。
+616,1,verb,編集する,She compiled a list of references.,彼女は参考文献のリストを編集した。
+617,1,verb,補完する,The wine complements the meal perfectly.,そのワインは食事を完璧に引き立てる。
+618,1,verb,従う,All employees must comply with safety rules.,全従業員は安全規則に従わなければならない。
+619,1,noun,構成要素,Each component must be tested individually.,各構成要素は個別にテストされなければならない。
+620,1,verb,構成する、作曲する,The team is composed of five members.,そのチームは5人のメンバーで構成されている。
+621,1,adjective,包括的な,The report provides a comprehensive analysis.,その報告書は包括的な分析を提供している。
+622,1,verb,構成する,The committee comprises ten members.,その委員会は10人のメンバーで構成されている。
+623,1,verb,妥協する,Both sides agreed to compromise.,双方が妥協に同意した。
+624,1,adjective,義務的な,Education is compulsory until age 16.,教育は16歳まで義務である。
+625,1,verb,計算する,The software can compute complex equations.,そのソフトウェアは複雑な方程式を計算できる。
+626,1,verb,隠す,He tried to conceal the evidence.,彼は証拠を隠そうとした。
+627,1,verb,思いつく、妊娠する,She conceived a brilliant plan.,彼女は素晴らしい計画を思いついた。
+628,1,noun,会議,The international conference was held in Tokyo.,国際会議が東京で開催された。
+629,1,verb,告白する,He confessed to the crime.,彼はその犯罪を自白した。
+630,1,verb,閉じ込める,The prisoners were confined to their cells.,囚人たちは独房に閉じ込められた。
+631,1,verb,立ち向かう,She confronted him about his behavior.,彼女は彼の行動について問い詰めた。
+632,1,noun,議会,Congress passed the new law.,議会は新しい法律を可決した。
+633,1,noun,結合、接続詞,The event was held in conjunction with the festival.,そのイベントはお祭りと合わせて開催された。
+634,1,noun,良心,His conscience told him to do the right thing.,彼の良心が正しいことをするよう促した。
+635,1,adjective,意識している,She is conscious of her responsibilities.,彼女は自分の責任を意識している。
+636,1,noun,合意,The group reached a consensus.,グループは合意に達した。
+637,1,verb,同意する,She gave her consent to the procedure.,彼女はその手続きに同意した。
+638,1,verb,保全する,We must conserve water resources.,私たちは水資源を保全しなければならない。
+639,1,adjective,目立つ,His absence was conspicuous.,彼の不在は目立っていた。
+640,1,adjective,絶え間ない,There is constant noise from the construction.,工事からの絶え間ない騒音がある。
+641,1,noun,制約,Budget constraints limit our options.,予算の制約が選択肢を限定している。
+642,1,verb,相談する,You should consult a doctor.,医者に相談すべきだ。
+643,1,verb,熟考する,She contemplated her future career.,彼女は将来のキャリアについて熟考した。
+644,1,noun,軽蔑,He showed contempt for the rules.,彼は規則に対して軽蔑を示した。
+645,1,verb,競う、主張する,Several companies contend for the market.,いくつかの企業が市場をめぐって競い合っている。
+646,1,noun,大陸,Africa is the second largest continent.,アフリカは2番目に大きい大陸である。
+647,1,noun,契約,They signed a two-year contract.,彼らは2年間の契約を結んだ。
+648,1,verb,矛盾する,His actions contradict his words.,彼の行動は彼の言葉と矛盾している。
+649,1,adjective,反対の,"Contrary to popular belief, the Earth is not flat.",一般的な考えに反して、地球は平らではない。
+650,1,noun,対比,There is a sharp contrast between the two styles.,その二つのスタイルの間には鮮明な対比がある。
+651,1,noun,転換,The conversion to digital took several years.,デジタルへの転換には数年かかった。
+652,1,verb,伝える,Words cannot convey how grateful I am.,どれほど感謝しているか言葉では伝えきれない。
+653,1,verb,調整する,She coordinates events for the company.,彼女は会社のイベントを調整している。
+654,1,verb,対処する,She learned to cope with stress.,彼女はストレスに対処することを学んだ。
+655,1,noun,核心、中心部,Innovation is at the core of our business.,革新は私たちのビジネスの核心にある。
+656,1,adjective,企業の,Corporate profits increased this quarter.,今四半期、企業の利益が増加した。
+657,1,verb,相関する,Exercise correlates with better health.,運動はより良い健康と相関している。
+658,1,adjective,腐敗した,The corrupt official was arrested.,その腐敗した役人は逮捕された。
+659,1,noun,議会、評議会,The city council approved the plan.,市議会はその計画を承認した。
+660,1,verb,助言する,The therapist counseled the patient.,セラピストは患者に助言した。
+661,1,noun,対応するもの、対応する人,She met with her Japanese counterpart.,彼女は日本側の対応者と会った。
+662,1,noun,郡,He lives in Orange County.,彼はオレンジ郡に住んでいる。
+663,1,noun,勇気,It takes courage to speak the truth.,真実を語るには勇気が必要だ。
+664,1,noun,礼儀,He showed great courtesy to his guests.,彼はお客様に大変な礼儀を示した。
+665,1,noun,工芸、技術,She learned the craft of pottery.,彼女は陶芸の技術を学んだ。
+666,1,verb,衝突する,The plane crashed in the mountains.,飛行機が山中に墜落した。
+667,1,verb,這う,The baby started to crawl.,赤ちゃんがハイハイを始めた。
+668,1,adjective,信頼できる,The witness gave a credible testimony.,その証人は信頼できる証言をした。
+669,1,noun,乗組員,The ship's crew prepared for departure.,船の乗組員は出発の準備をした。
+670,1,noun,犯罪者,The criminal was sentenced to prison.,その犯罪者は懲役を言い渡された。
+671,1,noun,危機,The country faced an economic crisis.,その国は経済危機に直面した。
+672,1,noun,基準（複数形）,What are the criteria for selection?,選考基準は何ですか？
+673,1,adjective,批判的な、重要な,The situation is critical.,状況は深刻である。
+674,1,noun,作物,Wheat is the main crop in this area.,小麦はこの地域の主要な作物である。
+675,1,adjective,粗い、未精製の,Crude oil prices fluctuate daily.,原油価格は日々変動する。
+676,1,verb,押しつぶす,The machine crushes rocks into gravel.,その機械は岩を砕いて砂利にする。
+677,1,verb,耕す、育てる,Farmers cultivate rice in paddies.,農家は水田で米を栽培する。
+678,1,noun,治療法,Scientists are searching for a cure for cancer.,科学者たちはがんの治療法を探している。
+678,2,verb,治す,This medicine will cure your cough.,この薬はあなたのせきを治すだろう。
+679,1,noun,通貨,The local currency is the yen.,現地の通貨は円である。
+680,1,noun,カリキュラム,The school updated its curriculum.,学校はカリキュラムを更新した。
+681,1,noun,保護、拘留,The suspect is in police custody.,容疑者は警察に拘留されている。
+682,1,noun,慣習,It is a local custom to bow when greeting.,挨拶の際にお辞儀をするのは地元の慣習である。
+683,1,noun,周期、サイクル,The business cycle affects employment.,景気循環は雇用に影響を与える。
+684,1,noun,データベース,The information is stored in a database.,その情報はデータベースに保存されている。
+685,1,noun,締め切り,The deadline for submissions is next Monday.,提出の締め切りは来週の月曜日です。
+686,1,verb,取引する,We made a deal with the supplier.,私たちは仕入先と取引を結んだ。
+687,1,verb,腐敗する,Tooth decay is caused by sugar.,虫歯は砂糖が原因で起こる。
+688,1,verb,欺く,He deceived everyone with his lies.,彼は嘘で皆を欺いた。
+689,1,adjective,まともな、適切な,He earns a decent salary.,彼はまともな給料を稼いでいる。
+690,1,verb,宣言する,The country declared independence.,その国は独立を宣言した。
+691,1,noun,行為、証書,She is remembered for her good deeds.,彼女は善行で記憶されている。
+692,1,noun,債務不履行、初期設定,The computer uses the default settings.,コンピューターは初期設定を使用している。
+693,1,verb,打ち負かす,They defeated the opposing team.,彼らは相手チームを打ち負かした。
+694,1,noun,欠陥,The product was returned due to a defect.,その製品は欠陥のために返品された。
+695,1,verb,守る,Soldiers defend their country.,兵士たちは国を守る。
+696,1,noun,赤字,The government faces a budget deficit.,政府は財政赤字に直面している。
+697,1,verb,遅らせる,The flight was delayed by two hours.,フライトは2時間遅延した。
+698,1,verb,委任する,She delegated tasks to her team members.,彼女はチームメンバーに業務を委任した。
+698,2,noun,代表者,Delegates from ten countries attended the meeting.,10 か国の代表者がその会議に出席した。
+699,1,noun,審議,"After long deliberation, they reached a verdict.",長い審議の末、彼らは評決に達した。
+700,1,adjective,繊細な,The flower has delicate petals.,その花は繊細な花びらを持っている。
+701,1,verb,届ける,The package was delivered this morning.,荷物は今朝届けられた。
+702,1,noun,需要,Demand for electric cars is increasing.,電気自動車の需要が増加している。
+702,2,verb,要求する,The workers demanded higher pay.,労働者たちは賃上げを要求した。
+703,1,noun,民主主義,Democracy allows people to vote freely.,民主主義は人々が自由に投票することを可能にする。
+704,1,adjective,人口統計の,The demographic data revealed interesting trends.,人口統計データは興味深い傾向を明らかにした。
+705,1,noun,否定,His denial of the charges was unconvincing.,彼の容疑の否定は説得力がなかった。
+706,1,adjective,密集した,The forest is very dense.,その森はとても密集している。
+707,1,verb,出発する,The train departs at 10 a.m.,電車は午前10時に出発する。
+708,1,adjective,依存している,Children are dependent on their parents.,子供たちは親に依存している。
+709,1,verb,配備する,The army deployed troops to the border.,軍は国境に部隊を配備した。
+710,1,verb,預金する,She deposited money into her savings account.,彼女は貯金口座にお金を預けた。
+710,2,noun,保証金,You must pay a deposit before you move in.,入居の前に保証金を払わなければならない。
+711,1,verb,落ち込ませる,The news depressed everyone.,そのニュースは皆を落ち込ませた。
+712,1,noun,代理人、副,The deputy mayor attended the meeting.,副市長が会議に出席した。
+713,1,verb,値する,You deserve a promotion for your hard work.,あなたは努力に対して昇進に値する。
+714,1,verb,指定する,This area is designated as a nature reserve.,この地域は自然保護区に指定されている。
+715,1,adjective,必死の,They were desperate for help.,彼らは必死に助けを求めていた。
+716,1,noun,目的地,We arrived at our destination safely.,私たちは無事に目的地に到着した。
+717,1,noun,破壊,The war caused widespread destruction.,戦争は広範囲にわたる破壊を引き起こした。
+718,1,noun,詳細,She explained the plan in detail.,彼女はその計画を詳しく説明した。
+719,1,noun,拘留,The student was given detention after school.,その生徒は放課後に居残りを課された。
+720,1,verb,診断する,The doctor diagnosed the illness early.,医者はその病気を早期に診断した。
+721,1,noun,図、図表,The diagram shows how the system works.,その図はシステムの仕組みを示している。
+722,1,noun,方言,Each region has its own dialect.,各地域には独自の方言がある。
+723,1,noun,対話,Dialogue is essential for peace.,対話は平和に不可欠である。
+724,1,verb,命令する、書き取らせる,The manager dictated the terms of the agreement.,マネージャーが契約の条件を指示した。
+725,1,noun,尊厳,Everyone deserves to be treated with dignity.,誰もが尊厳をもって扱われるべきである。
+726,1,noun,ジレンマ,She faced a moral dilemma.,彼女は道徳的なジレンマに直面した。
+727,1,noun,次元、寸法,The room has unusual dimensions.,その部屋は変わった寸法をしている。
+728,1,noun,外交官,The diplomat negotiated a trade deal.,外交官は貿易協定を交渉した。
+729,1,verb,捨てる,Discard any expired food items.,期限切れの食品は捨ててください。
+730,1,verb,放出する、退院させる,The patient was discharged from the hospital.,患者は病院から退院した。
+731,1,verb,開示する,The company must disclose its financial records.,会社は財務記録を開示しなければならない。
+732,1,noun,割引,Students get a 10 percent discount.,学生は10パーセントの割引を受けられる。
+733,1,noun,談話、論述,Political discourse has become heated.,政治的な議論は白熱している。
+734,1,adjective,個別の,The project has several discrete phases.,そのプロジェクトにはいくつかの個別の段階がある。
+735,1,noun,差別,Discrimination based on race is illegal.,人種に基づく差別は違法である。
+736,1,verb,解雇する、退ける,The judge dismissed the case.,裁判官はその訴訟を棄却した。
+737,1,noun,障害、混乱,She was diagnosed with a sleep disorder.,彼女は睡眠障害と診断された。
+738,1,verb,派遣する,Emergency services were dispatched to the scene.,緊急サービスが現場に派遣された。
+739,1,verb,立ち退かせる,Thousands of people were displaced by the flood.,何千人もの人々が洪水で立ち退かされた。
+740,1,noun,展示、表示,The artwork is on display at the gallery.,その美術作品はギャラリーに展示されている。
+740,2,verb,展示する,The shop displays its new shoes in the window.,その店は新しい靴をショーウィンドウに展示している。
+741,1,verb,処分する,Dispose of waste properly.,廃棄物は適切に処分してください。
+742,1,noun,紛争,The land dispute lasted for years.,その土地紛争は何年も続いた。
+742,2,verb,論争する,The two countries disputed the border for years.,両国は何年も国境をめぐって争った。
+743,1,verb,混乱させる,The protest disrupted traffic.,抗議活動が交通を混乱させた。
+744,1,verb,溶かす、解散する,Sugar dissolves in water.,砂糖は水に溶ける。
+745,1,adjective,明確な、異なる,The two species are distinctly different.,その二つの種は明らかに異なっている。
+746,1,verb,歪める,The mirror distorted his reflection.,鏡が彼の姿を歪めた。
+747,1,verb,気を散らす,Loud music distracts me from studying.,大音量の音楽が勉強の邪魔になる。
+748,1,noun,配当金,Shareholders received a generous dividend.,株主たちは多額の配当金を受け取った。
+749,1,noun,教義、主義,The doctrine guided foreign policy.,その主義が外交政策を導いた。
+750,1,noun,文書,Please sign the document.,その文書に署名してください。
+750,2,verb,記録する,The researchers documented every change.,研究者たちはすべての変化を記録した。
+751,1,noun,領域,Artificial intelligence is a rapidly growing domain.,人工知能は急速に成長している領域である。
+752,1,adjective,支配的な,English is the dominant language in business.,英語はビジネスにおいて支配的な言語である。
+753,1,verb,寄付する,She donated blood at the hospital.,彼女は病院で献血した。
+754,1,noun,投与量,Take one dose of medicine after each meal.,毎食後に1回分の薬を服用してください。
+755,1,verb,排水する、消耗する,The bathtub took a while to drain.,浴槽の水が抜けるのに時間がかかった。
+756,1,verb,漂流する,The boat drifted out to sea.,ボートは沖へ漂流した。
+757,1,noun,干ばつ,The drought destroyed many crops.,干ばつが多くの作物を壊滅させた。
+758,1,adjective,耐久性のある,This material is very durable.,この素材はとても耐久性がある。
+759,1,adjective,動的な、活動的な,She is a dynamic leader.,彼女は活動的なリーダーである。
+760,1,adjective,熱心な,Students were eager to learn.,学生たちは学ぶことに熱心だった。
+761,1,noun,生態系,Coral reefs are complex ecosystems.,サンゴ礁は複雑な生態系である。
+762,1,verb,詳述する,Could you elaborate on that point?,その点について詳しく説明していただけますか？
+762,2,adjective,精巧な,The dancers wore elaborate costumes.,踊り手たちは精巧な衣装を着ていた。
+763,1,noun,選挙,The election will be held next month.,選挙は来月行われる。
+764,1,adjective,優雅な,She wore an elegant dress to the party.,彼女はパーティーに優雅なドレスを着て行った。
+765,1,adjective,資格がある,Only members are eligible to vote.,会員のみが投票の資格がある。
+766,1,verb,抱擁する、受け入れる,The company embraced new technology.,その会社は新しい技術を受け入れた。
+767,1,noun,排出,Carbon emissions must be reduced.,二酸化炭素の排出量を削減しなければならない。
+768,1,noun,帝国,The Roman Empire lasted for centuries.,ローマ帝国は何世紀も続いた。
+769,1,adjective,実証的な,The theory is supported by empirical evidence.,その理論は実証的な証拠に裏付けられている。
+770,1,verb,耐える,She endured years of hardship.,彼女は何年もの苦難に耐えた。
+771,1,verb,施行する,Police enforce the law.,警察は法律を施行する。
+772,1,verb,豊かにする,Travel enriches your perspective.,旅行はあなたの視野を豊かにする。
+773,1,verb,登録する、入学する,She enrolled in a yoga class.,彼女はヨガ教室に登録した。
+774,1,noun,実体、法人,The company is a legal entity.,その会社は法人である。
+775,1,noun,起業家,The young entrepreneur started a tech company.,その若い起業家はテクノロジー企業を立ち上げた。
+776,1,noun,封筒,Put the letter in an envelope.,手紙を封筒に入れてください。
+777,1,noun,エピソード、出来事,Did you watch the latest episode?,最新のエピソードを見ましたか？
+778,1,noun,方程式,Solve the equation for x.,xについてその方程式を解きなさい。
+779,1,verb,装備する,The lab is equipped with modern tools.,その研究室は最新の機器を備えている。
+780,1,noun,公正、株式,The company raised equity capital.,その会社は株式資本を調達した。
+781,1,verb,侵食する,Wind and rain erode the rocks.,風と雨が岩を侵食する。
+782,1,noun,誤り,The report contains several errors.,その報告書にはいくつかの誤りがある。
+783,1,verb,逃げる,The prisoners escaped from jail.,囚人たちは刑務所から脱獄した。
+784,1,noun,エッセイ,She wrote an essay on climate change.,彼女は気候変動についてのエッセイを書いた。
+785,1,adjective,永遠の,Their love seemed eternal.,彼らの愛は永遠のように思えた。
+786,1,adjective,民族の,The country has diverse ethnic groups.,その国には多様な民族集団がある。
+787,1,verb,避難させる,Residents were evacuated before the storm.,住民たちは嵐の前に避難させられた。
+788,1,adjective,明らかな,It is evident that he was wrong.,彼が間違っていたことは明らかである。
+789,1,verb,呼び起こす,The song evoked memories of childhood.,その歌は子供時代の記憶を呼び起こした。
+790,1,verb,誇張する,Don't exaggerate the problem.,問題を誇張しないでください。
+791,1,verb,調べる,The doctor examined the patient carefully.,医者は患者を慎重に診察した。
+792,1,adjective,例外的な,She showed exceptional talent.,彼女は並外れた才能を見せた。
+793,1,noun,過剰,Excess sugar is bad for your health.,過剰な砂糖は健康に悪い。
+794,1,verb,交換する,They exchanged phone numbers.,彼らは電話番号を交換した。
+795,1,verb,叫ぶ,She exclaimed with surprise.,彼女は驚いて叫んだ。
+796,1,verb,実行する,The plan was executed flawlessly.,その計画は完璧に実行された。
+797,1,verb,免除する,Students are exempt from the tax.,学生はその税金を免除されている。
+798,1,verb,疲弊させる,The long journey exhausted everyone.,長旅で皆が疲弊した。
+798,2,noun,排気,Car exhaust pollutes the air.,車の排気は空気を汚す。
+799,1,noun,追放、亡命,He lived in exile for ten years.,彼は10年間亡命生活を送った。
+800,1,adjective,異国の,They visited exotic islands in Southeast Asia.,彼らは東南アジアの異国情緒あふれる島々を訪れた。
+801,1,noun,遠征,They organized an expedition to the Arctic.,彼らは北極への遠征を計画した。
+802,1,verb,追放する,The student was expelled from school.,その生徒は学校から退学させられた。
+803,1,noun,専門知識,Her expertise in finance is invaluable.,彼女の金融に関する専門知識は非常に貴重だ。
+804,1,verb,輸出する,Japan exports cars to many countries.,日本は多くの国に自動車を輸出している。
+805,1,verb,抽出する,They extract oil from the ground.,彼らは地中から石油を抽出する。
+806,1,adjective,極端な,The desert has extreme temperatures.,砂漠は極端な気温になる。
+807,1,noun,布、構造,The dress is made of silk fabric.,そのドレスは絹の布で作られている。
+808,1,noun,名声,The actor achieved worldwide fame.,その俳優は世界的な名声を得た。
+809,1,noun,飢饉,Famine struck the region after the drought.,干ばつの後、その地域を飢饉が襲った。
+810,1,noun,空想,The book is a fantasy novel.,その本はファンタジー小説だ。
+811,1,noun,運賃,The bus fare is 200 yen.,バスの運賃は200円だ。
+812,1,verb,魅了する,The documentary fascinated viewers.,そのドキュメンタリーは視聴者を魅了した。
+813,1,adjective,致命的な,The accident was nearly fatal.,その事故はほぼ致命的だった。
+814,1,noun,運命,He accepted his fate calmly.,彼は自分の運命を穏やかに受け入れた。
+815,1,noun,欠点、過失,It was not her fault.,それは彼女のせいではなかった。
+816,1,adjective,実行可能な,Is this plan feasible within the budget?,この計画は予算内で実行可能ですか？
+817,1,adjective,連邦の,The federal government passed the law.,連邦政府はその法律を可決した。
+818,1,adjective,肥沃な,The soil in this region is very fertile.,この地域の土壌はとても肥沃だ。
+819,1,adjective,激しい,The competition was fierce.,競争は激しかった。
+820,1,noun,財政、金融,She works in finance.,彼女は金融業界で働いている。
+820,2,verb,資金調達する,They financed the project with a bank loan.,彼らは銀行の融資でその事業の資金を調達した。
+821,1,noun,罰金,He received a fine for speeding.,彼はスピード違反で罰金を受けた。
+821,2,adjective,細かい,The beach is covered with fine sand.,その浜は細かい砂で覆われている。
+822,1,noun,会社,She works at a law firm.,彼女は法律事務所で働いている。
+822,2,adjective,堅い,I sleep better on a firm mattress.,私は堅いマットレスのほうがよく眠れる。
+823,1,adjective,財政の,The fiscal year ends in March.,会計年度は3月に終わる。
+824,1,noun,欠陥,The plan has a major flaw.,その計画には大きな欠陥がある。
+825,1,verb,逃げる,Residents fled the city during the war.,住民たちは戦時中に街から逃げた。
+826,1,verb,繁栄する,The business flourished under new management.,その事業は新しい経営陣のもとで繁栄した。
+827,1,noun,敵,"They are friends, not foes.",彼らは敵ではなく友人だ。
+828,1,verb,育てる、促進する,The program fosters creativity in children.,そのプログラムは子どもたちの創造性を育てる。
+829,1,noun,一部、分数,Only a fraction of the population voted.,人口のほんの一部しか投票しなかった。
+830,1,noun,断片,Fragments of the vase were found.,花瓶の断片が見つかった。
+831,1,noun,枠組み,The new framework guides policy decisions.,新しい枠組みが政策決定を導く。
+832,1,noun,フランチャイズ,The restaurant is part of a large franchise.,そのレストランは大きなフランチャイズの一部だ。
+833,1,noun,詐欺,He was convicted of tax fraud.,彼は脱税詐欺で有罪判決を受けた。
+834,1,noun,摩擦,Friction between the departments increased.,部門間の摩擦が増大した。
+835,1,noun,国境、最前線,Space is the final frontier.,宇宙は最後のフロンティアだ。
+836,1,verb,果たす,She fulfilled her promise.,彼女は約束を果たした。
+837,1,noun,機能、関数,What is the function of this button?,このボタンの機能は何ですか？
+838,1,noun,資金,The project is funded by the government.,そのプロジェクトは政府から資金提供を受けている。
+839,1,noun,葬式,The funeral was held on Saturday.,葬式は土曜日に行われた。
+840,1,noun,毛皮,The cat has soft fur.,その猫は柔らかい毛並みをしている。
+841,1,noun,銀河,Our solar system is in the Milky Way galaxy.,私たちの太陽系は天の川銀河の中にある。
+842,1,noun,隙間、格差,The gap between rich and poor is widening.,貧富の格差が広がっている。
+843,1,noun,ギア、装備,Pack your camping gear.,キャンプの装備を荷造りしなさい。
+844,1,noun,性別,Gender equality is an important issue.,ジェンダーの平等は重要な問題だ。
+845,1,adjective,寛大な,She is very generous with her time.,彼女は自分の時間をとても惜しみなく使う。
+846,1,adjective,遺伝の,The disease has a genetic component.,その病気には遺伝的な要因がある。
+847,1,noun,天才,Einstein was a genius.,アインシュタインは天才だった。
+848,1,noun,ジャンル,What genre of music do you prefer?,どのジャンルの音楽が好きですか？
+849,1,noun,身振り,He made a friendly gesture.,彼は親しみのある身振りをした。
+850,1,verb,ちらりと見る,She caught a glimpse of the sunset.,彼女は夕日をちらりと見た。
+851,1,noun,地球、球体,News travels around the globe instantly.,ニュースは瞬時に世界中を駆け巡る。
+852,1,noun,栄光,The team achieved glory by winning the cup.,そのチームはカップ優勝で栄光を手にした。
+853,1,noun,優雅さ,She moved with natural grace.,彼女は自然な優雅さで動いた。
+854,1,verb,つかむ、理解する,She quickly grasped the concept.,彼女はその概念をすぐに理解した。
+855,1,adjective,重大な,This is a grave situation.,これは重大な状況だ。
+855,2,noun,墓,She put flowers on her grandfather's grave.,彼女は祖父の墓に花を供えた。
+856,1,noun,重力,Gravity pulls objects toward the Earth.,重力は物体を地球の方へ引き寄せる。
+857,1,noun,貪欲,Greed led to his downfall.,貪欲が彼の没落を招いた。
+858,1,noun,悲嘆,She was overcome with grief.,彼女は悲しみに打ちひしがれた。
+859,1,noun,食料品,I went to the grocery store.,私は食料品店に行った。
+860,1,adjective,総計の,The company's gross revenue was high.,その会社の総収入は高かった。
+861,1,noun,地面、根拠,On what grounds do you make this claim?,どのような根拠でこの主張をしているのですか？
+862,1,noun,保護者,The child's guardian signed the form.,その子どもの保護者が書類に署名した。
+863,1,noun,指針,Follow the safety guidelines.,安全指針に従ってください。
+864,1,noun,罪悪感,He felt guilt about his actions.,彼は自分の行動に罪悪感を感じた。
+865,1,noun,湾、大きな隔たり,There is a gulf between theory and practice.,理論と実践の間には大きな隔たりがある。
+866,1,verb,停止する,Production was halted due to a shortage.,不足のため生産が停止された。
+867,1,noun,ハンデ、障害,His injury was a serious handicap.,彼の怪我は深刻なハンデだった。
+868,1,noun,港,Ships docked in the harbor.,船が港に停泊した。
+869,1,verb,収穫する,Farmers harvest rice in autumn.,農家は秋に米を収穫する。
+870,1,noun,危険,Smoking is a health hazard.,喫煙は健康上の危険だ。
+871,1,verb,癒す,Time heals all wounds.,時間がすべての傷を癒す。
+872,1,noun,半球,Australia is in the Southern Hemisphere.,オーストラリアは南半球にある。
+873,1,noun,遺産,We must protect our cultural heritage.,私たちは文化遺産を守らなければならない。
+874,1,noun,階層,The company has a strict hierarchy.,その会社には厳格な階層構造がある。
+875,1,verb,妨げる,Bad weather hindered the rescue efforts.,悪天候が救助活動を妨げた。
+876,1,noun,地平線、視野,The sun set below the horizon.,太陽が地平線の下に沈んだ。
+877,1,noun,ホルモン,Hormones regulate many body functions.,ホルモンは多くの体の機能を調節する。
+878,1,adjective,敵意のある,The crowd became hostile.,群衆は敵意を示すようになった。
+879,1,noun,世帯,The average household has two cars.,平均的な世帯は車を2台持っている。
+880,1,adjective,謙虚な,"Despite his success, he remained humble.",成功にもかかわらず、彼は謙虚なままだった。
+881,1,noun,イデオロギー,Political ideology shapes government policy.,政治的イデオロギーが政府の政策を形作る。
+882,1,noun,幻想,The magician created an optical illusion.,その手品師は目の錯覚を作り出した。
+883,1,noun,移民,Immigrants contribute to the economy.,移民は経済に貢献している。
+884,1,adjective,免疫のある,Vaccination makes you immune to certain diseases.,ワクチン接種により特定の病気に免疫ができる。
+885,1,adjective,帝国の,The imperial palace is open to visitors.,皇居は来訪者に公開されている。
+886,1,adjective,暗黙の,There was an implicit agreement between them.,彼らの間には暗黙の合意があった。
+887,1,verb,輸入する,Japan imports a lot of natural gas.,日本は多くの天然ガスを輸入している。
+888,1,noun,衝動,She bought the dress on impulse.,彼女は衝動的にそのドレスを買った。
+889,1,noun,動機、報奨金,The company offers incentives to top performers.,その会社は優秀な社員に報奨金を提供している。
+890,1,noun,発生率,The incidence of heart disease is rising.,心臓病の発生率が上昇している。
+891,1,verb,傾ける、傾向がある,I'm inclined to agree with you.,私はあなたに同意する傾向がある。
+892,1,verb,組み込む,We incorporated feedback into the design.,私たちはフィードバックをデザインに組み込んだ。
+893,1,adjective,信じられない,The view from the top was incredible.,頂上からの眺めは信じられないほど素晴らしかった。
+894,1,noun,索引、指標,Check the index at the back of the book.,本の巻末の索引を確認してください。
+895,1,adjective,先住民の,The indigenous people have lived here for centuries.,先住民は何世紀もの間ここに住んでいる。
+896,1,verb,引き起こす、誘導する,Stress can induce health problems.,ストレスは健康問題を引き起こすことがある。
+897,1,noun,乳児,The infant was sleeping peacefully.,その乳児は穏やかに眠っていた。
+898,1,noun,インフレ,Inflation has been rising steadily.,インフレは着実に上昇している。
+899,1,noun,材料,What are the ingredients for this recipe?,このレシピの材料は何ですか？
+900,1,verb,住む,Many species inhabit the rainforest.,多くの種が熱帯雨林に生息している。
+901,1,verb,相続する,She inherited the house from her grandmother.,彼女は祖母からその家を相続した。
+902,1,verb,抑制する,Fear can inhibit creativity.,恐怖は創造性を抑制することがある。
+903,1,verb,注射する,The nurse injected the vaccine.,看護師がワクチンを注射した。
+904,1,adjective,無実の,He was found innocent of all charges.,彼はすべての容疑について無罪と認定された。
+905,1,verb,問い合わせる,She inquired about the job opening.,彼女は求人について問い合わせた。
+906,1,verb,挿入する,Insert your card into the machine.,カードを機械に挿入してください。
+907,1,noun,洞察,The book offers valuable insights.,その本は貴重な洞察を提供している。
+908,1,verb,検査する,Officials inspected the factory.,役人が工場を検査した。
+909,1,noun,例、場合,"For instance, consider this example.",例えば、この例を考えてみてください。
+910,1,noun,本能,Animals rely on instinct for survival.,動物は生存のために本能に頼る。
+911,1,noun,機関、制度,Marriage is a social institution.,結婚は社会制度の一つだ。
+912,1,verb,指示する,The teacher instructed the students to sit down.,先生は生徒たちに座るよう指示した。
+913,1,noun,楽器、道具,She plays several musical instruments.,彼女はいくつかの楽器を演奏する。
+914,1,verb,侮辱する,He felt insulted by the comment.,彼はその発言に侮辱されたと感じた。
+915,1,noun,保険,Health insurance is mandatory.,健康保険は義務だ。
+916,1,adjective,無傷の,The building remained intact after the earthquake.,その建物は地震の後も無傷のままだった。
+917,1,noun,誠実さ、完全性,She is a person of great integrity.,彼女は非常に誠実な人だ。
+918,1,noun,知能、情報,Artificial intelligence is advancing rapidly.,人工知能は急速に進歩している。
+919,1,verb,干渉する,Don't interfere with my work.,私の仕事に干渉しないでください。
+920,1,adjective,内部の,The interior design of the house is modern.,その家のインテリアデザインはモダンだ。
+921,1,adjective,中間の,She is at an intermediate level of English.,彼女は英語の中級レベルだ。
+922,1,adjective,内部の,The company conducted an internal investigation.,その会社は内部調査を実施した。
+923,1,noun,間隔,Trains arrive at 10-minute intervals.,電車は10分間隔で到着する。
+924,1,adjective,親密な,They had an intimate conversation.,彼らは親密な会話をした。
+925,1,adjective,複雑な,The design features intricate patterns.,そのデザインには複雑な模様が施されている。
+926,1,adjective,本質的な,Curiosity is intrinsic to human nature.,好奇心は人間の本質に備わっている。
+927,1,verb,侵略する,The army invaded the neighboring country.,軍隊が隣国を侵略した。
+928,1,verb,投資する,She invested in real estate.,彼女は不動産に投資した。
+929,1,adjective,目に見えない,Germs are invisible to the naked eye.,細菌は肉眼では見えない。
+930,1,verb,呼び起こす、行使する,He invoked his right to remain silent.,彼は黙秘権を行使した。
+931,1,noun,鉄、アイロン,The gate is made of iron.,その門は鉄で作られている。
+932,1,noun,皮肉,The irony of the situation was not lost on her.,その状況の皮肉さを彼女は見逃さなかった。
+933,1,noun,灌漑,Irrigation systems help farmers water their crops.,灌漑システムは農家が作物に水をやるのを助ける。
+934,1,noun,島,They visited a small isle in the Pacific.,彼らは太平洋の小さな島を訪れた。
+935,1,adjective,嫉妬深い,She was jealous of her friend's success.,彼女は友人の成功を嫉妬した。
+936,1,noun,日記、学術誌,She published her findings in a scientific journal.,彼女は研究結果を科学雑誌に発表した。
+937,1,noun,判断,Good judgment is essential in this role.,この役割には的確な判断力が不可欠だ。
+938,1,noun,合流点,Turn left at the junction.,交差点で左に曲がってください。
+939,1,noun,管轄権,This matter falls under federal jurisdiction.,この件は連邦の管轄権に属する。
+940,1,noun,陪審員,The jury delivered a guilty verdict.,陪審員は有罪の評決を下した。
+941,1,noun,幼稚園,My daughter starts kindergarten next year.,私の娘は来年幼稚園に入る。
+942,1,noun,王国,The United Kingdom consists of four countries.,イギリスは4つの国で構成されている。
+943,1,verb,ひざまずく,He knelt down to tie his shoe.,彼は靴ひもを結ぶためにひざまずいた。
+944,1,noun,遅れ,There is a lag between cause and effect.,原因と結果の間には遅れがある。
+945,1,noun,風景,The landscape was breathtaking.,その風景は息をのむほど美しかった。
+946,1,noun,緯度,Tokyo is at approximately 35 degrees north latitude.,東京は北緯約35度に位置している。
+947,1,adjective,後者の,"Between tea and coffee, I prefer the latter.",お茶とコーヒーでは、私は後者を好む。
+948,1,noun,訴訟,She filed a lawsuit against the company.,彼女はその会社に対して訴訟を起こした。
+949,1,noun,リーグ、同盟,The team joined the premier league.,そのチームはプレミアリーグに加入した。
+950,1,noun,賃貸借,They signed a one-year lease for the apartment.,彼らはそのアパートの1年間の賃貸契約に署名した。
+951,1,noun,講義,The professor gave an interesting lecture.,教授は興味深い講義を行った。
+952,1,noun,遺産,His legacy lives on through his work.,彼の遺産は彼の作品を通じて生き続けている。
+953,1,noun,伝説,The legend of King Arthur is well known.,アーサー王の伝説はよく知られている。
+954,1,noun,余暇,She enjoys reading in her leisure time.,彼女は余暇に読書を楽しんでいる。
+955,1,noun,レンズ,The camera has a high-quality lens.,そのカメラには高品質のレンズが付いている。
+956,1,verb,課す,The government levied a new tax.,政府は新しい税金を課した。
+957,1,noun,責任、負債,The company has limited liability.,その会社は有限責任だ。
+958,1,noun,自由,The statue symbolizes liberty.,その像は自由を象徴している。
+959,1,noun,免許,You need a license to drive.,運転するには免許が必要だ。
+960,1,verb,長居する,The smell of food lingered in the air.,食べ物の匂いが空気中に漂い続けた。
+961,1,noun,読み書き能力,The literacy rate has improved significantly.,識字率は大幅に向上した。
+962,1,adjective,文字通りの,I meant it in a literal sense.,私は文字通りの意味で言った。
+963,1,noun,文学,She studied English literature at university.,彼女は大学で英文学を学んだ。
+964,1,adjective,活気のある,The market was lively and colorful.,その市場は活気があり色彩豊かだった。
+965,1,noun,ローン、貸付,She took out a loan to buy a house.,彼女は家を買うためにローンを組んだ。
+966,1,verb,働きかける,They lobbied the government for change.,彼らは変革を求めて政府に働きかけた。
+966,2,noun,ロビー,Let's meet in the hotel lobby.,ホテルのロビーで会いましょう。
+967,1,noun,論理,His argument lacks logic.,彼の主張には論理性が欠けている。
+968,1,noun,経度,The city is located at 139 degrees east longitude.,その都市は東経139度に位置している。
+969,1,noun,輪,The road makes a loop around the lake.,その道は湖の周りを一周している。
+970,1,noun,宝くじ,He won the lottery.,彼は宝くじに当たった。
+971,1,adjective,忠実な,She has been a loyal customer for years.,彼女は長年の忠実な顧客だ。
+972,1,noun,贅沢,Staying at a five-star hotel is a luxury.,五つ星ホテルに泊まるのは贅沢だ。
+973,1,noun,大きさ、重要性,The magnitude of the earthquake was 7.0.,その地震の規模はマグニチュード7.0だった。
+974,1,adjective,主流の,The idea has entered mainstream culture.,その考えは主流の文化に浸透した。
+975,1,noun,命令、権限,The president has a mandate to reform.,大統領には改革の権限がある。
+976,1,verb,明らかにする,Stress can manifest as physical symptoms.,ストレスは身体的な症状として現れることがある。
+977,1,noun,原稿,She submitted the manuscript to the publisher.,彼女は原稿を出版社に提出した。
+978,1,adjective,海の,Marine life is affected by pollution.,海洋生物は汚染の影響を受けている。
+979,1,adjective,大規模な,A massive earthquake struck the region.,大規模な地震がその地域を襲った。
+980,1,adjective,中世の,The castle dates back to medieval times.,その城は中世の時代にさかのぼる。
+981,1,noun,媒体,Social media is a powerful communication medium.,ソーシャルメディアは強力なコミュニケーション媒体だ。
+981,2,adjective,中間の,"I'd like a medium coffee, please.",中サイズのコーヒーをください。
+982,1,noun,回想録,She published her memoir last year.,彼女は昨年回想録を出版した。
+983,1,noun,記念碑,They built a memorial for the victims.,彼らは犠牲者のための記念碑を建てた。
+984,1,verb,言及する,He didn't mention the meeting.,彼はその会議について言及しなかった。
+985,1,noun,商人,The merchant sold spices from the East.,その商人は東方から来た香辛料を売った。
+986,1,noun,慈悲,The prisoner begged for mercy.,囚人は慈悲を乞うた。
+987,1,verb,合併する,The two companies merged.,その2つの会社は合併した。
+988,1,noun,長所、功績,The plan has considerable merit.,その計画にはかなりの長所がある。
+989,1,noun,比喩,Life is often used as a metaphor for a journey.,人生はしばしば旅の比喩として使われる。
+990,1,noun,顕微鏡,She examined the cells under a microscope.,彼女は顕微鏡で細胞を調べた。
+991,1,noun,節目、画期的出来事,Graduating was a major milestone in her life.,卒業は彼女の人生における大きな節目だった。
+992,1,adjective,軍の,He served in the military for ten years.,彼は10年間軍に勤務した。
+993,1,noun,鉱物,The region is rich in minerals.,その地域は鉱物資源が豊富だ。
+994,1,noun,省庁,The Ministry of Education oversees schools.,文部科学省が学校を管轄している。
+995,1,noun,奇跡,It was a miracle that no one was hurt.,誰も怪我をしなかったのは奇跡だった。
+996,1,noun,悲惨さ,War brings nothing but misery.,戦争は悲惨さしかもたらさない。
+997,1,noun,使命、任務,Their mission is to help the poor.,彼らの使命は貧しい人々を助けることだ。
+998,1,noun,移動性,Social mobility has decreased in recent years.,近年、社会的流動性が低下している。
+999,1,adjective,適度な、穏健な,Exercise at a moderate pace.,適度なペースで運動してください。
+1000,1,noun,勢い,The campaign gained momentum.,その運動は勢いを増した。
+1001,1,noun,請求書,Please send the invoice by Friday.,金曜日までに請求書を送ってください。

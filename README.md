@@ -23,8 +23,8 @@
 - 検索機能で単語を絞り込み
 
 ### 文法一覧
-- 50項目の英文法をカテゴリ別に整理
-- 時制、助動詞、受動態、不定詞・動名詞、関係詞、比較、仮定法など18カテゴリ
+- 58項目の英文法をカテゴリ別に整理
+- 時制、助動詞、受動態、不定詞・動名詞、関係詞、比較、仮定法など19カテゴリ
 - 各項目に説明・構文パターン・例文3つ付き
 - カテゴリフィルターと検索機能
 - アコーディオン形式で開閉表示
@@ -48,7 +48,7 @@
 | UI 部品（一部） | [Astryx](https://github.com/meta/astryx) 0.7.11。結果画面と Q&A だけで使い、開いたときに読み込む（[Astryx の使い方](#astryx-の使い方)） |
 | データ保存 | localStorage |
 | 単語データ | `data/*.csv`（1000語、例文・日本語訳付き）。ビルド時に SQLite で検査し、JSON にして同梱する（[単語データの直し方](#単語データの直し方)） |
-| 文法データ | 固定データ（50項目） |
+| 文法データ | `data/grammar*.csv`（58項目）。単語と同じ検査を通す |
 | API | 不使用（完全オフライン動作） |
 
 ## セットアップ
@@ -85,9 +85,17 @@ english-vocab-app/
 │   ├── words.csv             # 単語
 │   ├── senses.csv            # 意味・例文（1 行に 1 つの意味）
 │   ├── aliases.csv           # 使うのをやめた id の読み替え
+│   ├── links.csv             # 類義語・反意語・派生語・綴りの似た語
+│   ├── lists.csv             # 公開の語彙リストでのレベルと順位
+│   ├── units.csv             # 10 語までの単元
+│   ├── grammar.csv           # 文法と、学習指導要領での学校段階
+│   ├── grammar_examples.csv  # 文法の例文
+│   ├── LICENSE-lists.md      # 語彙リストの出典とライセンス
 │   └── schema.sql            # 表の決まり（重複・空欄・参照切れを止める）
 ├── scripts/
 │   ├── build-data.mjs        # CSV を検査して JSON を作る
+│   ├── assign-lists.mjs      # 語彙リストを取り、lists.csv を作り直す
+│   ├── assign-units.mjs      # まだ単元の無い語を units.csv に足す
 │   ├── build-data.test.mjs   # 壊したデータで検査が落ちることを確かめる
 │   └── csv.mjs               # CSV の読み書き
 └── src/
@@ -97,7 +105,7 @@ english-vocab-app/
     ├── index.css             # グローバルリセット・デザイントークン・共通部品
     ├── data/
     │   ├── words.js          # 英単語データの入口（中身は words.generated.json。Git には入れない）
-    │   └── grammar.js        # 文法データ（50項目）
+    │   └── grammar.js        # 文法データの入口（中身は grammar.generated.json）
     ├── themes/
     │   └── vocab/            # Astryx のテーマ（neutral の字体を丸ゴシックにしたもの）
     │       ├── vocabTheme.ts       # テーマの元（defineTheme）
@@ -123,6 +131,7 @@ english-vocab-app/
     │   └── GrammarList.css
     └── utils/
         ├── aliases.js        # 使うのをやめた id の記録の読み替え
+    ├── question.js       # 4 択の選択肢の作り方
     └── storage.js        # localStorage操作ユーティリティ
 ```
 
@@ -221,7 +230,7 @@ flowchart TD
 
 ### データ
 
-単語は `data/` の CSV、文法は JS の配列が正本で、どちらもビルドして JS に同梱します。回答の記録だけが localStorage に入ります。
+単語も文法も `data/` の CSV が正本で、ビルドして JS に同梱します。回答の記録だけが localStorage に入ります。
 
 ```mermaid
 erDiagram
@@ -235,6 +244,7 @@ erDiagram
   SENSES {
     number word_id
     number no "1 からの連番"
+    string pos "品詞"
     string ja
     string example "英語の例文"
     string example_ja "例文の日本語訳"
@@ -249,20 +259,23 @@ erDiagram
     number timestamp "Date.now() のミリ秒"
   }
   GRAMMAR {
-    number id "1〜50"
-    string category "18 種類"
+    number id
+    string category "19 種類"
     string title
     string explanation
     string structure "構文のパターン"
-    array examples "en と ja の組を 3 つ"
+    string stage "学習指導要領で初めて出る学校段階"
   }
 ```
 
 | 置き場所 | 中身 | 件数 |
 |---|---|---|
-| `data/words.csv`・`data/senses.csv` | `WORDS` と `SENSES` | 1000 語・1001 件 |
+| `data/words.csv`・`data/senses.csv` | `WORDS` と `SENSES` | 1000 語・1038 件 |
 | `data/aliases.csv` | `ALIASES`。古い id で残る回答の記録を、今の単語の記録として数える | 1 件 |
-| `src/data/grammar.js` | `GRAMMAR` の配列 | 50 項目（18 カテゴリ） |
+| `data/links.csv` | 単語どうしの繋がり。1 組 1 行 | 325 組 |
+| `data/lists.csv` | 公開の語彙リストでのレベル（CEFR）と順位 | 1737 件 |
+| `data/units.csv` | 単元。レベルごとに、よく使う語から 10 語までで区切る | 103 単元 |
+| `data/grammar.csv`・`data/grammar_examples.csv` | `GRAMMAR` と例文 | 58 項目（19 カテゴリ） |
 | localStorage の `vocab-quiz-results` | `RESULT` の配列を JSON にしたもの。回答するたびに末尾に 1 件足す | 回答した数だけ増える。上限は無い |
 
 統計と復習の対象は、保存した `RESULT` をその都度読み直して計算します（`utils/storage.js`）。
@@ -274,9 +287,17 @@ erDiagram
 ### 単語データの直し方
 
 1. `data/` の CSV を直す。単語を足すときは、`words.csv` に使っていない id で 1 行、`senses.csv` に意味を 1 行以上足す
-2. `npm run data` で検査する。誤りがあれば、ファイル名と行番号（行をまたぐ誤りは単語の id）を出して止まる
+2. 単語を足したときは `node scripts/assign-lists.mjs` と `node scripts/assign-units.mjs` を走らせ、分類と単元を付ける。決まった割り当ては動かない
+3. `npm run data` で検査する。誤りがあれば、ファイル名と行番号（行をまたぐ誤りは単語の id）を出して止まる
 
 `npm run data` は、メモリの中に作った SQLite の表（`schema.sql`）に CSV を入れて検査し、`src/data/words.generated.json` を書き出します。`npm run dev` と `npm run build` の前にも自動で動くので、誤ったデータは公開されません。SQLite はこのときだけ使い、ブラウザでは動きません。
+
+分類と単元の決まりは次のとおりです。
+
+- 試験の分類は、実施団体の公表した一覧ではなく、公開の語彙リストから推した目安です（出典は [`data/LICENSE-lists.md`](data/LICENSE-lists.md)）。英検は CEFR から読み替え、A1 を 3 級、A2 を準 2 級、B1 を 2 級、B2 を準 1 級、C1 と C2 を 1 級とします（[英検協会の対応表](https://www.eiken.or.jp/cse/)で、そのレベルを判定できる一番下の級）
+- 同じ単元に、類義語と綴りの似た語を並べません。一緒に覚えると混ざりやすいためです
+- クイズの誤答は、正解と同じ品詞でレベルの近い語から選び、類義語と訳の重なる語を除きます（`src/utils/question.js`）
+- 文法の学校段階は、学習指導要領の解説（[中学校](https://www.mext.go.jp/content/20210531-mxt_kyoiku01-100002608_010.pdf)・[高等学校](https://www.mext.go.jp/content/1407073_09_1_2.pdf)）で初めて出てくる段階です。書かれていないものは `none` にします
 
 単語をまとめたり消したりするときは、古い id を `aliases.csv` に足します。CSV は BOM 付きの UTF-8 で、表計算でそのまま開けます。
 
