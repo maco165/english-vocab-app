@@ -5,6 +5,7 @@ import "./App.css";
 
 // 単語データは大きいので、どの画面もヘッダーとメニューを描いたあとに読み込む
 const Quiz = lazy(() => import("./components/Quiz"));
+const Find = lazy(() => import("./components/Find"));
 const Review = lazy(() => import("./components/Review"));
 const Stats = lazy(() => import("./components/Stats"));
 const WordList = lazy(() => import("./components/WordList"));
@@ -24,7 +25,8 @@ function readUrl() {
   const q = new URLSearchParams(window.location.search);
   if (q.has("word")) return { page: "words", word: q.get("word") };
   if (q.has("grammar")) return { page: "grammar", grammar: Number(q.get("grammar")) };
-  return { page: pages.some((p) => p.key === q.get("page")) ? q.get("page") : "quiz" };
+  const known = ["find", ...pages.map((p) => p.key)];
+  return { page: known.includes(q.get("page")) ? q.get("page") : "quiz" };
 }
 
 export default function App() {
@@ -33,10 +35,10 @@ export default function App() {
   // 復習を開くたびに作り直し、最新の記録から出題する
   const [reviewKey, setReviewKey] = useState(0);
 
-  const handleNav = (key) => {
+  const handleNav = (key, to = {}) => {
     if (key === "review") setReviewKey((k) => k + 1);
     // 行き先の指定は最初の 1 回だけ使う。残すと、再読み込みのたびに同じ所へ飛ぶ
-    setTarget({});
+    setTarget(to);
     window.history.replaceState(null, "", window.location.pathname);
     setPage(key);
     window.scrollTo(0, 0);
@@ -92,7 +94,10 @@ export default function App() {
       <main className="app-main">
         <LoadError key={page}>
           <Suspense fallback={<p className="app-loading">読み込んでいます…</p>}>
-            {page === "quiz" && <Quiz />}
+            {page === "quiz" && <Quiz onFind={() => handleNav("find")} />}
+            {page === "find" && (
+              <Find onHome={() => handleNav("quiz")} onGrammar={(id) => handleNav("grammar", { grammar: id })} />
+            )}
             {page === "review" && <Review key={reviewKey} />}
             {page === "words" && <WordList initialSearch={target.word} />}
             {page === "grammar" && <GrammarList initialId={target.grammar} />}

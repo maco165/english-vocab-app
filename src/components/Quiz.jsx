@@ -1,6 +1,9 @@
 import { useState, lazy, Suspense } from "react";
 import words from "../data/words";
 import { shuffleArray } from "../utils/question";
+import { getFind } from "../utils/settings";
+import { getResults } from "../utils/storage";
+import { FindAgain, Findings, FirstLine } from "./Intro";
 import Question from "./Question";
 import Today, { NewWords } from "./Today";
 import { ArrowIcon } from "./icons";
@@ -10,12 +13,21 @@ import "./Quiz.css";
 const QuizEnd = lazy(() => import("./QuizEnd"));
 
 // モード選択画面
-function QuizStart({ onStart, onStartToday }) {
+function QuizStart({ onStart, onStartToday, onFind }) {
   const [customCount, setCustomCount] = useState(50);
+  // 答えた記録も、見つけた結果も無い人には、始める場所を先に示す
+  const [isNew] = useState(() => getResults().length === 0 && getFind() === null);
 
   return (
     <div className="quiz-start">
-      <Today onStart={onStartToday} />
+      {isNew && (
+        <>
+          <FirstLine onFind={onFind} />
+          <Findings />
+        </>
+      )}
+      <Today onStart={onStartToday} titleAs={isNew ? "h2" : "h1"} />
+      {!isNew && <FindAgain onFind={onFind} />}
 
       <section className="free-practice">
         <div className="free-practice-head">
@@ -74,11 +86,13 @@ function QuizStart({ onStart, onStartToday }) {
         </div>
       </div>
       </section>
+
+      {!isNew && <Findings />}
     </div>
   );
 }
 
-export default function Quiz() {
+export default function Quiz({ onFind }) {
   const [phase, setPhase] = useState("start"); // "start" | "study" | "playing" | "end"
   const [queue, setQueue] = useState([]); // 出題する { word, form } の並び
   const [studyCount, setStudyCount] = useState(0); // queue の末尾にある新しい単語の数
@@ -111,7 +125,7 @@ export default function Quiz() {
   };
 
   if (phase === "start") {
-    return <QuizStart onStart={startFree} onStartToday={(reviews, fresh) => begin(reviews, fresh, null)} />;
+    return <QuizStart onFind={onFind} onStart={startFree} onStartToday={(reviews, fresh) => begin(reviews, fresh, null)} />;
   }
 
   if (phase === "study") {
