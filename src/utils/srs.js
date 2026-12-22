@@ -1,0 +1,62 @@
+// 覚え具合を、回答の記録 (古い順) から計算する。記録のほかに状態は持たない。
+
+// 正解するたびに次の復習まで空ける日数。最後の間隔のあとも正解したら「覚えた」にする
+export const INTERVALS = [1, 3, 7, 14, 30];
+const MASTERED = INTERVALS.length + 1;
+
+// 端末の時刻帯での日付を、日の通し番号にする
+export function dayOf(timestamp) {
+  const d = new Date(timestamp);
+  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+}
+
+// 1 語の状態 { stage, due } を、1 回の回答で進める
+export function step(state, isCorrect, day) {
+  if (!isCorrect) return { stage: 0, due: day };
+  // 予定日より前の正解では間隔を延ばさない (同じ日に何度解いても先へ進まない)
+  if (state && day < state.due) return state;
+  const stage = Math.min((state?.stage ?? 0) + 1, MASTERED);
+  return { stage, due: stage === MASTERED ? Infinity : day + INTERVALS[stage - 1] };
+}
+
+// 単語の id → { stage, due, firstDay }
+export function cardStates(results) {
+  const states = new Map();
+  for (const r of results) {
+    const day = dayOf(r.timestamp);
+    const before = states.get(r.wordId);
+    states.set(r.wordId, { ...step(before, r.isCorrect, day), firstDay: before?.firstDay ?? day });
+  }
+  return states;
+}
+
+export const isMastered = (state) => state?.stage === MASTERED;
+
+export function dueIds(states, today) {
+  return [...states]
+    .filter(([, s]) => s.due <= today)
+    .sort(([, a], [, b]) => a.due - b.due)
+    .map(([id]) => id);
+}
+
+// 今日の分。復習を先に取り、1 日の量 (新しい語の目標の 3 倍) の残りを新しい語に回す。
+// 復習が溜まった日は新しい語が減る。newIds は覚える順に並べて渡す。
+export function planToday(states, newIds, dailyNew, today) {
+  const reviews = dueIds(states, today).slice(0, dailyNew * 3);
+  const startedToday = [...states.values()].filter((s) => s.firstDay === today).length;
+  const room = Math.max(0, Math.min(dailyNew - startedToday, dailyNew * 3 - reviews.length));
+  return { reviews, fresh: newIds.filter((id) => !states.has(id)).slice(0, room) };
+}
+
+// 覚え具合に合わせて出題の形を変える: 英→日 → 日→英 → 例文の穴埋め
+export function formFor(state) {
+  const stage = state?.stage ?? 0;
+  return stage <= 1 ? "en-ja" : stage === 2 ? "ja-en" : "cloze";
+}
+
+// 今週 (月曜から) に答えた日の数
+export function studyDaysThisWeek(results, today) {
+  // 1970-01-01 は木曜なので、+3 すると月曜が週の先頭になる
+  const week = (day) => Math.floor((day + 3) / 7);
+  return new Set(results.map((r) => dayOf(r.timestamp)).filter((d) => week(d) === week(today))).size;
+}

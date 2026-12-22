@@ -1,0 +1,261 @@
+import { useState } from "react";
+import words from "../data/words";
+import { exportText, isDate, DAILY_CHOICES, MAX_IMPORT_BYTES, parseBackup } from "../utils/backup";
+import { EXAMS } from "../utils/exams";
+import { studyPlanIcs } from "../utils/ics";
+import { cardStates, isMastered } from "../utils/srs";
+import { getResults, getSettings, replaceAll, resetResults, saveSettings } from "../utils/storage";
+import { applyTheme } from "../utils/theme";
+import { ArrowIcon } from "./icons";
+import "./Settings.css";
+
+const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+const COLORS = [["light", "ライト"], ["dark", "ダーク"], ["system", "端末に合わせる"]];
+
+function download(text, type, name) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function summary(results) {
+  const states = cardStates(results);
+  const mastered = [...states.values()].filter(isMastered).length;
+  return `答えた数 ${results.length} · 学び始めた単語 ${states.size} · 覚えた単語 ${mastered}`;
+}
+
+function Choices({ label, value, options, onChange }) {
+  return (
+    <div className="settings-field" role="group" aria-label={label}>
+      <h3>{label}</h3>
+      <div className="filter-row">
+        {options.map(([key, text]) => (
+          <button
+            key={key}
+            className={`category-btn ${value === key ? "active" : ""}`}
+            aria-pressed={value === key}
+            onClick={() => onChange(key)}
+          >
+            {text}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function CalendarCard() {
+  const [time, setTime] = useState("20:00");
+  const [days, setDays] = useState([0, 1, 2, 3, 4, 5, 6]);
+  const toggle = (d) => setDays(days.includes(d) ? days.filter((x) => x !== d) : [...days, d].sort());
+  return (
+    <section className="settings-card">
+      <h2>カレンダーに学ぶ予定を入れる</h2>
+      <p>
+        決めた時刻に 15 分の予定を繰り返す .ics のファイルを作ります。カレンダーのアプリで開くと入ります。記録は含みません。
+      </p>
+      <label className="settings-line">
+        時刻
+        <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
+      </label>
+      <div className="settings-field" role="group" aria-label="曜日">
+        <h3>曜日</h3>
+        <div className="filter-row">
+          {[1, 2, 3, 4, 5, 6, 0].map((d) => (
+            <button
+              key={d}
+              className={`category-btn settings-day ${days.includes(d) ? "active" : ""}`}
+              aria-pressed={days.includes(d)}
+              aria-label={`${WEEKDAYS[d]}曜日`}
+              onClick={() => toggle(d)}
+            >
+              {WEEKDAYS[d]}
+            </button>
+          ))}
+        </div>
+      </div>
+      <button
+        className="btn-secondary"
+        disabled={!time || days.length === 0}
+        onClick={() =>
+          download(
+            studyPlanIcs({ time, days, now: new Date(), uid: crypto.randomUUID() }),
+            "text/calendar",
+            "eitango-dojo.ics"
+          )
+        }
+      >
+        予定を書き出す (.ics)
+      </button>
+    </section>
+  );
+}
+
+function RecordsCard({ onReplaced }) {
+  const [results, setResults] = useState(getResults);
+  const [loaded, setLoaded] = useState(null);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [message, setMessage] = useState(null); // { ok, text }
+
+  const onFile = async (e) => {
+    const input = e.target;
+    const file = input.files[0];
+    setLoaded(null);
+    setMessage(null);
+    if (!file) return;
+    const parsed = file.size <= MAX_IMPORT_BYTES ? parseBackup(await file.text()) : null;
+    input.value = ""; // 同じファイルをもう一度選べるようにする
+    if (parsed) setLoaded(parsed);
+    else setMessage({ ok: false, text: "読み込めませんでした。英単語道場で書き出した JSON のファイル (5 MB まで) を選んでください。" });
+  };
+
+  const replace = () => {
+    if (replaceAll(loaded)) {
+      setResults(getResults());
+      setMessage({ ok: true, text: "読み込んだ記録に置き換えました。" });
+      onReplaced();
+    } else {
+      setMessage({ ok: false, text: "ブラウザの容量が足りず、保存できませんでした。今の記録はそのままです。" });
+    }
+    setLoaded(null);
+  };
+
+  const reset = () => {
+    resetResults();
+    setResults([]);
+    setConfirmReset(false);
+    setMessage({ ok: true, text: "記録を消しました。" });
+  };
+
+  return (
+    <section className="settings-card">
+      <h2>記録</h2>
+      <p>{summary(results)}</p>
+      <p>記録はこのブラウザの中にだけあります。端末を変えるときは、書き出したファイルを新しい端末で読み込みます。</p>
+      <div className="settings-actions">
+        <button
+          className="btn-secondary"
+          onClick={() => {
+            const now = new Date();
+            const day = now.toLocaleDateString("sv-SE");
+            download(exportText(results, getSettings(), now), "application/json", `eitango-dojo-${day}.json`);
+          }}
+        >
+          記録を書き出す (JSON)
+        </button>
+        <label className="btn-secondary settings-file">
+          記録を読み込む
+          <input type="file" accept=".json,application/json" onChange={onFile} />
+        </label>
+        {results.length > 0 && (
+          <button className="btn-danger" onClick={() => setConfirmReset(true)}>
+            記録を消す
+          </button>
+        )}
+      </div>
+      {loaded && (
+        <div className="settings-confirm" role="alertdialog" aria-label="記録の置き換え">
+          <p>今の記録と設定を、読み込んだもので置き換えますか？</p>
+          <p>読み込んだ記録: {summary(loaded.results)}</p>
+          <div className="settings-actions">
+            <button className="btn-warn" onClick={replace}>置き換える</button>
+            <button className="btn-secondary" onClick={() => setLoaded(null)}>やめる</button>
+          </div>
+        </div>
+      )}
+      {confirmReset && (
+        <div className="settings-confirm" role="alertdialog" aria-label="記録の消去">
+          <p>すべての回答の記録を消しますか？ 設定は残ります。先に書き出しておくと、あとで戻せます。</p>
+          <div className="settings-actions">
+            <button className="btn-warn" onClick={reset}>消す</button>
+            <button className="btn-secondary" onClick={() => setConfirmReset(false)}>やめる</button>
+          </div>
+        </div>
+      )}
+      <p aria-live="polite" className={message ? (message.ok ? "settings-ok" : "settings-ng") : "settings-live"}>
+        {message?.text}
+      </p>
+    </section>
+  );
+}
+
+export default function Settings({ onOpenQA }) {
+  const [settings, setSettings] = useState(getSettings);
+  const update = (patch) => {
+    const next = { ...settings, ...patch };
+    setSettings(next);
+    saveSettings(next);
+    applyTheme();
+  };
+  const target = EXAMS[settings.exam];
+  const count = target ? words.filter(target.learn).length : words.length;
+
+  return (
+    <div className="settings">
+      <div className="page-header">
+        <h1>設定</h1>
+      </div>
+
+      <section className="settings-card">
+        <h2>学習の目標</h2>
+        <Choices
+          label="1 日の新しい単語"
+          value={settings.dailyNew}
+          options={DAILY_CHOICES.map((n) => [n, `${n} 語`])}
+          onChange={(dailyNew) => update({ dailyNew })}
+        />
+        <Choices
+          label="週に学ぶ日数"
+          value={settings.weeklyDays}
+          options={[0, 1, 2, 3, 4, 5, 6, 7].map((n) => [n, n === 0 ? "なし" : `${n} 日`])}
+          onChange={(weeklyDays) => update({ weeklyDays })}
+        />
+        <Choices
+          label="目標の試験・学校"
+          value={settings.exam}
+          options={[["all", "決めない"], ...Object.entries(EXAMS).map(([key, e]) => [key, e.label])]}
+          onChange={(exam) => update({ exam })}
+        />
+        <p>
+          新しい単語を {count} 語から、易しい順に出します。1 日 {settings.dailyNew} 語なら、最初から始めて約{" "}
+          {Math.ceil(count / settings.dailyNew)} 日で一巡します。試験の分類は、公開の語彙リストから推した目安です。
+        </p>
+        <label className="settings-line">
+          受験日
+          <input
+            type="date"
+            value={settings.examDate}
+            onChange={(e) => update({ examDate: isDate(e.target.value) ? e.target.value : "" })}
+          />
+        </label>
+      </section>
+
+      <CalendarCard />
+
+      <section className="settings-card">
+        <h2>画面の色</h2>
+        <Choices
+          label="明るさ"
+          value={settings.colorMode}
+          options={COLORS}
+          onChange={(colorMode) => update({ colorMode })}
+        />
+      </section>
+
+      <RecordsCard
+        onReplaced={() => {
+          setSettings(getSettings());
+          applyTheme();
+        }}
+      />
+
+      <button className="btn-secondary settings-qa" onClick={onOpenQA}>
+        使い方と出典 (Q&amp;A)
+        <ArrowIcon size={16} />
+      </button>
+    </div>
+  );
+}

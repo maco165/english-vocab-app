@@ -1,5 +1,6 @@
 import { useState } from "react";
 import grammar from "../data/grammar";
+import { STAGE_LABEL } from "../utils/exams";
 import { ChevronDownIcon, ChevronUpIcon, SearchIcon } from "./icons";
 import "./GrammarList.css";
 
@@ -14,6 +15,7 @@ function splitTitle(title) {
 export default function GrammarList() {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("all");
+  const [stage, setStage] = useState("all");
   const [openId, setOpenId] = useState(null);
 
   const filtered = grammar.filter((g) => {
@@ -24,7 +26,7 @@ export default function GrammarList() {
       g.title.toLowerCase().includes(search.toLowerCase()) ||
       g.explanation.includes(search) ||
       g.category.includes(search);
-    return matchCategory && matchSearch;
+    return matchCategory && matchSearch && (stage === "all" || g.stage === stage);
   });
 
   return (
@@ -43,6 +45,19 @@ export default function GrammarList() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
+      </div>
+
+      <div className="filter-row" role="group" aria-label="学習指導要領の学校段階で絞る">
+        {[["all", "全段階"], ...Object.entries(STAGE_LABEL)].map(([key, label]) => (
+          <button
+            key={key}
+            className={`category-btn ${stage === key ? "active" : ""}`}
+            aria-pressed={stage === key}
+            onClick={() => setStage(key)}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
       <div className="grammar-categories">
@@ -75,6 +90,9 @@ export default function GrammarList() {
               >
                 <div className="grammar-item-title">
                   <span className="grammar-category-tag">{g.category}</span>
+                  {g.stage !== "none" && (
+                    <span className="grammar-stage-tag">{STAGE_LABEL[g.stage]}</span>
+                  )}
                   <strong>
                     {titleJa}
                     {titleEn && (

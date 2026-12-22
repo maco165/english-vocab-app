@@ -1,4 +1,5 @@
 import { ArrowIcon, CircleIcon, XIcon } from "./icons";
+import { MoreSenses, WordLinks, WordTags } from "./WordFacts";
 import "./Result.css";
 
 function escapeRegExp(text) {
@@ -45,7 +46,10 @@ export default function Result({ isCorrect, correctWord, onNext }) {
         {correctWord.exampleJa && (
           <p className="example-ja">{correctWord.exampleJa}</p>
         )}
+        <MoreSenses word={correctWord} />
       </div>
+      <WordTags word={correctWord} />
+      <WordLinks word={correctWord} />
       <div className="result-actions">
         <button className="btn-primary next-btn" onClick={onNext}>
           次の問題へ

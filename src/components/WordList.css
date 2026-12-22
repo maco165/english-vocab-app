@@ -16,20 +16,17 @@
 }
 
 .wordlist-item {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  column-gap: 16px;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.wordlist-id {
-  padding-top: 6px;
-  font-family: var(--font-en);
+.wordlist-note {
+  margin: 0;
   font-size: 14px;
-  font-weight: 700;
   color: var(--text-muted);
 }
 
-.wordlist-body {
-  min-width: 0;
+.wordlist-more {
+  align-self: center;
 }

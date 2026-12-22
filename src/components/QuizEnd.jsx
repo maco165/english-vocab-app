@@ -1,9 +1,6 @@
-import { useState, useCallback } from "react";
-import words from "../data/words";
-import { saveResult } from "../utils/storage";
-import { makeChoices } from "../utils/question";
-import Result from "./Result";
-import { CircleIcon, RefreshIcon, XIcon } from "./icons";
+import { useState } from "react";
+import Question from "./Question";
+import { RefreshIcon } from "./icons";
 // 結果画面は Astryx の部品で描く。テーマと CSS の読み込みは AstryxScope が受け持つ。
 import AstryxScope from "./AstryxScope";
 import { Stack } from "@astryxdesign/core/Stack";
@@ -28,63 +25,39 @@ function Stat({ value, label }) {
   );
 }
 
-function generateQuestionFrom(targetWords) {
-  if (targetWords.length === 0) return null;
-  const correctWord =
-    targetWords[Math.floor(Math.random() * targetWords.length)];
-  const choices = makeChoices(correctWord, words);
-  return { correctWord, choices };
-}
+const pickOne = (list) => list[Math.floor(Math.random() * list.length)];
 
+// onRetry は自由練習だけにある (今日の分は、同じ量をもう一度は出さない)
 export default function QuizEnd({ total, correct, mistakes, onRetry, onBack }) {
   const [reviewMode, setReviewMode] = useState(false);
-  const [remainingMistakes, setRemainingMistakes] = useState(mistakes);
-  const [question, setQuestion] = useState(null);
-  const [selectedId, setSelectedId] = useState(null);
-  const [isAnswered, setIsAnswered] = useState(false);
+  const [remaining, setRemaining] = useState(mistakes);
+  const [current, setCurrent] = useState(null); // 出題中の { word, n }。n は問題ごとに変える
 
   const incorrect = total - correct;
   const rate = total > 0 ? Math.round((correct / total) * 100) : 0;
 
   const startReview = () => {
     setReviewMode(true);
-    setRemainingMistakes(mistakes);
-    setQuestion(generateQuestionFrom(mistakes));
-    setSelectedId(null);
-    setIsAnswered(false);
+    setRemaining(mistakes);
+    setCurrent({ word: pickOne(mistakes), n: 0 });
   };
 
-  const handleSelect = (choice) => {
-    if (isAnswered) return;
-    setSelectedId(choice.id);
-    setIsAnswered(true);
-    const isCorrect = choice.id === question.correctWord.id;
-    saveResult(question.correctWord.id, isCorrect);
-    if (isCorrect) {
-      setRemainingMistakes((prev) =>
-        prev.filter((w) => w.id !== question.correctWord.id)
-      );
-    }
+  // 正解した語は handleAnswer が remaining から外している。全部外れたら復習完了を出す
+  // (current を null にし、reviewMode は true のまま)。間違えた語は残し、次は別の語を優先して出す。
+  const handleAnswer = (isCorrect) => {
+    if (isCorrect) setRemaining((prev) => prev.filter((w) => w.id !== current.word.id));
   };
-
-  // 正解した語は handleSelect が remainingMistakes から外している。全部外れたら復習完了を出す
-  // (question を null にし、reviewMode は true のまま)。間違えた語は残し、次は別の語を優先して出す。
-  const handleNext = useCallback(() => {
-    if (remainingMistakes.length === 0) {
-      setQuestion(null);
+  const handleNext = () => {
+    if (remaining.length === 0) {
+      setCurrent(null);
       return;
     }
-    const others = remainingMistakes.filter(
-      (w) => w.id !== question.correctWord.id
-    );
-    setQuestion(generateQuestionFrom(others.length > 0 ? others : remainingMistakes));
-    setSelectedId(null);
-    setIsAnswered(false);
-  }, [remainingMistakes, question]);
+    const others = remaining.filter((w) => w.id !== current.word.id);
+    setCurrent({ word: pickOne(others.length > 0 ? others : remaining), n: current.n + 1 });
+  };
 
   // 復習モード中
-  if (reviewMode && question) {
-    const isCorrect = selectedId === question.correctWord.id;
+  if (reviewMode && current) {
     return (
       <div className="quiz">
         <div className="review-banner">
@@ -96,56 +69,15 @@ export default function QuizEnd({ total, correct, mistakes, onRetry, onBack }) {
               <p className="review-banner-title">間違えた問題を復習中</p>
             </div>
           </div>
-          <span className="review-remaining">
-            残り {remainingMistakes.length} 語
-          </span>
+          <span className="review-remaining">残り {remaining.length} 語</span>
         </div>
-
-        <div className="quiz-question">
-          <p className="quiz-label">この英単語の意味は？</p>
-          <h1 className="quiz-word">{question.correctWord.english}</h1>
-        </div>
-
-        <div className="quiz-choices">
-          {question.choices.map((choice) => {
-            let className = "choice-btn";
-            let icon = null;
-            if (isAnswered) {
-              if (choice.id === question.correctWord.id) {
-                className += " correct";
-                icon = <CircleIcon size={22} />;
-              } else if (choice.id === selectedId) {
-                className += " incorrect";
-                icon = <XIcon size={22} />;
-              }
-            }
-            return (
-              <button
-                key={choice.id}
-                className={className}
-                onClick={() => handleSelect(choice)}
-                disabled={isAnswered}
-              >
-                {icon}
-                {choice.japanese}
-              </button>
-            );
-          })}
-        </div>
-
-        {isAnswered && (
-          <Result
-            isCorrect={isCorrect}
-            correctWord={question.correctWord}
-            onNext={handleNext}
-          />
-        )}
+        <Question key={current.n} word={current.word} onAnswer={handleAnswer} onNext={handleNext} />
       </div>
     );
   }
 
   // 復習完了メッセージ
-  if (reviewMode && !question) {
+  if (reviewMode) {
     return (
       <AstryxScope>
         <Stack gap={4}>
@@ -155,8 +87,8 @@ export default function QuizEnd({ total, correct, mistakes, onRetry, onBack }) {
             description="間違えた問題をすべて正解しました"
           />
           <Stack direction="horizontal" gap={2} wrap="wrap">
-            <Button variant="primary" label="もう一度挑戦" onClick={onRetry} />
-            <Button variant="ghost" label="モード選択へ" onClick={onBack} />
+            {onRetry && <Button variant="primary" label="もう一度挑戦" onClick={onRetry} />}
+            <Button variant="ghost" label="ホームへ" onClick={onBack} />
           </Stack>
         </Stack>
       </AstryxScope>
@@ -187,12 +119,14 @@ export default function QuizEnd({ total, correct, mistakes, onRetry, onBack }) {
               onClick={startReview}
             />
           )}
-          <Button
-            variant={hasMistakes ? "secondary" : "primary"}
-            label="もう一度挑戦"
-            onClick={onRetry}
-          />
-          <Button variant="ghost" label="モード選択へ" onClick={onBack} />
+          {onRetry && (
+            <Button
+              variant={hasMistakes ? "secondary" : "primary"}
+              label="もう一度挑戦"
+              onClick={onRetry}
+            />
+          )}
+          <Button variant="ghost" label="ホームへ" onClick={onBack} />
         </Stack>
         {hasMistakes && (
           <List header={`間違えた単語 (${mistakes.length}問)`} hasDividers>

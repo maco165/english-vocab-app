@@ -5,37 +5,42 @@
 
 ## 機能
 
-### クイズモード
-- **30問 / 100問 / 全問 / カスタム** から問題数を選択してスタート
-- 英単語に対して4択から日本語の意味を選ぶ
-- 回答後に正誤フィードバックと例文（英語・日本語）を表示
-- プログレスバーで進捗を確認
-- 終了時の結果画面に、正解・不正解の数、正解率のバー、間違えた単語の一覧を表示
-- 間違えた問題だけをその場で復習可能。全問に正解すると「復習完了！」を表示
+### 今日の分
+- 復習の時期が来た単語と、新しい単語を、1 日の量に収めて出す
+- 新しい単語は、意味・例文・繋がる単語を見てからクイズで確かめる
+- 復習が溜まった日は、新しい単語を自動で減らす
+
+### 自由練習
+- **30問 / 100問 / 全問 / カスタム** から問題数を選び、4 択で英単語の意味を答える
+- 終了時の結果画面から、間違えた問題だけをその場で復習できる
 
 ### 復習モード
-- 過去に間違えた単語のうち、最後の回答が不正解のものだけを出題
-- 一度正解すると復習リストから自動で除外（詳しくは「[データ](#データ)」）
+- 間違えたままの単語と、復習の時期が来た単語を出題
+- 正解するたびに次は 1・3・7・14・30 日後と間が空き、出題の形も「英→日」「日→英」「例文の穴埋め」と変わる
 
 ### 単語一覧
-- 全1000語を一覧表示
-- 英語・日本語の意味・例文（英語・日本語訳）を確認
-- 検索機能で単語を絞り込み
+- 全1000語の意味・品詞・例文・繋がる単語（似た意味、反対の意味、同じ仲間、つづりが似た語）
+- 英検・TOEIC・TOEFL・学校段階の目安で絞り込み。繋がる単語を押すとその語へ移る
 
 ### 文法一覧
 - 58項目の英文法をカテゴリ別に整理
 - 時制、助動詞、受動態、不定詞・動名詞、関係詞、比較、仮定法など19カテゴリ
 - 各項目に説明・構文パターン・例文3つ付き
-- カテゴリフィルターと検索機能
+- カテゴリ・学校段階（学習指導要領）のフィルターと検索機能
 - アコーディオン形式で開閉表示
 
 ### 統計
 - 総回答数・正解数・不正解数・正解率を表示
 - 間違えた単語の一覧（連続正解数バッジ・「この N 語を復習する」ボタン付き）
-- 記録リセット機能
+
+### 設定
+- 1 日の新しい単語の数、週に学ぶ日数、目標の試験・学校、受験日
+- 学ぶ予定をカレンダーに入れる .ics の書き出し
+- 画面の色（ライト・ダーク・端末に合わせる）
+- 記録の書き出し・読み込み（JSON）・消去
 
 ### Q&A
-- アプリの使い方の質問 8 つと答え（登録の要否、問題数、復習に出る単語、記録の保存先と消し方など）
+- アプリの使い方の質問 9 つと答え。設定の画面から開く
 - 質問を押すと答えが開く。開くのは一度に 1 つ
 
 ## 技術構成
@@ -117,6 +122,10 @@ english-vocab-app/
     │   ├── astryx-scope-reset.css  # Astryx の画面の中だけに効かせる reset
     │   ├── Quiz.jsx          # クイズ画面（モード選択・出題）
     │   ├── Quiz.css
+    │   ├── Today.jsx         # ホームの「今日の分」と、新しい単語を見る画面
+    │   ├── Question.jsx      # 1 問の出題と採点（クイズ・復習・結果画面で共通）
+    │   ├── WordFacts.jsx     # 品詞・試験の札、繋がる単語、2 つ目からの意味
+    │   ├── Settings.jsx      # 設定
     │   ├── QuizEnd.jsx       # クイズ終了画面（結果・セッション復習。Astryx）
     │   ├── QA.jsx            # Q&A（Astryx）
     │   ├── Result.jsx        # 1問ごとの正誤フィードバック
@@ -131,7 +140,13 @@ english-vocab-app/
     │   └── GrammarList.css
     └── utils/
         ├── aliases.js        # 使うのをやめた id の記録の読み替え
-    ├── question.js       # 4 択の選択肢の作り方
+    ├── srs.js            # 復習の間隔と今日の分の計算
+    ├── exams.js          # 試験・学校段階の目安と、新しい単語を出す順
+    ├── backup.js         # 設定の既定値、記録の書き出しと読み込みの検査
+    ├── ics.js            # カレンダーの予定
+    ├── theme.js          # 画面の色
+    ├── utils.test.mjs    # 上の計算のテスト
+    ├── question.js       # 4 択の選択肢と穴埋めの作り方
     └── storage.js        # localStorage操作ユーティリティ
 ```
 
@@ -162,38 +177,35 @@ stateDiagram-v2
   state "単語一覧 (WordList)" as words
   state "文法 (GrammarList)" as grammar
   state "統計 (Stats)" as stats
+  state "設定 (Settings)" as settings
   state "Q&A (QA)" as qa
   [*] --> quiz: 起動時
-  stats --> review: 「この N 語を復習する」
+  stats --> review: 「復習の N 語へ」
+  settings --> qa: 「使い方と出典」
 ```
 
-クイズのページの中では、次の順に状態が移ります。`Quiz.jsx` の `phase`（`start` / `playing` / `end`）と、`QuizEnd.jsx` の `reviewMode` で管理しています。
+クイズのページの中では、次の順に状態が移ります。`Quiz.jsx` の `phase` と、`QuizEnd.jsx` の `reviewMode` で管理しています。1 問ごとの出題と採点は `Question.jsx` が受け持ちます。
 
 ```mermaid
 stateDiagram-v2
-  state "問題数の選択 (phase=start)" as select
+  state "ホーム (phase=start)" as home
+  state "新しい単語を見る (phase=study)" as study
   state "出題 (phase=playing)" as ask
-  state "回答済み" as answered
   state "結果 (phase=end)" as result
-  state "結果画面からの復習 (reviewMode)" as rask
-  state "復習の回答済み" as ranswered
-  state "復習完了 (reviewMode で問題なし)" as rdone
-  [*] --> select
-  select --> ask: 30問 / 100問 / 全問 / カスタムで開始
-  ask --> answered: 選択肢を押す（正誤を保存）
-  answered --> ask: 次の問題へ（残りがある）
-  answered --> result: 次の問題へ（最後の問題）
-  result --> ask: もう一度挑戦（同じ問題数）
-  result --> select: モード選択へ
-  result --> rask: 間違えた問題を復習
-  rask --> ranswered: 選択肢を押す（正誤を保存）
-  ranswered --> rask: 次へ（未正解の語が残る）
-  ranswered --> rdone: 次へ（全部正解した）
-  rdone --> ask: もう一度挑戦
-  rdone --> select: モード選択へ
+  state "間違えた問題の復習 (reviewMode)" as again
+  state "復習完了" as done
+  [*] --> home
+  home --> study: 今日の分（新しい単語がある）
+  home --> ask: 今日の分（復習だけ）・自由練習
+  study --> ask: クイズへ
+  ask --> ask: 次の問題へ
+  ask --> result: 最後の問題
+  result --> again: 間違えた問題を復習
+  again --> again: 未正解の語が残る
+  again --> done: 全部正解した
+  result --> home
+  done --> home
 ```
-
-結果画面からの復習では、正解した語を残りから外します。間違えた語は残し、次はできるだけ別の語を出します。残りが無くなったら「復習完了！」を出します（`QuizEnd.jsx` の `handleNext`）。
 
 ### コンポーネント構成
 
@@ -207,25 +219,24 @@ flowchart TD
   App --> WordList["WordList.jsx"]
   App --> GrammarList["GrammarList.jsx"]
   App --> Stats["Stats.jsx"]
-  App ==> QA["QA.jsx<br/>Q&A"]
-  Quiz --> QuizStart["QuizStart<br/>（Quiz.jsx の中）"]
-  Quiz --> Result["Result.jsx<br/>1 問ごとの正誤"]
+  App ==> Settings["Settings.jsx"]
+  App ==> QA["QA.jsx"]
+  Quiz --> Today["Today.jsx<br/>今日の分・新しい単語"]
+  Quiz --> Question["Question.jsx<br/>1 問の出題と採点"]
   Quiz ==> QuizEnd["QuizEnd.jsx<br/>結果と復習"]
-  QuizEnd --> Result
+  Review --> Question
+  QuizEnd --> Question
+  Question --> Result["Result.jsx<br/>正誤と例文"]
+  Result --> Facts["WordFacts.jsx<br/>札・繋がる単語"]
+  Today --> Facts
+  WordList --> Facts
   QuizEnd --> Scope["AstryxScope.jsx<br/>テーマ・CSS・幅"]
   QA --> Scope
-  Scope -.-> theme[("themes/vocab")]
-  Review --> Result
-  words[("data/words.js")] -.-> Quiz
-  words -.-> QuizEnd
-  words -.-> Review
-  words -.-> WordList
-  words -.-> Stats
-  grammar[("data/grammar.js")] -.-> GrammarList
-  storage[["utils/storage.js"]] -.-> Quiz
-  storage -.-> QuizEnd
-  storage -.-> Review
-  storage -.-> Stats
+  Question -.-> storage[["utils/storage.js"]]
+  Today -.-> srs[["utils/srs.js"]]
+  Review -.-> srs
+  Stats -.-> srs
+  Settings -.-> storage
 ```
 
 ### データ
@@ -278,11 +289,12 @@ erDiagram
 | `data/grammar.csv`・`data/grammar_examples.csv` | `GRAMMAR` と例文 | 58 項目（19 カテゴリ） |
 | localStorage の `vocab-quiz-results` | `RESULT` の配列を JSON にしたもの。回答するたびに末尾に 1 件足す | 回答した数だけ増える。上限は無い |
 
-統計と復習の対象は、保存した `RESULT` をその都度読み直して計算します（`utils/storage.js`）。
+統計は、保存した `RESULT` をその都度読み直して計算します（`utils/storage.js`）。
 
 - `getStats()`: 総回答数・正解数・不正解数・正解率と、単語ごとの正解数・不正解数・連続正解数（`streak`）を出す。`streak` は正解で 1 増え、不正解で 0 に戻る
-- `getMistakeWordIds()`: 一度でも間違え（`incorrect > 0`）、かつ最後の回答が不正解（`streak === 0`）の単語を復習の対象にする。そのため、一度正解すると対象から外れる
-- `resetResults()`: 統計の画面の「記録をリセット」で、キーごと消す
+- `resetResults()`: 設定の「記録を消す」で、キーごと消す
+
+覚え具合は、回答の記録だけから `utils/srs.js` が計算します。予定日より前の正解では間隔を延ばさず、間違えると最初に戻します。日付は端末の 0 時で変わります。設定は localStorage の `vocab-settings` に別に保存します。
 
 ### 単語データの直し方
 
@@ -310,7 +322,7 @@ erDiagram
 | Astryx の画面は `React.lazy` で開いたときに読み込む | Astryx の JS と CSS は gzip で約 120 kB ある。最初の読み込み（gzip で JS 129 kB・CSS 3.6 kB）を変えないため |
 | Astryx の `reset.css` は全体に読み込まない。部品が前提にする指定だけを `astryx-scope-reset.css` に写し、`@scope ([data-astryx-theme])` で Astryx の画面の中に限る | 全体に読み込むと、行の高さ・見出し・余白・`color-scheme` が変わり、Astryx を使っていない画面の見た目が変わる |
 | テーマは neutral を受け継ぎ、字体だけを丸ゴシックにした `themes/vocab` | 他の画面と字体をそろえるため。`tokens` で字体を上書きしても反映されないので `typography` で指定している |
-| テーマは `mode="light"` に固定する | アプリにダークモードが無く、端末がダーク設定のときに Astryx の画面だけ暗くなるのを防ぐ |
+| テーマの明暗は、アプリの `data-theme` に合わせる（`utils/theme.js` の `useTheme`） | Astryx の画面だけ明るさが変わるのを防ぐ |
 | Astryx の CSS はすべて `@layer` の中に入る | 層の外にある `index.css` などの既存の指定が常に勝つので、既存の画面に影響しない |
 
 テーマを変えたときと、Astryx の版を上げたときは、次を実行します。
@@ -350,11 +362,12 @@ flowchart LR
 ## レスポンシブ対応
 
 - 中身の段組みはブレークポイントを設けず、`flex-wrap` と `repeat(auto-fit, minmax(min(Npx, 100%), 1fr))` で折り返す
-- ヘッダーとナビだけ 839px 以下で組み方を変える（`App.css` の `@media (max-width: 839px)`）。ヘッダーにはロゴと GitHub のアイコンだけを置き、ナビは画面の下に固定したタブにする。6 つのタブは 320px まで 1 段に収まる。下のタブに本文の最後が隠れないよう、`.app-main` の下の余白を広げる。GitHub のリンクは文字を消してアイコンだけにする
+- ヘッダーとナビだけ 839px 以下で組み方を変える（`App.css` の `@media (max-width: 839px)`）。ヘッダーにはロゴと GitHub のアイコンだけを置き、ナビは画面の下に固定したタブにする。5 つのタブは 320px まで 1 段に収まる。下のタブに本文の最後が隠れないよう、`.app-main` の下の余白を広げる。GitHub のリンクは文字を消してアイコンだけにする
 - スマホ幅ではカード・選択肢が 1 列になる
 
 ## デザイン
 
+- ダークモードは、同じ役割の色を `index.css` の `:root[data-theme="dark"]` で差し替える
 - 明るく親しみやすいテーマ（生成りの地色＋白カード＋朱色アクセント）
 - 背景: `#FBF8F2`（生成り）/ カード: `#FFFFFF`
 - アクセント: `#C9461F`（朱）/ 復習: `#B7791F`（琥珀）

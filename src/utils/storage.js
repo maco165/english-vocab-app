@@ -1,7 +1,9 @@
 import { aliases } from "../data/words";
 import { applyAliases } from "./aliases";
+import { cleanSettings } from "./backup";
 
 const STORAGE_KEY = "vocab-quiz-results";
+const SETTINGS_KEY = "vocab-settings";
 
 export function getResults() {
   const data = localStorage.getItem(STORAGE_KEY);
@@ -16,6 +18,32 @@ export function saveResult(wordId, isCorrect) {
     timestamp: Date.now(),
   });
   localStorage.setItem(STORAGE_KEY, JSON.stringify(results));
+}
+
+export function getSettings() {
+  try {
+    return cleanSettings(JSON.parse(localStorage.getItem(SETTINGS_KEY)));
+  } catch {
+    return cleanSettings(null);
+  }
+}
+
+export function saveSettings(settings) {
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+}
+
+// 読み込んだ記録で置き換える。容量が足りなければ元のまま残して false を返す
+export function replaceAll({ results, settings }) {
+  const before = localStorage.getItem(STORAGE_KEY);
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(results));
+    saveSettings(settings);
+    return true;
+  } catch {
+    if (before === null) localStorage.removeItem(STORAGE_KEY);
+    else localStorage.setItem(STORAGE_KEY, before);
+    return false;
+  }
 }
 
 export function getStats() {
@@ -41,14 +69,6 @@ export function getStats() {
   });
 
   return { total, correct, incorrect, rate, wordStats };
-}
-
-// 間違えたことがある単語IDのリストを返す（連続正解中のものは除外可能）
-export function getMistakeWordIds() {
-  const { wordStats } = getStats();
-  return Object.entries(wordStats)
-    .filter(([, s]) => s.incorrect > 0 && s.streak === 0)
-    .map(([id]) => Number(id));
 }
 
 export function resetResults() {

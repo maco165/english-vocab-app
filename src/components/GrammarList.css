@@ -12,30 +12,6 @@
   gap: 8px;
 }
 
-.category-btn {
-  height: 40px;
-  padding: 0 16px;
-  border: 2px solid var(--border);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  color: var(--text-sub);
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
-}
-
-.category-btn:hover {
-  border-color: var(--accent);
-}
-
-.category-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--surface);
-  font-weight: 700;
-}
-
 .grammar-items {
   display: flex;
   flex-direction: column;
@@ -179,5 +155,10 @@
 .grammar-example-ja {
   margin: 0;
   font-size: 14px;
+  color: var(--text-muted);
+}
+
+.grammar-stage-tag {
+  font-size: 13px;
   color: var(--text-muted);
 }

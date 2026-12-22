@@ -9,13 +9,15 @@ import "./astryx-scope-reset.css";
 import "../themes/vocab/vocab.css";
 import { vocabTheme } from "../themes/vocab/vocab.js";
 import { Theme } from "@astryxdesign/core/theme";
+import { useTheme } from "../utils/theme";
 import { Stack } from "@astryxdesign/core/Stack";
 
-// テーマは neutral の字体を丸ゴシックにしたもの (themes/vocab)。アプリにダークモードが無いので
-// ライトに固定する。幅は既存の画面と同じ最大 720px で中央に置く。
+// テーマは neutral の字体を丸ゴシックにしたもの (themes/vocab)。明暗は設定に合わせる。
+// 幅は既存の画面と同じ最大 720px で中央に置く。
 export default function AstryxScope({ children }) {
+  const mode = useTheme();
   return (
-    <Theme theme={vocabTheme} mode="light">
+    <Theme theme={vocabTheme} mode={mode}>
       <Stack hAlign="center">
         <Stack width="100%" maxWidth={720}>
           {children}

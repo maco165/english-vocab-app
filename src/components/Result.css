@@ -10,11 +10,11 @@
 }
 
 .result-correct {
-  border-color: #BFE3D8;
+  border-color: var(--ok-border);
 }
 
 .result-incorrect {
-  border-color: #F3C9B8;
+  border-color: var(--accent-border);
 }
 
 .result-head {
