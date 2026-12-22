@@ -47,7 +47,7 @@
 | スタイル | CSS（CSS カスタムプロパティによるデザイントークン） |
 | UI 部品（一部） | [Astryx](https://github.com/meta/astryx) 0.7.11。結果画面と Q&A だけで使い、開いたときに読み込む（[Astryx の使い方](#astryx-の使い方)） |
 | データ保存 | localStorage |
-| 単語データ | 固定データ（1000語、例文・日本語訳付き） |
+| 単語データ | `data/*.csv`（1000語、例文・日本語訳付き）。ビルド時に SQLite で検査し、JSON にして同梱する（[単語データの直し方](#単語データの直し方)） |
 | 文法データ | 固定データ（50項目） |
 | API | 不使用（完全オフライン動作） |
 
@@ -59,10 +59,13 @@ git clone https://github.com/<your-username>/english-vocab-app.git
 cd english-vocab-app
 
 # 依存パッケージをインストール
-npm install
+npm install   # Node 22.13 以上
 
 # 開発サーバーを起動
 npm run dev
+
+# 単語データの検査のテスト
+npm test
 
 # プロダクションビルド
 npm run build
@@ -78,13 +81,22 @@ english-vocab-app/
 ├── index.html               # HTMLエントリーポイント
 ├── package.json
 ├── vite.config.js
+├── data/                     # 単語データの正本
+│   ├── words.csv             # 単語
+│   ├── senses.csv            # 意味・例文（1 行に 1 つの意味）
+│   ├── aliases.csv           # 使うのをやめた id の読み替え
+│   └── schema.sql            # 表の決まり（重複・空欄・参照切れを止める）
+├── scripts/
+│   ├── build-data.mjs        # CSV を検査して JSON を作る
+│   ├── build-data.test.mjs   # 壊したデータで検査が落ちることを確かめる
+│   └── csv.mjs               # CSV の読み書き
 └── src/
     ├── main.jsx              # Reactエントリーポイント
     ├── App.jsx               # メインアプリ（ナビゲーション）
     ├── App.css               # ヘッダー・ナビ・レイアウト
     ├── index.css             # グローバルリセット・デザイントークン・共通部品
     ├── data/
-    │   ├── words.js          # 英単語データ（1000語）
+    │   ├── words.js          # 英単語データの入口（中身は words.generated.json。Git には入れない）
     │   └── grammar.js        # 文法データ（50項目）
     ├── themes/
     │   └── vocab/            # Astryx のテーマ（neutral の字体を丸ゴシックにしたもの）
@@ -208,17 +220,27 @@ flowchart TD
 
 ### データ
 
-単語と文法は JS の配列として同梱しています。回答の記録だけが localStorage に入ります。
+単語は `data/` の CSV、文法は JS の配列が正本で、どちらもビルドして JS に同梱します。回答の記録だけが localStorage に入ります。
 
 ```mermaid
 erDiagram
-  WORD ||--o{ RESULT : "wordId で参照"
-  WORD {
-    number id "1〜1000"
-    string english
-    string japanese
+  WORDS ||--|{ SENSES : "word_id で参照"
+  WORDS ||--o{ ALIASES : "word_id で参照"
+  WORDS ||--o{ RESULT : "wordId で参照"
+  WORDS {
+    number id "一度使った番号は使い回さない"
+    string word
+  }
+  SENSES {
+    number word_id
+    number no "1 からの連番"
+    string ja
     string example "英語の例文"
-    string exampleJa "例文の日本語訳"
+    string example_ja "例文の日本語訳"
+  }
+  ALIASES {
+    number old_id "使うのをやめた id"
+    number word_id
   }
   RESULT {
     number wordId
@@ -237,7 +259,8 @@ erDiagram
 
 | 置き場所 | 中身 | 件数 |
 |---|---|---|
-| `src/data/words.js` | `WORD` の配列 | 1000 語 |
+| `data/words.csv`・`data/senses.csv` | `WORDS` と `SENSES` | 1000 語・1001 件 |
+| `data/aliases.csv` | `ALIASES`。古い id で残る回答の記録を、今の単語の記録として数える | 1 件 |
 | `src/data/grammar.js` | `GRAMMAR` の配列 | 50 項目（18 カテゴリ） |
 | localStorage の `vocab-quiz-results` | `RESULT` の配列を JSON にしたもの。回答するたびに末尾に 1 件足す | 回答した数だけ増える。上限は無い |
 
@@ -246,6 +269,15 @@ erDiagram
 - `getStats()`: 総回答数・正解数・不正解数・正解率と、単語ごとの正解数・不正解数・連続正解数（`streak`）を出す。`streak` は正解で 1 増え、不正解で 0 に戻る
 - `getMistakeWordIds()`: 一度でも間違え（`incorrect > 0`）、かつ最後の回答が不正解（`streak === 0`）の単語を復習の対象にする。そのため、一度正解すると対象から外れる
 - `resetResults()`: 統計の画面の「記録をリセット」で、キーごと消す
+
+### 単語データの直し方
+
+1. `data/` の CSV を直す。単語を足すときは、`words.csv` に使っていない id で 1 行、`senses.csv` に意味を 1 行以上足す
+2. `npm run data` で検査する。誤りがあれば、ファイル名と行番号を出して止まる
+
+`npm run data` は、メモリの中に作った SQLite の表（`schema.sql`）に CSV を入れて検査し、`src/data/words.generated.json` を書き出します。`npm run dev` と `npm run build` の前にも自動で動くので、誤ったデータは公開されません。SQLite はこのときだけ使い、ブラウザでは動きません。
+
+単語をまとめたり消したりするときは、古い id を `aliases.csv` に足します。CSV は BOM 付きの UTF-8 で、表計算でそのまま開けます。
 
 ### Astryx の使い方
 
@@ -267,7 +299,7 @@ npm run astryx -- upgrade --from <前の版> --apply                # 版を上�
 npm run build && npm run astryx -- doctor --built dist          # 納品前の検査
 ```
 
-版を上げたら、`astryx-scope-reset.css` と写し元の `@astryxdesign/core/src/reset.css` の差分も見直します。CLI（`@astryxdesign/cli`）は Node 22.13 以上が要ります。GitHub Actions のビルドは Node 20 ですが、CLI を使わないので影響しません。
+版を上げたら、`astryx-scope-reset.css` と写し元の `@astryxdesign/core/src/reset.css` の差分も見直します。CLI（`@astryxdesign/cli`）は Node 22.13 以上が要ります。GitHub Actions のビルドは Node 22 です。
 
 ### ビルドと公開
 
@@ -278,7 +310,7 @@ flowchart LR
   push["main に push"] --> build
   subgraph build["build ジョブ"]
     direction TB
-    co["checkout"] --> node["setup-node（Node 20, npm のキャッシュ）"] --> ci["npm ci"] --> vb["npm run build<br/>（vite build → dist/）"] --> up["upload-pages-artifact<br/>（dist）"]
+    co["checkout"] --> node["setup-node（Node 22, npm のキャッシュ）"] --> ci["npm ci"] --> t["npm test"] --> vb["npm run build<br/>（単語データの検査 → vite build → dist/）"] --> up["upload-pages-artifact<br/>（dist）"]
   end
   build --> deploy["deploy ジョブ<br/>deploy-pages"]
   deploy --> site["GitHub Pages"]

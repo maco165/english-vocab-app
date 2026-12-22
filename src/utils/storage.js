@@ -1,8 +1,14 @@
+import { aliases } from "../data/words";
+
 const STORAGE_KEY = "vocab-quiz-results";
 
 export function getResults() {
   const data = localStorage.getItem(STORAGE_KEY);
-  return data ? JSON.parse(data) : [];
+  const results = data ? JSON.parse(data) : [];
+  // 重複をまとめて使わなくなった id の記録を、今の単語の記録として数える
+  return results.map((r) =>
+    aliases[r.wordId] ? { ...r, wordId: aliases[r.wordId] } : r
+  );
 }
 
 export function saveResult(wordId, isCorrect) {
