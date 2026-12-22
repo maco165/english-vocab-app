@@ -138,7 +138,7 @@ english-vocab-app/
     │   ├── Quiz.css
     │   ├── Today.jsx         # ホームの「今日の分」と、新しい単語を見る画面
     │   ├── Question.jsx      # 1 問の出題と採点（クイズ・復習・結果画面で共通）
-    │   ├── WordFacts.jsx     # 品詞・試験の札、繋がる単語、2 つ目からの意味
+    │   ├── WordFacts.jsx     # 品詞・試験の札、発音記号、語源、繋がる単語、2 つ目からの意味
     │   ├── GuideLinks.jsx    # 単語・文法から、触れているガイドの章へのリンク
     │   ├── Settings.jsx      # 設定
     │   ├── QuizEnd.jsx       # クイズ終了画面（結果・セッション復習。Astryx）
@@ -244,7 +244,7 @@ flowchart TD
   Review --> Question
   QuizEnd --> Question
   Question --> Result["Result.jsx<br/>正誤と例文"]
-  Result --> Facts["WordFacts.jsx<br/>札・繋がる単語"]
+  Result --> Facts["WordFacts.jsx<br/>札・語源・繋がる単語"]
   Today --> Facts
   WordList --> Facts
   QuizEnd --> Scope["AstryxScope.jsx<br/>テーマ・CSS・幅"]
@@ -303,8 +303,8 @@ erDiagram
 | `data/links.csv` | 単語どうしの繋がり。1 組 1 行 | 320 組 |
 | `data/lists.csv` | 公開の語彙リストでのレベル（CEFR）と順位 | 1737 件 |
 | `data/units.csv` | 単元。レベルごとに、よく使う語から 10 語までで区切る | 103 単元 |
-| `data/etymology.csv`・`data/word_parts.csv`・`data/parts.csv` | 語源と語の部品。出典に説明の無い語には付けない | 950 語・173 部品 |
-| `data/pronunciations.csv` | 発音記号 | 993 語 |
+| `data/etymology.csv`・`data/word_parts.csv`・`data/parts.csv` | 語源と語の部品。出典に説明の無い語には付けない | 950 語・174 部品 |
+| `data/pronunciations.csv` | 発音記号 | 996 語 |
 | `data/grammar.csv`・`data/grammar_examples.csv` | `GRAMMAR` と例文 | 58 項目（19 カテゴリ） |
 | localStorage の `vocab-quiz-results` | `RESULT` の配列を JSON にしたもの。回答するたびに末尾に 1 件足す | 回答した数だけ増える。上限は無い |
 
@@ -348,7 +348,7 @@ erDiagram
 
 | 決めたこと | 理由 |
 |---|---|
-| Astryx の画面は `React.lazy` で開いたときに読み込む | Astryx の JS と CSS は gzip で約 120 kB ある。最初の読み込み（gzip で JS 約 160 kB・CSS 約 4 kB）を変えないため |
+| Astryx の画面は `React.lazy` で開いたときに読み込む | Astryx の JS と CSS は gzip で約 120 kB ある。最初の読み込み（gzip で JS 約 190 kB・CSS 約 4 kB）を変えないため |
 | Astryx の `reset.css` は全体に読み込まない。部品が前提にする指定だけを `astryx-scope-reset.css` に写し、`@scope ([data-astryx-theme])` で Astryx の画面の中に限る | 全体に読み込むと、行の高さ・見出し・余白・`color-scheme` が変わり、Astryx を使っていない画面の見た目が変わる |
 | テーマは neutral を受け継ぎ、字体だけを丸ゴシックにした `themes/vocab` | 他の画面と字体をそろえるため。`tokens` で字体を上書きしても反映されないので `typography` で指定している |
 | テーマの明暗は、アプリの `data-theme` に合わせる（`utils/theme.js` の `useTheme`） | Astryx の画面だけ明るさが変わるのを防ぐ |

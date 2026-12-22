@@ -35,6 +35,7 @@ under-,under-,prefix,下に
 -able,-able,suffix,〜できる
 -age,-age,suffix,名詞を作る
 -al,-al,suffix,〜の
+-al-noun,-al,suffix,〜すること
 -ance,-ance,suffix,名詞を作る
 -ate,-ate,suffix,〜する、〜した
 -ence,"-ence, -ense",suffix,名詞を作る
@@ -43,7 +44,7 @@ under-,under-,prefix,下に
 -ity,"-ity, -ty",suffix,〜であること
 -ive,-ive,suffix,〜の性質の
 -ize,"-ize, -yze",suffix,〜にする
--ly,-ly,suffix,〜の様子で
+-ly,-ly,suffix,〜のような、〜の様子で
 -ment,-ment,suffix,名詞を作る
 -ness,-ness,suffix,〜であること
 -ous,-ous,suffix,〜の多い、〜の
@@ -137,7 +138,7 @@ scrib,script,root,書く
 sed,"sid, sess",root,座る
 sent,"sent, sens",root,感じる
 sequ,"sequ, secut, su",root,続く
-serv,serv,root,守る、仕える
+serv,serv,root,守る、保つ
 sign,sign,root,印
 simil,"simil, simul, sembl",root,似た
 solv,"solv, solu",root,ほどく

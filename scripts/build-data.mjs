@@ -64,6 +64,7 @@ const RULES = [
     "似た意味と反対の意味の両方になっている組",
     "SELECT a_word, b_word FROM links WHERE type IN ('synonym', 'antonym') GROUP BY a_id, b_id HAVING count(*) > 1",
   ],
+  ["部品の no が 1 からの連番でない単語", "SELECT word_id, word FROM word_parts GROUP BY word_id HAVING max(no) <> count(*)"],
   ["どの語にも使われていない部品", "SELECT part FROM parts WHERE part NOT IN (SELECT part FROM word_parts)"],
   ["例文の無い文法", "SELECT id, title FROM grammar WHERE id NOT IN (SELECT grammar_id FROM grammar_examples)"],
   ["意味が 1 つも無い単語", "SELECT id, word FROM words WHERE id NOT IN (SELECT word_id FROM senses)"],
