@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { parseCsv } from "./csv.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
-const TABLES = ["words", "senses", "aliases"]; // 参照される表を先に入れる
+const TABLES = ["words", "senses", "aliases", "links", "lists", "units", "grammar", "grammar_examples"]; // 参照される表を先に入れる
 
 function readCsv(path, table) {
   try {
@@ -44,6 +44,25 @@ function loadTable(db, dir, table) {
 
 // 制約では書けない、行をまたぐ決まり。1 行でも返れば誤り。
 const RULES = [
+  [
+    "id と単語の食い違い",
+    `SELECT c.id, c.word FROM (
+       SELECT a_id AS id, a_word AS word FROM links UNION ALL SELECT b_id, b_word FROM links
+       UNION ALL SELECT word_id, word FROM lists UNION ALL SELECT word_id, word FROM units
+     ) c JOIN words w ON w.id = c.id WHERE w.word <> c.word`,
+  ],
+  ["1 つの単元にレベルが 2 つある", "SELECT unit FROM units GROUP BY unit HAVING count(DISTINCT level) > 1"],
+  [
+    "同じ単元に、類義語か綴りの似た語が並んでいる",
+    `SELECT a.unit, a.word, b.word AS other FROM links l
+     JOIN units a ON a.word_id = l.a_id JOIN units b ON b.word_id = l.b_id AND b.unit = a.unit
+     WHERE l.type IN ('synonym', 'confusable')`,
+  ],
+  [
+    "似た意味と反対の意味の両方になっている組",
+    "SELECT a_word, b_word FROM links WHERE type IN ('synonym', 'antonym') GROUP BY a_id, b_id HAVING count(*) > 1",
+  ],
+  ["例文の無い文法", "SELECT id, title FROM grammar WHERE id NOT IN (SELECT grammar_id FROM grammar_examples)"],
   ["意味が 1 つも無い単語", "SELECT id, word FROM words WHERE id NOT IN (SELECT word_id FROM senses)"],
   ["意味の no が 1 からの連番でない単語", "SELECT word_id FROM senses GROUP BY word_id HAVING max(no) <> count(*)"],
   [
@@ -52,6 +71,7 @@ const RULES = [
      SELECT id FROM n WHERE id NOT IN (SELECT id FROM words UNION SELECT old_id FROM aliases)`,
   ],
   ["やめた id が words.csv に残っている", "SELECT old_id FROM aliases WHERE old_id IN (SELECT id FROM words)"],
+  ["単元に入っていない単語 (scripts/assign-units.mjs を走らせる)", "SELECT id, word FROM words WHERE id NOT IN (SELECT word_id FROM units)"],
 ];
 
 export function buildData(dir = join(ROOT, "data")) {
@@ -68,20 +88,47 @@ export function buildData(dir = join(ROOT, "data")) {
       db.prepare("SELECT * FROM senses ORDER BY word_id, no").all(),
       (s) => s.word_id
     );
+    const links = new Map();
+    for (const { a_id, b_id, type } of db.prepare("SELECT * FROM links").all()) {
+      for (const [from, to] of [[a_id, b_id], [b_id, a_id]]) {
+        if (!links.has(from)) links.set(from, {});
+        (links.get(from)[type] ??= []).push(to);
+      }
+    }
+    const lists = Map.groupBy(db.prepare("SELECT * FROM lists").all(), (l) => l.word_id);
+    const unitOf = new Map(db.prepare("SELECT * FROM units").all().map((u) => [u.word_id, u]));
     const words = db.prepare("SELECT * FROM words ORDER BY id").all().map(({ id, word }) => {
       const own = senses.get(id);
+      const on = Object.fromEntries((lists.get(id) ?? []).map((l) => [l.list, l.value]));
+      const { unit, position } = unitOf.get(id);
       return {
         id,
         english: word,
         japanese: own.map((s) => s.ja).join("、"),
         example: own[0].example,
         exampleJa: own[0].example_ja,
+        senses: own.map((s) => ({ pos: s.pos, ja: s.ja, example: s.example, exampleJa: s.example_ja })),
+        links: links.get(id) ?? {},
+        cefr: on["CEFR-J"] ?? on.Octanove ?? null,
+        toeic: "TSL" in on,
+        toefl: "NAWL" in on,
+        basic: "NGSL" in on,
+        unit,
+        position,
       };
     });
+    const examples = Map.groupBy(
+      db.prepare("SELECT * FROM grammar_examples ORDER BY grammar_id, no").all(),
+      (e) => e.grammar_id
+    );
+    const grammar = db.prepare("SELECT * FROM grammar ORDER BY id").all().map((g) => ({
+      ...g,
+      examples: examples.get(g.id).map(({ en, ja }) => ({ en, ja })),
+    }));
     const aliases = Object.fromEntries(
       db.prepare("SELECT * FROM aliases").all().map((a) => [a.old_id, a.word_id])
     );
-    return { words, aliases };
+    return { words, aliases, grammar };
   } finally {
     db.close();
   }
@@ -89,9 +136,10 @@ export function buildData(dir = join(ROOT, "data")) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
-    const data = buildData();
+    const { grammar, ...data } = buildData();
     writeFileSync(join(ROOT, "src/data/words.generated.json"), JSON.stringify(data));
-    console.log(`単語データ: ${data.words.length} 語`);
+    writeFileSync(join(ROOT, "src/data/grammar.generated.json"), JSON.stringify(grammar));
+    console.log(`単語データ: ${data.words.length} 語、文法 ${grammar.length} 項目`);
   } catch (e) {
     console.error(`単語データの誤り: ${e.message}`);
     process.exit(1);

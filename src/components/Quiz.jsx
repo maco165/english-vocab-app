@@ -1,6 +1,7 @@
 import { useState, useCallback, lazy, Suspense } from "react";
 import words from "../data/words";
 import { saveResult } from "../utils/storage";
+import { makeChoices } from "../utils/question";
 import Result from "./Result";
 
 // 結果画面は Astryx の部品と CSS を使うので、最初の読み込みに含めず、結果を出すときに読む。
@@ -8,24 +9,12 @@ const QuizEnd = lazy(() => import("./QuizEnd"));
 import { ArrowIcon, CircleIcon, XIcon } from "./icons";
 import "./Quiz.css";
 
-function shuffleArray(array) {
-  const shuffled = [...array];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  return shuffled;
-}
-
 function generateQuestion(usedIds) {
   const available = words.filter((w) => !usedIds.has(w.id));
   if (available.length === 0) return null;
 
   const correctWord = available[Math.floor(Math.random() * available.length)];
-  const others = words.filter((w) => w.id !== correctWord.id);
-  const shuffledOthers = shuffleArray(others);
-  const wrongChoices = shuffledOthers.slice(0, 3);
-  const choices = shuffleArray([correctWord, ...wrongChoices]);
+  const choices = makeChoices(correctWord, words);
 
   return { correctWord, choices };
 }

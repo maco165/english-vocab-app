@@ -10,7 +10,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-src/data/words.generated.json
+src/data/*.generated.json
 *.local
 
 # Editor directories and files

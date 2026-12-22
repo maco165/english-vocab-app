@@ -1,6 +1,7 @@
 import { useState, useCallback } from "react";
 import words from "../data/words";
 import { saveResult } from "../utils/storage";
+import { makeChoices } from "../utils/question";
 import Result from "./Result";
 import { CircleIcon, RefreshIcon, XIcon } from "./icons";
 // 結果画面は Astryx の部品で描く。テーマと CSS の読み込みは AstryxScope が受け持つ。
@@ -27,23 +28,11 @@ function Stat({ value, label }) {
   );
 }
 
-function shuffleArray(array) {
-  const shuffled = [...array];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  return shuffled;
-}
-
 function generateQuestionFrom(targetWords) {
   if (targetWords.length === 0) return null;
   const correctWord =
     targetWords[Math.floor(Math.random() * targetWords.length)];
-  const others = words.filter((w) => w.id !== correctWord.id);
-  const shuffledOthers = shuffleArray(others);
-  const wrongChoices = shuffledOthers.slice(0, 3);
-  const choices = shuffleArray([correctWord, ...wrongChoices]);
+  const choices = makeChoices(correctWord, words);
   return { correctWord, choices };
 }
 
