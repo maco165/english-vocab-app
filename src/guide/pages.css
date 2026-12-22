@@ -641,3 +641,78 @@ main.story {
     padding: 22px 20px;
   }
 }
+
+/* 学び方の枠組み */
+.frame {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: 12px;
+  counter-reset: frame;
+}
+
+.frame li {
+  counter-increment: frame;
+  padding: 18px 20px;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.frame li::before {
+  content: counter(frame);
+  display: block;
+  font-family: var(--font-en);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+.frame b {
+  font-size: 17px;
+}
+
+.frame p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.approach-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.approach-steps b {
+  font-size: 17px;
+}
+
+.approach-steps p {
+  margin: 4px 0;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.approach-steps a {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.approach-seed + .approach-seed {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.approach-seed p {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.approach-seed [lang] {
+  font-family: var(--font-en);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}

@@ -113,6 +113,7 @@ const broken = [
   ["決めていない道筋", "etymology", (s) => s.replace(",古英語,", ",英語,"), /CHECK/],
   ["発音記号を 2 つ並べた", "pronunciations", (s) => s.replace("/əˈbændən/", "\"/əˈbændən/, /x/\""), /CHECK/],
   ["斜線で囲まない発音記号", "pronunciations", (s) => s.replace("/əˈbændən/", "əˈbændən"), /CHECK/],
+  ["別の単語の id を書いた道すじの単語", "path_words", (s) => s.replace(/,node,/, ",nodes,"), /食い違い/],
   ["例文の無い文法", "grammar_examples", (s) => s.replace(/\n1,\d,[^\n]*/g, ""), /例文の無い文法/],
   ["決めていない学校段階", "grammar", (s) => s.replace(",junior\n", ",中学校\n"), /CHECK/],
   ["UTF-8 でない", "senses", () => Buffer.from([0x94, 0x5c, 0x97, 0xcd]), /UTF-8/],

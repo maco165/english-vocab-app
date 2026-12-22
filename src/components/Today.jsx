@@ -5,7 +5,7 @@ import { cardStates, dayOf, dueIds, formFor, isMastered, planToday, studyDaysThi
 import { getSettings } from "../utils/settings";
 import { getWordResults } from "../utils/storage";
 import { shuffleArray } from "../utils/question";
-import { Etymology, Ipa, WordLinks, WordTags } from "./WordFacts";
+import { Etymology, Ipa, WordLinks, WordTags, TechNote } from "./WordFacts";
 import { ArrowIcon, CheckIcon } from "./icons";
 import "./Today.css";
 
@@ -121,6 +121,7 @@ export function NewWords({ words: list, onNext }) {
               <span className="word-ja">{w.japanese}</span>
             </div>
             <WordTags word={w} />
+            <TechNote word={w} />
             <div>
               <p className="word-example">{w.example}</p>
               <p className="word-example-ja">{w.exampleJa}</p>

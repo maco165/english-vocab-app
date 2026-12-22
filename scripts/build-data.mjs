@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { parseCsv } from "./csv.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
-const TABLES = ["words", "senses", "aliases", "links", "lists", "units", "grammar", "grammar_examples", "etymology", "parts", "word_parts", "pronunciations"]; // 参照される表を先に入れる
+const TABLES = ["words", "senses", "aliases", "links", "lists", "units", "grammar", "grammar_examples", "etymology", "parts", "word_parts", "pronunciations", "path_words"]; // 参照される表を先に入れる
 
 function readCsv(path, table) {
   try {
@@ -50,7 +50,7 @@ const RULES = [
        SELECT a_id AS id, a_word AS word FROM links UNION ALL SELECT b_id, b_word FROM links
        UNION ALL SELECT word_id, word FROM lists UNION ALL SELECT word_id, word FROM units
        UNION ALL SELECT word_id, word FROM etymology UNION ALL SELECT word_id, word FROM word_parts
-       UNION ALL SELECT word_id, word FROM pronunciations
+       UNION ALL SELECT word_id, word FROM pronunciations UNION ALL SELECT word_id, word FROM path_words
      ) c JOIN words w ON w.id = c.id WHERE w.word <> c.word`,
   ],
   ["1 つの単元にレベルが 2 つある", "SELECT unit FROM units GROUP BY unit HAVING count(DISTINCT level) > 1"],
@@ -108,6 +108,7 @@ export function buildData(dir = join(ROOT, "data")) {
       etymology.get(p.word_id).parts.push(p.part);
     }
     const ipa = new Map(db.prepare("SELECT * FROM pronunciations").all().map((p) => [p.word_id, p.ipa]));
+    const tech = new Map(db.prepare("SELECT * FROM path_words WHERE path = 'tech'").all().map((p) => [p.word_id, p.note]));
     const parts = Object.fromEntries(
       db.prepare("SELECT * FROM parts").all().map(({ part, ...rest }) => [part, rest])
     );
@@ -127,6 +128,7 @@ export function buildData(dir = join(ROOT, "data")) {
         toeic: "TSL" in on,
         toefl: "NAWL" in on,
         basic: "NGSL" in on,
+        tech: tech.get(id) ?? null, // 技術の文書での意味。"" はふだんの意味と同じ
         unit,
         position,
         ipa: ipa.get(id) ?? null,

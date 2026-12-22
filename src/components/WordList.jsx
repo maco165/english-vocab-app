@@ -6,7 +6,7 @@ import { wordPrompt } from "../utils/askAi";
 import AskAi from "./AskAi";
 import GuideLinks from "./GuideLinks";
 import { guidesForWord } from "../utils/guides";
-import { Etymology, Ipa, MoreSenses, WordLinks, WordTags } from "./WordFacts";
+import { Etymology, Ipa, MoreSenses, WordLinks, WordTags, TechNote } from "./WordFacts";
 import "./WordList.css";
 
 const sorted = [...words].sort((a, b) => a.english.localeCompare(b.english, "en"));
@@ -57,7 +57,7 @@ export default function WordList({ initialSearch = "" }) {
         <span className="search-box-note">A–Z 順</span>
       </div>
 
-      <div className="filter-row" role="group" aria-label="試験の目安で絞る">
+      <div className="filter-row" role="group" aria-label="試験や目的の目安で絞る">
         {[["all", "すべて"], ...Object.entries(EXAMS).map(([key, e]) => [key, e.label])].map(([key, label]) => (
           <button
             key={key}
@@ -69,7 +69,10 @@ export default function WordList({ initialSearch = "" }) {
           </button>
         ))}
       </div>
-      {exam !== "all" && (
+      {exam === "tech" && (
+        <p className="wordlist-note">Kubernetes・MDN・Git の文書と、公開のログ集によく出る語です。技術での意味が違う語には、その意味を添えています。</p>
+      )}
+      {!["all", "tech"].includes(exam) && (
         <p className="wordlist-note">
           試験の実施団体が公表した一覧ではなく、公開の語彙リストから推した目安です。
         </p>
@@ -84,6 +87,7 @@ export default function WordList({ initialSearch = "" }) {
               <span className="word-ja wordlist-japanese">{w.japanese}</span>
             </div>
             <WordTags word={w} />
+            <TechNote word={w} />
             <div>
               <p className="word-example wordlist-example">{w.example}</p>
               <p className="word-example-ja wordlist-example-ja">{w.exampleJa}</p>

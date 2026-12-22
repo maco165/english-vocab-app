@@ -4,6 +4,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
+import { FRAME, GROUPS, PATHS } from "../src/data/paths.js";
 import { aiLinks, pagePrompt } from "../src/utils/askAi.js";
 import { buildData } from "./build-data.mjs";
 
@@ -78,7 +79,52 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
     // かぎ括弧が太字の端にあると Markdown が太字と見なさず、記号のまま出る
     if (/\*\*|(^|[^\w])_\w/.test(c.html.replace(/<[^>]*>/g, ""))) fail("太字か斜体の記号が、本文にそのまま残っています");
   }
-  return { chapters, sources };
+  for (const p of PATHS) {
+    for (const id of p.grammar) if (!grammar.has(id)) throw new Error(`paths.js の ${p.key}: 文法 ${id} はありません`);
+  }
+  return { chapters, sources, approach: { ...APPROACH, html: approachPage(grammar) } };
+}
+
+// 学び方の枠組みと 4 つの道すじのページ。中身は src/data/paths.js (アプリの道すじの画面と共通)
+const APPROACH = {
+  slug: "approach",
+  title: "理由から始める、英語の学び方",
+  description: "技術の文書やログを読む、試験に受かる、海外の人と話す、話せる人に憧れる。理由ごとに、何から覚えて、どう練習するかを、研究と実際の英文のデータをもとに説明します。",
+  updated: "2026-12-23",
+};
+
+function approachPage(grammar) {
+  const path = (p) => `<section class="story-part">
+<h2 id="${p.key}"><span class="story-when">${GROUPS.find((g) => g.aim === p.aim).label}</span>${esc(p.label)}</h2>
+<p class="fact-text">${esc(p.lead)}</p>
+<div class="fact-pair">
+<div class="fact-card">
+<span class="fact-tag">どう学ぶか</span>
+<ol class="approach-steps">
+${p.steps.map((s) => `<li><b>${esc(s.title)}</b><p>${esc(s.text)}</p><a href="${esc(s.url)}">${esc(s.source)}</a></li>`).join("\n")}
+</ol>
+</div>
+<div class="fact-card is-example">
+<span class="fact-tag">学習のタネ</span>
+${p.seeds.slice(0, 3).map((s) => `<div class="approach-seed"><p lang="en">${esc(s.en)}</p><p>${esc(s.ja)}</p><p>${esc(s.point)}</p><p><b>試す</b> ${esc(s.action)}</p></div>`).join("\n")}
+${p.grammar.length === 0 ? "" : `<p class="fact-note">先にやる文法: ${p.grammar.map((id) => `<a href="../?grammar=${id}">${esc(grammar.get(id).title.replace(/\s*\([^()]*\)$/, ""))}</a>`).join("、")}</p>`}
+</div>
+</div>
+</section>`;
+  return `<section class="story-head">
+<a class="story-back" href="../">トップに戻る</a>
+<h1>${APPROACH.title}</h1>
+<p>全部をやろうとすると、続きません。理由を 1 つ決めて、要るものから始めます。</p>
+</section>
+<section class="story-part">
+<h2>5 つの順番</h2>
+<ol class="frame">
+${FRAME.map((f) => `<li><b>${f.name}</b><p>${f.text}</p></li>`).join("\n")}
+</ol>
+<p class="fact-sub">この順番は、当サイトが研究の結果を組み合わせて作った考え方です。順番そのものの効果を確かめた研究ではありません。</p>
+</section>
+${PATHS.map(path).join("\n")}
+<section class="story-actions"><a class="cta" href="../?page=path">理由を選んで始める${arrow}</a><a class="cta is-sub" href="../research/">ほかの研究の結果を見る${arrow}</a></section>`;
 }
 
 // pages/*.html を読む。地図・丸の並び・矢印は、書くと長いので {europe-map} のような印で置く
@@ -89,7 +135,7 @@ export function loadPages(dir = join(ROOT, "pages")) {
     const html = body
       .replace("{europe-map}", map)
       .replaceAll("{root}", "../")
-      .replaceAll("{arrow}", icon(18, 2.5, '<path d="M5 12h14M13 6l6 6-6 6"/>'))
+      .replaceAll("{arrow}", arrow)
       .replace(/\{dots (\d+) (\d+)\}/g, (_, n, all) =>
         `<div class="dots" role="img" aria-label="${all} 文のうち約 ${n} 文">${'<i class="on"></i>'.repeat(n)}${"<i></i>".repeat(all - n)}</div>`);
     const left = /\{[^}]*\}/.exec(html);
@@ -100,6 +146,7 @@ export function loadPages(dir = join(ROOT, "pages")) {
 
 const icon = (size, width, body) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+const arrow = icon(18, 2.5, '<path d="M5 12h14M13 6l6 6-6 6"/>');
 
 function page({ path, title, description, body, jsonLd, type, section = "guide/", mainClass }) {
   const up = "../".repeat(path.split("/").length - 1);
@@ -150,7 +197,7 @@ const INDEX = {
   description: "英語の歴史、単語の由来、文法の背景を、言語学の本を出典にして説明するガイドです。つづりと発音のずれ、不規則動詞、do の疑問文などの「なぜ」に答えます。",
 };
 
-export function renderGuide({ chapters, sources }, pages = loadPages()) {
+export function renderGuide({ chapters, sources, approach }, pages = [approach, ...loadPages()]) {
   const files = new Map();
   files.set("guide/index.html", page({
     ...INDEX,

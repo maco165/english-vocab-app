@@ -121,3 +121,22 @@ export function ChatIcon(props) {
     </Icon>
   );
 }
+
+export function SeedIcon(props) {
+  return (
+    <Icon strokeWidth="2" {...props}>
+      <path d="M12 21v-9" />
+      <path d="M12 12c0-4 3-6 8-6 0 4-3 6-8 6z" />
+      <path d="M12 15c0-3-2.5-5-7-5 0 3.5 2.5 5 7 5z" />
+    </Icon>
+  );
+}
+
+export function SpeakerIcon(props) {
+  return (
+    <Icon strokeWidth="2" {...props}>
+      <path d="M4 9v6h4l5 4V5L8 9z" />
+      <path d="M16.5 9a4 4 0 0 1 0 6" />
+    </Icon>
+  );
+}

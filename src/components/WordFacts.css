@@ -151,3 +151,13 @@ button.word-link:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.tech-note {
+  align-self: flex-start;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--warn-soft);
+  color: var(--warn-deep);
+  font-size: 15px;
+}

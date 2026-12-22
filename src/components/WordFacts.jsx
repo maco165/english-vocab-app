@@ -68,6 +68,7 @@ export function WordTags({ word }) {
     grade && `英検${grade}`,
     word.toeic && "TOEIC",
     word.toefl && "TOEFL",
+    word.tech !== null && "技術",
   ].filter(Boolean);
   return (
     <ul className="word-tags" aria-label="品詞と試験の目安">
@@ -113,6 +114,17 @@ export function WordLinks({ word, onPick }) {
 }
 
 // 2 つ目からの意味 (最初の意味の例文は、呼ぶ側が出している)
+// 技術の文書やログでの意味 (ふだんの意味と違うときだけ)
+export function TechNote({ word }) {
+  return (
+    word.tech && (
+      <p className="tech-note">
+        <b>技術では</b> {word.tech}
+      </p>
+    )
+  );
+}
+
 export function MoreSenses({ word }) {
   return word.senses.slice(1).map((s) => (
     <div key={s.ja} className="more-sense">

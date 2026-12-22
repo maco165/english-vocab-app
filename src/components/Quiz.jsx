@@ -3,7 +3,8 @@ import words from "../data/words";
 import { shuffleArray } from "../utils/question";
 import { getFind } from "../utils/settings";
 import { getResults } from "../utils/storage";
-import { Aim, Origins, Recall } from "./Intro";
+import { Origins, Recall } from "./Intro";
+import PathCard from "./PathCard";
 import Question from "./Question";
 import Today, { NewWords } from "./Today";
 import { ArrowIcon } from "./icons";
@@ -13,7 +14,7 @@ import "./Quiz.css";
 const QuizEnd = lazy(() => import("./QuizEnd"));
 
 // モード選択画面
-function QuizStart({ onStart, onStartToday, onFind }) {
+function QuizStart({ onStart, onStartToday, onFind, onPath }) {
   const [customCount, setCustomCount] = useState(50);
   // 初めての人には英語の成り立ちから、学び始めた人には今日の分から見せる
   const [isNew] = useState(() => getResults().length === 0 && getFind() === null);
@@ -21,9 +22,10 @@ function QuizStart({ onStart, onStartToday, onFind }) {
   return (
     <div className="quiz-start">
       {isNew && <Origins onFind={onFind} titleAs="h1" />}
+      {isNew && <PathCard onOpen={onPath} />}
       <Today onStart={onStartToday} titleAs={isNew ? "h2" : "h1"} />
+      {!isNew && <PathCard onOpen={onPath} />}
       {!isNew && <Origins onFind={onFind} titleAs="h2" />}
-      <Aim />
       <Recall />
 
       <section className="free-practice">
@@ -87,7 +89,7 @@ function QuizStart({ onStart, onStartToday, onFind }) {
   );
 }
 
-export default function Quiz({ onFind }) {
+export default function Quiz({ onFind, onPath }) {
   const [phase, setPhase] = useState("start"); // "start" | "study" | "playing" | "end"
   const [queue, setQueue] = useState([]); // 出題する { word, form } の並び
   const [studyCount, setStudyCount] = useState(0); // queue の末尾にある新しい単語の数
@@ -120,7 +122,7 @@ export default function Quiz({ onFind }) {
   };
 
   if (phase === "start") {
-    return <QuizStart onFind={onFind} onStart={startFree} onStartToday={(reviews, fresh) => begin(reviews, fresh, null)} />;
+    return <QuizStart onFind={onFind} onPath={onPath} onStart={startFree} onStartToday={(reviews, fresh) => begin(reviews, fresh, null)} />;
   }
 
   if (phase === "study") {

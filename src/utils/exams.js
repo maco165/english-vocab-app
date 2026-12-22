@@ -20,6 +20,7 @@ export const EXAMS = {
   "eiken-1": grade("1級", L),
   toeic: { label: "TOEIC", match: (w) => w.toeic, learn: (w) => w.toeic || w.basic },
   toefl: { label: "TOEFL（学術語）", match: (w) => w.toefl, learn: (w) => w.toefl || w.basic },
+  tech: { label: "技術文書とログ", match: (w) => w.tech !== null, learn: (w) => w.tech !== null },
   junior: { label: "中学校まで", match: (w) => ["A1", "A2"].includes(w.cefr), learn: (w) => ["A1", "A2"].includes(w.cefr) },
   high: { label: "高校", match: (w) => w.cefr === "B1", learn: (w) => ["A1", "A2", "B1"].includes(w.cefr) },
 };

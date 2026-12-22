@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import grammar from "../data/grammar";
 import { guidesForGrammar } from "../utils/guides";
 import { grammarPrompt } from "../utils/askAi";
-import { GOALS, goalFor, progress } from "../utils/grammarGoals";
+import { pathOf } from "../data/paths";
+import { GOALS, goalFor, pathGoal, progress } from "../utils/grammarGoals";
 import { getGrammarDone, getSettings, saveGrammarDone } from "../utils/settings";
 import AskAi from "./AskAi";
 import GrammarCheck from "./GrammarCheck";
@@ -27,7 +28,9 @@ export default function GrammarList({ initialId = null }) {
   const [openId, setOpenId] = useState(initialId);
   const [jump, setJump] = useState({ id: initialId }); // そこまで送る項目。同じ項目へもう一度送れるよう、毎回作り直す
   const [done, setDone] = useState(getGrammarDone);
-  const [goalKey, setGoalKey] = useState(() => goalFor(getSettings().exam));
+  // 学ぶ理由を選んでいれば、その文法を最初のゴールにする
+  const [goals] = useState(() => [pathGoal(pathOf(getSettings().path)), ...GOALS].filter(Boolean));
+  const [goalKey, setGoalKey] = useState(() => (goals[0].key === "path" ? "path" : goalFor(getSettings().exam)));
 
   useEffect(() => {
     if (jump.id) document.getElementById(`grammar-${jump.id}`)?.scrollIntoView({ block: "start" });
@@ -47,7 +50,7 @@ export default function GrammarList({ initialId = null }) {
     saveGrammarDone(next);
   };
   const openNext = () => {
-    const { next } = progress(grammar, done, GOALS.find((g) => g.key === goalKey));
+    const { next } = progress(grammar, done, goals.find((g) => g.key === goalKey));
     if (next) open(next.id);
     else window.scrollTo(0, 0);
   };
@@ -70,7 +73,7 @@ export default function GrammarList({ initialId = null }) {
         <span className="page-count grammar-count">{filtered.length} / {grammar.length} 項目</span>
       </div>
 
-      <GrammarGoals grammar={grammar} done={done} goalKey={goalKey} onGoal={setGoalKey} onOpen={open} />
+      <GrammarGoals goals={goals} grammar={grammar} done={done} goalKey={goalKey} onGoal={setGoalKey} onOpen={open} />
 
       <div className="search-box">
         <SearchIcon size={20} />

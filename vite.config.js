@@ -6,7 +6,7 @@ const guideInDev = {
   name: 'guide-in-dev',
   configureServer(server) {
     server.middlewares.use((req, res, next) => {
-      req.url = req.url.replace(/(\/(?:guide\/(?:[\w-]+\/)?|history\/|research\/))(?=$|\?)/, '$1index.html')
+      req.url = req.url.replace(/(\/(?:guide\/(?:[\w-]+\/)?|approach\/|history\/|research\/))(?=$|\?)/, '$1index.html')
       next()
     })
   },
