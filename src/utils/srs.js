@@ -53,8 +53,10 @@ export function planToday(states, newIds, dailyNew, today) {
 }
 
 // 覚え具合に合わせて出題の形を変える: 英→日 → 日→英 → 例文の穴埋め
-export function formFor(state) {
+// 話せるようになりたい人には、意味を見て英語を思い出す形を続ける
+export function formFor(state, aim = "read") {
   const stage = state?.stage ?? 0;
+  if (aim === "speak") return stage <= 1 ? "en-ja" : "ja-en";
   return stage <= 1 ? "en-ja" : stage === 2 ? "ja-en" : "cloze";
 }
 

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import europeMap from "../../pages/europe-map.html?raw";
 import { WALLS } from "../data/find";
-import { getFind } from "../utils/settings";
+import { AIMS } from "../utils/backup";
+import { getFind, getSettings, saveSettings } from "../utils/settings";
 import { ArrowIcon } from "./icons";
 import "./Intro.css";
 
@@ -45,6 +46,41 @@ export function Origins({ onFind, titleAs }) {
         {walls.length > 0 && <p className="origins-last">前回の 3 問で詰まっていそうだった所: {walls.join("、")}</p>}
       </div>
       <div className="origins-map" dangerouslySetInnerHTML={MAP} />
+    </section>
+  );
+}
+
+const AIM_SAYS = {
+  "": "選ぶと、復習の出し方が変わります。あとから設定で変えられます。",
+  read: "読むための出し方にします。英語を見て意味を思い出し、そのあと例文の空所を埋めます。",
+  speak: "話すための出し方にします。3 日後からの復習では、日本語を見て、英語を声に出して言ってから答えます。",
+};
+
+// 目指す力を選ぶ。選んだものは設定に入り、復習の形 (utils/srs.js の formFor) が変わる
+export function Aim() {
+  const [aim, setAim] = useState(() => getSettings().aim);
+  const choose = (next) => {
+    setAim(next);
+    try {
+      saveSettings({ ...getSettings(), aim: next });
+    } catch {
+      // 保存できなくても、画面は使えるようにする
+    }
+  };
+  return (
+    <section className="aim">
+      <div>
+        <h2>どちらを、できるようになりたい？</h2>
+        <p role="status">{AIM_SAYS[aim]}</p>
+        <a href="research/#aim">この分け方の、もとになった調査</a>
+      </div>
+      <div className="aim-choices" role="group" aria-label="目指す力">
+        {Object.entries(AIMS).map(([key, label]) => (
+          <button key={key} aria-pressed={aim === key} onClick={() => choose(aim === key ? "" : key)}>
+            {label}
+          </button>
+        ))}
+      </div>
     </section>
   );
 }

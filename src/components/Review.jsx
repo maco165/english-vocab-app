@@ -1,6 +1,7 @@
 import { useState } from "react";
 import words from "../data/words";
 import { cardStates, dayOf, dueIds, formFor } from "../utils/srs";
+import { getSettings } from "../utils/settings";
 import { getStats, getWordResults } from "../utils/storage";
 import Question from "./Question";
 import { CheckIcon, RefreshIcon, XIcon } from "./icons";
@@ -14,7 +15,7 @@ const MAX_DOTS = 30;
 function loadDue() {
   const states = cardStates(getWordResults());
   return dueIds(states, dayOf(Date.now()))
-    .map((id) => ({ word: byId.get(id), form: formFor(states.get(id)) }));
+    .map((id) => ({ word: byId.get(id), form: formFor(states.get(id), getSettings().aim) }));
 }
 
 function pick(due, lastId, n) {

@@ -1,3 +1,5 @@
+import { wordPrompt } from "../utils/askAi";
+import AskAi from "./AskAi";
 import { ArrowIcon, CircleIcon, XIcon } from "./icons";
 import { Etymology, Ipa, MoreSenses, WordLinks, WordTags } from "./WordFacts";
 import "./Result.css";
@@ -22,7 +24,7 @@ function highlightWord(sentence, word) {
   );
 }
 
-export default function Result({ isCorrect, correctWord, onNext }) {
+export default function Result({ isCorrect, correctWord, picked, onNext }) {
   return (
     <div className={`result ${isCorrect ? "result-correct" : "result-incorrect"}`}>
       <div className="result-head">
@@ -52,6 +54,7 @@ export default function Result({ isCorrect, correctWord, onNext }) {
       <WordLinks word={correctWord} />
       <Etymology word={correctWord} />
       <div className="result-actions">
+        <AskAi text={wordPrompt(correctWord, isCorrect ? null : picked)} />
         <button className="btn-primary next-btn" onClick={onNext}>
           次の問題へ
           <ArrowIcon size={18} />

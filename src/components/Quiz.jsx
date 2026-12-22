@@ -3,7 +3,7 @@ import words from "../data/words";
 import { shuffleArray } from "../utils/question";
 import { getFind } from "../utils/settings";
 import { getResults } from "../utils/storage";
-import { Origins, Recall } from "./Intro";
+import { Aim, Origins, Recall } from "./Intro";
 import Question from "./Question";
 import Today, { NewWords } from "./Today";
 import { ArrowIcon } from "./icons";
@@ -23,6 +23,7 @@ function QuizStart({ onStart, onStartToday, onFind }) {
       {isNew && <Origins onFind={onFind} titleAs="h1" />}
       <Today onStart={onStartToday} titleAs={isNew ? "h2" : "h1"} />
       {!isNew && <Origins onFind={onFind} titleAs="h2" />}
+      <Aim />
       <Recall />
 
       <section className="free-practice">

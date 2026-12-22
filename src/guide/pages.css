@@ -511,6 +511,82 @@ main.story {
   color: var(--ok-deep);
 }
 
+/* 割合の棒 */
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bars li {
+  display: grid;
+  grid-template: "name value" "bar bar" / 1fr auto;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.bars i {
+  grid-area: bar;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+.bars .is-weak {
+  background: var(--text-faint);
+}
+
+.bars span {
+  font-family: var(--font-en);
+  font-weight: 800;
+}
+
+.directions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.directions li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: var(--bg);
+}
+
+.directions span {
+  font-family: var(--font-en);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.directions i {
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+.directions b {
+  flex: 1 1 100%;
+  font-size: 15px;
+}
+
+.evidence dt {
+  font-weight: 700;
+}
+
+.evidence dd {
+  padding: 2px 0 14px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.evidence a {
+  color: var(--text-muted);
+}
+
 /* 続け方 */
 .habits {
   padding: 6px 24px;

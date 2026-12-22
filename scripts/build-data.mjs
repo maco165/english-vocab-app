@@ -139,7 +139,7 @@ export function buildData(dir = join(ROOT, "data")) {
     );
     const grammar = db.prepare("SELECT * FROM grammar ORDER BY id").all().map((g) => ({
       ...g,
-      examples: examples.get(g.id).map(({ en, ja }) => ({ en, ja })),
+      examples: examples.get(g.id).map(({ en, ja, also }) => (also ? { en, ja, also } : { en, ja })),
     }));
     const aliases = Object.fromEntries(
       db.prepare("SELECT * FROM aliases").all().map((a) => [a.old_id, a.word_id])

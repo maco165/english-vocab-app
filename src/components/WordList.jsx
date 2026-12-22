@@ -2,6 +2,8 @@ import { useState } from "react";
 import words from "../data/words";
 import { EXAMS } from "../utils/exams";
 import { SearchIcon } from "./icons";
+import { wordPrompt } from "../utils/askAi";
+import AskAi from "./AskAi";
 import GuideLinks from "./GuideLinks";
 import { guidesForWord } from "../utils/guides";
 import { Etymology, Ipa, MoreSenses, WordLinks, WordTags } from "./WordFacts";
@@ -90,6 +92,7 @@ export default function WordList({ initialSearch = "" }) {
             <WordLinks word={w} onPick={goTo} />
             <Etymology word={w} onPick={goTo} />
             <GuideLinks chapters={guidesForWord(w.id)} />
+            <AskAi text={wordPrompt(w)} />
           </li>
         ))}
       </ol>

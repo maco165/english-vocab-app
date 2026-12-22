@@ -4,6 +4,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
+import { aiLinks, pagePrompt } from "../src/utils/askAi.js";
 import { buildData } from "./build-data.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -137,6 +138,7 @@ ${NAV.map(([href, label]) => `<a href="${up}${href}"${href === section ? ' aria-
 </header>
 <main${mainClass ? ` class="${mainClass}"` : ""}>
 ${body}
+<div class="ask-ai"><span>${icon(18, 2, '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.5 10.5h7"/>')}このページを AI に聞く</span>${aiLinks(pagePrompt(title, url)).map(([name, to]) => `<a href="${esc(to)}" target="_blank" rel="noopener noreferrer">${name}</a>`).join("")}</div>
 </main>
 </body>
 </html>

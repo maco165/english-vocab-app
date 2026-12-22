@@ -22,7 +22,7 @@ function load() {
     today,
     settings,
     dueLeft: dueIds(states, today).length,
-    reviews: reviews.map((id) => ({ word: byId.get(id), form: formFor(states.get(id)) })),
+    reviews: reviews.map((id) => ({ word: byId.get(id), form: formFor(states.get(id), settings.aim) })),
     fresh: fresh.map((id) => ({ word: byId.get(id), form: "en-ja" })),
     total: order.length,
     started: order.filter((w) => states.has(w.id)).length,

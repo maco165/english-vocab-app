@@ -6,11 +6,13 @@ const APP = "english-vocab-app";
 export const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
 
 export const DAILY_CHOICES = [5, 10, 20];
+export const AIMS = { read: "読める", speak: "話せる" };
 export const COLOR_MODES = ["light", "dark", "system"];
 export const DEFAULT_SETTINGS = {
   dailyNew: 10,
   weeklyDays: 0, // 0 は目標なし
   exam: "all",
+  aim: "", // 目指す力。"" は決めていない
   examDate: "", // YYYY-MM-DD
   colorMode: "light",
 };
@@ -29,13 +31,24 @@ export function cleanSettings(raw) {
     dailyNew: pick("dailyNew", (v) => DAILY_CHOICES.includes(v)),
     weeklyDays: pick("weeklyDays", (v) => Number.isInteger(v) && v >= 0 && v <= 7),
     exam: pick("exam", (v) => typeof v === "string" && (v === "all" || Object.hasOwn(EXAMS, v))),
+    aim: pick("aim", (v) => v === "" || (typeof v === "string" && Object.hasOwn(AIMS, v))),
     examDate: pick("examDate", (v) => typeof v === "string" && isDate(v)),
     colorMode: pick("colorMode", (v) => COLOR_MODES.includes(v)),
   };
 }
 
-export function exportText(results, settings, now) {
-  return JSON.stringify({ app: APP, version: 1, exportedAt: now.toISOString(), settings, results });
+// 並べられた文法の例文。{ 文法の id: [例文の番号] }。知らない形のものは捨てる
+export function cleanGrammarDone(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  return Object.fromEntries(
+    Object.entries(raw)
+      .filter(([id, nos]) => /^\d+$/.test(id) && Array.isArray(nos))
+      .map(([id, nos]) => [id, [...new Set(nos.filter((n) => Number.isInteger(n) && n >= 0))]])
+  );
+}
+
+export function exportText(results, settings, grammarDone, now) {
+  return JSON.stringify({ app: APP, version: 1, exportedAt: now.toISOString(), settings, results, grammarDone });
 }
 
 // 読めなければ null
@@ -60,5 +73,5 @@ export function parseBackup(text, now = Date.now()) {
   const results = data.results
     .map(({ wordId, isCorrect, timestamp }) => ({ wordId, isCorrect, timestamp }))
     .sort((a, b) => a.timestamp - b.timestamp);
-  return { results, settings: cleanSettings(data.settings) };
+  return { results, settings: cleanSettings(data.settings), grammarDone: cleanGrammarDone(data.grammarDone) };
 }

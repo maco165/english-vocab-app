@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import words from "../data/words";
-import { exportText, isDate, DAILY_CHOICES, MAX_IMPORT_BYTES, parseBackup } from "../utils/backup";
+import { AIMS, exportText, isDate, DAILY_CHOICES, MAX_IMPORT_BYTES, parseBackup } from "../utils/backup";
 import { EXAMS } from "../utils/exams";
 import { studyPlanIcs } from "../utils/ics";
 import { cardStates, isMastered } from "../utils/srs";
-import { clearFind, getSettings, saveSettings } from "../utils/settings";
+import { clearFind, clearGrammarDone, getGrammarDone, getSettings, saveSettings } from "../utils/settings";
 import { getResults, getWordResults, replaceAll, resetResults } from "../utils/storage";
 import { applyTheme } from "../utils/theme";
 import { ArrowIcon } from "./icons";
@@ -151,6 +151,7 @@ function RecordsCard({ onReplaced }) {
   const reset = () => {
     resetResults();
     clearFind();
+    clearGrammarDone();
     setResults([]);
     setMessage({ ok: true, text: "記録を消しました。" });
   };
@@ -166,7 +167,7 @@ function RecordsCard({ onReplaced }) {
           onClick={() => {
             const now = new Date();
             const day = now.toLocaleDateString("sv-SE");
-            download(exportText(getResults(), getSettings(), now), "application/json", `engle-${day}.json`);
+            download(exportText(getResults(), getSettings(), getGrammarDone(), now), "application/json", `engle-${day}.json`);
           }}
         >
           記録を書き出す (JSON)
@@ -216,6 +217,13 @@ export default function Settings({ onOpen }) {
 
       <section className="settings-card">
         <h2>学習の目標</h2>
+        <Choices
+          label="目指す力"
+          value={settings.aim}
+          options={[["", "決めない"], ...Object.entries(AIMS)]}
+          onChange={(aim) => update({ aim })}
+        />
+        <p>「話せる」にすると、復習で日本語から英語を声に出して言う練習が増えます。</p>
         <Choices
           label="1 日の新しい単語"
           value={settings.dailyNew}
