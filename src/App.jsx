@@ -1,4 +1,5 @@
 import { useState, lazy, Suspense } from "react";
+import LoadError from "./components/LoadError";
 import { CodeIcon, ExternalLinkIcon, SettingsIcon } from "./components/icons";
 import "./App.css";
 
@@ -89,15 +90,17 @@ export default function App() {
       </header>
 
       <main className="app-main">
-        <Suspense fallback={<p className="app-loading">読み込んでいます…</p>}>
-          {page === "quiz" && <Quiz />}
-          {page === "review" && <Review key={reviewKey} />}
-          {page === "words" && <WordList initialSearch={target.word} />}
-          {page === "grammar" && <GrammarList initialId={target.grammar} />}
-          {page === "stats" && <Stats onReview={() => handleNav("review")} />}
-          {page === "settings" && <Settings onOpen={handleNav} />}
-          {page === "qa" && <QA />}
-        </Suspense>
+        <LoadError key={page}>
+          <Suspense fallback={<p className="app-loading">読み込んでいます…</p>}>
+            {page === "quiz" && <Quiz />}
+            {page === "review" && <Review key={reviewKey} />}
+            {page === "words" && <WordList initialSearch={target.word} />}
+            {page === "grammar" && <GrammarList initialId={target.grammar} />}
+            {page === "stats" && <Stats onReview={() => handleNav("review")} />}
+            {page === "settings" && <Settings onOpen={handleNav} />}
+            {page === "qa" && <QA />}
+          </Suspense>
+        </LoadError>
       </main>
     </div>
   );

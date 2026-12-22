@@ -19,7 +19,7 @@
 - 正解するたびに次は 1・3・7・14・30 日後と間が空き、出題の形も「英→日」「日→英」「例文の穴埋め」と変わる
 
 ### 単語一覧
-- 全2698語の意味・品詞・発音記号・例文・語源・繋がる単語（似た意味、反対の意味、同じ仲間、つづりが似た語）
+- 全2698語の意味・品詞・発音記号・例文・語源（950語）・繋がる単語（似た意味、反対の意味、同じ仲間、つづりが似た語）
 - 英検・TOEIC・TOEFL・学校段階の目安で絞り込み。繋がる単語を押すとその語へ移る
 
 ### 文法一覧
@@ -58,7 +58,7 @@
 | データ保存 | localStorage |
 | 単語データ | `data/*.csv`（2698語、例文・日本語訳付き）。ビルド時に SQLite で検査し、JSON にして同梱する（[単語データの直し方](#単語データの直し方)） |
 | 文法データ | `data/grammar*.csv`（58項目）。単語と同じ検査を通す |
-| API | 不使用（完全オフライン動作） |
+| API | 不使用（サーバーに何も送らない） |
 
 ## セットアップ
 
@@ -132,6 +132,7 @@ english-vocab-app/
     │       └── vocab.js / vocab.css / *.d.ts  # theme build の出力（手で直さない）
     ├── components/
     │   ├── icons.jsx         # インライン SVG アイコン
+    │   ├── LoadError.jsx     # 画面を読み込めなかったときの案内
     │   ├── AstryxScope.jsx   # Astryx の画面の土台（テーマ・CSS の読み込み・幅）
     │   ├── astryx-scope-reset.css  # Astryx の画面の中だけに効かせる reset
     │   ├── Quiz.jsx          # クイズ画面（モード選択・出題）
@@ -301,7 +302,7 @@ erDiagram
 |---|---|---|
 | `data/words.csv`・`data/senses.csv` | `WORDS` と `SENSES` | 2698 語・2846 件 |
 | `data/aliases.csv` | `ALIASES`。古い id で残る回答の記録を、今の単語の記録として数える | 1 件 |
-| `data/links.csv` | 単語どうしの繋がり。1 組 1 行 | 648 組 |
+| `data/links.csv` | 単語どうしの繋がり。1 組 1 行 | 646 組 |
 | `data/lists.csv` | 公開の語彙リストでのレベル（CEFR）と順位 | 4680 件 |
 | `data/units.csv` | 単元。レベルごとに、よく使う語から 10 語までで区切る | 272 単元 |
 | `data/etymology.csv`・`data/word_parts.csv`・`data/parts.csv` | 語源と語の部品。出典に説明の無い語には付けない | 950 語・174 部品 |

@@ -111,6 +111,7 @@ const broken = [
   ["部品の番号が飛ぶ", "word_parts", (s) => s + "3,absorb,3,ad-\n", /部品の no/],
   ["使われない部品", "parts", (s) => s + "zzz,zzz,root,無い\n", /使われていない部品/],
   ["決めていない道筋", "etymology", (s) => s.replace(",古英語,", ",英語,"), /CHECK/],
+  ["発音記号を 2 つ並べた", "pronunciations", (s) => s.replace("/əˈbændən/", "\"/əˈbændən/, /x/\""), /CHECK/],
   ["斜線で囲まない発音記号", "pronunciations", (s) => s.replace("/əˈbændən/", "əˈbændən"), /CHECK/],
   ["例文の無い文法", "grammar_examples", (s) => s.replace(/\n1,\d,[^\n]*/g, ""), /例文の無い文法/],
   ["決めていない学校段階", "grammar", (s) => s.replace(",junior\n", ",中学校\n"), /CHECK/],
