@@ -1,8 +1,11 @@
+import { aliases } from "../data/words";
+import { applyAliases } from "./aliases";
+
 const STORAGE_KEY = "vocab-quiz-results";
 
 export function getResults() {
   const data = localStorage.getItem(STORAGE_KEY);
-  return data ? JSON.parse(data) : [];
+  return data ? applyAliases(JSON.parse(data), aliases) : [];
 }
 
 export function saveResult(wordId, isCorrect) {
