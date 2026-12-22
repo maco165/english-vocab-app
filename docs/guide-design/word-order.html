@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デザイン案: 語順のガイド | 英単語道場</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF8F2;--surface:#fff;--muted:#F3EEE4;--border:#E9E2D6;--text:#2A2733;--sub:#4A4556;--faint:#6B6577;--accent:#C9461F;--accent-soft:#FFF1EB;--accent-deep:#9A3416;--ok:#1E7F6E;--ok-soft:#E3F3EE;--ok-deep:#155E4C;--warn-soft:#FFF4DC;--warn-deep:#7A4F10;--jp:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif;--en:Nunito,'Zen Maru Gothic',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--jp);line-height:1.9;min-width:320px}
+main{max-width:720px;margin:0 auto;padding:36px 20px 96px}
+.crumb{margin:0;font-size:14px;color:var(--faint)}
+h1{margin:4px 0 20px;font-size:32px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+h2{margin:64px 0 10px;font-size:24px;line-height:1.5}
+h2 small{display:block;font-size:14px;color:var(--accent-deep)}
+p{margin:12px 0}
+em{font-family:var(--en);font-style:normal;font-weight:700}
+.lab{margin:22px 0;padding:22px 20px;background:var(--surface);border:2px solid var(--border);border-radius:24px}
+.lab h3{margin:0 0 14px;font-size:17px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;align-items:flex-end}
+.tile{padding:8px 14px;border-radius:14px;background:var(--muted);font-size:19px;font-weight:700;line-height:1.5;white-space:nowrap;border:2px solid transparent}
+.tile .mark{color:var(--accent)}
+.en .tile{font-family:var(--en);font-weight:800}
+.tile.s{border-color:var(--accent)}
+/* 役割ごとの色。ページのどの図でも同じ */
+.tile.who{background:var(--accent-soft);border-color:#F3C9B8}.tile.do{background:var(--ok-soft);border-color:#BFE3D8}.tile.what{background:var(--warn-soft);border-color:#F0D9A8}
+.role{display:block;font-family:var(--jp);font-size:12px;font-weight:500;line-height:1.4;color:var(--faint)}
+.scene{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 8px;color:var(--sub)}
+.scene svg{width:64px;height:64px}
+.scene div{text-align:center;font-size:13px;line-height:1.4}
+.arrow{transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.arrow.back{transform:rotate(-180deg)}
+.arrow svg{width:74px;height:34px;color:var(--accent);display:block}
+.verdict{margin:0;text-align:center;font-weight:700;min-height:1.9em}
+.same{color:var(--ok-deep)}.diff{color:var(--accent-deep)}
+button{font:inherit;cursor:pointer}
+.btn{display:block;margin:14px auto 0;min-height:48px;padding:0 26px;border:0;border-radius:99px;background:var(--accent);color:#fff;font-weight:700}
+.btn.line{background:var(--surface);color:var(--sub);border:2px solid var(--border)}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.two{display:grid;gap:18px}
+.step{min-height:3.8em;margin:14px 0 0}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.row .btn{margin:10px 0 0}
+.answer,.caution{margin:24px 0;padding:18px 22px;border-radius:24px;background:var(--accent-soft)}
+.caution{background:var(--warn-soft)}
+.answer p,.caution p{margin:0 0 4px}
+.era{display:grid;grid-template-columns:1fr 1fr;margin-bottom:18px;padding:5px;background:var(--muted);border-radius:99px}
+.era button{min-height:44px;border:0;border-radius:99px;background:none;color:var(--sub);font-weight:700}
+.era [aria-pressed=true]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tag{display:block;font-family:var(--jp);font-size:12px;font-weight:700;color:var(--accent-deep);line-height:1.4;height:17px;transition:opacity .5s,transform .6s}
+.gone .tag{opacity:0;transform:translateY(26px) rotate(12deg)}
+.mistake{display:grid;gap:12px;margin:18px 0}
+.mistake>div{padding:14px 18px;background:var(--surface);border:2px solid var(--border);border-radius:20px}
+.mistake p{margin:0}.ng{color:var(--faint);text-decoration:line-through;text-decoration-color:var(--accent)}
+.ok em{color:var(--ok-deep);font-size:19px}
+.why{font-size:15px;color:var(--faint)}
+.pool .tile,.build .tile{cursor:pointer;font-family:var(--en);font-weight:800;color:var(--text);min-height:48px}
+.build{min-height:66px;margin-bottom:14px;padding:6px;border:2px dashed var(--border);border-radius:18px;align-items:center}
+.cards{display:grid;gap:10px;margin:14px 0;padding:0;list-style:none}
+.cards a{display:block;padding:12px 18px;background:var(--surface);border:2px solid var(--border);border-radius:18px;text-decoration:none;color:var(--text)}
+.cards small{display:block;color:var(--faint);font-size:14px}
+.src{margin-top:56px;font-size:14px;color:var(--faint)}
+@media(max-width:480px){h1{font-size:27px}.tile{font-size:17px;padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<p class="crumb">文法と背景ガイド / 1 章　文型・語順</p>
+<h1>英語はなぜ、<wbr>語順を変えると<wbr>意味が変わるのか</h1>
+
+<p>日本語では「犬が人をかんだ」も「人を犬がかんだ」も、同じ意味です。英語ではどうなるでしょう。ボタンを押して、並べかえてみてください。</p>
+
+<div class="lab two" id="lab1">
+<div>
+<h3>日本語</h3>
+<div class="tiles" id="ja1"></div>
+<div class="scene"><div>DOG<br>犬</div><div class="arrow" id="ja1a">ARROW</div><div>MAN<br>人</div></div>
+<p class="verdict" id="ja1v" aria-live="polite">犬がかむ</p>
+<button class="btn line" id="ja1b">並べかえる</button>
+</div>
+<div>
+<h3>英語</h3>
+<div class="tiles en" id="en1"></div>
+<div class="scene"><div>DOG<br>犬</div><div class="arrow" id="en1a">ARROW</div><div>MAN<br>人</div></div>
+<p class="verdict" id="en1v" aria-live="polite">犬がかむ</p>
+<button class="btn line" id="en1b">並べかえる</button>
+</div>
+</div>
+
+<div class="answer">
+<p><b>答え</b></p>
+<p>日本語は「<b>が</b>」「<b>を</b>」が役割を決めます。</p>
+<p>英語には「が」「を」が無いので、<b>置く場所</b>が役割を決めます。</p>
+</div>
+
+<h2><small>文法</small>英語の席は決まっている</h2>
+<p>日本語の文を、一歩ずつ英語の順番に変えてみましょう。いちばん大きく動くのは「飲む」です。</p>
+<div class="lab" id="lab2">
+<div class="tiles" id="t2"></div>
+<p class="step" id="p2" aria-live="polite"></p>
+<div class="row"><button class="btn line" id="b2r">最初から</button><button class="btn" id="b2">次へ</button></div>
+</div>
+<p>英語の文は、まずこの順番で作ります。<b>だれが → どうする → 何を → いつ・どこで</b>。札の色は、この後の図でも同じ役割を表します。</p>
+
+<h2><small>背景</small>昔の英語にも「が」「を」があった</h2>
+<p>約 1000 年前の英語は、この点で日本語に似ていました。今はどれも <em>the</em> になる語が、<b>「〜が」なら <em>se</em>、「〜を」なら <em>þone</em></b>（ソネ）と形を変えたのです。</p>
+<div class="lab" id="lab3">
+<div class="era" role="group" aria-label="時代"><button aria-pressed="true" id="old">約 1000 年前</button><button aria-pressed="false" id="now">今</button></div>
+<div class="tiles en" id="t3"></div>
+<div class="scene"><div>DOG<br>犬</div><div class="arrow" id="a3">ARROW</div><div>MAN<br>人</div></div>
+<p class="verdict" id="v3" aria-live="polite"></p>
+<button class="btn" id="b3">並べかえる</button>
+</div>
+<p>やがて <em>se</em> も <em>þone</em> も、同じ <em>the</em> になりました。「が・を」の印が消えたので、<b>場所で見分けるしかなくなった</b>のです。英語の語順がきびしいのは、このためです。</p>
+<p class="why">昔の英語も、どんな順番でもよかったわけではありません。今より選べる並べ方が多かった、ということです。</p>
+
+<h2><small>日本人がまちがえやすい所</small>日本語の順番が顔を出す</h2>
+<div class="mistake">
+<div><p class="ng"><em>I coffee like.</em></p><p class="ok"><em>I like coffee.</em></p><p class="why">「コーヒーが好き」の順番のまま。動詞は 2 番目の席です。</p></div>
+<div><p class="ng"><em>I like very much coffee.</em></p><p class="ok"><em>I like coffee very much.</em></p><p class="why">「どうする」と「何を」は隣どうし。間に物を入れません。</p></div>
+</div>
+
+<h2><small>やってみよう</small>席に座らせる</h2>
+<p>「姉は駅で本を買った」を英語にします。順番に押してください。</p>
+<div class="lab"><div class="tiles build" id="build" aria-label="あなたの答え"></div><div class="tiles pool" id="pool"></div><p class="verdict" id="v4" aria-live="polite"></p></div>
+
+<h2>この章の文法</h2>
+<ul class="cards"><li><a href="#">第3文型 (SVO)<small>I play tennis.　私はテニスをする。</small></a></li><li><a href="#">第4文型 (SVOO)<small>She gave me a present.　彼女は私にプレゼントをくれた。</small></a></li></ul>
+
+<details class="src"><summary>出典</summary><p>Hejná &amp; Walkden (2022), A history of English, p.268（se と þone の形）, p.269–271（語尾が消えた流れと語順）。犬と人の古英語の文は、この表の形を使った作例です。</p></details>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const DOG='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 26l6-10 5 6h7l4 10h20l6-8M50 32v18M44 50V40H26v10M20 50V36l-8-2-4-8"/><circle cx="17" cy="26" r="1.2" fill="currentColor"/></svg>';
+const MAN='<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="14" r="7"/><path d="M32 21v20M18 30h28M32 41L22 56M32 41l10 15"/></svg>';
+const ARW='<svg viewBox="0 0 74 34" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17h60M52 5l14 12-14 12"/></svg>';
+document.querySelectorAll('.scene div').forEach(d=>d.innerHTML=d.innerHTML.replace('DOG',DOG).replace('MAN',MAN).replace('ARROW',ARW));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 札を並べかえ、前の場所から今の場所まで動かして見せる
+function place(box,order,make){
+  const was=new Map([...box.children].map(e=>[e.dataset.k,e.getBoundingClientRect()]));
+  const els=new Map([...box.children].map(e=>[e.dataset.k,e]));
+  for(const k of order){const e=els.get(k)||Object.assign(document.createElement('span'),{className:'tile'});e.dataset.k=k;make(e,k);box.append(e)}
+  if(calm)return;
+  for(const e of box.children){const a=was.get(e.dataset.k);if(!a)continue;const b=e.getBoundingClientRect(),x=a.left-b.left,y=a.top-b.top;
+    if(x||y)e.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${x/2}px,${y/2-26}px)`,offset:.5},{transform:'none'}],{duration:700,easing:'ease-in-out'})}
+}
+// 1. 日本語と英語の並べかえ
+const J={d:'犬<span class="mark">が</span>',m:'人<span class="mark">を</span>',v:'かんだ'};let js=false,es=false;
+const ROLE={who:'だれが',do:'どうする',what:'何を',when:'いつ・どこで'};
+const cls=(e,role)=>{e.className='tile '+role};
+function ja(){place($('ja1'),js?['m','d','v']:['d','m','v'],(e,k)=>{e.innerHTML=J[k];cls(e,{d:'who',m:'what',v:'do'}[k])});$('ja1v').textContent=js?'犬がかむ。意味は同じ':'犬がかむ';$('ja1v').className='verdict same'}
+function en(){place($('en1'),es?['m','v','d']:['d','v','m'],(e,k)=>{const f=k===(es?'m':'d');e.textContent={d:f?'The dog':'the dog',m:f?'The man':'the man',v:'bit'}[k];cls(e,k==='v'?'do':f?'who':'what')});$('en1a').classList.toggle('back',es);$('en1v').textContent=es?'人が犬をかむ！ 意味が逆になった':'犬がかむ';$('en1v').className='verdict '+(es?'diff':'same')}
+$('ja1b').onclick=()=>{js=!js;ja()};$('en1b').onclick=()=>{es=!es;en()};ja();en();
+// 2. 日本語から英語の順番へ
+const S=[['w','t','o','v'],['w','v','t','o'],['w','v','o','t'],['w','v','o','t']],
+ TJ={w:'私<span class="mark">は</span>',t:'毎朝',o:'コーヒー<span class="mark">を</span>',v:'飲む'},TE={w:'I',t:'every morning',o:'coffee',v:'drink'},
+ M=['日本語の順番です。「飲む」は最後に来ます。','「飲む」が 2 番目の席へ移ります。英語では「だれが」のすぐ後に「どうする」を言います。','「毎朝」は最後の席へ。いつ・どこでは、あとから付け足します。','最後に英語に置きかえます。「は」と「を」は消えます。場所が、その代わりをします。'];let n=0;
+function two(){place($('t2'),S[n],(e,k)=>{const t=n===3?TE[k]:TJ[k];if(n===3&&!calm)e.animate([{opacity:0},{opacity:1}],700);const q={w:'who',t:'when',o:'what',v:'do'}[k];e.innerHTML=`<span class="role">${ROLE[q]}</span>`+t;cls(e,q)});$('t2').classList.toggle('en',n===3);$('p2').textContent=M[n];$('b2').disabled=n===3}
+$('b2').onclick=()=>{n=Math.min(3,n+1);two()};$('b2r').onclick=()=>{n=0;two()};two();
+// 3. 昔と今
+let now=false,sw=false;
+function three(){place($('t3'),sw?['m','v','d']:['d','v','m'],(e,k)=>{const f=k===(sw?'m':'d'),c=s=>f?s[0].toUpperCase()+s.slice(1):s;
+  const o={d:c('se')+' hund',m:c('þone')+' mann',v:'bāt'}[k],w={d:c('the')+' dog',m:c('the')+' man',v:'bit'}[k];
+  if(!e.firstChild)e.innerHTML='<span class="tag"></span><span class="w"></span>';
+  e.children[0].textContent={d:'se ＝ 〜が',m:'þone ＝ 〜を',v:''}[k];e.children[1].textContent=now?w:o;cls(e,k==='v'?'do':(now?f:k==='d')?'who':'what');e.classList.toggle('gone',now)});
+  const back=now&&sw;$('a3').classList.toggle('back',back);
+  $('v3').textContent=back?'人が犬をかむ！ 意味が変わった':sw?'犬がかむ。意味は同じ':'犬がかむ';$('v3').className='verdict '+(back?'diff':'same');
+  $('old').setAttribute('aria-pressed',!now);$('now').setAttribute('aria-pressed',now)}
+$('b3').onclick=()=>{sw=!sw;three()};$('old').onclick=()=>{now=false;three()};$('now').onclick=()=>{now=true;three()};three();
+// 4. 練習
+const A=['My sister','bought','a book','at the station'],shuffled=[2,0,3,1];let picked=[];
+function four(){const mk=i=>{const b=document.createElement('button');b.className='tile';b.textContent=A[i];b.onclick=()=>{picked=picked.includes(i)?picked.filter(x=>x!==i):[...picked,i];four()};return b};
+  $('build').replaceChildren(...picked.map(mk));$('pool').replaceChildren(...shuffled.filter(i=>!picked.includes(i)).map(mk));
+  const done=picked.length===4,ok=done&&picked.every((x,i)=>x===i);$('v4').className='verdict '+(ok?'same':'diff');
+  $('v4').textContent=!done?'':ok?'正解！ だれが → どうする → 何を → どこで':picked[1]!==1?'おしい。2 番目の席は「どうする」です':'おしい。「どうする」のすぐ後は「何を」です'}
+four();
+</script>
+</body>
+</html>
