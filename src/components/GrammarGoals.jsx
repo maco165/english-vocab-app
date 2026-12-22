@@ -1,17 +1,17 @@
-import { GOALS, progress } from "../utils/grammarGoals";
+import { progress } from "../utils/grammarGoals";
 import { ArrowIcon, CheckIcon } from "./icons";
 import "./GrammarGoals.css";
 
 // どこまで分かればゴールで、いまどこか。goalKey は選んでいるゴール
-export default function GrammarGoals({ grammar, done, goalKey, onGoal, onOpen }) {
-  const goal = GOALS.find((g) => g.key === goalKey);
+export default function GrammarGoals({ goals, grammar, done, goalKey, onGoal, onOpen }) {
+  const goal = goals.find((g) => g.key === goalKey);
   const now = progress(grammar, done, goal);
   const left = now.total - now.count;
   return (
     <section className="goals">
       <h2>どこまで分かれば、ゴール？</h2>
       <div className="goals-steps" role="group" aria-label="ゴールを選ぶ">
-        {GOALS.map((g) => {
+        {goals.map((g) => {
           const p = progress(grammar, done, g);
           return (
             <button key={g.key} className={p.count === p.total ? "is-reached" : undefined} aria-pressed={g.key === goalKey} onClick={() => onGoal(g.key)}>

@@ -116,3 +116,12 @@ CREATE TABLE pronunciations (
   word    TEXT NOT NULL,
   ipa     TEXT NOT NULL CHECK (ipa GLOB '/?*/' AND ipa NOT GLOB '*[ ,]*')
 ) STRICT;
+
+-- 学ぶ理由ごとに先に出す単語。note は、その分野での意味 (ふだんの意味と違うときだけ)。
+CREATE TABLE path_words (
+  path    TEXT NOT NULL CHECK (path IN ('tech')),
+  word_id INTEGER NOT NULL REFERENCES words (id),
+  word    TEXT NOT NULL,
+  note    TEXT NOT NULL,
+  PRIMARY KEY (path, word_id)
+) STRICT;

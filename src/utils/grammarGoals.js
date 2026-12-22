@@ -12,12 +12,16 @@ export const goalFor = (exam) => (["eiken-3", "junior"].includes(exam) ? "junior
 
 export const isDone = (item, done) => (done[item.id]?.length ?? 0) >= item.examples.length;
 
+// 学ぶ理由のゴール。先にやる文法を並べた順に
+export const pathGoal = (path) =>
+  path?.grammar.length > 0 ? { key: "path", label: "あなたの目的", ids: path.grammar, exam: path.label } : null;
+
 export function progress(grammar, done, goal) {
-  const items = grammar.filter((g) => goal.stages.includes(g.stage));
+  const items = goal.ids ? goal.ids.map((id) => grammar.find((g) => g.id === id)) : grammar.filter((g) => goal.stages.includes(g.stage));
   const left = items.filter((g) => !isDone(g, done));
   // 次にやる項目は、易しい段階から。途中のものがあれば先に
   const started = left.filter((g) => done[g.id]?.length > 0);
-  const byStage = (list) => goal.stages.map((s) => list.find((g) => g.stage === s)).find(Boolean) ?? null;
+  const byStage = (list) => goal.ids ? (list[0] ?? null) : goal.stages.map((s) => list.find((g) => g.stage === s)).find(Boolean) ?? null;
   return { total: items.length, count: items.length - left.length, next: byStage(started) ?? byStage(left) };
 }
 

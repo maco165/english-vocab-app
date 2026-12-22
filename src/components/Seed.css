@@ -1,0 +1,51 @@
+.seed {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.seed p {
+  margin: 0;
+}
+
+.seed-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ok-deep);
+}
+
+.seed-en {
+  font-family: var(--font-en);
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.seed-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.seed-ja {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.seed-think {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.seed-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}

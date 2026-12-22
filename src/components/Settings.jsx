@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import words from "../data/words";
-import { AIMS, exportText, isDate, DAILY_CHOICES, MAX_IMPORT_BYTES, parseBackup } from "../utils/backup";
+import { exportText, isDate, DAILY_CHOICES, MAX_IMPORT_BYTES, parseBackup } from "../utils/backup";
+import { PATHS } from "../data/paths";
 import { EXAMS } from "../utils/exams";
 import { studyPlanIcs } from "../utils/ics";
 import { cardStates, isMastered } from "../utils/srs";
-import { clearFind, clearGrammarDone, getGrammarDone, getSettings, saveSettings } from "../utils/settings";
+import { choosePath, clearFind, clearGrammarDone, getGrammarDone, getSettings, saveSettings } from "../utils/settings";
 import { getResults, getWordResults, replaceAll, resetResults } from "../utils/storage";
 import { applyTheme } from "../utils/theme";
 import { ArrowIcon } from "./icons";
@@ -218,12 +219,12 @@ export default function Settings({ onOpen }) {
       <section className="settings-card">
         <h2>学習の目標</h2>
         <Choices
-          label="目指す力"
-          value={settings.aim}
-          options={[["", "決めない"], ...Object.entries(AIMS)]}
-          onChange={(aim) => update({ aim })}
+          label="学ぶ理由"
+          value={settings.path}
+          options={[["", "決めない"], ...PATHS.map((p) => [p.key, p.label])]}
+          onChange={(key) => setSettings(choosePath(PATHS.find((p) => p.key === key)))}
         />
-        <p>「話せる」にすると、復習で日本語から英語を声に出して言う練習が増えます。</p>
+        <p>理由に合わせて、下の「目標の試験・学校・分野」と、復習の向き（話すためなら日本語から英語）も変わります。</p>
         <Choices
           label="1 日の新しい単語"
           value={settings.dailyNew}
@@ -237,7 +238,7 @@ export default function Settings({ onOpen }) {
           onChange={(weeklyDays) => update({ weeklyDays })}
         />
         <Choices
-          label="目標の試験・学校"
+          label="目標の試験・学校・分野"
           value={settings.exam}
           options={[["all", "決めない"], ...Object.entries(EXAMS).map(([key, e]) => [key, e.label])]}
           onChange={(exam) => update({ exam })}

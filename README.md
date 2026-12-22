@@ -28,8 +28,12 @@
 - 間違えたままの単語と、復習の時期が来た単語を出題
 - 正解するたびに次は 1・3・7・14・30 日後と間が空き、出題の形も「英→日」「日→英」「例文の穴埋め」と変わる
 
-### 目指す力
-- トップか設定で「読める」「話せる」を選ぶ。「話せる」では、3 日後からの復習が「日→英」になり、選ぶ前に声に出して言う
+### 学ぶ理由と、あなたの道すじ
+- 学び方の枠組みは「なぜ → どこで詰まる → 何から → どう練習 → 本物で試す」。サイトの機能をこの順につなぐ
+- 理由は 4 つ。読むため（技術の文書やログ・試験）と、話すため（海外の人と話す・話せる人への憧れ）
+- 選んだ理由で、最初に出す単語、先にやる文法、復習の向きが変わる。話すためなら、3 日後からの復習が「日→英」になり、選ぶ前に声に出して言う
+- 「学習のタネ」を 1 日 1 つ出す。短い英文と読み方、実際の英語で試すことの組
+- 枠組みと根拠は `/approach/` でも読める。中身は `src/data/paths.js` の 1 か所で直す
 
 ### AI に聞く
 - 単語・文法・解説・静的なページから、質問の文を入れた状態で Claude か ChatGPT を新しいタブで開く。サイトからは何も送らない
@@ -121,6 +125,7 @@ english-vocab-app/
 │   ├── parts.csv             # 語の部品（接頭辞・語根・接尾辞）と意味
 │   ├── word_parts.csv        # どの語がどの部品でできているか
 │   ├── pronunciations.csv    # 発音記号
+│   ├── path_words.csv        # 学ぶ理由ごとに先に出す単語と、その分野での意味
 │   ├── LICENSE-wiktionary.md # 語源と発音記号の出典とライセンス
 │   ├── LICENSE-lists.md      # 語彙リストの出典とライセンス
 │   └── schema.sql            # 表の決まり（重複・空欄・参照切れを止める）
@@ -134,6 +139,7 @@ english-vocab-app/
 │   ├── assign-lists.mjs      # 語彙リストを取り、lists.csv を作り直す
 │   ├── assign-units.mjs      # まだ単元の無い語を units.csv に足す
 │   ├── build-data.test.mjs   # 壊したデータで検査が落ちることを確かめる
+│   ├── count-path-words.py   # 技術の文書・ログ・会話に、収録語がどれだけ出るかを数える
 │   ├── count-gum.py          # 会話とニュースの違いを、公開コーパスで数える
 │   └── csv.mjs               # CSV の読み書き
 └── src/
@@ -146,6 +152,7 @@ english-vocab-app/
     ├── guide/guide.css       # 静的なページの共通の見た目
     ├── guide/pages.css       # 歴史・研究のページだけの見た目
     ├── data/
+    │   ├── paths.js          # 学ぶ理由・道すじ・学習のタネ
     │   ├── find.js           # 「見つける」の問題・解説
     │   ├── words.js          # 英単語データの入口（中身は words.generated.json。Git には入れない）
     │   └── grammar.js        # 文法データの入口（中身は grammar.generated.json）
@@ -162,6 +169,9 @@ english-vocab-app/
     │   ├── Quiz.jsx          # クイズ画面（モード選択・出題）
     │   ├── Quiz.css
     │   ├── Intro.jsx         # トップの、英語の成り立ちと「思い出すほど残る」
+    │   ├── Path.jsx          # あなたの道すじ（枠組みの 5 つと、いまの進み具合）
+    │   ├── PathCard.jsx      # ホームの、理由の選択と今日のタネ
+    │   ├── Seed.jsx          # 学習のタネ
     │   ├── AskAi.jsx         # AI に聞くボタン
     │   ├── GrammarGoals.jsx  # 文法のゴールと到達度
     │   ├── GrammarCheck.jsx  # 例文の並べ替え
@@ -187,6 +197,7 @@ english-vocab-app/
     │   └── GrammarList.css
     └── utils/
         ├── aliases.js        # 使うのをやめた id の記録の読み替え
+        ├── paths.test.mjs    # 理由・タネ・単語の数のテスト
         ├── askAi.js          # AI に渡す質問の文とリンク
         ├── grammarGoals.js   # 文法のゴール・到達度・並べ替えの答え合わせ
         ├── goals.test.mjs    # ゴール・並べ替え・目指す力・AI に聞くリンクのテスト
@@ -268,6 +279,7 @@ stateDiagram-v2
 flowchart TD
   main["main.jsx"] --> App["App.jsx<br/>ヘッダー・ナビ・page の状態"]
   App ==> Quiz["Quiz.jsx"]
+  App ==> Path["Path.jsx<br/>あなたの道すじ"]
   App ==> Review["Review.jsx"]
   App ==> WordList["WordList.jsx"]
   App ==> GrammarList["GrammarList.jsx"]

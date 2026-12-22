@@ -1,5 +1,6 @@
 // 記録と設定の書き出し・読み込み。ファイルは人の手を通るので、読むときに形を全部確かめる。
 
+import { pathOf } from "../data/paths.js";
 import { EXAMS } from "./exams.js";
 
 const APP = "english-vocab-app";
@@ -12,6 +13,7 @@ export const DEFAULT_SETTINGS = {
   dailyNew: 10,
   weeklyDays: 0, // 0 は目標なし
   exam: "all",
+  path: "", // 学ぶ理由 (data/paths.js の key)。"" は決めていない
   aim: "", // 目指す力。"" は決めていない
   examDate: "", // YYYY-MM-DD
   colorMode: "light",
@@ -31,6 +33,7 @@ export function cleanSettings(raw) {
     dailyNew: pick("dailyNew", (v) => DAILY_CHOICES.includes(v)),
     weeklyDays: pick("weeklyDays", (v) => Number.isInteger(v) && v >= 0 && v <= 7),
     exam: pick("exam", (v) => typeof v === "string" && (v === "all" || Object.hasOwn(EXAMS, v))),
+    path: pick("path", (v) => v === "" || pathOf(v) !== null),
     aim: pick("aim", (v) => v === "" || (typeof v === "string" && Object.hasOwn(AIMS, v))),
     examDate: pick("examDate", (v) => typeof v === "string" && isDate(v)),
     colorMode: pick("colorMode", (v) => COLOR_MODES.includes(v)),

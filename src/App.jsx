@@ -6,6 +6,7 @@ import "./App.css";
 // 単語データは大きいので、どの画面もヘッダーとメニューを描いたあとに読み込む
 const Quiz = lazy(() => import("./components/Quiz"));
 const Find = lazy(() => import("./components/Find"));
+const Path = lazy(() => import("./components/Path"));
 const Review = lazy(() => import("./components/Review"));
 const Stats = lazy(() => import("./components/Stats"));
 const WordList = lazy(() => import("./components/WordList"));
@@ -25,7 +26,7 @@ function readUrl() {
   const q = new URLSearchParams(window.location.search);
   if (q.has("word")) return { page: "words", word: q.get("word") };
   if (q.has("grammar")) return { page: "grammar", grammar: Number(q.get("grammar")) };
-  const known = ["find", "settings", ...pages.map((p) => p.key)];
+  const known = ["find", "path", "settings", ...pages.map((p) => p.key)];
   return { page: known.includes(q.get("page")) ? q.get("page") : "quiz" };
 }
 
@@ -96,7 +97,8 @@ export default function App() {
       <main className="app-main">
         <LoadError key={page}>
           <Suspense fallback={<p className="app-loading">読み込んでいます…</p>}>
-            {page === "quiz" && <Quiz onFind={() => handleNav("find")} />}
+            {page === "quiz" && <Quiz onFind={() => handleNav("find")} onPath={() => handleNav("path")} />}
+            {page === "path" && <Path onOpen={handleNav} />}
             {page === "find" && (
               <Find onHome={() => handleNav("quiz")} onGrammar={(id) => handleNav("grammar", { grammar: id })} />
             )}
