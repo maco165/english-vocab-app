@@ -25,7 +25,7 @@ function readUrl() {
   const q = new URLSearchParams(window.location.search);
   if (q.has("word")) return { page: "words", word: q.get("word") };
   if (q.has("grammar")) return { page: "grammar", grammar: Number(q.get("grammar")) };
-  const known = ["find", ...pages.map((p) => p.key)];
+  const known = ["find", "settings", ...pages.map((p) => p.key)];
   return { page: known.includes(q.get("page")) ? q.get("page") : "quiz" };
 }
 
@@ -48,8 +48,10 @@ export default function App() {
     <div className="app">
       <header className="app-header">
         <div className="brand">
-          <span className="brand-mark">道</span>
-          <span className="brand-name">英単語道場</span>
+          <span className="brand-mark" aria-hidden="true">E</span>
+          <span className="brand-name">
+            <span lang="ang">Engle</span> 英単語
+          </span>
         </div>
 
         {/* 839px 以下では画面の下に固定するタブになる (App.css) */}

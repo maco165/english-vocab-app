@@ -23,7 +23,7 @@ export function studyPlanIcs({ time, days, now, uid }) {
       `DTSTART:${stamp(start)}`,
       `DTEND:${stamp(end)}`,
       days.length === 7 ? "RRULE:FREQ=DAILY" : `RRULE:FREQ=WEEKLY;BYDAY=${days.map((d) => BYDAY[d]).join()}`,
-      "SUMMARY:英単語道場で今日の分",
+      "SUMMARY:Engle 英単語で今日の分",
       `URL:${SITE}`,
       "END:VEVENT",
       "END:VCALENDAR",

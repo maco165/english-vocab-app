@@ -136,7 +136,7 @@ function Result({ found, unknown, onGrammar, onHome, onRetry }) {
         })}
       </ul>
       <section className="find-next">
-        <h2>{first ? `次の線: ${first.name}` : "次の線: 今日の単語"}</h2>
+        <h2>{first ? `次は: ${first.name}` : "次は: 今日の単語"}</h2>
         <p>{first ? "一度に全部はやりません。ほかは、今は気にしなくて大丈夫です。" : "新しい単語を、今日の分だけ進めましょう。"}</p>
         {first?.next && (
           <button className="btn-primary find-wide" onClick={() => onGrammar(first.next)}>

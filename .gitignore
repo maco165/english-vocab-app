@@ -24,4 +24,6 @@ src/data/*.generated.json
 *.sln
 *.sw?
 public/guide
+public/history
+public/research
 public/sitemap.xml

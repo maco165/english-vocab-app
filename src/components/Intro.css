@@ -1,122 +1,208 @@
-.first-line {
+.origins-intro {
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px 48px;
 }
 
-.first-line p {
-  max-width: 560px;
+.origins-text {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.origins-text :is(h1, h2) {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.origins-text p {
   margin: 0;
   font-size: 17px;
   line-height: 1.8;
 }
 
-.first-line h1 {
+.origins-text ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   margin: 0;
-  font-size: 34px;
-  line-height: 1.45;
-  word-break: keep-all;
+  padding: 0;
+  list-style: none;
 }
 
-.first-line .first-line-think {
-  font-size: 19px;
-  font-weight: 700;
-  color: var(--text-sub);
+.origins-text li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 16px;
+  line-height: 1.6;
 }
 
-.find-again {
-  width: 100%;
+.origins-text li b {
+  margin-right: 12px;
+}
+
+.origins-text li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.origins-text .from-french::before {
+  background: var(--accent);
+}
+
+.origins-text .from-latin::before {
+  background: var(--warn);
+}
+
+.origins-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  padding: 20px 28px;
+  gap: 12px;
+}
+
+.origins-text .origins-last {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.origins-map {
+  padding: 14px;
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
-.find-again h2 {
-  margin: 0;
-  font-size: 18px;
-}
-
-.find-again p {
-  margin: 0;
-  font-size: 15px;
-  color: var(--text-muted);
-}
-
-.findings {
+.recall {
   width: 100%;
-}
-
-.findings > h2 {
-  margin: 0 0 4px;
-  font-size: 24px;
-}
-
-.findings > p {
-  margin: 0;
-  font-size: 15px;
-  color: var(--text-muted);
-}
-
-.findings-items {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
-  gap: 14px;
-  margin: 18px 0;
-}
-
-.findings article {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 20px 22px;
-  background: var(--surface);
-  border: 2px solid var(--border);
-  border-radius: 22px;
+  gap: 16px;
 }
 
-.findings h3 {
+.recall > h2 {
   margin: 0;
+  font-size: 28px;
+  line-height: 1.45;
+}
+
+.recall .dots {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+  max-width: none;
+}
+
+.recall-percent {
   font-family: var(--font-en);
-  font-size: 25px;
-  line-height: 1.4;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
   color: var(--accent);
 }
 
-.findings article p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.75;
+.recall-percent small {
+  font-size: 18px;
 }
 
-.findings .findings-so {
-  padding: 10px 14px;
-  border-radius: 14px;
+.recall-percent span {
+  font-size: 26px;
+}
+
+.is-muted .recall-percent {
+  color: var(--text-muted);
+}
+
+.recall-sentence {
+  font-family: var(--font-en);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.recall-sentence span {
+  display: inline-block;
+  min-width: 4em;
+  border-bottom: 3px solid var(--accent);
+  text-align: center;
+  line-height: 1.3;
+  color: var(--ok);
+}
+
+.recall-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.recall-choices button {
+  min-height: 52px;
+  padding: 8px 4px;
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-en);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.recall-choices button:hover {
+  border-color: var(--accent);
+}
+
+.recall-choices .is-right {
+  border-color: var(--ok);
   background: var(--ok-soft);
   color: var(--ok-deep);
 }
 
-.findings article a {
-  margin-top: auto;
-  font-size: 13px;
-  color: var(--text-muted);
-  text-underline-offset: 3px;
+.recall-choices .is-wrong {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.recall-said {
+  min-height: 26px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.75;
+  color: var(--text-sub);
+}
+
+@media (max-width: 839px) {
+  .origins-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .origins-text :is(h1, h2) {
+    font-size: 34px;
+  }
+
+  .origins-actions .cta,
+  .recall .cta {
+    width: 100%;
+  }
 }
 
 @media (max-width: 480px) {
-  .first-line h1 {
-    font-size: 29px;
+  .recall .fact-card {
+    padding: 22px 20px;
   }
 
-  .first-line .btn-primary,
-  .find-again .btn-secondary {
-    width: 100%;
+  .recall-choices button {
+    font-size: 16px;
   }
 }

@@ -40,8 +40,14 @@ a {
   color: var(--text);
   font-size: 22px;
   font-weight: 700;
-  letter-spacing: 0.04em;
   text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand [lang] {
+  font-family: var(--font-en);
+  font-size: 25px;
+  font-weight: 800;
 }
 
 .brand-mark {
@@ -53,20 +59,40 @@ a {
   border-radius: 12px;
   background: var(--accent);
   color: var(--surface);
-  font-size: 20px;
-  letter-spacing: 0;
+  font-family: var(--font-en);
+  font-size: 24px;
+  font-weight: 800;
 }
 
 .site-nav {
   display: flex;
-  gap: 4px;
+  gap: 6px;
+  margin-left: auto;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-muted);
+}
+
+.header-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  color: var(--text-sub);
+}
+
+.header-icon:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .site-nav a {
   display: flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 20px;
   border-radius: var(--radius-pill);
   color: var(--text-sub);
   font-size: 15px;
@@ -78,9 +104,10 @@ a {
 }
 
 .site-nav a[aria-current] {
-  background: var(--accent-soft);
-  color: var(--accent-deep);
+  background: var(--surface);
+  color: var(--accent);
   font-weight: 700;
+  box-shadow: 0 1px 2px rgba(42, 39, 51, 0.08);
 }
 
 main {
@@ -271,18 +298,34 @@ li {
     padding: 8px 16px;
   }
 
+  /* アプリと同じく、画面の下に固定したタブにする */
   .site-nav {
-    width: 100%;
-    justify-content: space-between;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    gap: 2px;
+    padding: 6px max(6px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    border-radius: 0;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
   }
 
   .site-nav a {
-    padding: 0 10px;
-    font-size: 14px;
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 0;
+    font-size: 13px;
+  }
+
+  .site-nav a[aria-current] {
+    background: var(--accent-soft);
+    box-shadow: none;
   }
 
   main {
-    padding-top: 28px;
+    padding: 28px 16px calc(120px + env(safe-area-inset-bottom));
   }
 
   h1 {

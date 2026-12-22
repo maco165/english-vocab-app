@@ -3,7 +3,7 @@ import words from "../data/words";
 import { shuffleArray } from "../utils/question";
 import { getFind } from "../utils/settings";
 import { getResults } from "../utils/storage";
-import { FindAgain, Findings, FirstLine } from "./Intro";
+import { Origins, Recall } from "./Intro";
 import Question from "./Question";
 import Today, { NewWords } from "./Today";
 import { ArrowIcon } from "./icons";
@@ -15,19 +15,15 @@ const QuizEnd = lazy(() => import("./QuizEnd"));
 // モード選択画面
 function QuizStart({ onStart, onStartToday, onFind }) {
   const [customCount, setCustomCount] = useState(50);
-  // 答えた記録も、見つけた結果も無い人には、始める場所を先に示す
+  // 初めての人には英語の成り立ちから、学び始めた人には今日の分から見せる
   const [isNew] = useState(() => getResults().length === 0 && getFind() === null);
 
   return (
     <div className="quiz-start">
-      {isNew && (
-        <>
-          <FirstLine onFind={onFind} />
-          <Findings />
-        </>
-      )}
+      {isNew && <Origins onFind={onFind} titleAs="h1" />}
       <Today onStart={onStartToday} titleAs={isNew ? "h2" : "h1"} />
-      {!isNew && <FindAgain onFind={onFind} />}
+      {!isNew && <Origins onFind={onFind} titleAs="h2" />}
+      <Recall />
 
       <section className="free-practice">
         <div className="free-practice-head">
@@ -49,7 +45,7 @@ function QuizStart({ onStart, onStartToday, onFind }) {
         <button className="mode-btn full" onClick={() => onStart(words.length)}>
           <span className="mode-count">{words.length}</span>
           <span className="mode-label">全問モード</span>
-          <span className="mode-desc">道場の全単語を制覇</span>
+          <span className="mode-desc">全単語を制覇</span>
         </button>
       </div>
 
@@ -86,8 +82,6 @@ function QuizStart({ onStart, onStartToday, onFind }) {
         </div>
       </div>
       </section>
-
-      {!isNew && <Findings />}
     </div>
   );
 }

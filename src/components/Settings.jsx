@@ -110,7 +110,7 @@ function CalendarCard() {
           download(
             studyPlanIcs({ time, days, now: new Date(), uid: crypto.randomUUID() }),
             "text/calendar",
-            "eitango-dojo.ics"
+            "engle.ics"
           )
         }
       >
@@ -135,7 +135,7 @@ function RecordsCard({ onReplaced }) {
     const parsed = file.size <= MAX_IMPORT_BYTES ? parseBackup(await file.text()) : null;
     input.value = ""; // 同じファイルをもう一度選べるようにする
     if (parsed) setLoaded(parsed);
-    else setMessage({ ok: false, text: "読み込めませんでした。英単語道場で書き出した JSON のファイル (5 MB まで) を選んでください。" });
+    else setMessage({ ok: false, text: "読み込めませんでした。Engle 英単語で書き出した JSON のファイル (5 MB まで) を選んでください。" });
   };
 
   const replace = () => {
@@ -166,7 +166,7 @@ function RecordsCard({ onReplaced }) {
           onClick={() => {
             const now = new Date();
             const day = now.toLocaleDateString("sv-SE");
-            download(exportText(getResults(), getSettings(), now), "application/json", `eitango-dojo-${day}.json`);
+            download(exportText(getResults(), getSettings(), now), "application/json", `engle-${day}.json`);
           }}
         >
           記録を書き出す (JSON)
