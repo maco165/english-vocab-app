@@ -23,3 +23,5 @@ src/data/*.generated.json
 *.njsproj
 *.sln
 *.sw?
+public/guide
+public/sitemap.xml

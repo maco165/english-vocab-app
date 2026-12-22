@@ -118,8 +118,8 @@
   color: var(--accent-deep);
 }
 
-.settings-qa {
-  align-self: center;
+.settings-more {
+  justify-content: center;
 }
 
 @media (max-width: 480px) {

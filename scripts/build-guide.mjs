@@ -1,0 +1,190 @@
+// guide/*.md から、章ごとに URL を持つ静的なページ (public/guide/) と sitemap.xml を作る。
+// 本文で使う書き方: [[demand]] は単語へのリンク、[HW 205] は出典と印刷ページ、_ask_ は英語の語。
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { marked } from "marked";
+import { buildData } from "./build-data.mjs";
+
+const ROOT = join(import.meta.dirname, "..");
+const SITE = "https://maco165.github.io/english-vocab-app/";
+const NAV = [["", "クイズ"], ["?page=review", "復習"], ["?page=words", "単語"], ["?page=grammar", "文法"], ["guide/", "ガイド"]];
+
+const esc = (s) =>
+  String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+
+function readChapter(file, text) {
+  const m = /^---\n([^]*?)\n---\n([^]*)$/.exec(text);
+  if (!m) throw new Error(`${file}: 先頭の --- で囲んだ見出しがありません`);
+  const meta = Object.fromEntries(m[1].split("\n").map((l) => l.split(/:\s*(.*)/s).slice(0, 2)));
+  for (const key of ["title", "question", "description", "updated", "grammar"]) {
+    if (!meta[key]) throw new Error(`${file}: ${key} がありません`);
+  }
+  return { ...meta, file, grammar: JSON.parse(meta.grammar), slug: file.replace(/^\d+-|\.md$/g, ""), body: m[2] };
+}
+
+// ページをまたいで決まるもの (本文の誤りもここで見つける)
+export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
+  const sources = JSON.parse(readFileSync(join(dir, "sources.json"), "utf8"));
+  const words = new Map(data.words.map((w) => [w.english.toLowerCase(), w]));
+  const grammar = new Map(data.grammar.map((g) => [g.id, g]));
+  const chapters = readdirSync(dir).filter((f) => f.endsWith(".md")).sort()
+    .map((f) => readChapter(f, readFileSync(join(dir, f), "utf8")));
+  const slugs = new Set(chapters.map((c) => c.slug));
+
+  for (const c of chapters) {
+    const fail = (message) => {
+      throw new Error(`${c.file}: ${message}`);
+    };
+    c.used = new Set();
+    c.words = new Set();
+    for (const id of c.grammar) if (!grammar.has(id)) fail(`文法 ${id} はありません`);
+    c.grammar = c.grammar.map((id) => grammar.get(id));
+    for (const [, slug] of c.body.matchAll(/\]\(\.\.\/([^)]*)\/\)/g)) if (!slugs.has(slug)) fail(`章 ${slug} はありません`);
+
+    // 事実を述べる節には、出典が 1 つ以上要る (「学習に使うと」と注意の節は、書き手の助言なので除く)
+    for (const part of c.body.split(/^## /m).slice(1)) {
+      const title = part.split("\n")[0];
+      if (!/^(学習に使うと|頭:|根:|尾:|二つの注意|三段)/.test(title) && !/\[[A-Z]+ [\d-]+\]/.test(part)) {
+        fail(`「${title}」の節に出典がありません`);
+      }
+    }
+    const md = c.body
+      .replace(/\[\[([^\]]+)\]\]/g, (_, w) => {
+        const word = words.get(w.toLowerCase());
+        if (!word) fail(`単語 ${w} は収録していません`);
+        c.words.add(word.id);
+        return `<a class="word" lang="en" href="../../?word=${encodeURIComponent(word.english)}">${esc(word.english)}</a>`;
+      })
+      .replace(/ ?\[([A-Z]+)(?: ([\d-]+))?\](?!\()/g, (_, key, page) => {
+        if (!sources[key]) fail(`出典 ${key} はありません`);
+        c.used.add(key);
+        return `<a class="cite" href="#source-${key}">[${key}${page ? ` p.${page}` : ""}]</a>`;
+      });
+    c.html = marked.parse(md)
+      .replaceAll("<em>", '<em lang="en">')
+      .replaceAll("<table>", '<div class="table-wrap" tabindex="0"><table>')
+      .replaceAll("</table>", "</table></div>");
+  }
+  return { chapters, sources };
+}
+
+function page({ path, title, description, body, jsonLd, type }) {
+  const up = "../".repeat(path.split("/").length - 1);
+  const url = SITE + path;
+  return `<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${esc(title)} | 英単語道場</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="${type}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${url}">
+<meta property="og:site_name" content="英単語道場">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="${SITE}og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="${up}favicon.svg">
+<script>try{var m=JSON.parse(localStorage.getItem("vocab-settings")||"{}").colorMode;if(m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${up}guide/guide.css">
+<script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="${up}"><span class="brand-mark">道</span>英単語道場</a>
+<nav class="site-nav" aria-label="メニュー">
+${NAV.map(([href, label]) => `<a href="${up}${href}"${href === "guide/" ? ' aria-current="page"' : ""}>${label}</a>`).join("\n")}
+</nav>
+</header>
+<main>
+${body}
+</main>
+</body>
+</html>
+`;
+}
+
+const INDEX = {
+  title: "英語の背景ガイド",
+  description: "英語の歴史、単語の由来、文法の背景を、言語学の本を出典にして説明するガイドです。つづりと発音のずれ、不規則動詞、do の疑問文などの「なぜ」に答えます。",
+};
+
+export function renderGuide({ chapters, sources }) {
+  const files = new Map();
+  files.set("guide/index.html", page({
+    ...INDEX,
+    path: "guide/",
+    type: "website",
+    jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: INDEX.title, description: INDEX.description, url: `${SITE}guide/`, inLanguage: "ja" },
+    body: `<h1>${INDEX.title}</h1>
+<p class="question">「なぜそうなるのか」が分かると、単語も文法も覚えやすくなります。言語学の本を出典に、英語の成り立ちを説明します。</p>
+<ol class="chapters">
+${chapters.map((c) => `<li><a href="${c.slug}/"><strong>${esc(c.title)}</strong><span>${esc(c.question)}</span></a></li>`).join("\n")}
+</ol>`,
+  }));
+
+  chapters.forEach((c, i) => {
+    const link = (to, label) => (to ? `<a href="../${to.slug}/">${label}: ${esc(to.title)}</a>` : "<span></span>");
+    const related = c.grammar.length === 0 ? "" : `<section class="related"><h2>この章に関係する文法</h2><ul>
+${c.grammar.map((g) => `<li><a href="../../?grammar=${g.id}">${esc(g.title)}</a></li>`).join("\n")}
+</ul></section>`;
+    files.set(`guide/${c.slug}/index.html`, page({
+      path: `guide/${c.slug}/`,
+      title: c.title,
+      description: c.description,
+      type: "article",
+      jsonLd: {
+        "@context": "https://schema.org", "@type": "Article", headline: c.title, description: c.description,
+        url: `${SITE}guide/${c.slug}/`, dateModified: c.updated, inLanguage: "ja", image: `${SITE}og.png`,
+        author: { "@type": "Organization", name: "英単語道場", url: SITE },
+        citation: [...c.used].map((k) => sources[k].text),
+      },
+      body: `<p class="crumb"><a href="../">ガイド</a> / ${i + 1} 章</p>
+<h1>${esc(c.title)}</h1>
+<p class="question">${esc(c.question)}</p>
+${c.html}
+${related}
+<section class="sources"><h2>出典</h2><dl>
+${[...c.used].map((k) => `<dt id="source-${k}">${k}</dt><dd>${esc(sources[k].text)}<br><a href="${sources[k].url}">${sources[k].url}</a></dd>`).join("\n")}
+</dl><p>数字は印刷されたページ番号です。本文は出典をもとに書き下ろしたもので、「学習に使うと」は当サイトの助言です。</p></section>
+<nav class="pager" aria-label="前後の章">${link(chapters[i - 1], "前の章")}${link(chapters[i + 1], "次の章")}</nav>`,
+    }));
+  });
+
+  const latest = chapters.map((c) => c.updated).sort().at(-1);
+  const urls = [["", latest], ["guide/", latest], ...chapters.map((c) => [`guide/${c.slug}/`, c.updated])];
+  files.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(([path, date]) => `  <url><loc>${SITE}${path}</loc><lastmod>${date}</lastmod></url>`).join("\n")}
+</urlset>
+`);
+  return files;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  try {
+    const guide = loadGuide();
+    const files = renderGuide(guide);
+    files.set("guide/guide.css", readFileSync(join(ROOT, "src/tokens.css"), "utf8") + readFileSync(join(ROOT, "src/guide/guide.css"), "utf8"));
+    rmSync(join(ROOT, "public/guide"), { recursive: true, force: true });
+    for (const [path, text] of files) {
+      mkdirSync(join(ROOT, "public", path, ".."), { recursive: true });
+      writeFileSync(join(ROOT, "public", path), text);
+    }
+    // アプリから章へ戻るための一覧
+    writeFileSync(join(ROOT, "src/data/guide.generated.json"), JSON.stringify(guide.chapters.map((c) => ({
+      slug: c.slug, title: c.title, words: [...c.words], grammar: c.grammar.map((g) => g.id),
+    }))));
+    console.log(`ガイド: ${guide.chapters.length} 章`);
+  } catch (e) {
+    console.error(`ガイドの誤り: ${e.message}`);
+    process.exit(1);
+  }
+}

@@ -1,0 +1,59 @@
+/* 色・字体・形の定義。アプリ (index.css) とガイドのページ (src/guide/guide.css) の両方で使う */
+:root {
+  /* Color */
+  --bg: #FBF8F2;
+  --surface: #FFFFFF;
+  --surface-muted: #F3EEE4;
+  --border: #E9E2D6;
+  --text: #2A2733;
+  --text-sub: #4A4556;
+  --text-muted: #6B6577;
+  --text-faint: #8A8495;
+  --accent: #C9461F;
+  --accent-soft: #FFF1EB;
+  --accent-deep: #9A3416;
+  --ok: #1E7F6E;
+  --ok-soft: #E3F3EE;
+  --ok-deep: #155E4C;
+  --warn: #B7791F;
+  --warn-soft: #FFF4DC;
+  --warn-deep: #7A4F10;
+  --warn-border: #F0D9A8;
+  --ok-border: #BFE3D8;
+  --accent-border: #F3C9B8;
+
+  /* Typography */
+  --font-jp: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', sans-serif;
+  --font-en: Nunito, 'Zen Maru Gothic', sans-serif;
+
+  /* Shape */
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --shadow-card: 0 6px 20px rgba(42, 39, 51, 0.05);
+}
+
+/* 暗い画面。色の役割は同じで、文字が 4.5:1 以上になる明るさにしている */
+:root[data-theme="dark"] {
+  --bg: #1C1A22;
+  --surface: #27242F;
+  --surface-muted: #35313F;
+  --border: #423D4E;
+  --text: #F4F1EA;
+  --text-sub: #D9D4E0;
+  --text-muted: #B3ACBF;
+  --text-faint: #9990A6;
+  --accent: #F58A66;
+  --accent-soft: #46291F;
+  --accent-deep: #FFB59B;
+  --accent-border: #7A4532;
+  --ok: #5CC4AF;
+  --ok-soft: #1E3D37;
+  --ok-deep: #93E0CF;
+  --ok-border: #2F6458;
+  --warn: #E0AC55;
+  --warn-soft: #40331A;
+  --warn-deep: #F2CB85;
+  --warn-border: #6B5427;
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.25);
+  color-scheme: dark;
+}

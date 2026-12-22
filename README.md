@@ -29,6 +29,10 @@
 - カテゴリ・学校段階（学習指導要領）のフィルターと検索機能
 - アコーディオン形式で開閉表示
 
+### ガイド
+- 英語の歴史と、単語・文法の背景を説明する 8 章。言語学の本を出典にし、主張にページ番号を付ける
+- 章から単語・文法へ、単語・文法から章へ移れる
+
 ### 統計
 - 総回答数・正解数・不正解数・正解率を表示
 - 間違えた単語の一覧（連続正解数バッジ・「復習の N 語へ」ボタン付き）
@@ -97,7 +101,10 @@ english-vocab-app/
 │   ├── grammar_examples.csv  # 文法の例文
 │   ├── LICENSE-lists.md      # 語彙リストの出典とライセンス
 │   └── schema.sql            # 表の決まり（重複・空欄・参照切れを止める）
+├── guide/                    # ガイドの本文（Markdown）と出典（sources.json）
 ├── scripts/
+│   ├── build-guide.mjs       # ガイドの静的なページと sitemap.xml を作る
+│   ├── build-guide.test.mjs  # 出典やリンクの抜けで止まることを確かめる
 │   ├── build-data.mjs        # CSV を検査して JSON を作る
 │   ├── assign-lists.mjs      # 語彙リストを取り、lists.csv を作り直す
 │   ├── assign-units.mjs      # まだ単元の無い語を units.csv に足す
@@ -107,7 +114,9 @@ english-vocab-app/
     ├── main.jsx              # Reactエントリーポイント
     ├── App.jsx               # メインアプリ（ナビゲーション）
     ├── App.css               # ヘッダー・ナビ・レイアウト
-    ├── index.css             # グローバルリセット・デザイントークン・共通部品
+    ├── index.css             # グローバルリセット・共通部品
+    ├── tokens.css            # 色・字体・形の定義（アプリとガイドで共通）
+    ├── guide/guide.css       # ガイドのページの見た目
     ├── data/
     │   ├── words.js          # 英単語データの入口（中身は words.generated.json。Git には入れない）
     │   └── grammar.js        # 文法データの入口（中身は grammar.generated.json）
@@ -180,6 +189,7 @@ stateDiagram-v2
   state "設定 (Settings)" as settings
   state "Q&A (QA)" as qa
   [*] --> quiz: 起動時
+  settings --> stats: 「学習統計」
   stats --> review: 「復習の N 語へ」
   settings --> qa: 「使い方と出典」
 ```
@@ -313,6 +323,16 @@ erDiagram
 
 単語をまとめたり消したりするときは、古い id を `aliases.csv` に足します。CSV は BOM 付きの UTF-8 で、表計算でそのまま開けます。
 
+### ガイドの作り方
+
+`guide/` の Markdown から、`npm run data` が `public/guide/<章>/index.html` を作ります。検索から直接開けるよう、アプリの画面ではなく、章ごとに URL を持つ静的なページにしています。`sitemap.xml` も同時に作ります。
+
+- `[[demand]]`: 単語へのリンク。収録していない語なら止まる
+- `[HW 205]`: 出典と、印刷されたページ番号。出典は `guide/sources.json` に書く
+- 事実を述べる節に出典が 1 つも無ければ止まる。「学習に使うと」で始まる節は助言なので、出典が無くてもよい
+
+アプリは `?page=words`・`?word=demand`・`?grammar=13` で、その画面を直接開けます。
+
 ### Astryx の使い方
 
 結果画面と Q&A は、Meta の OSS のデザインシステム Astryx の部品で描いています。ほかの画面は今までどおり自前の CSS です。2 つの作り方が同じ画面に混ざらないよう、次のように分けています。
@@ -362,7 +382,7 @@ flowchart LR
 ## レスポンシブ対応
 
 - 中身の段組みはブレークポイントを設けず、`flex-wrap` と `repeat(auto-fit, minmax(min(Npx, 100%), 1fr))` で折り返す
-- ヘッダーとナビだけ 839px 以下で組み方を変える（`App.css` の `@media (max-width: 839px)`）。ヘッダーにはロゴと、設定・GitHub のアイコンを置き、ナビは画面の下に固定したタブにする。5 つのタブは 320px まで 1 段に収まる。下のタブに本文の最後が隠れないよう、`.app-main` の下の余白を広げる。GitHub のリンクは文字を消してアイコンだけにする
+- ヘッダーとナビだけ 839px 以下で組み方を変える（`App.css` の `@media (max-width: 839px)`）。ヘッダーにはロゴと、設定・GitHub のアイコンを置き、ナビは画面の下に固定したタブにする。「ガイド」を含む 5 つのタブは 320px まで 1 段に収まる。下のタブに本文の最後が隠れないよう、`.app-main` の下の余白を広げる。GitHub のリンクは文字を消してアイコンだけにする
 - スマホ幅ではカード・選択肢が 1 列になる
 
 ## デザイン

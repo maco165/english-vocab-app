@@ -66,6 +66,13 @@
   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 
+a.nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
 .nav-btn:hover {
   color: var(--text);
 }

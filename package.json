@@ -8,7 +8,7 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "data": "node scripts/build-data.mjs",
+    "data": "node scripts/build-data.mjs && node scripts/build-guide.mjs",
     "predev": "npm run data",
     "dev": "vite",
     "prebuild": "npm run data",
@@ -35,6 +35,7 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "marked": "^18.4.4",
     "vite": "^7.2.4"
   }
 }

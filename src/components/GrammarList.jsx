@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import grammar from "../data/grammar";
+import { guidesForGrammar } from "../utils/guides";
+import GuideLinks from "./GuideLinks";
 import { STAGE_LABEL } from "../utils/exams";
 import { ChevronDownIcon, ChevronUpIcon, SearchIcon } from "./icons";
 import "./GrammarList.css";
@@ -12,11 +14,15 @@ function splitTitle(title) {
   return m ? [m[1], m[2]] : [title, null];
 }
 
-export default function GrammarList() {
+export default function GrammarList({ initialId = null }) {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("all");
   const [stage, setStage] = useState("all");
-  const [openId, setOpenId] = useState(null);
+  const [openId, setOpenId] = useState(initialId);
+
+  useEffect(() => {
+    if (initialId) document.getElementById(`grammar-${initialId}`)?.scrollIntoView({ block: "center" });
+  }, [initialId]);
 
   const filtered = grammar.filter((g) => {
     const matchCategory =
@@ -83,7 +89,7 @@ export default function GrammarList() {
           const isOpen = openId === g.id;
           const [titleJa, titleEn] = splitTitle(g.title);
           return (
-            <div key={g.id} className={`grammar-item ${isOpen ? "open" : ""}`}>
+            <div key={g.id} id={`grammar-${g.id}`} className={`grammar-item ${isOpen ? "open" : ""}`}>
               <button
                 className="grammar-item-header"
                 onClick={() => setOpenId(isOpen ? null : g.id)}
@@ -126,6 +132,7 @@ export default function GrammarList() {
                       </div>
                     ))}
                   </div>
+                  <GuideLinks chapters={guidesForGrammar(g.id)} />
                 </div>
               )}
             </div>

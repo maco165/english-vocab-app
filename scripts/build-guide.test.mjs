@@ -1,0 +1,48 @@
+import assert from "node:assert/strict";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { buildData } from "./build-data.mjs";
+import { loadGuide, renderGuide } from "./build-guide.mjs";
+
+const GUIDE = join(import.meta.dirname, "../guide");
+const data = buildData();
+
+test("どの章も、リンクの行き先・出典・説明文がそろっている", () => {
+  const guide = loadGuide(GUIDE, data);
+  const files = renderGuide(guide);
+  for (const c of guide.chapters) {
+    const html = files.get(`guide/${c.slug}/index.html`);
+    assert.ok(c.used.size > 0, c.slug);
+    assert.ok(c.description.length <= 120, `${c.slug}: 説明文 ${c.description.length} 字`);
+    assert.ok(!/\[\[|\]\]|\[(HW|J|W) /.test(html.replace(/<a class="cite"[^]*?<\/a>/g, "")), c.slug);
+    for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), id);
+    assert.ok(files.get("sitemap.xml").includes(`/guide/${c.slug}/<`));
+  }
+});
+
+const broken = [
+  ["収録していない単語", (s) => s.replace("[[demand]]", "[[demandx]]"), /収録していません/],
+  ["無い出典", (s) => s.replace("[HW 177]", "[ZZ 177]"), /出典 ZZ/],
+  ["出典の無い節", (s) => s + "\n## 新しい節\n\n出典の無い話。\n", /「新しい節」の節に出典/],
+  ["無い章", (s) => s + "\n[次](../nowhere/)\n", /章 nowhere/],
+  ["無い文法", (s) => s.replace("grammar: []", "grammar: [999]"), /文法 999/],
+  ["説明の抜け", (s) => s.replace(/^description: .*\n/m, ""), /description/],
+];
+for (const [name, mutate, expected] of broken) {
+  test(`壊すと落ちる: ${name}`, () => {
+    const dir = mkdtempSync(join(tmpdir(), "guide-"));
+    try {
+      cpSync(GUIDE, dir, { recursive: true });
+      const file = join(dir, "02-french-words.md");
+      const before = readFileSync(file, "utf8");
+      const after = mutate(before);
+      assert.notEqual(after, before);
+      writeFileSync(file, after);
+      assert.throws(() => loadGuide(dir, data), expected);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+}

@@ -16,16 +16,27 @@ const pages = [
   { key: "review", label: "復習" },
   { key: "words", label: "単語" },
   { key: "grammar", label: "文法" },
-  { key: "stats", label: "統計" },
 ];
 
+// ガイドのページなどから開くときの行き先。?page=words / ?word=demand / ?grammar=13
+function readUrl() {
+  const q = new URLSearchParams(window.location.search);
+  if (q.has("word")) return { page: "words", word: q.get("word") };
+  if (q.has("grammar")) return { page: "grammar", grammar: Number(q.get("grammar")) };
+  return { page: pages.some((p) => p.key === q.get("page")) ? q.get("page") : "quiz" };
+}
+
 export default function App() {
-  const [page, setPage] = useState("quiz");
+  const [target, setTarget] = useState(readUrl);
+  const [page, setPage] = useState(target.page);
   // 復習を開くたびに作り直し、最新の記録から出題する
   const [reviewKey, setReviewKey] = useState(0);
 
   const handleNav = (key) => {
     if (key === "review") setReviewKey((k) => k + 1);
+    // 行き先の指定は最初の 1 回だけ使う。残すと、再読み込みのたびに同じ所へ飛ぶ
+    setTarget({});
+    window.history.replaceState(null, "", window.location.pathname);
     setPage(key);
     window.scrollTo(0, 0);
   };
@@ -50,6 +61,9 @@ export default function App() {
               {p.label}
             </button>
           ))}
+          <a className="nav-btn" href="guide/">
+            ガイド
+          </a>
         </nav>
 
         <button
@@ -77,12 +91,12 @@ export default function App() {
       <main className="app-main">
         {page === "quiz" && <Quiz key={page} />}
         {page === "review" && <Review key={reviewKey} />}
-        {page === "words" && <WordList />}
-        {page === "grammar" && <GrammarList />}
+        {page === "words" && <WordList initialSearch={target.word} />}
+        {page === "grammar" && <GrammarList initialId={target.grammar} />}
         {page === "stats" && <Stats onReview={() => handleNav("review")} />}
         {page === "settings" && (
           <Suspense fallback={null}>
-            <Settings onOpenQA={() => handleNav("qa")} />
+            <Settings onOpen={handleNav} />
           </Suspense>
         )}
         {page === "qa" && (
