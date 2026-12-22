@@ -716,3 +716,47 @@ main.story {
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
+
+/* 文法の地図 */
+.story article h3 small {
+  margin-left: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.story article {
+  scroll-margin-top: 16px;
+}
+
+.parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.parts li {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+}
+
+.parts .is-self {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.parts b {
+  font-family: var(--font-en);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.parts span {
+  max-width: 220px;
+  font-size: 13px;
+  line-height: 1.5;
+}
