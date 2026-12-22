@@ -1,9 +1,8 @@
 import words, { aliases } from "../data/words";
 import { applyAliases } from "./aliases";
-import { cleanSettings } from "./backup";
+import { saveSettings } from "./settings";
 
 const STORAGE_KEY = "vocab-quiz-results";
-const SETTINGS_KEY = "vocab-settings";
 
 // 記録の全部。読めないときは空にする (サイトデータを拒否する設定でも、クイズは使えるように)
 export function getResults() {
@@ -38,18 +37,6 @@ export function saveResult(wordId, isCorrect) {
   } catch {
     // 保存できなくても、クイズは続けられるようにする
   }
-}
-
-export function getSettings() {
-  try {
-    return cleanSettings(JSON.parse(localStorage.getItem(SETTINGS_KEY)));
-  } catch {
-    return cleanSettings(null);
-  }
-}
-
-export function saveSettings(settings) {
-  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
 }
 
 // 読み込んだ記録で置き換える。容量が足りなければ元のまま残して false を返す

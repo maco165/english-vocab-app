@@ -112,5 +112,5 @@ CREATE TABLE word_parts (
 CREATE TABLE pronunciations (
   word_id INTEGER PRIMARY KEY REFERENCES words (id),
   word    TEXT NOT NULL,
-  ipa     TEXT NOT NULL CHECK (ipa GLOB '/?*/')
+  ipa     TEXT NOT NULL CHECK (ipa GLOB '/?*/' AND ipa NOT GLOB '*[ ,]*')
 ) STRICT;

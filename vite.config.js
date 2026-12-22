@@ -12,8 +12,25 @@ const guideInDev = {
   },
 }
 
+// 最初の画面 (クイズ) と単語データを、アプリの JS と同時に読み始める。
+// React.lazy だけだと、アプリの JS を読んで動かすまで読み込みが始まらない
+const preloadHome = {
+  name: 'preload-home',
+  transformIndexHtml: {
+    order: 'post',
+    handler(html, { bundle }) {
+      if (!bundle) return html
+      const home = Object.values(bundle).find((c) => c.type === 'chunk' && c.name === 'Quiz')
+      return [home.fileName, ...home.imports].map((file) => ({
+        tag: 'link',
+        attrs: { rel: 'modulepreload', crossorigin: true, href: `/english-vocab-app/${file}` },
+      }))
+    },
+  },
+}
+
 // https://vite.dev/config/
 export default defineConfig({
   base: '/english-vocab-app/',
-  plugins: [guideInDev, react()],
+  plugins: [guideInDev, preloadHome, react()],
 })

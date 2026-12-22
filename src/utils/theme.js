@@ -1,6 +1,6 @@
 // 画面の色。index.html の先頭でも同じ決まりで data-theme を付けている (開いたときのちらつきを防ぐ)。
 import { useSyncExternalStore } from "react";
-import { getSettings } from "./storage";
+import { getSettings } from "./settings";
 
 const dark = window.matchMedia("(prefers-color-scheme: dark)");
 

@@ -1,13 +1,14 @@
 import { useState, lazy, Suspense } from "react";
-import Quiz from "./components/Quiz";
-import Review from "./components/Review";
-import Stats from "./components/Stats";
-import WordList from "./components/WordList";
-import GrammarList from "./components/GrammarList";
+import LoadError from "./components/LoadError";
 import { CodeIcon, ExternalLinkIcon, SettingsIcon } from "./components/icons";
 import "./App.css";
 
-// Q&A は結果画面と同じく Astryx の部品で描くので、開いたときに読み込む。
+// 単語データは大きいので、どの画面もヘッダーとメニューを描いたあとに読み込む
+const Quiz = lazy(() => import("./components/Quiz"));
+const Review = lazy(() => import("./components/Review"));
+const Stats = lazy(() => import("./components/Stats"));
+const WordList = lazy(() => import("./components/WordList"));
+const GrammarList = lazy(() => import("./components/GrammarList"));
 const QA = lazy(() => import("./components/QA"));
 const Settings = lazy(() => import("./components/Settings"));
 
@@ -89,21 +90,17 @@ export default function App() {
       </header>
 
       <main className="app-main">
-        {page === "quiz" && <Quiz key={page} />}
-        {page === "review" && <Review key={reviewKey} />}
-        {page === "words" && <WordList initialSearch={target.word} />}
-        {page === "grammar" && <GrammarList initialId={target.grammar} />}
-        {page === "stats" && <Stats onReview={() => handleNav("review")} />}
-        {page === "settings" && (
-          <Suspense fallback={null}>
-            <Settings onOpen={handleNav} />
+        <LoadError key={page}>
+          <Suspense fallback={<p className="app-loading">読み込んでいます…</p>}>
+            {page === "quiz" && <Quiz />}
+            {page === "review" && <Review key={reviewKey} />}
+            {page === "words" && <WordList initialSearch={target.word} />}
+            {page === "grammar" && <GrammarList initialId={target.grammar} />}
+            {page === "stats" && <Stats onReview={() => handleNav("review")} />}
+            {page === "settings" && <Settings onOpen={handleNav} />}
+            {page === "qa" && <QA />}
           </Suspense>
-        )}
-        {page === "qa" && (
-          <Suspense fallback={null}>
-            <QA />
-          </Suspense>
-        )}
+        </LoadError>
       </main>
     </div>
   );
