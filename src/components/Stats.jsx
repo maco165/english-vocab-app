@@ -1,20 +1,19 @@
 import { useState } from "react";
 import words from "../data/words";
-import { getStats, resetResults } from "../utils/storage";
+import { getStats, getWordResults } from "../utils/storage";
+import { cardStates, dayOf, dueIds } from "../utils/srs";
 import { ArrowIcon, CircleIcon, RefreshIcon, XIcon } from "./icons";
 import "./Stats.css";
 
+const load = () => ({
+  ...getStats(),
+  reviewCount: dueIds(cardStates(getWordResults()), dayOf(Date.now())).length,
+});
+
 export default function Stats({ onReview }) {
-  const [stats, setStats] = useState(() => getStats());
+  const [stats, setStats] = useState(load);
 
-  const handleReset = () => {
-    if (window.confirm("学習記録をすべてリセットしますか？")) {
-      resetResults();
-      setStats(getStats());
-    }
-  };
-
-  const refresh = () => setStats(getStats());
+  const refresh = () => setStats(load());
 
   // 全回答済み単語リスト（連続正解数・不正解数付き）
   const answeredWords = Object.entries(stats.wordStats)
@@ -25,7 +24,7 @@ export default function Stats({ onReview }) {
     .sort((a, b) => b.incorrect - a.incorrect);
 
   const mistakeWords = answeredWords.filter((w) => w.incorrect > 0);
-  const reviewCount = mistakeWords.filter((w) => w.streak === 0).length;
+  const { reviewCount } = stats;
 
   return (
     <div className="stats">
@@ -87,7 +86,7 @@ export default function Stats({ onReview }) {
             </h2>
             {reviewCount > 0 && (
               <button className="btn-warn" onClick={onReview}>
-                この {reviewCount} 語を復習する
+                復習の {reviewCount} 語へ
                 <ArrowIcon size={16} />
               </button>
             )}
@@ -126,11 +125,6 @@ export default function Stats({ onReview }) {
         <p className="stats-empty">まだ回答記録がありません。クイズを始めましょう！</p>
       )}
 
-      {stats.total > 0 && (
-        <button className="btn-danger reset-btn" onClick={handleReset}>
-          記録をリセット
-        </button>
-      )}
     </div>
   );
 }

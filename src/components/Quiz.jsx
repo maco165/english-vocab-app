@@ -1,37 +1,27 @@
-import { useState, useCallback, lazy, Suspense } from "react";
+import { useState, lazy, Suspense } from "react";
 import words from "../data/words";
-import { saveResult } from "../utils/storage";
-import { makeChoices } from "../utils/question";
-import Result from "./Result";
+import { shuffleArray } from "../utils/question";
+import Question from "./Question";
+import Today, { NewWords } from "./Today";
+import { ArrowIcon } from "./icons";
+import "./Quiz.css";
 
 // 結果画面は Astryx の部品と CSS を使うので、最初の読み込みに含めず、結果を出すときに読む。
 const QuizEnd = lazy(() => import("./QuizEnd"));
-import { ArrowIcon, CircleIcon, XIcon } from "./icons";
-import "./Quiz.css";
-
-function generateQuestion(usedIds) {
-  const available = words.filter((w) => !usedIds.has(w.id));
-  if (available.length === 0) return null;
-
-  const correctWord = available[Math.floor(Math.random() * available.length)];
-  const choices = makeChoices(correctWord, words);
-
-  return { correctWord, choices };
-}
 
 // モード選択画面
-function QuizStart({ onStart }) {
+function QuizStart({ onStart, onStartToday }) {
   const [customCount, setCustomCount] = useState(50);
 
   return (
     <div className="quiz-start">
-      <div className="quiz-start-head">
-        <p className="eyebrow">QUIZ MODE</p>
-        <h1>今日はどのくらい挑戦する？</h1>
-        <p className="lead">
-          問題数を選んでスタート。全{words.length}語から出題されます。
-        </p>
-      </div>
+      <Today onStart={onStartToday} />
+
+      <section className="free-practice">
+        <div className="free-practice-head">
+          <h2>自由練習</h2>
+          <p>問題数を選んでスタート。全{words.length}語から出題されます。</p>
+        </div>
 
       <div className="mode-buttons">
         <button className="mode-btn" onClick={() => onStart(30)}>
@@ -83,137 +73,86 @@ function QuizStart({ onStart }) {
           </button>
         </div>
       </div>
+      </section>
     </div>
   );
 }
 
 export default function Quiz() {
-  const [phase, setPhase] = useState("start"); // "start" | "playing" | "end"
-  const [totalCount, setTotalCount] = useState(0);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [usedIds, setUsedIds] = useState(new Set());
-  const [question, setQuestion] = useState(null);
-  const [selectedId, setSelectedId] = useState(null);
-  const [isAnswered, setIsAnswered] = useState(false);
-  const [sessionMistakes, setSessionMistakes] = useState([]);
-  const [sessionCorrect, setSessionCorrect] = useState(0);
+  const [phase, setPhase] = useState("start"); // "start" | "study" | "playing" | "end"
+  const [queue, setQueue] = useState([]); // 出題する { word, form } の並び
+  const [studyCount, setStudyCount] = useState(0); // queue の末尾にある新しい単語の数
+  const [freeCount, setFreeCount] = useState(null); // 自由練習の問題数。今日の分なら null
+  const [index, setIndex] = useState(0);
+  const [mistakes, setMistakes] = useState([]);
+  const [correctCount, setCorrectCount] = useState(0);
 
-  const handleStart = (count) => {
-    const newUsed = new Set();
-    const q = generateQuestion(newUsed);
-    setTotalCount(count);
-    setCurrentIndex(0);
-    setUsedIds(newUsed);
-    setQuestion(q);
-    setSelectedId(null);
-    setIsAnswered(false);
-    setSessionMistakes([]);
-    setSessionCorrect(0);
-    setPhase("playing");
+  const begin = (items, fresh, count) => {
+    setQueue([...items, ...fresh]);
+    setStudyCount(fresh.length);
+    setFreeCount(count);
+    setIndex(0);
+    setMistakes([]);
+    setCorrectCount(0);
+    setPhase(fresh.length > 0 ? "study" : "playing");
   };
 
-  const handleSelect = (choice) => {
-    if (isAnswered) return;
-    setSelectedId(choice.id);
-    setIsAnswered(true);
-    const isCorrect = choice.id === question.correctWord.id;
-    saveResult(question.correctWord.id, isCorrect);
-    if (isCorrect) {
-      setSessionCorrect((c) => c + 1);
-    } else {
-      setSessionMistakes((m) => [...m, question.correctWord]);
-    }
+  const startFree = (count) =>
+    begin(shuffleArray(words).slice(0, count).map((word) => ({ word, form: "en-ja" })), [], count);
+
+  const handleAnswer = (isCorrect) => {
+    if (isCorrect) setCorrectCount((c) => c + 1);
+    else setMistakes((m) => [...m, queue[index].word]);
   };
 
-  const handleNext = useCallback(() => {
-    const nextIndex = currentIndex + 1;
-    if (nextIndex >= totalCount) {
-      setPhase("end");
-      return;
-    }
-    const newUsed = new Set(usedIds);
-    newUsed.add(question.correctWord.id);
-    setUsedIds(newUsed);
-    setQuestion(generateQuestion(newUsed));
-    setCurrentIndex(nextIndex);
-    setSelectedId(null);
-    setIsAnswered(false);
-  }, [currentIndex, totalCount, usedIds, question]);
+  const handleNext = () => {
+    if (index + 1 >= queue.length) setPhase("end");
+    else setIndex(index + 1);
+  };
 
   if (phase === "start") {
-    return <QuizStart onStart={handleStart} />;
+    return <QuizStart onStart={startFree} onStartToday={(reviews, fresh) => begin(reviews, fresh, null)} />;
+  }
+
+  if (phase === "study") {
+    return (
+      <NewWords
+        words={queue.slice(queue.length - studyCount).map((q) => q.word)}
+        onNext={() => {
+          window.scrollTo(0, 0);
+          setPhase("playing");
+        }}
+      />
+    );
   }
 
   if (phase === "end") {
     return (
       <Suspense fallback={null}>
         <QuizEnd
-          total={totalCount}
-          correct={sessionCorrect}
-          mistakes={sessionMistakes}
-          onRetry={() => handleStart(totalCount)}
+          total={queue.length}
+          correct={correctCount}
+          mistakes={mistakes}
+          onRetry={freeCount === null ? null : () => startFree(freeCount)}
           onBack={() => setPhase("start")}
         />
       </Suspense>
     );
   }
 
-  const isCorrect = selectedId === question?.correctWord.id;
-
+  const { word, form } = queue[index];
   return (
     <div className="quiz">
       <div className="quiz-progress">
         <span className="quiz-count">
-          {currentIndex + 1} / {totalCount}
+          {index + 1} / {queue.length}
         </span>
         <div className="quiz-progress-bar">
-          <div
-            className="quiz-progress-fill"
-            style={{ width: `${((currentIndex + 1) / totalCount) * 100}%` }}
-          />
+          <div className="quiz-progress-fill" style={{ width: `${((index + 1) / queue.length) * 100}%` }} />
         </div>
-        <span className="quiz-score">正解 {sessionCorrect}</span>
+        <span className="quiz-score">正解 {correctCount}</span>
       </div>
-
-      <div className="quiz-question">
-        <p className="quiz-label">この英単語の意味は？</p>
-        <h1 className="quiz-word">{question?.correctWord.english}</h1>
-      </div>
-
-      <div className="quiz-choices">
-        {question?.choices.map((choice) => {
-          let className = "choice-btn";
-          let icon = null;
-          if (isAnswered) {
-            if (choice.id === question.correctWord.id) {
-              className += " correct";
-              icon = <CircleIcon size={22} />;
-            } else if (choice.id === selectedId) {
-              className += " incorrect";
-              icon = <XIcon size={22} />;
-            }
-          }
-          return (
-            <button
-              key={choice.id}
-              className={className}
-              onClick={() => handleSelect(choice)}
-              disabled={isAnswered}
-            >
-              {icon}
-              {choice.japanese}
-            </button>
-          );
-        })}
-      </div>
-
-      {isAnswered && (
-        <Result
-          isCorrect={isCorrect}
-          correctWord={question.correctWord}
-          onNext={handleNext}
-        />
-      )}
+      <Question key={index} word={word} form={form} onAnswer={handleAnswer} onNext={handleNext} />
     </div>
   );
 }

@@ -1,0 +1,60 @@
+// 試験と学校段階の目安。実施団体の公表した出題語ではなく、公開の語彙リストから推したもの
+// (出典は data/LICENSE-lists.md)。
+
+const EIKEN = { A1: "3級", A2: "準2級", B1: "2級", B2: "準1級", C1: "1級", C2: "1級" };
+export const eikenGrade = (word) => EIKEN[word.cefr] ?? null;
+
+const grade = (label, levels) => ({
+  label: `英検${label}`,
+  match: (w) => levels.at(-1).includes(w.cefr),
+  learn: (w) => levels.flat().includes(w.cefr),
+});
+const L = [["A1"], ["A2"], ["B1"], ["B2"], ["C1", "C2"]];
+
+// match: 単語一覧で絞る条件 / learn: 目標にしたとき、新しい単語として出す条件 (下の級も含む)
+export const EXAMS = {
+  "eiken-3": grade("3級", L.slice(0, 1)),
+  "eiken-p2": grade("準2級", L.slice(0, 2)),
+  "eiken-2": grade("2級", L.slice(0, 3)),
+  "eiken-p1": grade("準1級", L.slice(0, 4)),
+  "eiken-1": grade("1級", L),
+  toeic: { label: "TOEIC", match: (w) => w.toeic, learn: (w) => w.toeic || w.basic },
+  toefl: { label: "TOEFL（学術語）", match: (w) => w.toefl, learn: (w) => w.toefl || w.basic },
+  junior: { label: "中学校まで", match: (w) => ["A1", "A2"].includes(w.cefr), learn: (w) => ["A1", "A2"].includes(w.cefr) },
+  high: { label: "高校", match: (w) => w.cefr === "B1", learn: (w) => ["A1", "A2", "B1"].includes(w.cefr) },
+};
+
+const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2", null];
+
+// 新しい単語を出す順。易しいレベルから、単元の順に
+export function learningOrder(words, exam) {
+  return words
+    .filter((w) => !EXAMS[exam] || EXAMS[exam].learn(w))
+    .sort(
+      (a, b) =>
+        LEVELS.indexOf(a.cefr) - LEVELS.indexOf(b.cefr) || a.unit - b.unit || a.position - b.position
+    );
+}
+
+export const POS_LABEL = {
+  noun: "名詞",
+  verb: "動詞",
+  adjective: "形容詞",
+  adverb: "副詞",
+  preposition: "前置詞",
+  conjunction: "接続詞",
+};
+
+export const LINK_LABEL = {
+  synonym: "似た意味",
+  antonym: "反対の意味",
+  family: "同じ仲間",
+  confusable: "つづりが似た語",
+};
+
+export const STAGE_LABEL = {
+  elementary: "小学校",
+  junior: "中学校",
+  high: "高校",
+  none: "指導要領に記載なし",
+};

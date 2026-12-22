@@ -4,19 +4,19 @@ import Review from "./components/Review";
 import Stats from "./components/Stats";
 import WordList from "./components/WordList";
 import GrammarList from "./components/GrammarList";
-import { CodeIcon, ExternalLinkIcon } from "./components/icons";
+import { CodeIcon, ExternalLinkIcon, SettingsIcon } from "./components/icons";
 import "./App.css";
 
 // Q&A は結果画面と同じく Astryx の部品で描くので、開いたときに読み込む。
 const QA = lazy(() => import("./components/QA"));
+const Settings = lazy(() => import("./components/Settings"));
 
 const pages = [
   { key: "quiz", label: "クイズ" },
   { key: "review", label: "復習" },
-  { key: "words", label: "単語一覧" },
+  { key: "words", label: "単語" },
   { key: "grammar", label: "文法" },
   { key: "stats", label: "統計" },
-  { key: "qa", label: "Q&A" },
 ];
 
 export default function App() {
@@ -27,6 +27,7 @@ export default function App() {
   const handleNav = (key) => {
     if (key === "review") setReviewKey((k) => k + 1);
     setPage(key);
+    window.scrollTo(0, 0);
   };
 
   return (
@@ -51,6 +52,15 @@ export default function App() {
           ))}
         </nav>
 
+        <button
+          className={`settings-link ${page === "settings" ? "active" : ""}`}
+          aria-label="設定"
+          aria-current={page === "settings" ? "page" : undefined}
+          onClick={() => handleNav("settings")}
+        >
+          <SettingsIcon size={22} />
+        </button>
+
         <a
           className="repo-link"
           href="https://github.com/maco165/english-vocab-app"
@@ -70,6 +80,11 @@ export default function App() {
         {page === "words" && <WordList />}
         {page === "grammar" && <GrammarList />}
         {page === "stats" && <Stats onReview={() => handleNav("review")} />}
+        {page === "settings" && (
+          <Suspense fallback={null}>
+            <Settings onOpenQA={() => handleNav("qa")} />
+          </Suspense>
+        )}
         {page === "qa" && (
           <Suspense fallback={null}>
             <QA />

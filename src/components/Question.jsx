@@ -1,0 +1,82 @@
+import { useState } from "react";
+import words from "../data/words";
+import { saveResult } from "../utils/storage";
+import { clozeOf, makeChoices } from "../utils/question";
+import Result from "./Result";
+import { CircleIcon, XIcon } from "./icons";
+import "./Quiz.css";
+
+const LABEL = {
+  "en-ja": "この英単語の意味は？",
+  "ja-en": "この意味の英単語は？",
+  cloze: "空所に入る英単語は？",
+};
+
+// 1 問。出題・採点・正誤の表示までを受け持つ。次の問題では key を変えて作り直す。
+// form は en-ja (英→日) / ja-en (日→英) / cloze (例文の穴埋め)
+export default function Question({ word, form = "en-ja", note, onAnswer, onNext }) {
+  const [choices] = useState(() => makeChoices(word, words));
+  const [selectedId, setSelectedId] = useState(null);
+  const answered = selectedId !== null;
+
+  const cloze = form === "cloze" ? clozeOf(word) : null;
+  const shown = form === "cloze" && !cloze ? "ja-en" : form;
+
+  const handleSelect = (choice) => {
+    if (answered) return;
+    setSelectedId(choice.id);
+    const isCorrect = choice.id === word.id;
+    saveResult(word.id, isCorrect);
+    onAnswer?.(isCorrect);
+  };
+
+  return (
+    <>
+      <div className="quiz-question">
+        <p className="quiz-label">{LABEL[shown]}</p>
+        {shown === "en-ja" && <h1 className="quiz-word">{word.english}</h1>}
+        {shown === "ja-en" && <h1 className="quiz-word quiz-word-ja">{word.japanese}</h1>}
+        {shown === "cloze" && (
+          <>
+            <h1 className="quiz-sentence">
+              {cloze[0]}
+              <span className="quiz-blank" role="img" aria-label="空所" />
+              {cloze[1]}
+            </h1>
+            <p className="quiz-sentence-ja">{word.exampleJa}</p>
+          </>
+        )}
+        {note}
+      </div>
+
+      <div className="quiz-choices">
+        {choices.map((choice) => {
+          let className = "choice-btn";
+          let icon = null;
+          if (answered) {
+            if (choice.id === word.id) {
+              className += " correct";
+              icon = <CircleIcon size={22} />;
+            } else if (choice.id === selectedId) {
+              className += " incorrect";
+              icon = <XIcon size={22} />;
+            }
+          }
+          return (
+            <button
+              key={choice.id}
+              className={className}
+              onClick={() => handleSelect(choice)}
+              disabled={answered}
+            >
+              {icon}
+              {shown === "en-ja" ? choice.japanese : choice.english}
+            </button>
+          );
+        })}
+      </div>
+
+      {answered && <Result isCorrect={selectedId === word.id} correctWord={word} onNext={onNext} />}
+    </>
+  );
+}

@@ -1,16 +1,32 @@
 import { useState } from "react";
 import words from "../data/words";
+import { EXAMS } from "../utils/exams";
 import { SearchIcon } from "./icons";
+import { MoreSenses, WordLinks, WordTags } from "./WordFacts";
 import "./WordList.css";
+
+const sorted = [...words].sort((a, b) => a.english.localeCompare(b.english, "en"));
+const PAGE = 100; // 一度に描く数。全部描くとスマホで開くのが遅くなる
 
 export default function WordList() {
   const [search, setSearch] = useState("");
+  const [exam, setExam] = useState("all");
+  const [limit, setLimit] = useState(PAGE);
 
-  const filtered = words.filter(
+  const text = search.trim().toLowerCase();
+  const filtered = sorted.filter(
     (w) =>
-      w.english.toLowerCase().includes(search.toLowerCase()) ||
-      w.japanese.includes(search)
+      (exam === "all" || EXAMS[exam].match(w)) &&
+      (w.english.toLowerCase().includes(text) || w.japanese.includes(text))
   );
+  // 打った語そのものを先頭に出す
+  if (text) filtered.sort((a, b) => (b.english.toLowerCase() === text) - (a.english.toLowerCase() === text));
+
+  const show = (nextSearch, nextExam) => {
+    setSearch(nextSearch);
+    setExam(nextExam);
+    setLimit(PAGE);
+  };
 
   return (
     <div className="wordlist">
@@ -24,28 +40,60 @@ export default function WordList() {
         <input
           className="wordlist-search"
           type="text"
+          aria-label="単語を検索"
           placeholder="単語を検索..."
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => show(e.target.value, exam)}
         />
         <span className="search-box-note">A–Z 順</span>
       </div>
 
+      <div className="filter-row" role="group" aria-label="試験の目安で絞る">
+        {[["all", "すべて"], ...Object.entries(EXAMS).map(([key, e]) => [key, e.label])].map(([key, label]) => (
+          <button
+            key={key}
+            className={`category-btn ${exam === key ? "active" : ""}`}
+            aria-pressed={exam === key}
+            onClick={() => show(search, key)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {exam !== "all" && (
+        <p className="wordlist-note">
+          試験の実施団体が公表した一覧ではなく、公開の語彙リストから推した目安です。
+        </p>
+      )}
+
       <ol className="wordlist-items">
-        {filtered.map((w) => (
+        {filtered.slice(0, limit).map((w) => (
           <li key={w.id} className="word-card wordlist-item">
-            <span className="wordlist-id">{String(w.id).padStart(3, "0")}</span>
-            <div className="wordlist-body">
-              <div className="word-head">
-                <span className="word-en wordlist-english">{w.english}</span>
-                <span className="word-ja wordlist-japanese">{w.japanese}</span>
-              </div>
-              <p className="word-example wordlist-example">{w.example}</p>
-              {w.exampleJa && <p className="word-example-ja wordlist-example-ja">{w.exampleJa}</p>}
+            <div className="word-head">
+              <span className="word-en wordlist-english">{w.english}</span>
+              <span className="word-ja wordlist-japanese">{w.japanese}</span>
             </div>
+            <WordTags word={w} />
+            <div>
+              <p className="word-example wordlist-example">{w.example}</p>
+              <p className="word-example-ja wordlist-example-ja">{w.exampleJa}</p>
+              <MoreSenses word={w} />
+            </div>
+            <WordLinks
+              word={w}
+              onPick={(other) => {
+                show(other.english, "all");
+                window.scrollTo(0, 0);
+              }}
+            />
           </li>
         ))}
       </ol>
+      {filtered.length > limit && (
+        <button className="btn-secondary wordlist-more" onClick={() => setLimit(limit + PAGE)}>
+          続きを見る（残り {filtered.length - limit} 語）
+        </button>
+      )}
     </div>
   );
 }

@@ -43,3 +43,9 @@ export function makeChoices(word, words) {
   }
   return shuffleArray([word, ...wrong]);
 }
+
+// 例文の中の、その語と同じ形の所を空ける。変化した形しか無ければ null
+export function clozeOf(word) {
+  const m = new RegExp(`\\b${word.english}\\b`, "i").exec(word.example);
+  return m && [word.example.slice(0, m.index), word.example.slice(m.index + m[0].length)];
+}

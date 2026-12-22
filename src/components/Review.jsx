@@ -1,78 +1,55 @@
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import words from "../data/words";
-import { saveResult, getMistakeWordIds, getStats } from "../utils/storage";
-import { makeChoices } from "../utils/question";
-import Result from "./Result";
-import { CheckIcon, CircleIcon, RefreshIcon, XIcon } from "./icons";
+import { cardStates, dayOf, dueIds, formFor } from "../utils/srs";
+import { getStats, getWordResults } from "../utils/storage";
+import Question from "./Question";
+import { CheckIcon, RefreshIcon, XIcon } from "./icons";
 import "./Quiz.css";
 import "./Review.css";
 
-function generateReviewQuestion(reviewWords) {
-  if (reviewWords.length === 0) return null;
+const byId = new Map(words.map((w) => [w.id, w]));
+const MAX_DOTS = 30;
 
-  const correctWord =
-    reviewWords[Math.floor(Math.random() * reviewWords.length)];
+// 復習の時期が来た単語 (間違えたままの単語も含む)
+function loadDue() {
+  const states = cardStates(getWordResults());
+  return dueIds(states, dayOf(Date.now()))
+    .map((id) => ({ word: byId.get(id), form: formFor(states.get(id)) }));
+}
 
-  const choices = makeChoices(correctWord, words);
-  return { correctWord, choices };
+function pick(due, lastId, n) {
+  if (due.length === 0) return null;
+  const others = due.filter((d) => d.word.id !== lastId);
+  const from = others.length > 0 ? others : due;
+  const item = from[Math.floor(Math.random() * from.length)];
+  return { ...item, n, missed: getStats().wordStats[item.word.id].incorrect };
 }
 
 export default function Review() {
-  const [mistakeIds, setMistakeIds] = useState(() => getMistakeWordIds());
-  const reviewWords = words.filter((w) => mistakeIds.includes(w.id));
+  const [due, setDue] = useState(loadDue);
+  const [current, setCurrent] = useState(() => pick(due, null, 0));
 
-  const [question, setQuestion] = useState(() =>
-    generateReviewQuestion(reviewWords)
-  );
-  const [selectedId, setSelectedId] = useState(null);
-  const [isAnswered, setIsAnswered] = useState(false);
-
-  const handleSelect = (choice) => {
-    if (isAnswered) return;
-    setSelectedId(choice.id);
-    setIsAnswered(true);
-    const isCorrect = choice.id === question.correctWord.id;
-    saveResult(question.correctWord.id, isCorrect);
+  const handleNext = () => {
+    const next = loadDue();
+    setDue(next);
+    setCurrent(pick(next, current.word.id, current.n + 1));
   };
 
-  const handleNext = useCallback(() => {
-    const updatedIds = getMistakeWordIds();
-    setMistakeIds(updatedIds);
-    const updatedWords = words.filter((w) => updatedIds.includes(w.id));
-    setQuestion(generateReviewQuestion(updatedWords));
-    setSelectedId(null);
-    setIsAnswered(false);
-  }, []);
-
-  if (reviewWords.length === 0 && !isAnswered) {
+  if (!current) {
     return (
       <div className="review-empty">
         <div className="review-empty-icon">
           <CheckIcon size={32} />
         </div>
-        <h1>復習する単語がありません</h1>
+        <h1>今日の復習はありません</h1>
         <p>
-          間違えた単語がないか、すべて連続正解済みです。
+          間違えた単語と、復習の時期が来た単語がここに出ます。
           <br />
-          クイズモードで新しい問題に挑戦しましょう！
+          新しい単語は、クイズの「今日の分」で学べます。
         </p>
       </div>
     );
   }
-
-  if (!question) {
-    return (
-      <div className="review-empty">
-        <div className="review-empty-icon">
-          <CheckIcon size={32} />
-        </div>
-        <h1>すべて復習完了！</h1>
-        <p>間違えた単語をすべて正解しました。</p>
-      </div>
-    );
-  }
-
-  const isCorrect = selectedId === question.correctWord.id;
 
   return (
     <div className="quiz">
@@ -84,68 +61,36 @@ export default function Review() {
           <div className="review-banner-text">
             <p className="review-banner-title">復習モード</p>
             <p className="review-banner-desc">
-              間違えた単語をもう一度。正解すると復習リストから外れます
+              正解するたびに、次に出るまでの間隔が延びます
             </p>
           </div>
         </div>
-        <span className="review-remaining">残り {reviewWords.length} 語</span>
+        <span className="review-remaining">残り {due.length} 語</span>
       </div>
 
-      <div className="quiz-question">
-        <p className="quiz-label">この英単語の意味は？</p>
-        <h1 className="quiz-word">{question.correctWord.english}</h1>
-        <span className="badge badge-ng review-last">
-          前回 <XIcon size={14} />{" "}
-          {(getStats().wordStats[question.correctWord.id]?.incorrect ?? 0) -
-            (isAnswered && !isCorrect ? 1 : 0)}
-          回
-        </span>
-      </div>
+      <Question
+        key={current.n}
+        word={current.word}
+        form={current.form}
+        note={
+          current.missed > 0 && (
+            <span className="badge badge-ng review-last">
+              これまで <XIcon size={14} /> {current.missed}回
+            </span>
+          )
+        }
+        onNext={handleNext}
+      />
 
-      <div className="quiz-choices">
-        {question.choices.map((choice) => {
-          let className = "choice-btn";
-          let icon = null;
-          if (isAnswered) {
-            if (choice.id === question.correctWord.id) {
-              className += " correct";
-              icon = <CircleIcon size={22} />;
-            } else if (choice.id === selectedId) {
-              className += " incorrect";
-              icon = <XIcon size={22} />;
-            }
-          }
-          return (
-            <button
-              key={choice.id}
-              className={className}
-              onClick={() => handleSelect(choice)}
-              disabled={isAnswered}
-            >
-              {icon}
-              {choice.japanese}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="review-dots" aria-hidden="true">
-        {reviewWords.map((w) => (
-          <span
-            key={w.id}
-            className={`review-dot ${
-              w.id === question.correctWord.id ? "current" : ""
-            }`}
-          />
-        ))}
-      </div>
-
-      {isAnswered && (
-        <Result
-          isCorrect={isCorrect}
-          correctWord={question.correctWord}
-          onNext={handleNext}
-        />
+      {due.length <= MAX_DOTS && (
+        <div className="review-dots" aria-hidden="true">
+          {due.map((d) => (
+            <span
+              key={d.word.id}
+              className={`review-dot ${d.word.id === current.word.id ? "current" : ""}`}
+            />
+          ))}
+        </div>
       )}
     </div>
   );

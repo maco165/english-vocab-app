@@ -1,0 +1,129 @@
+.settings {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.settings-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 28px 32px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.settings-card h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.settings-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-field h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.settings-day {
+  width: 44px;
+  padding: 0;
+}
+
+.settings-line {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 700;
+}
+
+.settings-line input {
+  height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.settings-card button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ボタンの見た目の中に、本物のファイル入力を重ねて置く (キーボードでも選べるように) */
+.settings-file {
+  position: relative;
+}
+
+.settings-file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.settings-file:focus-within {
+  border-color: var(--accent);
+}
+
+.settings-confirm {
+  width: min(480px, calc(100vw - 32px));
+  padding: 24px;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--warn-border);
+  border-radius: var(--radius-card);
+}
+
+.settings-confirm::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.settings-confirm .settings-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.settings-card .settings-ok {
+  color: var(--ok-deep);
+}
+
+.settings-card .settings-ng {
+  color: var(--accent-deep);
+}
+
+.settings-qa {
+  align-self: center;
+}
+
+@media (max-width: 480px) {
+  .settings-card {
+    padding: 24px 20px;
+  }
+}
