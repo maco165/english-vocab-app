@@ -1,7 +1,7 @@
 [https://maco165.github.io/english-vocab-app/](https://maco165.github.io/english-vocab-app/)
 # 英単語道場
 
-4択クイズ形式の英単語学習Webアプリ。1000語の英単語を繰り返し学習し、正誤記録をもとに効率的に復習できます。TOEIC・大学受験対策にも。
+4択クイズ形式の英単語学習Webアプリ。約2700語の英単語を、復習の時期に合わせて学べます。英検・TOEIC・TOEFL の目安、語源、文法一覧、英語の背景ガイド付き。
 
 ## 機能
 
@@ -19,7 +19,7 @@
 - 正解するたびに次は 1・3・7・14・30 日後と間が空き、出題の形も「英→日」「日→英」「例文の穴埋め」と変わる
 
 ### 単語一覧
-- 全1000語の意味・品詞・発音記号・例文・語源・繋がる単語（似た意味、反対の意味、同じ仲間、つづりが似た語）
+- 全2698語の意味・品詞・発音記号・例文・語源・繋がる単語（似た意味、反対の意味、同じ仲間、つづりが似た語）
 - 英検・TOEIC・TOEFL・学校段階の目安で絞り込み。繋がる単語を押すとその語へ移る
 
 ### 文法一覧
@@ -56,7 +56,7 @@
 | スタイル | CSS（CSS カスタムプロパティによるデザイントークン） |
 | UI 部品（一部） | [Astryx](https://github.com/meta/astryx) 0.7.11。結果画面と Q&A だけで使い、開いたときに読み込む（[Astryx の使い方](#astryx-の使い方)） |
 | データ保存 | localStorage |
-| 単語データ | `data/*.csv`（1000語、例文・日本語訳付き）。ビルド時に SQLite で検査し、JSON にして同梱する（[単語データの直し方](#単語データの直し方)） |
+| 単語データ | `data/*.csv`（2698語、例文・日本語訳付き）。ビルド時に SQLite で検査し、JSON にして同梱する（[単語データの直し方](#単語データの直し方)） |
 | 文法データ | `data/grammar*.csv`（58項目）。単語と同じ検査を通す |
 | API | 不使用（完全オフライン動作） |
 
@@ -158,6 +158,7 @@ english-vocab-app/
         ├── srs.js            # 復習の間隔と今日の分の計算
         ├── exams.js          # 試験・学校段階の目安と、新しい単語を出す順
         ├── backup.js         # 設定の既定値、記録の書き出しと読み込みの検査
+        ├── settings.js       # 設定の読み書き
         ├── ics.js            # カレンダーの予定
         ├── guides.js         # 単語・文法に触れているガイドの章
         ├── theme.js          # 画面の色
@@ -231,11 +232,11 @@ stateDiagram-v2
 ```mermaid
 flowchart TD
   main["main.jsx"] --> App["App.jsx<br/>ヘッダー・ナビ・page の状態"]
-  App --> Quiz["Quiz.jsx"]
-  App --> Review["Review.jsx"]
-  App --> WordList["WordList.jsx"]
-  App --> GrammarList["GrammarList.jsx"]
-  App --> Stats["Stats.jsx"]
+  App ==> Quiz["Quiz.jsx"]
+  App ==> Review["Review.jsx"]
+  App ==> WordList["WordList.jsx"]
+  App ==> GrammarList["GrammarList.jsx"]
+  App ==> Stats["Stats.jsx"]
   App ==> Settings["Settings.jsx"]
   App ==> QA["QA.jsx"]
   Quiz --> Today["Today.jsx<br/>今日の分・新しい単語"]
@@ -298,13 +299,13 @@ erDiagram
 
 | 置き場所 | 中身 | 件数 |
 |---|---|---|
-| `data/words.csv`・`data/senses.csv` | `WORDS` と `SENSES` | 1000 語・1037 件 |
+| `data/words.csv`・`data/senses.csv` | `WORDS` と `SENSES` | 2698 語・2846 件 |
 | `data/aliases.csv` | `ALIASES`。古い id で残る回答の記録を、今の単語の記録として数える | 1 件 |
-| `data/links.csv` | 単語どうしの繋がり。1 組 1 行 | 320 組 |
-| `data/lists.csv` | 公開の語彙リストでのレベル（CEFR）と順位 | 1737 件 |
-| `data/units.csv` | 単元。レベルごとに、よく使う語から 10 語までで区切る | 103 単元 |
+| `data/links.csv` | 単語どうしの繋がり。1 組 1 行 | 648 組 |
+| `data/lists.csv` | 公開の語彙リストでのレベル（CEFR）と順位 | 4680 件 |
+| `data/units.csv` | 単元。レベルごとに、よく使う語から 10 語までで区切る | 272 単元 |
 | `data/etymology.csv`・`data/word_parts.csv`・`data/parts.csv` | 語源と語の部品。出典に説明の無い語には付けない | 950 語・174 部品 |
-| `data/pronunciations.csv` | 発音記号 | 996 語 |
+| `data/pronunciations.csv` | 発音記号 | 2617 語 |
 | `data/grammar.csv`・`data/grammar_examples.csv` | `GRAMMAR` と例文 | 58 項目（19 カテゴリ） |
 | localStorage の `vocab-quiz-results` | `RESULT` の配列を JSON にしたもの。回答するたびに末尾に 1 件足す | 回答した数だけ増える。上限は無い |
 
@@ -312,6 +313,8 @@ erDiagram
 
 - `getStats()`: 総回答数・正解数・不正解数・正解率と、単語ごとの正解数・不正解数・連続正解数（`streak`）を出す。`streak` は正解で 1 増え、不正解で 0 に戻る
 - `resetResults()`: 設定の「記録を消す」で、キーごと消す
+
+単語データは大きいので、ヘッダーとメニューを先に描き、画面と単語データはそのあとに読み込みます（`App.jsx` の `React.lazy`）。設定の読み書き（`utils/settings.js`）は、単語データに頼らないように分けています。
 
 覚え具合は、回答の記録だけから `utils/srs.js` が計算します。予定日より前の正解では間隔を延ばさず、間違えると最初に戻します。日付は端末の 0 時で変わります。設定は localStorage の `vocab-settings` に別に保存します。
 
@@ -348,7 +351,7 @@ erDiagram
 
 | 決めたこと | 理由 |
 |---|---|
-| Astryx の画面は `React.lazy` で開いたときに読み込む | Astryx の JS と CSS は gzip で約 120 kB ある。最初の読み込み（gzip で JS 約 190 kB・CSS 約 4 kB）を変えないため |
+| Astryx の画面は `React.lazy` で開いたときに読み込む | Astryx の JS と CSS は gzip で約 120 kB ある。最初の読み込み（ヘッダーとメニューまでで gzip の JS 約 65 kB、単語データが約 275 kB）を変えないため |
 | Astryx の `reset.css` は全体に読み込まない。部品が前提にする指定だけを `astryx-scope-reset.css` に写し、`@scope ([data-astryx-theme])` で Astryx の画面の中に限る | 全体に読み込むと、行の高さ・見出し・余白・`color-scheme` が変わり、Astryx を使っていない画面の見た目が変わる |
 | テーマは neutral を受け継ぎ、字体だけを丸ゴシックにした `themes/vocab` | 他の画面と字体をそろえるため。`tokens` で字体を上書きしても反映されないので `typography` で指定している |
 | テーマの明暗は、アプリの `data-theme` に合わせる（`utils/theme.js` の `useTheme`） | Astryx の画面だけ明るさが変わるのを防ぐ |

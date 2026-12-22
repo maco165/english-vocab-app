@@ -3,6 +3,8 @@
 `etymology.csv`・`parts.csv`・`word_parts.csv`・`pronunciations.csv` は、[Wiktionary 英語版](https://en.wiktionary.org/)の各語の Etymology と Pronunciation の節（2026-12-22 取得）をもとに作った二次的著作物です。
 この 4 つのファイルは [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) で配布します。原文の著者は、各語のページの履歴（例: https://en.wiktionary.org/wiki/transport?action=history ）にあります。
 
+`links.csv` の「同じ仲間」（family）のうち id が 1002 以上の語を含む組も、同じ節の語構成（accurate + -ly など）から選びました。
+
 変えた点:
 
 - 英語に入るまでの道筋を、大きな言語の名前にまとめた。中英語は省き、古フランス語・中期フランス語・アングロノルマン語は「フランス語」、古典から近代までのラテン語は「ラテン語」、フランク語など英語以外のゲルマン語派の古い言葉は「ゲルマン語」とした

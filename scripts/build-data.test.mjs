@@ -75,24 +75,27 @@ function sameUnit(type) {
   return `${a.id},${a.english},${b.id},${b.english},${type}\n`;
 }
 
+// まだ使っていない id
+const NEXT = Math.max(...buildData().words.map((w) => w.id)) + 1;
+
 // 1 か所だけ壊したデータで、狙った検査が落ちることを確かめる
 const broken = [
-  ["単語の重複 (大文字違い)", "words", (s) => s + "2000,Abandon\n", /words\.csv 1002 行目: UNIQUE/],
+  ["単語の重複 (大文字違い)", "words", (s) => s + `${NEXT},Abandon\n`, /words\.csv \d+ 行目: UNIQUE/],
   ["id の重複", "words", (s) => s + "1,newword\n", /UNIQUE/],
-  ["数字でない id", "words", (s) => s + "5x,newword\n", /words\.csv 1002 行目/],
-  ["空の単語", "words", (s) => s + "2000,\n", /CHECK/],
+  ["数字でない id", "words", (s) => s + "5x,newword\n", /words\.csv \d+ 行目/],
+  ["空の単語", "words", (s) => s + `${NEXT},\n`, /CHECK/],
   ["存在しない単語の意味", "senses", (s) => s + "9999,1,noun,訳,Ex.,例。\n", /FOREIGN KEY/],
   ["空の和訳", "senses", (s) => s.replace("能力,", ","), /senses\.csv 3 行目: CHECK/],
   ["列の過不足", "senses", (s) => s + "1,2,訳\n", /列が 3 個/],
-  ["意味の無い単語", "words", (s) => s + "1002,newword\n", /意味が 1 つも無い/],
+  ["意味の無い単語", "words", (s) => s + `${NEXT},newword\n`, /意味が 1 つも無い/],
   ["意味の番号が飛ぶ", "senses", (s) => s + "1,3,verb,訳,Ex.,例。\n", /連番でない/],
   ["やめた id の再利用", "aliases", (s) => s + "1,2\n", /やめた id/],
   ["見出しの違い", "words", (s) => s.replace("id,word", "id,english"), /見出し/],
-  ["閉じていない引用符", "words", (s) => s + '2000,"newword\n', /words\.csv: 1002 行目: 引用符/],
+  ["閉じていない引用符", "words", (s) => s + `${NEXT},"newword\n`, /words\.csv: \d+ 行目: 引用符/],
   ["閉じた引用符の後ろの文字", "senses", (s) => s.replace("能力,", '"能力"x,'), /閉じた引用符/],
   ["全角空白だけの和訳", "senses", (s) => s.replace("能力,", "\u3000,"), /前後の空白/],
-  ["改行しない空白の付いた重複", "words", (s) => s + "1002,\u00a0abandon\n", /前後の空白/],
-  ["消した単語の読み替え忘れ", "words", (s) => s + "1003,newword\n", /aliases\.csv にも無い/, "1003,1,noun,訳,Ex.,例。\n"],
+  ["改行しない空白の付いた重複", "words", (s) => s + `${NEXT},\u00a0abandon\n`, /前後の空白/],
+  ["消した単語の読み替え忘れ", "words", (s) => s + `${NEXT + 1},newword\n`, /aliases\.csv にも無い/, `${NEXT + 1},1,noun,訳,Ex.,例。\n`],
   ["決めていない品詞", "senses", (s) => s.replace("2,1,noun,", "2,1,名詞,"), /CHECK/],
   ["存在しない単語への繋がり", "links", (s) => s + "1,abandon,9999,x,synonym\n", /FOREIGN KEY/],
   ["逆向きの繋がり", "links", (s) => s + "9,adequate,1,abandon,antonym\n", /CHECK/],
