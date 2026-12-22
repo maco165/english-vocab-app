@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { buildData } from "./build-data.mjs";
-import { loadGuide, renderGuide } from "./build-guide.mjs";
+import { loadGuide, loadPages, renderGuide } from "./build-guide.mjs";
 
 const GUIDE = join(import.meta.dirname, "../guide");
 const data = buildData();
@@ -50,3 +50,23 @@ for (const [name, mutate, expected] of broken) {
     }
   });
 }
+
+test("歴史と研究のページは、つなぎ先・画像・目次の行き先がそろっている", () => {
+  const files = renderGuide(loadGuide(GUIDE, data));
+  for (const slug of ["history", "research"]) {
+    const html = files.get(`${slug}/index.html`);
+    assert.equal(html.match(/<h1/g).length, 1, slug);
+    assert.ok(files.get("sitemap.xml").includes(`/${slug}/<`), slug);
+    for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), id);
+    for (const [, src] of html.matchAll(/<img src="\.\.\/([^"]+)"/g)) assert.ok(existsSync(join(GUIDE, "../public", src)), src);
+  }
+  assert.equal(files.get("research/index.html").match(/<i class="on">/g).length, 17);
+});
+
+test("知らない印が残っているページは止める", () => {
+  const dir = mkdtempSync(join(tmpdir(), "pages-"));
+  cpSync(join(GUIDE, "../pages"), dir, { recursive: true });
+  const file = join(dir, "history.html");
+  writeFileSync(file, readFileSync(file, "utf8").replace("{arrow}", "{arow}"));
+  assert.throws(() => loadPages(dir), /\{arow\} という印/);
+});

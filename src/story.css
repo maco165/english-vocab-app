@@ -1,0 +1,234 @@
+/* トップ・「英語の歴史」・「調べて分かったこと」で共通の見た目。静的なページには guide.css に続けて入る */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.cta:hover {
+  border-color: var(--accent-deep);
+  background: var(--accent-deep);
+}
+
+.cta.is-sub {
+  padding: 0 24px;
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text-sub);
+}
+
+.cta.is-sub:hover {
+  border-color: var(--text-faint);
+}
+
+/* 地図は紙の色のまま使うので、暗い画面でも明るい画面の色にする */
+.map {
+  --accent: #C9461F;
+  --accent-soft: #FFF1EB;
+  --accent-deep: #9A3416;
+  --ok: #1E7F6E;
+  --ok-soft: #E3F3EE;
+  --ok-deep: #155E4C;
+  --warn: #B7791F;
+  --warn-soft: #FFF4DC;
+  --warn-deep: #7A4F10;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #FBF8F2;
+}
+
+.map img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map path.map-old { stroke: var(--ok); }
+.map path.map-french { stroke: var(--accent); }
+.map path.map-latin { stroke: var(--warn); }
+.map circle.map-old { fill: var(--ok); }
+.map circle.map-french { fill: var(--accent); }
+.map circle.map-latin { fill: var(--warn); }
+
+.map-label {
+  position: absolute;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.map-label span {
+  font-weight: 500;
+}
+
+.map-label.is-dark {
+  background: #2A2733;
+  color: #FFFFFF;
+}
+
+.is-old { --layer: var(--ok-soft); --layer-text: var(--ok-deep); }
+.is-french { --layer: var(--accent-soft); --layer-text: var(--accent-deep); }
+.is-latin { --layer: var(--warn-soft); --layer-text: var(--warn-deep); }
+
+.map-label:not(.is-dark),
+.layers > div {
+  background: var(--layer);
+  color: var(--layer-text);
+}
+
+/* 「出典によると」と「例文では」の 2 枚組 */
+.fact-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 16px;
+}
+
+.fact-card {
+  min-width: 0;
+  margin: 0;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.fact-card.is-example {
+  border-color: var(--accent-border);
+}
+
+.fact-tag {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-muted);
+  color: var(--text-sub);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.is-example .fact-tag {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.fact-card p,
+.fact-so,
+.fact-sub {
+  margin: 0;
+}
+
+.fact-lead {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.fact-sub {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.fact-text {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.fact-note {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+figcaption.fact-note {
+  margin-top: auto;
+}
+
+.fact-note a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.fact-so {
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: var(--ok-soft);
+  color: var(--ok-deep);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.fact-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.fact-two > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.dots {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 170px;
+}
+
+.dots i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.dots .on {
+  background: var(--accent);
+}
+
+/* 言葉の途中で改行しない (対応していないブラウザでは、ふつうの改行になる) */
+.origins-text :is(h1, h2, p),
+.recall > h2,
+.story :is(h1, h2),
+.fact-lead,
+.fact-so {
+  word-break: auto-phrase;
+}
+
+@media (max-width: 359px) {
+  .map-label {
+    padding: 3px 7px;
+    font-size: 10.5px;
+  }
+}

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildData } from "../../scripts/build-data.mjs";
-import { FINDINGS, QUESTIONS, WALLS } from "../data/find.js";
+import { QUESTIONS, WALLS } from "../data/find.js";
 
 test("どの問題も、詰まる所・合う絵・解説がそろっている", () => {
   const keys = WALLS.map((w) => w.key);
@@ -18,8 +18,7 @@ test("どの問題も、詰まる所・合う絵・解説がそろっている",
   }
 });
 
-test("案内する文法と、調査結果の出典がある", () => {
+test("案内する文法がある", () => {
   const ids = new Set(buildData().grammar.map((g) => g.id));
   for (const w of WALLS) assert.ok(w.next === null || ids.has(w.next), w.name);
-  for (const f of FINDINGS) assert.ok(f.fact && f.so && f.source && f.url.startsWith("https://"), f.big);
 });

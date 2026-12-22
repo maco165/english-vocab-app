@@ -1,5 +1,5 @@
 [https://maco165.github.io/english-vocab-app/](https://maco165.github.io/english-vocab-app/)
-# 英単語道場
+# Engle 英単語
 
 4択クイズ形式の英単語学習Webアプリ。約2700語の英単語を、復習の時期に合わせて学べます。英検・TOEIC・TOEFL の目安、語源、文法一覧、英語の背景ガイド付き。
 
@@ -8,7 +8,12 @@
 ### どこで詰まっているかを見つける
 - 英文に合う絵を選ぶ 3 問。絵はよくある読み違いから作ってあり、選んだ絵から詰まった所の目安が分かる
 - 読み違えると、自分の選んだ絵から正しい絵へ変わる解説が、最後まで自動で流れる
-- 初めての人にはトップに、学び始めた人には「今日の分」の下に小さく出す。調べて分かったことは、初めての人にはその下に、学び始めた人には画面のいちばん下に出す
+- トップの「まず 3 問やってみる」から始める。前に見つけた結果は、その下に出す
+
+### 英語の成り立ちと、調べて分かったこと
+- トップで、英語がどこから来たかを地図で見せる。初めての人にはいちばん上に、学び始めた人には「今日の分」の下に出す
+- 「単語は、思い出すほど残る。」では、研究の結果と、その場で試せる 1 問を並べる
+- 「英語の歴史」（`/history/`）と「調べて分かったこと」（`/research/`）は、URL を持つ静的なページ
 
 ### 今日の分
 - 復習の時期が来た単語と、新しい単語を、1 日の量に収めて出す
@@ -112,8 +117,10 @@ english-vocab-app/
 │   ├── LICENSE-lists.md      # 語彙リストの出典とライセンス
 │   └── schema.sql            # 表の決まり（重複・空欄・参照切れを止める）
 ├── guide/                    # ガイドの本文（Markdown）と出典（sources.json）
+├── pages/                    # 「英語の歴史」と「調べて分かったこと」の本文、トップと共通の地図（europe-map.html）
+├── public/maps/              # 地図（Natural Earth から作成）
 ├── scripts/
-│   ├── build-guide.mjs       # ガイドの静的なページと sitemap.xml を作る
+│   ├── build-guide.mjs       # ガイド・歴史・研究の静的なページと sitemap.xml を作る
 │   ├── build-guide.test.mjs  # 出典やリンクの抜けで止まることを確かめる
 │   ├── build-data.mjs        # CSV を検査して JSON を作る
 │   ├── assign-lists.mjs      # 語彙リストを取り、lists.csv を作り直す
@@ -127,9 +134,11 @@ english-vocab-app/
     ├── App.css               # ヘッダー・ナビ・レイアウト
     ├── index.css             # グローバルリセット・共通部品
     ├── tokens.css            # 色・字体・形の定義（アプリとガイドで共通）
-    ├── guide/guide.css       # ガイドのページの見た目
+    ├── story.css             # トップ・歴史・研究で共通の見た目（地図・2 枚組のカード）
+    ├── guide/guide.css       # 静的なページの共通の見た目
+    ├── guide/pages.css       # 歴史・研究のページだけの見た目
     ├── data/
-    │   ├── find.js           # 「見つける」の問題・解説・調査結果
+    │   ├── find.js           # 「見つける」の問題・解説
     │   ├── words.js          # 英単語データの入口（中身は words.generated.json。Git には入れない）
     │   └── grammar.js        # 文法データの入口（中身は grammar.generated.json）
     ├── themes/
@@ -144,7 +153,7 @@ english-vocab-app/
     │   ├── astryx-scope-reset.css  # Astryx の画面の中だけに効かせる reset
     │   ├── Quiz.jsx          # クイズ画面（モード選択・出題）
     │   ├── Quiz.css
-    │   ├── Intro.jsx         # トップの案内と、調べて分かったこと
+    │   ├── Intro.jsx         # トップの、英語の成り立ちと「思い出すほど残る」
     │   ├── Find.jsx          # どこで詰まっているかを見つける 3 問と解説
     │   ├── Scene.jsx         # その絵（人や動物が役割の場所へ動く）
     │   ├── Tape.jsx          # 足元から引く線

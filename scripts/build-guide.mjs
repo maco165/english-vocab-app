@@ -1,4 +1,4 @@
-// guide/*.md から、章ごとに URL を持つ静的なページ (public/guide/) と sitemap.xml を作る。
+// guide/*.md と pages/*.html から、1 つずつ URL を持つ静的なページと sitemap.xml を public/ に作る。
 // 本文で使う書き方: [[demand]] は単語へのリンク、[HW 205] は出典と印刷ページ、_ask_ は英語の語。
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -13,14 +13,20 @@ const NAV = [["", "クイズ"], ["?page=review", "復習"], ["?page=words", "単
 const esc = (s) =>
   String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
-function readChapter(file, text) {
+function readFront(file, text, keys) {
   const m = /^---\n([^]*?)\n---\n([^]*)$/.exec(text);
   if (!m) throw new Error(`${file}: 先頭の --- で囲んだ見出しがありません`);
   const meta = Object.fromEntries(m[1].split("\n").map((l) => l.split(/:\s*(.*)/s).slice(0, 2)));
-  for (const key of ["title", "question", "description", "updated", "grammar"]) {
+  for (const key of keys) {
     if (!meta[key]) throw new Error(`${file}: ${key} がありません`);
   }
-  return { ...meta, file, grammar: JSON.parse(meta.grammar), slug: file.replace(/^\d+-|\.md$/g, ""), body: m[2] };
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.updated)) throw new Error(`${file}: updated は YYYY-MM-DD で書きます`);
+  return { ...meta, body: m[2] };
+}
+
+function readChapter(file, text) {
+  const meta = readFront(file, text, ["title", "question", "description", "updated", "grammar"]);
+  return { ...meta, file, grammar: JSON.parse(meta.grammar), slug: file.replace(/^\d+-|\.md$/g, "") };
 }
 
 // ページをまたいで決まるもの (本文の誤りもここで見つける)
@@ -40,7 +46,6 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
     c.words = new Set();
     for (const id of c.grammar) if (!grammar.has(id)) fail(`文法 ${id} はありません`);
     c.grammar = c.grammar.map((id) => grammar.get(id));
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(c.updated)) fail("updated は YYYY-MM-DD で書きます");
     for (const [, to] of c.body.matchAll(/\]\(([^)]*)\)/g)) {
       if (!slugs.has(/^\.\.\/([^/]+)\/$/.exec(to)?.[1])) fail(`リンク ${to} は開けません (章へは ../章の名前/ と書く)`);
     }
@@ -75,7 +80,27 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
   return { chapters, sources };
 }
 
-function page({ path, title, description, body, jsonLd, type }) {
+// pages/*.html を読む。地図・丸の並び・矢印は、書くと長いので {europe-map} のような印で置く
+export function loadPages(dir = join(ROOT, "pages")) {
+  const map = readFileSync(join(dir, "europe-map.html"), "utf8").trim();
+  return readdirSync(dir).filter((f) => f.endsWith(".html") && f !== "europe-map.html").sort().map((file) => {
+    const { body, ...meta } = readFront(file, readFileSync(join(dir, file), "utf8"), ["title", "description", "updated"]);
+    const html = body
+      .replace("{europe-map}", map)
+      .replaceAll("{root}", "../")
+      .replaceAll("{arrow}", icon(18, 2.5, '<path d="M5 12h14M13 6l6 6-6 6"/>'))
+      .replace(/\{dots (\d+) (\d+)\}/g, (_, n, all) =>
+        `<div class="dots" role="img" aria-label="${all} 文のうち約 ${n} 文">${'<i class="on"></i>'.repeat(n)}${"<i></i>".repeat(all - n)}</div>`);
+    const left = /\{[^}]*\}/.exec(html);
+    if (left) throw new Error(`${file}: ${left[0]} という印はありません`);
+    return { ...meta, slug: file.replace(".html", ""), html };
+  });
+}
+
+const icon = (size, width, body) =>
+  `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+
+function page({ path, title, description, body, jsonLd, type, section = "guide/", mainClass }) {
   const up = "../".repeat(path.split("/").length - 1);
   const url = SITE + path;
   return `<!doctype html>
@@ -83,14 +108,14 @@ function page({ path, title, description, body, jsonLd, type }) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(title)} | 英単語道場</title>
+<title>${esc(title)} | Engle 英単語</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:site_name" content="英単語道場">
+<meta property="og:site_name" content="Engle 英単語">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="${SITE}og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -104,12 +129,13 @@ function page({ path, title, description, body, jsonLd, type }) {
 </head>
 <body>
 <header class="site-header">
-<a class="brand" href="${up}"><span class="brand-mark">道</span>英単語道場</a>
+<a class="brand" href="${up}"><span class="brand-mark" aria-hidden="true">E</span><span><span lang="ang">Engle</span> 英単語</span></a>
 <nav class="site-nav" aria-label="メニュー">
-${NAV.map(([href, label]) => `<a href="${up}${href}"${href === "guide/" ? ' aria-current="page"' : ""}>${label}</a>`).join("\n")}
+${NAV.map(([href, label]) => `<a href="${up}${href}"${href === section ? ' aria-current="page"' : ""}>${label}</a>`).join("\n")}
 </nav>
+<a class="header-icon" href="${up}?page=settings" aria-label="設定">${icon(22, 2, '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>')}</a>
 </header>
-<main>
+<main${mainClass ? ` class="${mainClass}"` : ""}>
 ${body}
 </main>
 </body>
@@ -122,7 +148,7 @@ const INDEX = {
   description: "英語の歴史、単語の由来、文法の背景を、言語学の本を出典にして説明するガイドです。つづりと発音のずれ、不規則動詞、do の疑問文などの「なぜ」に答えます。",
 };
 
-export function renderGuide({ chapters, sources }) {
+export function renderGuide({ chapters, sources }, pages = loadPages()) {
   const files = new Map();
   files.set("guide/index.html", page({
     ...INDEX,
@@ -149,7 +175,7 @@ ${c.grammar.map((g) => `<li><a href="../../?grammar=${g.id}">${esc(g.title)}</a>
       jsonLd: {
         "@context": "https://schema.org", "@type": "Article", headline: c.title, description: c.description,
         url: `${SITE}guide/${c.slug}/`, dateModified: c.updated, inLanguage: "ja", image: `${SITE}og.png`,
-        author: { "@type": "Organization", name: "英単語道場", url: SITE },
+        author: { "@type": "Organization", name: "Engle 英単語", url: SITE },
         citation: [...c.used].map((k) => sources[k].text),
       },
       body: `<p class="crumb"><a href="../">ガイド</a> / ${i + 1} 章</p>
@@ -164,8 +190,25 @@ ${[...c.used].map((k) => `<dt id="source-${k}">${k}</dt><dd>${esc(sources[k].tex
     }));
   });
 
-  const latest = chapters.map((c) => c.updated).sort().at(-1);
-  const urls = [["", latest], ["guide/", latest], ...chapters.map((c) => [`guide/${c.slug}/`, c.updated])];
+  for (const p of pages) {
+    files.set(`${p.slug}/index.html`, page({
+      path: `${p.slug}/`,
+      title: p.title,
+      description: p.description,
+      type: "article",
+      section: "",
+      mainClass: "story",
+      jsonLd: {
+        "@context": "https://schema.org", "@type": "Article", headline: p.title, description: p.description,
+        url: `${SITE}${p.slug}/`, dateModified: p.updated, inLanguage: "ja", image: `${SITE}og.png`,
+        author: { "@type": "Organization", name: "Engle 英単語", url: SITE },
+      },
+      body: p.html,
+    }));
+  }
+
+  const newest = (list) => list.map((c) => c.updated).sort().at(-1);
+  const urls = [["", newest([...chapters, ...pages])], ...pages.map((p) => [`${p.slug}/`, p.updated]), ["guide/", newest(chapters)], ...chapters.map((c) => [`guide/${c.slug}/`, c.updated])];
   files.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([path, date]) => `  <url><loc>${SITE}${path}</loc><lastmod>${date}</lastmod></url>`).join("\n")}
@@ -178,7 +221,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     const guide = loadGuide();
     const files = renderGuide(guide);
-    files.set("guide/guide.css", readFileSync(join(ROOT, "src/tokens.css"), "utf8") + readFileSync(join(ROOT, "src/guide/guide.css"), "utf8"));
+    files.set("guide/guide.css", ["tokens.css", "guide/guide.css", "story.css", "guide/pages.css"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"));
     rmSync(join(ROOT, "public/guide"), { recursive: true, force: true });
     for (const [path, text] of files) {
       mkdirSync(join(ROOT, "public", path, ".."), { recursive: true });

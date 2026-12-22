@@ -1,0 +1,567 @@
+/* 「英語の歴史」と「調べて分かったこと」だけの見た目 (pages/*.html) */
+main.story {
+  max-width: 1168px;
+  padding: 56px 32px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  line-height: 1.6;
+}
+
+.story :is(h2, h3, p, ul, ol, li, dl, dd) {
+  margin: 0;
+}
+
+.story :is(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+.story-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.story-head > p {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.story-back {
+  align-self: flex-start;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.story h1 {
+  font-size: 42px;
+}
+
+.story h2 {
+  scroll-margin-top: 16px;
+  font-size: 28px;
+  line-height: 1.45;
+}
+
+.story h3 {
+  font-size: 18px;
+}
+
+.story-part {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.story-when {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 年表 */
+.timeline {
+  position: relative;
+  display: flex;
+  padding: 8px 0;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 12.5%;
+  right: 12.5%;
+  top: 50px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+.timeline a {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.timeline b {
+  font-family: var(--font-en);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 24px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.timeline i {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: 4px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.timeline span {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.timeline a:hover span {
+  text-decoration: underline;
+}
+
+/* ブリテン島で生まれた */
+.fact-card.born {
+  flex-flow: row wrap;
+  gap: 28px 36px;
+}
+
+.born-from,
+.born-map {
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.born-from {
+  flex: 1 1 300px;
+}
+
+.born-map {
+  flex: 1.25 1 320px;
+}
+
+.born-map figcaption {
+  margin-top: 0;
+}
+
+.map-box {
+  position: absolute;
+  left: 44%;
+  top: 14%;
+  width: 11%;
+  height: 20%;
+  border: 2px solid #2A2733;
+  border-radius: 6px;
+}
+
+.map-dot {
+  position: absolute;
+  left: 57.2%;
+  top: 21.5%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+
+.ancestors li {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-sub);
+}
+
+.ancestors li > span {
+  flex: 0 0 92px;
+  color: var(--text-muted);
+}
+
+.ancestors b {
+  font-size: 16px;
+  color: var(--text);
+}
+
+.ancestors .is-now {
+  color: var(--accent);
+}
+
+/* 単語が重なった */
+.layers {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.layers > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.layers > div > :last-child {
+  text-align: right;
+}
+
+.layers b {
+  font-size: 16px;
+}
+
+.layers strong {
+  font-family: var(--font-en);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.origins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 8px;
+}
+
+.origins > span {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--layer-text);
+}
+
+.origins b {
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: var(--layer);
+  font-family: var(--font-en);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.fact-box {
+  margin-top: auto;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: var(--bg);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.fact-box > span {
+  color: var(--text-muted);
+}
+
+.fact-box > p + span {
+  display: block;
+  margin-top: 6px;
+}
+
+.share {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.share > div {
+  white-space: nowrap;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ok);
+}
+
+.share strong {
+  font-family: var(--font-en);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* 発音記号 */
+.shifts li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+
+.shifts :is(b, span, strong) {
+  flex: 1 1 0;
+}
+
+.shifts b {
+  font-family: var(--font-en);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.shifts :is(span, i) {
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+.shifts strong {
+  color: var(--accent);
+}
+
+.ipa {
+  font-family: 'Noto Sans', 'Segoe UI', Arial, sans-serif;
+}
+
+.sound-word {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.sound-word b {
+  font-family: var(--font-en);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.sound-word .ipa {
+  font-size: 22px;
+  color: var(--text-sub);
+}
+
+.sounds {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.sounds li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sounds .ipa {
+  flex: 0 0 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+/* 忘れかけたころに */
+.spacing {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 8px 0;
+}
+
+.spacing > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.spacing b {
+  flex: 0 0 112px;
+  font-size: 14px;
+}
+
+.spacing span {
+  flex: 1 1 0;
+  display: flex;
+  gap: 3px;
+}
+
+.spacing i {
+  width: 14px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--text-faint);
+}
+
+.spacing .is-spaced span {
+  justify-content: space-between;
+}
+
+.spacing .is-spaced i {
+  background: var(--accent);
+}
+
+.returns {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.returns li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.returns li > span {
+  flex: 0 0 66px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+
+.returns b {
+  font-family: var(--font-en);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.returns div {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 10px 16px;
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.returns strong {
+  display: block;
+  font-family: var(--font-en);
+  font-size: 17px;
+  color: var(--text);
+}
+
+.returns strong i {
+  display: inline-block;
+  width: 3em;
+  height: 1em;
+  border-bottom: 3px solid var(--accent);
+}
+
+/* 会話と読む英文 */
+.fact-two span {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.fact-two strong {
+  font-family: var(--font-en);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.long-sentence {
+  font-family: var(--font-en);
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.long-sentence span {
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: var(--ok-soft);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.long-sentence b {
+  color: var(--accent);
+}
+
+.reading {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 12px;
+  font-size: 15px;
+}
+
+.reading dt {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.reading .is-old {
+  color: var(--ok-deep);
+}
+
+/* 続け方 */
+.habits {
+  padding: 6px 24px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 22px;
+}
+
+.habits > div {
+  display: grid;
+  grid-template-columns: 150px 1fr 250px;
+  gap: 4px 24px;
+  padding: 16px 0;
+}
+
+.habits > div + div {
+  border-top: 1px solid var(--border);
+}
+
+.habits p {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.habits a {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+@media (max-width: 839px) {
+  main.story {
+    padding: 28px 16px calc(120px + env(safe-area-inset-bottom));
+    gap: 44px;
+  }
+
+  .story h1 {
+    font-size: 34px;
+  }
+
+  .story-actions .cta {
+    width: 100%;
+  }
+
+  .habits > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .story .fact-card {
+    padding: 22px 20px;
+  }
+}
