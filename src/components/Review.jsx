@@ -1,7 +1,7 @@
 import { useState } from "react";
 import words from "../data/words";
 import { cardStates, dayOf, dueIds, formFor } from "../utils/srs";
-import { getResults, getStats } from "../utils/storage";
+import { getStats, getWordResults } from "../utils/storage";
 import Question from "./Question";
 import { CheckIcon, RefreshIcon, XIcon } from "./icons";
 import "./Quiz.css";
@@ -12,9 +12,8 @@ const MAX_DOTS = 30;
 
 // 復習の時期が来た単語 (間違えたままの単語も含む)
 function loadDue() {
-  const states = cardStates(getResults());
+  const states = cardStates(getWordResults());
   return dueIds(states, dayOf(Date.now()))
-    .filter((id) => byId.has(id))
     .map((id) => ({ word: byId.get(id), form: formFor(states.get(id)) }));
 }
 

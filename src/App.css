@@ -168,6 +168,13 @@
     box-shadow: none;
   }
 
+  /* 320px でも、名前と 2 つのボタンが 1 段に収まるように詰める */
+  .app-header {
+    gap: 8px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
   .settings-link {
     margin-left: auto;
   }

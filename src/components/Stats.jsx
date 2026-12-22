@@ -1,13 +1,13 @@
 import { useState } from "react";
 import words from "../data/words";
-import { getResults, getStats } from "../utils/storage";
+import { getStats, getWordResults } from "../utils/storage";
 import { cardStates, dayOf, dueIds } from "../utils/srs";
 import { ArrowIcon, CircleIcon, RefreshIcon, XIcon } from "./icons";
 import "./Stats.css";
 
 const load = () => ({
   ...getStats(),
-  reviewCount: dueIds(cardStates(getResults()), dayOf(Date.now())).length,
+  reviewCount: dueIds(cardStates(getWordResults()), dayOf(Date.now())).length,
 });
 
 export default function Stats({ onReview }) {

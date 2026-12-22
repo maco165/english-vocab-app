@@ -39,7 +39,7 @@ export function exportText(results, settings, now) {
 }
 
 // 読めなければ null
-export function parseBackup(text) {
+export function parseBackup(text, now = Date.now()) {
   let data;
   try {
     data = JSON.parse(text);
@@ -53,7 +53,8 @@ export function parseBackup(text) {
       Number.isInteger(r.wordId) &&
       typeof r.isCorrect === "boolean" &&
       Number.isFinite(r.timestamp) &&
-      Math.abs(r.timestamp) <= 8.64e15
+      r.timestamp >= 0 &&
+      r.timestamp <= now + 86400000 // 先の日付の記録があると、復習の予定が狂う
   );
   if (!ok) return null;
   const results = data.results

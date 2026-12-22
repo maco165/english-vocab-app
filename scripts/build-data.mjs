@@ -58,6 +58,10 @@ const RULES = [
      JOIN units a ON a.word_id = l.a_id JOIN units b ON b.word_id = l.b_id AND b.unit = a.unit
      WHERE l.type IN ('synonym', 'confusable')`,
   ],
+  [
+    "似た意味と反対の意味の両方になっている組",
+    "SELECT a_word, b_word FROM links WHERE type IN ('synonym', 'antonym') GROUP BY a_id, b_id HAVING count(*) > 1",
+  ],
   ["例文の無い文法", "SELECT id, title FROM grammar WHERE id NOT IN (SELECT grammar_id FROM grammar_examples)"],
   ["意味が 1 つも無い単語", "SELECT id, word FROM words WHERE id NOT IN (SELECT word_id FROM senses)"],
   ["意味の no が 1 からの連番でない単語", "SELECT word_id FROM senses GROUP BY word_id HAVING max(no) <> count(*)"],

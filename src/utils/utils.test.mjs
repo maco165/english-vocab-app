@@ -53,6 +53,17 @@ test("今日の分: 今日始めた数を引き、復習が溜まると新しい
   assert.deepEqual([load(80).reviews.length, load(80).fresh.length], [30, 0]);
 });
 
+test("今日の分を解き終えたら、同じ日にはもう出ない", () => {
+  const ids = Array.from({ length: 300 }, (_, i) => i + 1);
+  for (const backlog of [0, 5, 26, 200]) {
+    const results = ids.slice(0, backlog).map((id) => answer(id, true, 1));
+    const first = planToday(cardStates(results), ids, 10, today(5));
+    assert.ok(first.reviews.length + first.fresh.length <= 30);
+    results.push(...[...first.reviews, ...first.fresh].map((id) => answer(id, true, 5)));
+    assert.deepEqual(planToday(cardStates(results), ids, 10, today(5)), { reviews: [], fresh: [] }, `${backlog}`);
+  }
+});
+
 test("今週は月曜から数える", () => {
   // 2027-01-03 は日曜、01-04 は月曜
   const results = [answer(1, true, 3), answer(1, true, 4), answer(2, true, 4), answer(1, true, 6)];
@@ -63,11 +74,11 @@ test("書き出した記録は読み込むと元に戻り、壊れたファイ�
   const results = [answer(1, true, 1), answer(2, false, 2)];
   const settings = { ...DEFAULT_SETTINGS, exam: "toeic", examDate: "2027-03-01" };
   const text = exportText(results, settings, new Date());
-  assert.deepEqual(parseBackup(text), { results, settings });
+  assert.deepEqual(parseBackup(text, at(3)), { results, settings });
   const bad = (change) => {
     const data = JSON.parse(text);
     change(data);
-    return parseBackup(JSON.stringify(data));
+    return parseBackup(JSON.stringify(data), at(3));
   };
   assert.equal(parseBackup("{"), null);
   assert.equal(parseBackup("null"), null);
@@ -75,6 +86,8 @@ test("書き出した記録は読み込むと元に戻り、壊れたファイ�
   assert.equal(bad((d) => (d.results[0].wordId = "1")), null);
   assert.equal(bad((d) => (d.results[1] = null)), null);
   assert.equal(bad((d) => (d.results[0].timestamp = 1e300)), null);
+  assert.equal(bad((d) => (d.results[0].timestamp = at(5))), null);
+  assert.notEqual(bad(() => {}), null);
 });
 
 test("壊れた設定は、その項目だけ既定に戻る", () => {

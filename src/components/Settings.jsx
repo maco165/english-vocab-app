@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import words from "../data/words";
 import { exportText, isDate, DAILY_CHOICES, MAX_IMPORT_BYTES, parseBackup } from "../utils/backup";
 import { EXAMS } from "../utils/exams";
 import { studyPlanIcs } from "../utils/ics";
 import { cardStates, isMastered } from "../utils/srs";
-import { getResults, getSettings, replaceAll, resetResults, saveSettings } from "../utils/storage";
+import { getResults, getSettings, getWordResults, replaceAll, resetResults, saveSettings } from "../utils/storage";
 import { applyTheme } from "../utils/theme";
 import { ArrowIcon } from "./icons";
 import "./Settings.css";
@@ -44,6 +44,31 @@ function Choices({ label, value, options, onChange }) {
         ))}
       </div>
     </div>
+  );
+}
+
+// 確認の窓。標準の dialog なので、フォーカスの移動と Esc で閉じる動きが付く
+function Confirm({ label, action, onAction, onClose, children }) {
+  const ref = useRef(null);
+  useEffect(() => ref.current.showModal(), []);
+  return (
+    <dialog ref={ref} className="settings-confirm" aria-label={label} onClose={onClose}>
+      {children}
+      <div className="settings-actions">
+        <button className="btn-secondary" onClick={() => ref.current.close()}>
+          やめる
+        </button>
+        <button
+          className="btn-warn"
+          onClick={() => {
+            onAction();
+            ref.current.close();
+          }}
+        >
+          {action}
+        </button>
+      </div>
+    </dialog>
   );
 }
 
@@ -95,7 +120,7 @@ function CalendarCard() {
 }
 
 function RecordsCard({ onReplaced }) {
-  const [results, setResults] = useState(getResults);
+  const [results, setResults] = useState(getWordResults);
   const [loaded, setLoaded] = useState(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [message, setMessage] = useState(null); // { ok, text }
@@ -114,19 +139,17 @@ function RecordsCard({ onReplaced }) {
 
   const replace = () => {
     if (replaceAll(loaded)) {
-      setResults(getResults());
+      setResults(getWordResults());
       setMessage({ ok: true, text: "読み込んだ記録に置き換えました。" });
       onReplaced();
     } else {
       setMessage({ ok: false, text: "ブラウザの容量が足りず、保存できませんでした。今の記録はそのままです。" });
     }
-    setLoaded(null);
   };
 
   const reset = () => {
     resetResults();
     setResults([]);
-    setConfirmReset(false);
     setMessage({ ok: true, text: "記録を消しました。" });
   };
 
@@ -141,7 +164,7 @@ function RecordsCard({ onReplaced }) {
           onClick={() => {
             const now = new Date();
             const day = now.toLocaleDateString("sv-SE");
-            download(exportText(results, getSettings(), now), "application/json", `eitango-dojo-${day}.json`);
+            download(exportText(getResults(), getSettings(), now), "application/json", `eitango-dojo-${day}.json`);
           }}
         >
           記録を書き出す (JSON)
@@ -150,32 +173,22 @@ function RecordsCard({ onReplaced }) {
           記録を読み込む
           <input type="file" accept=".json,application/json" onChange={onFile} />
         </label>
-        {results.length > 0 && (
-          <button className="btn-danger" onClick={() => setConfirmReset(true)}>
-            記録を消す
-          </button>
-        )}
+        <button className="btn-danger" onClick={() => setConfirmReset(true)}>
+          記録を消す
+        </button>
       </div>
       {loaded && (
-        <div className="settings-confirm" role="alertdialog" aria-label="記録の置き換え">
+        <Confirm label="記録の置き換え" action="置き換える" onAction={replace} onClose={() => setLoaded(null)}>
           <p>今の記録と設定を、読み込んだもので置き換えますか？</p>
           <p>読み込んだ記録: {summary(loaded.results)}</p>
-          <div className="settings-actions">
-            <button className="btn-warn" onClick={replace}>置き換える</button>
-            <button className="btn-secondary" onClick={() => setLoaded(null)}>やめる</button>
-          </div>
-        </div>
+        </Confirm>
       )}
       {confirmReset && (
-        <div className="settings-confirm" role="alertdialog" aria-label="記録の消去">
+        <Confirm label="記録の消去" action="消す" onAction={reset} onClose={() => setConfirmReset(false)}>
           <p>すべての回答の記録を消しますか？ 設定は残ります。先に書き出しておくと、あとで戻せます。</p>
-          <div className="settings-actions">
-            <button className="btn-warn" onClick={reset}>消す</button>
-            <button className="btn-secondary" onClick={() => setConfirmReset(false)}>やめる</button>
-          </div>
-        </div>
+        </Confirm>
       )}
-      <p aria-live="polite" className={message ? (message.ok ? "settings-ok" : "settings-ng") : "settings-live"}>
+      <p aria-live="polite" className={message ? (message.ok ? "settings-ok" : "settings-ng") : undefined}>
         {message?.text}
       </p>
     </section>

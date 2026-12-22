@@ -37,8 +37,7 @@
 34,1,noun,権威、当局,The authority issued a warning about the storm.,当局は嵐に関する警告を発した。
 35,1,adjective,利用可能な,Is this seat available?,この席は空いていますか？
 36,1,noun,障壁,Language can be a barrier to communication.,言語はコミュニケーションの障壁になりうる。
-37,1,noun,代わりに,I'm speaking on behalf of my team.,私はチームを代表して話しています。
-37,2,noun,〜のために,"On behalf of the team, I thank you.",チームを代表して、お礼申し上げます。
+37,1,noun,代わりに、〜のために,I'm speaking on behalf of my team.,私はチームを代表して話しています。
 38,1,noun,利益、恩恵,Exercise has many health benefits.,運動には多くの健康上の利点がある。
 39,1,adjective,簡潔な,He gave a brief summary of the report.,彼は報告書の簡潔な要約を述べた。
 40,1,adjective,有能な,She is capable of handling any challenge.,彼女はどんな課題にも対応できる。
@@ -157,7 +156,7 @@
 151,1,verb,変動する,Oil prices fluctuate throughout the year.,石油価格は一年を通して変動する。
 152,1,verb,焦点を合わせる,Let's focus on the main issue.,主な問題に集中しよう。
 153,1,verb,禁止する,Smoking is forbidden in this building.,この建物内は禁煙だ。
-154,1,verb,予測する,The weather forecast predicts rain tomorrow.,天気予報は明日の雨を予測している。
+154,1,verb,予測する,Experts forecast strong growth next year.,専門家は来年の力強い成長を予測している。
 155,1,adjective,前の,The former president attended the ceremony.,前大統領がその式典に出席した。
 156,1,noun,財産、運,He made a fortune in real estate.,彼は不動産で財を成した。
 157,1,noun,基礎、財団,Education is the foundation of society.,教育は社会の基盤だ。
@@ -189,7 +188,7 @@
 182,1,noun,出来事、事件,The police investigated the incident.,警察はその事件を捜査した。
 183,1,verb,含む,The price includes breakfast.,その料金には朝食が含まれている。
 184,1,verb,示す,The data indicates a positive trend.,データは良い傾向を示している。
-185,1,adjective,個人の,Each individual has unique strengths.,それぞれの個人には独自の強みがある。
+185,1,adjective,個人の、個々の,The teacher gives individual attention to each child.,先生は子ども一人ひとりに個別に気を配っている。
 186,1,noun,産業,The tourism industry is booming.,観光産業は急成長している。
 187,1,adjective,避けられない,Change is inevitable in any organization.,どんな組織でも変化は避けられない。
 188,1,noun,影響,Social media has a strong influence on youth.,ソーシャルメディアは若者に強い影響を与えている。
@@ -410,7 +409,7 @@
 397,1,verb,提案する,I suggest we take a different approach.,別のアプローチを取ることを提案します。
 398,1,noun,要約,Please write a brief summary.,簡潔な要約を書いてください。
 399,1,adjective,優れた,This brand offers superior quality.,このブランドは優れた品質を提供している。
-400,1,verb,補足する,He takes vitamin supplements daily.,彼は毎日ビタミンのサプリメントを摂取している。
+400,1,verb,補足する,He supplements his income by teaching piano.,彼はピアノを教えて収入を補っている。
 401,1,verb,供給する,The company supplies parts to manufacturers.,その会社は製造業者に部品を供給している。
 402,1,verb,支援する,We support local charities.,私たちは地元の慈善団体を支援している。
 403,1,verb,抑制する,The government suppressed the protest.,政府は抗議活動を抑制した。
@@ -563,7 +562,7 @@
 542,2,noun,属性、特性,Patience is an important attribute of a good teacher.,忍耐はよい教師の大切な特性だ。
 543,1,adjective,本物の,The restaurant serves authentic Italian food.,そのレストランは本格的なイタリア料理を提供している。
 544,1,verb,権限を与える,Only the manager can authorize this payment.,この支払いを承認できるのはマネージャーだけだ。
-545,1,adjective,自動の,The doors open automatically.,ドアは自動的に開く。
+545,1,adjective,自動の,The automatic doors open when you come near.,近づくと自動ドアが開く。
 546,1,noun,自治、自律,The region has significant autonomy.,その地域はかなりの自治権を持っている。
 547,1,adjective,気づいている,Are you aware of the new policy?,新しい方針をご存知ですか？
 548,1,adjective,気まずい、不器用な,There was an awkward silence.,気まずい沈黙が流れた。
@@ -657,7 +656,7 @@
 634,1,noun,良心,His conscience told him to do the right thing.,彼の良心が正しいことをするよう促した。
 635,1,adjective,意識している,She is conscious of her responsibilities.,彼女は自分の責任を意識している。
 636,1,noun,合意,The group reached a consensus.,グループは合意に達した。
-637,1,verb,同意する,She gave her consent to the procedure.,彼女はその手続きに同意した。
+637,1,verb,同意する,Her parents consented to the plan.,彼女の両親はその計画に同意した。
 638,1,verb,保全する,We must conserve water resources.,私たちは水資源を保全しなければならない。
 639,1,adjective,目立つ,His absence was conspicuous.,彼の不在は目立っていた。
 640,1,adjective,絶え間ない,There is constant noise from the construction.,工事からの絶え間ない騒音がある。
@@ -707,8 +706,8 @@
 683,1,noun,周期、サイクル,The business cycle affects employment.,景気循環は雇用に影響を与える。
 684,1,noun,データベース,The information is stored in a database.,その情報はデータベースに保存されている。
 685,1,noun,締め切り,The deadline for submissions is next Monday.,提出の締め切りは来週の月曜日です。
-686,1,verb,取引する,We made a deal with the supplier.,私たちは仕入先と取引を結んだ。
-687,1,verb,腐敗する,Tooth decay is caused by sugar.,虫歯は砂糖が原因で起こる。
+686,1,verb,取引する,The shop deals in used books.,その店は古本を取引している。
+687,1,verb,腐敗する,Fallen leaves decay slowly in cold weather.,落ち葉は寒いとゆっくり腐敗する。
 688,1,verb,欺く,He deceived everyone with his lies.,彼は嘘で皆を欺いた。
 689,1,adjective,まともな、適切な,He earns a decent salary.,彼はまともな給料を稼いでいる。
 690,1,verb,宣言する,The country declared independence.,その国は独立を宣言した。
@@ -743,7 +742,7 @@
 716,1,noun,目的地,We arrived at our destination safely.,私たちは無事に目的地に到着した。
 717,1,noun,破壊,The war caused widespread destruction.,戦争は広範囲にわたる破壊を引き起こした。
 718,1,noun,詳細,She explained the plan in detail.,彼女はその計画を詳しく説明した。
-719,1,noun,拘留,The student was given detention after school.,その生徒は放課後に居残りを課された。
+719,1,noun,拘留,The police kept him in detention overnight.,警察は彼を一晩拘留した。
 720,1,verb,診断する,The doctor diagnosed the illness early.,医者はその病気を早期に診断した。
 721,1,noun,図、図表,The diagram shows how the system works.,その図はシステムの仕組みを示している。
 722,1,noun,方言,Each region has its own dialect.,各地域には独自の方言がある。
@@ -771,7 +770,7 @@
 742,2,verb,論争する,The two countries disputed the border for years.,両国は何年も国境をめぐって争った。
 743,1,verb,混乱させる,The protest disrupted traffic.,抗議活動が交通を混乱させた。
 744,1,verb,溶かす、解散する,Sugar dissolves in water.,砂糖は水に溶ける。
-745,1,adjective,明確な、異なる,The two species are distinctly different.,その二つの種は明らかに異なっている。
+745,1,adjective,明確な、異なる,The two dialects are quite distinct.,その 2 つの方言はかなり異なる。
 746,1,verb,歪める,The mirror distorted his reflection.,鏡が彼の姿を歪めた。
 747,1,verb,気を散らす,Loud music distracts me from studying.,大音量の音楽が勉強の邪魔になる。
 748,1,noun,配当金,Shareholders received a generous dividend.,株主たちは多額の配当金を受け取った。
@@ -821,11 +820,11 @@
 790,1,verb,誇張する,Don't exaggerate the problem.,問題を誇張しないでください。
 791,1,verb,調べる,The doctor examined the patient carefully.,医者は患者を慎重に診察した。
 792,1,adjective,例外的な,She showed exceptional talent.,彼女は並外れた才能を見せた。
-793,1,noun,過剰,Excess sugar is bad for your health.,過剰な砂糖は健康に悪い。
+793,1,noun,過剰,An excess of sugar is bad for your health.,砂糖のとり過ぎは健康に悪い。
 794,1,verb,交換する,They exchanged phone numbers.,彼らは電話番号を交換した。
 795,1,verb,叫ぶ,She exclaimed with surprise.,彼女は驚いて叫んだ。
 796,1,verb,実行する,The plan was executed flawlessly.,その計画は完璧に実行された。
-797,1,verb,免除する,Students are exempt from the tax.,学生はその税金を免除されている。
+797,1,verb,免除する,The new law exempts students from the tax.,新しい法律は学生の税を免除する。
 798,1,verb,疲弊させる,The long journey exhausted everyone.,長旅で皆が疲弊した。
 798,2,noun,排気,Car exhaust pollutes the air.,車の排気は空気を汚す。
 799,1,noun,追放、亡命,He lived in exile for ten years.,彼は10年間亡命生活を送った。
@@ -870,7 +869,7 @@
 835,1,noun,国境、最前線,Space is the final frontier.,宇宙は最後のフロンティアだ。
 836,1,verb,果たす,She fulfilled her promise.,彼女は約束を果たした。
 837,1,noun,機能、関数,What is the function of this button?,このボタンの機能は何ですか？
-838,1,noun,資金,The project is funded by the government.,そのプロジェクトは政府から資金提供を受けている。
+838,1,noun,資金,The school set up a fund for new books.,学校は新しい本のための資金を設けた。
 839,1,noun,葬式,The funeral was held on Saturday.,葬式は土曜日に行われた。
 840,1,noun,毛皮,The cat has soft fur.,その猫は柔らかい毛並みをしている。
 841,1,noun,銀河,Our solar system is in the Milky Way galaxy.,私たちの太陽系は天の川銀河の中にある。
@@ -882,7 +881,7 @@
 847,1,noun,天才,Einstein was a genius.,アインシュタインは天才だった。
 848,1,noun,ジャンル,What genre of music do you prefer?,どのジャンルの音楽が好きですか？
 849,1,noun,身振り,He made a friendly gesture.,彼は親しみのある身振りをした。
-850,1,verb,ちらりと見る,She caught a glimpse of the sunset.,彼女は夕日をちらりと見た。
+850,1,verb,ちらりと見る,I glimpsed a deer among the trees.,木々の間に鹿がちらりと見えた。
 851,1,noun,地球、球体,News travels around the globe instantly.,ニュースは瞬時に世界中を駆け巡る。
 852,1,noun,栄光,The team achieved glory by winning the cup.,そのチームはカップ優勝で栄光を手にした。
 853,1,noun,優雅さ,She moved with natural grace.,彼女は自然な優雅さで動いた。
@@ -980,7 +979,7 @@
 944,1,noun,遅れ,There is a lag between cause and effect.,原因と結果の間には遅れがある。
 945,1,noun,風景,The landscape was breathtaking.,その風景は息をのむほど美しかった。
 946,1,noun,緯度,Tokyo is at approximately 35 degrees north latitude.,東京は北緯約35度に位置している。
-947,1,adjective,後者の,"Between tea and coffee, I prefer the latter.",お茶とコーヒーでは、私は後者を好む。
+947,1,adjective,後者の、後半の,The latter part of the film was exciting.,その映画の後半は手に汗を握った。
 948,1,noun,訴訟,She filed a lawsuit against the company.,彼女はその会社に対して訴訟を起こした。
 949,1,noun,リーグ、同盟,The team joined the premier league.,そのチームはプレミアリーグに加入した。
 950,1,noun,賃貸借,They signed a one-year lease for the apartment.,彼らはそのアパートの1年間の賃貸契約に署名した。
@@ -1024,10 +1023,10 @@
 986,1,noun,慈悲,The prisoner begged for mercy.,囚人は慈悲を乞うた。
 987,1,verb,合併する,The two companies merged.,その2つの会社は合併した。
 988,1,noun,長所、功績,The plan has considerable merit.,その計画にはかなりの長所がある。
-989,1,noun,比喩,Life is often used as a metaphor for a journey.,人生はしばしば旅の比喩として使われる。
+989,1,noun,比喩,"""Time is money"" is a famous metaphor.",「時は金なり」は有名な比喩だ。
 990,1,noun,顕微鏡,She examined the cells under a microscope.,彼女は顕微鏡で細胞を調べた。
 991,1,noun,節目、画期的出来事,Graduating was a major milestone in her life.,卒業は彼女の人生における大きな節目だった。
-992,1,adjective,軍の,He served in the military for ten years.,彼は10年間軍に勤務した。
+992,1,adjective,軍の,The country increased its military spending.,その国は軍の支出を増やした。
 993,1,noun,鉱物,The region is rich in minerals.,その地域は鉱物資源が豊富だ。
 994,1,noun,省庁,The Ministry of Education oversees schools.,文部科学省が学校を管轄している。
 995,1,noun,奇跡,It was a miracle that no one was hurt.,誰も怪我をしなかったのは奇跡だった。

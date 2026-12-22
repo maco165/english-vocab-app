@@ -93,18 +93,21 @@
 }
 
 .settings-confirm {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 100%;
-  padding: 18px 20px;
-  background: var(--warn-soft);
+  width: min(480px, calc(100vw - 32px));
+  padding: 24px;
+  background: var(--surface);
+  color: var(--text);
   border: 2px solid var(--warn-border);
-  border-radius: 18px;
+  border-radius: var(--radius-card);
 }
 
-.settings-confirm p {
-  color: var(--warn-deep);
+.settings-confirm::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.settings-confirm .settings-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
 }
 
 .settings-card .settings-ok {
@@ -113,10 +116,6 @@
 
 .settings-card .settings-ng {
   color: var(--accent-deep);
-}
-
-.settings-live:empty {
-  display: none;
 }
 
 .settings-qa {

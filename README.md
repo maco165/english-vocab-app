@@ -31,7 +31,7 @@
 
 ### 統計
 - 総回答数・正解数・不正解数・正解率を表示
-- 間違えた単語の一覧（連続正解数バッジ・「この N 語を復習する」ボタン付き）
+- 間違えた単語の一覧（連続正解数バッジ・「復習の N 語へ」ボタン付き）
 
 ### 設定
 - 1 日の新しい単語の数、週に学ぶ日数、目標の試験・学校、受験日
@@ -69,7 +69,7 @@ npm install   # Node 22.13 以上
 # 開発サーバーを起動
 npm run dev
 
-# 単語データの検査のテスト
+# 単語データの検査と、復習の間隔などの計算のテスト
 npm test
 
 # プロダクションビルド
@@ -130,7 +130,7 @@ english-vocab-app/
     │   ├── QA.jsx            # Q&A（Astryx）
     │   ├── Result.jsx        # 1問ごとの正誤フィードバック
     │   ├── Result.css
-    │   ├── Review.jsx        # 復習モード（間違えた単語のみ）
+    │   ├── Review.jsx        # 復習モード（間違えたままの語と、時期が来た語）
     │   ├── Review.css
     │   ├── Stats.jsx         # 統計画面
     │   ├── Stats.css
@@ -140,14 +140,14 @@ english-vocab-app/
     │   └── GrammarList.css
     └── utils/
         ├── aliases.js        # 使うのをやめた id の記録の読み替え
-    ├── srs.js            # 復習の間隔と今日の分の計算
-    ├── exams.js          # 試験・学校段階の目安と、新しい単語を出す順
-    ├── backup.js         # 設定の既定値、記録の書き出しと読み込みの検査
-    ├── ics.js            # カレンダーの予定
-    ├── theme.js          # 画面の色
-    ├── utils.test.mjs    # 上の計算のテスト
-    ├── question.js       # 4 択の選択肢と穴埋めの作り方
-    └── storage.js        # localStorage操作ユーティリティ
+        ├── srs.js            # 復習の間隔と今日の分の計算
+        ├── exams.js          # 試験・学校段階の目安と、新しい単語を出す順
+        ├── backup.js         # 設定の既定値、記録の書き出しと読み込みの検査
+        ├── ics.js            # カレンダーの予定
+        ├── theme.js          # 画面の色
+        ├── utils.test.mjs    # 上の計算のテスト
+        ├── question.js       # 4 択の選択肢と穴埋めの作り方
+        └── storage.js        # localStorage操作ユーティリティ
 ```
 
 `.claude/CLAUDE.md` は Claude Code などの AI 向けの説明です。Astryx の部品の一覧と使い方を `astryx init` が書き込み、版を上げたときは `npm run astryx -- upgrade` で直します。
@@ -281,9 +281,9 @@ erDiagram
 
 | 置き場所 | 中身 | 件数 |
 |---|---|---|
-| `data/words.csv`・`data/senses.csv` | `WORDS` と `SENSES` | 1000 語・1038 件 |
+| `data/words.csv`・`data/senses.csv` | `WORDS` と `SENSES` | 1000 語・1037 件 |
 | `data/aliases.csv` | `ALIASES`。古い id で残る回答の記録を、今の単語の記録として数える | 1 件 |
-| `data/links.csv` | 単語どうしの繋がり。1 組 1 行 | 325 組 |
+| `data/links.csv` | 単語どうしの繋がり。1 組 1 行 | 320 組 |
 | `data/lists.csv` | 公開の語彙リストでのレベル（CEFR）と順位 | 1737 件 |
 | `data/units.csv` | 単元。レベルごとに、よく使う語から 10 語までで区切る | 103 単元 |
 | `data/grammar.csv`・`data/grammar_examples.csv` | `GRAMMAR` と例文 | 58 項目（19 カテゴリ） |
@@ -302,7 +302,7 @@ erDiagram
 2. 単語を足したときは `node scripts/assign-lists.mjs` と `node scripts/assign-units.mjs` を走らせ、分類と単元を付ける。決まった割り当ては動かない
 3. `npm run data` で検査する。誤りがあれば、ファイル名と行番号（行をまたぐ誤りは単語の id）を出して止まる
 
-`npm run data` は、メモリの中に作った SQLite の表（`schema.sql`）に CSV を入れて検査し、`src/data/words.generated.json` を書き出します。`npm run dev` と `npm run build` の前にも自動で動くので、誤ったデータは公開されません。SQLite はこのときだけ使い、ブラウザでは動きません。
+`npm run data` は、メモリの中に作った SQLite の表（`schema.sql`）に CSV を入れて検査し、`src/data/` の `words.generated.json` と `grammar.generated.json` を書き出します。`npm run dev` と `npm run build` の前にも自動で動くので、誤ったデータは公開されません。SQLite はこのときだけ使い、ブラウザでは動きません。
 
 分類と単元の決まりは次のとおりです。
 
@@ -319,7 +319,7 @@ erDiagram
 
 | 決めたこと | 理由 |
 |---|---|
-| Astryx の画面は `React.lazy` で開いたときに読み込む | Astryx の JS と CSS は gzip で約 120 kB ある。最初の読み込み（gzip で JS 129 kB・CSS 3.6 kB）を変えないため |
+| Astryx の画面は `React.lazy` で開いたときに読み込む | Astryx の JS と CSS は gzip で約 120 kB ある。最初の読み込み（gzip で JS 約 160 kB・CSS 約 4 kB）を変えないため |
 | Astryx の `reset.css` は全体に読み込まない。部品が前提にする指定だけを `astryx-scope-reset.css` に写し、`@scope ([data-astryx-theme])` で Astryx の画面の中に限る | 全体に読み込むと、行の高さ・見出し・余白・`color-scheme` が変わり、Astryx を使っていない画面の見た目が変わる |
 | テーマは neutral を受け継ぎ、字体だけを丸ゴシックにした `themes/vocab` | 他の画面と字体をそろえるため。`tokens` で字体を上書きしても反映されないので `typography` で指定している |
 | テーマの明暗は、アプリの `data-theme` に合わせる（`utils/theme.js` の `useTheme`） | Astryx の画面だけ明るさが変わるのを防ぐ |
@@ -362,7 +362,7 @@ flowchart LR
 ## レスポンシブ対応
 
 - 中身の段組みはブレークポイントを設けず、`flex-wrap` と `repeat(auto-fit, minmax(min(Npx, 100%), 1fr))` で折り返す
-- ヘッダーとナビだけ 839px 以下で組み方を変える（`App.css` の `@media (max-width: 839px)`）。ヘッダーにはロゴと GitHub のアイコンだけを置き、ナビは画面の下に固定したタブにする。5 つのタブは 320px まで 1 段に収まる。下のタブに本文の最後が隠れないよう、`.app-main` の下の余白を広げる。GitHub のリンクは文字を消してアイコンだけにする
+- ヘッダーとナビだけ 839px 以下で組み方を変える（`App.css` の `@media (max-width: 839px)`）。ヘッダーにはロゴと、設定・GitHub のアイコンを置き、ナビは画面の下に固定したタブにする。5 つのタブは 320px まで 1 段に収まる。下のタブに本文の最後が隠れないよう、`.app-main` の下の余白を広げる。GitHub のリンクは文字を消してアイコンだけにする
 - スマホ幅ではカード・選択肢が 1 列になる
 
 ## デザイン
@@ -377,4 +377,4 @@ flowchart LR
 
 ## ライセンス
 
-[MIT](./LICENSE)
+[MIT](./LICENSE)。ただし、公開の語彙リストから作った `data/lists.csv` と `data/units.csv` は CC BY-SA 4.0 です（出典は [`data/LICENSE-lists.md`](data/LICENSE-lists.md)）

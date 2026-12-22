@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import words from "../data/words";
 import { EXAMS, learningOrder } from "../utils/exams";
-import { cardStates, dayOf, formFor, isMastered, planToday, studyDaysThisWeek } from "../utils/srs";
-import { getResults, getSettings } from "../utils/storage";
+import { cardStates, dayOf, dueIds, formFor, isMastered, planToday, studyDaysThisWeek } from "../utils/srs";
+import { getSettings, getWordResults } from "../utils/storage";
 import { shuffleArray } from "../utils/question";
 import { WordLinks, WordTags } from "./WordFacts";
 import { ArrowIcon, CheckIcon } from "./icons";
@@ -12,15 +12,16 @@ const byId = new Map(words.map((w) => [w.id, w]));
 
 function load() {
   const settings = getSettings();
-  const results = getResults();
+  const results = getWordResults();
   const today = dayOf(Date.now());
   const states = cardStates(results);
   const order = learningOrder(words, settings.exam);
   const { reviews, fresh } = planToday(states, order.map((w) => w.id), settings.dailyNew, today);
-  const known = reviews.filter((id) => byId.has(id));
   return {
+    today,
     settings,
-    reviews: known.map((id) => ({ word: byId.get(id), form: formFor(states.get(id)) })),
+    dueLeft: dueIds(states, today).length,
+    reviews: reviews.map((id) => ({ word: byId.get(id), form: formFor(states.get(id)) })),
     fresh: fresh.map((id) => ({ word: byId.get(id), form: "en-ja" })),
     total: order.length,
     started: order.filter((w) => states.has(w.id)).length,
@@ -32,8 +33,16 @@ function load() {
 
 // ホームの「今日の分」
 export default function Today({ onStart }) {
-  const [plan] = useState(load);
-  const { settings, reviews, fresh, total, started, mastered, weekDays, daysLeft } = plan;
+  const [plan, setPlan] = useState(load);
+  // 開いたまま日をまたいだら、画面に戻ったときに作り直す
+  useEffect(() => {
+    const refresh = () => {
+      if (!document.hidden) setPlan((p) => (p.today === dayOf(Date.now()) ? p : load()));
+    };
+    document.addEventListener("visibilitychange", refresh);
+    return () => document.removeEventListener("visibilitychange", refresh);
+  }, []);
+  const { dueLeft, settings, reviews, fresh, total, started, mastered, weekDays, daysLeft } = plan;
   const count = reviews.length + fresh.length;
   const goal = EXAMS[settings.exam]?.label;
 
@@ -72,7 +81,11 @@ export default function Today({ onStart }) {
       ) : (
         <p className="today-done">
           <CheckIcon size={20} />
-          {started === total ? "この目標の単語は、全部学び始めています。" : "今日の分は終わりです。続きは明日出ます。"}
+          {dueLeft > 0
+            ? `今日の分は終わりです。もっと解くなら、「復習」にあと ${dueLeft} 語あります。`
+            : started === total
+              ? "この目標の単語は、全部学び始めています。"
+              : "今日の分は終わりです。続きは明日出ます。"}
         </p>
       )}
 

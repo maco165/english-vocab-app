@@ -1,5 +1,6 @@
 // 4 択の選択肢を作る。クイズ・復習・結果画面からの復習で共通に使う。
 
+const POOL = 20; // 誤答の候補の数。少なすぎると、同じ語がいつも誤答に並ぶ
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
 export function shuffleArray(array) {
@@ -29,8 +30,10 @@ export function makeChoices(word, words) {
   const distance = (w) =>
     (w.senses[0].pos === pos ? 0 : 10) +
     (level < 0 || !w.cefr ? 1 : Math.abs(LEVELS.indexOf(w.cefr) - level));
-  const near = shuffleArray(words.filter((w) => !isAmbiguous(word, w))).sort(
-    (a, b) => distance(a) - distance(b)
+  const near = shuffleArray(
+    shuffleArray(words.filter((w) => !isAmbiguous(word, w)))
+      .sort((a, b) => distance(a) - distance(b))
+      .slice(0, POOL)
   );
   // 誤答どうしも、訳が重ならないように選ぶ
   const wrong = [];

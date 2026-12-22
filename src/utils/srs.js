@@ -19,13 +19,14 @@ export function step(state, isCorrect, day) {
   return { stage, due: stage === MASTERED ? Infinity : day + INTERVALS[stage - 1] };
 }
 
-// 単語の id → { stage, due, firstDay }
+// 単語の id → { stage, due, firstDay, lastDay }
 export function cardStates(results) {
   const states = new Map();
   for (const r of results) {
     const day = dayOf(r.timestamp);
     const before = states.get(r.wordId);
-    states.set(r.wordId, { ...step(before, r.isCorrect, day), firstDay: before?.firstDay ?? day });
+    const next = step(before, r.isCorrect, day);
+    states.set(r.wordId, { ...next, firstDay: before?.firstDay ?? day, lastDay: day });
   }
   return states;
 }
@@ -40,11 +41,14 @@ export function dueIds(states, today) {
 }
 
 // 今日の分。復習を先に取り、1 日の量 (新しい語の目標の 3 倍) の残りを新しい語に回す。
-// 復習が溜まった日は新しい語が減る。newIds は覚える順に並べて渡す。
+// 復習が溜まった日は新しい語が減る。今日すでに答えた語は、復習も新しい語も量に数える。
+// newIds は覚える順に並べて渡す。
 export function planToday(states, newIds, dailyNew, today) {
-  const reviews = dueIds(states, today).slice(0, dailyNew * 3);
-  const startedToday = [...states.values()].filter((s) => s.firstDay === today).length;
-  const room = Math.max(0, Math.min(dailyNew - startedToday, dailyNew * 3 - reviews.length));
+  const answered = [...states.values()].filter((s) => s.lastDay === today);
+  const started = answered.filter((s) => s.firstDay === today).length;
+  const left = Math.max(0, dailyNew * 3 - answered.length);
+  const reviews = dueIds(states, today).slice(0, left);
+  const room = Math.max(0, Math.min(dailyNew - started, left - reviews.length));
   return { reviews, fresh: newIds.filter((id) => !states.has(id)).slice(0, room) };
 }
 

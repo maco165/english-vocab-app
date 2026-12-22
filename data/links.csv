@@ -10,7 +10,6 @@
 8,adapt,10,adjust,synonym
 8,adapt,12,adopt,confusable
 9,adequate,396,sufficient,synonym
-13,advance,14,advantage,family
 14,advantage,38,benefit,synonym
 14,advantage,988,merit,synonym
 15,affect,188,influence,synonym
@@ -66,7 +65,6 @@
 93,diminish,736,dismiss,confusable
 97,distinguish,745,distinct,family
 98,distribute,510,allocate,synonym
-98,distribute,534,assign,synonym
 98,distribute,542,attribute,confusable
 99,diverse,453,uniform,antonym
 101,dominate,752,dominant,family
@@ -226,7 +224,6 @@
 375,sophisticated,675,crude,antonym
 380,stable,384,steady,synonym
 380,stable,462,variable,antonym
-382,statistics,383,status,confusable
 384,steady,640,constant,synonym
 387,stress,449,underline,synonym
 400,supplement,617,complement,confusable
@@ -267,7 +264,6 @@
 511,ally,827,foe,antonym
 521,appoint,714,designate,synonym
 521,appoint,736,dismiss,antonym
-529,assault,695,defend,antonym
 531,assert,595,claim,synonym
 531,assert,906,insert,confusable
 533,asset,957,liability,antonym
@@ -305,7 +301,6 @@
 789,evoke,930,invoke,synonym
 789,evoke,930,invoke,confusable
 791,examine,908,inspect,synonym
-799,exile,802,expel,synonym
 804,export,887,import,antonym
 805,extract,903,inject,antonym
 805,extract,906,insert,antonym
