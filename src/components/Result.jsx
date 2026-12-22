@@ -1,5 +1,5 @@
 import { ArrowIcon, CircleIcon, XIcon } from "./icons";
-import { MoreSenses, WordLinks, WordTags } from "./WordFacts";
+import { Etymology, Ipa, MoreSenses, WordLinks, WordTags } from "./WordFacts";
 import "./Result.css";
 
 function escapeRegExp(text) {
@@ -34,7 +34,7 @@ export default function Result({ isCorrect, correctWord, onNext }) {
             {isCorrect ? "正解！" : "おしい、不正解"}
           </p>
           <p className="result-answer">
-            正解は <strong>{correctWord.english}</strong> ＝ {correctWord.japanese}
+            正解は <strong>{correctWord.english}</strong> <Ipa word={correctWord} /> ＝ {correctWord.japanese}
           </p>
         </div>
       </div>
@@ -50,6 +50,7 @@ export default function Result({ isCorrect, correctWord, onNext }) {
       </div>
       <WordTags word={correctWord} />
       <WordLinks word={correctWord} />
+      <Etymology word={correctWord} />
       <div className="result-actions">
         <button className="btn-primary next-btn" onClick={onNext}>
           次の問題へ

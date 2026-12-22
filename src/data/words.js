@@ -2,4 +2,5 @@
 import data from "./words.generated.json";
 
 export const aliases = data.aliases;
+export const parts = data.parts;
 export default data.words;

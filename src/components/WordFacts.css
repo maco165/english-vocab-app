@@ -16,6 +16,68 @@
   font-weight: 500;
 }
 
+.word-ipa {
+  font-family: "Noto Sans", "Segoe UI", "Lucida Sans Unicode", sans-serif;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.etymology {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 18px;
+  background: var(--bg);
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.etymology p {
+  margin: 0;
+}
+
+.etymology-head {
+  color: var(--text-muted);
+}
+
+.etymology-label {
+  margin-right: 6px;
+  font-weight: 700;
+}
+
+.etymology-body b {
+  font-family: var(--font-en);
+  font-weight: 800;
+}
+
+.etymology-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  color: var(--text-muted);
+}
+
+.etymology-related span,
+.etymology-related button {
+  font-family: var(--font-en);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.etymology-related button {
+  min-height: 32px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
 .word-links {
   display: flex;
   flex-direction: column;
