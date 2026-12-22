@@ -85,6 +85,7 @@ CREATE TABLE etymology (
     '古英語', '英語の中で作られた語', '古ノルド語', '古ノルド語 → フランス語', 'フランス語', 'ゲルマン語 → フランス語',
     'ラテン語', 'ラテン語 → フランス語', 'ラテン語 → イタリア語', 'ラテン語 → スペイン語',
     'ギリシャ語', 'ギリシャ語 → ラテン語', 'ギリシャ語 → フランス語', 'ギリシャ語 → ラテン語 → フランス語',
+    'ゲルマン語 → ラテン語', 'ギリシャ語 → ラテン語 → イタリア語', 'ラテン語 → ドイツ語',
     'オランダ語', 'ドイツ語', 'イタリア語', 'アラビア語 → フランス語'
   )),
   note    TEXT NOT NULL CHECK (note <> '')
@@ -103,10 +104,11 @@ CREATE TABLE word_parts (
   word    TEXT NOT NULL,
   no      INTEGER NOT NULL CHECK (no > 0),
   part    TEXT NOT NULL REFERENCES parts (part),
-  PRIMARY KEY (word_id, no)
+  PRIMARY KEY (word_id, no),
+  UNIQUE (word_id, part)
 ) STRICT;
 
--- 発音記号 (アメリカ発音があればそれ)。
+-- 発音記号。最初に出す意味の品詞に合うもので、アメリカ発音があればそれ。
 CREATE TABLE pronunciations (
   word_id INTEGER PRIMARY KEY REFERENCES words (id),
   word    TEXT NOT NULL,

@@ -17,6 +17,7 @@
 15,affect,1,ad-
 15,affect,2,fac
 17,aggressive,1,-ive
+18,agriculture,1,cult
 21,ancient,1,ante-
 23,anticipate,1,ante-
 23,anticipate,2,cap
@@ -54,7 +55,6 @@
 48,compete,1,com-
 48,compete,2,pet
 49,complex,1,com-
-49,complex,2,plic
 50,concentrate,1,com-
 50,concentrate,2,-ate
 51,concern,1,com-
@@ -149,7 +149,6 @@
 110,emotion,3,-tion
 111,emphasize,1,-ize
 112,enable,1,en-
-112,enable,2,-able
 113,encounter,1,en-
 113,encounter,2,contra-
 114,encourage,1,en-
@@ -429,7 +428,8 @@
 315,reproduce,2,pro-
 315,reproduce,3,duc
 316,reputation,1,re-
-316,reputation,2,-tion
+316,reputation,2,put
+316,reputation,3,-tion
 317,request,1,re-
 317,request,2,quir
 318,require,1,re-
@@ -475,7 +475,6 @@
 346,sample,1,ex-
 346,sample,2,sum
 348,satisfy,1,fac
-348,satisfy,2,-ify
 355,secure,1,se-
 355,secure,2,cura
 357,select,1,se-
@@ -483,6 +482,7 @@
 359,sequence,1,sequ
 359,sequence,2,-ence
 360,session,1,sed
+360,session,2,-tion
 364,signal,1,sign
 364,signal,2,-al
 365,significant,1,sign
@@ -498,6 +498,7 @@
 376,source,1,sub-
 376,source,2,reg
 377,specific,1,spect
+377,specific,2,fac
 378,spectrum,1,spect
 379,speculate,1,spect
 379,speculate,2,-ate
@@ -557,9 +558,9 @@
 418,temporary,1,tempor
 419,tend,1,tend
 420,tension,1,tend
+420,tension,2,-tion
 421,term,1,termin
 422,territory,1,terr
-425,therefore,1,fore-
 429,tissue,1,text
 430,tolerance,1,-ance
 432,trace,1,tract
@@ -577,7 +578,7 @@
 438,transparent,2,par
 439,transport,1,trans-
 439,transport,2,port
-442,trial,1,-al
+442,trial,1,-al-noun
 445,tropical,1,-al
 448,undergo,1,under-
 449,underline,1,under-
@@ -592,18 +593,21 @@
 456,universal,1,uni
 456,universal,2,vers
 456,universal,3,-al
-458,utilize,1,-ize
+458,utilize,1,us
+458,utilize,2,-ize
 460,valid,1,val
 462,variable,1,-able
 466,verify,1,ver
 466,verify,2,-ify
 467,version,1,vers
+467,version,2,-tion
 468,via,1,via
 470,violate,1,-ate
 471,virtual,1,-al
 473,visible,1,vis
 473,visible,2,-ible
 474,vision,1,vis
+474,vision,2,-tion
 475,vital,1,viv
 475,vital,2,-al
 476,vivid,1,viv
@@ -705,6 +709,8 @@
 608,commence,1,com-
 610,commission,1,com-
 610,commission,2,mit
+610,commission,3,-tion
+612,compact,1,com-
 613,comparable,1,com-
 613,comparable,2,-able
 614,compel,1,com-
@@ -782,6 +788,7 @@
 650,contrast,2,sta
 651,conversion,1,com-
 651,conversion,2,vers
+651,conversion,3,-tion
 652,convey,1,com-
 652,convey,2,via
 653,coordinate,1,com-
@@ -829,7 +836,7 @@
 704,demographic,1,demo-
 704,demographic,2,graph
 705,denial,1,de-
-705,denial,2,-al
+705,denial,2,-al-noun
 707,depart,1,de-
 707,depart,2,part
 708,dependent,1,de-
@@ -914,6 +921,7 @@
 765,eligible,3,-ible
 767,emission,1,ex-
 767,emission,2,mit
+767,emission,3,-tion
 770,endure,1,dur
 771,enforce,1,en-
 771,enforce,2,fort
@@ -986,14 +994,15 @@
 847,genius,1,gen
 848,genre,1,gen
 849,gesture,1,ger
+855,grave,1,grav
 856,gravity,1,grav
 856,gravity,2,-ity
 858,grief,1,grav
-859,grocery,1,-y
 873,heritage,1,her
 873,heritage,2,-age
 881,ideology,1,log
 882,illusion,1,in-
+882,illusion,2,-tion
 883,immigrant,1,in-
 884,immune,1,in-not
 885,imperial,1,-al
@@ -1107,6 +1116,7 @@
 989,metaphor,1,fer
 993,mineral,1,-al
 997,mission,1,mit
+997,mission,2,-tion
 998,mobility,1,mov
 998,mobility,2,-ity
 999,moderate,1,mod
