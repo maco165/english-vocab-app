@@ -26,7 +26,11 @@ const broken = [
   ["収録していない単語", (s) => s.replace("[[demand]]", "[[demandx]]"), /収録していません/],
   ["無い出典", (s) => s.replace("[HW 177]", "[ZZ 177]"), /出典 ZZ/],
   ["出典の無い節", (s) => s + "\n## 新しい節\n\n出典の無い話。\n", /「新しい節」の節に出典/],
-  ["無い章", (s) => s + "\n[次](../nowhere/)\n", /章 nowhere/],
+  ["無い章", (s) => s + "\n[次](../nowhere/)\n", /nowhere/],
+  ["末尾の / が無いリンク", (s) => s + "\n[次](../word-parts)\n", /開けません/],
+  ["範囲の外のページ", (s) => s.replace("[HW 177]", "[HW 9999]"), /9999 ページはありません/],
+  ["効いていない太字", (s) => s + "\nこれは**「太字」**です。\n", /記号が/],
+  ["日付でない更新日", (s) => s.replace(/^updated: .*$/m, "updated: きのう"), /YYYY-MM-DD/],
   ["無い文法", (s) => s.replace("grammar: []", "grammar: [999]"), /文法 999/],
   ["説明の抜け", (s) => s.replace(/^description: .*\n/m, ""), /description/],
 ];
