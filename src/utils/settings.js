@@ -1,8 +1,9 @@
 // 設定の読み書き。単語データに頼らないので、最初の画面を描く前に読める
-import { cleanSettings } from "./backup";
+import { cleanGrammarDone, cleanSettings } from "./backup";
 
 const SETTINGS_KEY = "vocab-settings";
 const FIND_KEY = "vocab-find";
+const GRAMMAR_KEY = "vocab-grammar";
 
 export function getSettings() {
   try {
@@ -36,4 +37,25 @@ export function saveFind(walls) {
 
 export function clearFind() {
   localStorage.removeItem(FIND_KEY);
+}
+
+// 並べられた文法の例文 ({ 文法の id: [例文の番号] })
+export function getGrammarDone() {
+  try {
+    return cleanGrammarDone(JSON.parse(localStorage.getItem(GRAMMAR_KEY)));
+  } catch {
+    return {};
+  }
+}
+
+export function saveGrammarDone(done) {
+  try {
+    localStorage.setItem(GRAMMAR_KEY, JSON.stringify(done));
+  } catch {
+    // 保存できなくても、練習は続けられるようにする
+  }
+}
+
+export function clearGrammarDone() {
+  localStorage.removeItem(GRAMMAR_KEY);
 }

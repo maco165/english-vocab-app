@@ -112,3 +112,12 @@ export function SettingsIcon(props) {
     </Icon>
   );
 }
+
+export function ChatIcon(props) {
+  return (
+    <Icon strokeWidth="2" {...props}>
+      <path d="M4 5h16v11H10l-5 4v-4H4z" />
+      <path d="M8.5 10.5h7" />
+    </Icon>
+  );
+}

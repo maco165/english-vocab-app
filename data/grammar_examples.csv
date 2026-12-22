@@ -1,175 +1,175 @@
-﻿grammar_id,no,en,ja
-1,1,She speaks English fluently.,彼女は英語を流暢に話す。
-1,2,The sun rises in the east.,太陽は東から昇る。
-1,3,I usually wake up at seven.,私はいつも7時に起きる。
-2,1,I am studying for the exam right now.,私は今試験の勉強をしている。
-2,2,They are building a new bridge.,彼らは新しい橋を建設中だ。
-2,3,She is living in Tokyo temporarily.,彼女は一時的に東京に住んでいる。
-3,1,I visited Paris last summer.,去年の夏パリを訪れた。
-3,2,She wrote a letter to her friend.,彼女は友人に手紙を書いた。
-3,3,They didn't agree with the plan.,彼らはその計画に同意しなかった。
-4,1,I was reading when the phone rang.,電話が鳴ったとき私は読書していた。
-4,2,They were playing soccer at 3 p.m.,午後3時に彼らはサッカーをしていた。
-4,3,It was raining all morning.,午前中ずっと雨が降っていた。
-5,1,I have visited London three times.,ロンドンに3回行ったことがある。
-5,2,She has lived here since 2010.,彼女は2010年からここに住んでいる。
-5,3,We have already finished the project.,私たちはすでにプロジェクトを終えた。
-6,1,I have been waiting for two hours.,2時間ずっと待っている。
-6,2,She has been studying English since high school.,彼女は高校から英語を勉強し続けている。
-6,3,It has been raining all day.,一日中雨が降り続いている。
-7,1,I had already eaten when she arrived.,彼女が着いたとき私はすでに食べ終わっていた。
-7,2,They had never seen snow before.,彼らはそれまで雪を見たことがなかった。
-7,3,He had left before the meeting started.,会議が始まる前に彼は去っていた。
-8,1,I will help you with that.,それを手伝いましょう。(意志)
-8,2,It is going to rain tomorrow.,明日は雨になるだろう。(予測)
-8,3,She will be 30 next year.,彼女は来年30歳になる。
-9,1,I can swim very well.,私は泳ぎがとても上手だ。
-9,2,Could you open the window?,窓を開けていただけますか？
-9,3,She could play piano when she was five.,彼女は5歳のときピアノが弾けた。
-10,1,You must wear a seatbelt.,シートベルトを着用しなければならない。
-10,2,I have to finish this report by Friday.,金曜日までにこのレポートを終えなければならない。
-10,3,You must not use your phone here.,ここでは携帯電話を使ってはいけない。
-11,1,You should see a doctor.,医者に診てもらうべきだ。
-11,2,She ought to apologize.,彼女は謝るべきだ。
-11,3,It should be ready by tomorrow.,明日までには準備できるはずだ。
-12,1,May I sit here?,ここに座ってもよいですか？
-12,2,It may rain later.,後で雨が降るかもしれない。
-12,3,She might come to the party.,彼女はパーティーに来るかもしれない。
-13,1,The book was written by Hemingway.,その本はヘミングウェイによって書かれた。
-13,2,English is spoken in many countries.,英語は多くの国で話されている。
-13,3,The meeting has been postponed.,会議は延期された。
-14,1,I want to travel the world.,世界を旅したい。(名詞的用法)
-14,2,She went to the store to buy milk.,彼女は牛乳を買いに店へ行った。(副詞的用法)
-14,3,I need something to drink.,何か飲むものが欲しい。(形容詞的用法)
-15,1,Swimming is good exercise.,水泳はよい運動だ。(主語)
-15,2,I enjoy reading books.,読書を楽しんでいる。(目的語)
-15,3,His hobby is collecting stamps.,彼の趣味は切手収集だ。(補語)
-16,1,I stopped to smoke. (吸うために立ち止まった),stop + to do: ～するために止まる
-16,2,I stopped smoking. (吸うのをやめた),stop + doing: ～するのをやめる
-16,3,Remember to lock the door. (忘れずに鍵をかけて),remember + to do: 忘れずに～する
-17,1,The man who lives next door is a doctor.,隣に住んでいる男性は医者だ。
-17,2,The book which I bought yesterday is interesting.,昨日買った本は面白い。
-17,3,This is the best movie that I have ever seen.,これは今まで見た中で最高の映画だ。
-18,1,This is the city where I was born.,ここは私が生まれた街だ。
-18,2,I remember the day when we first met.,初めて会った日を覚えている。
-18,3,Tell me the reason why you were late.,遅刻した理由を教えて。
-19,1,She is taller than her sister.,彼女は姉より背が高い。
-19,2,This problem is more difficult than that one.,この問題はあれより難しい。
-19,3,He runs faster than anyone in his class.,彼はクラスの誰より速く走る。
-20,1,Mount Everest is the highest mountain in the world.,エベレストは世界で一番高い山だ。
-20,2,She is the most talented singer I know.,彼女は私が知る最も才能のある歌手だ。
-20,3,This is the least expensive option.,これは最も安い選択肢だ。
-21,1,He is as tall as his father.,彼は父親と同じくらい背が高い。
-21,2,This test is not as hard as the last one.,このテストは前回ほど難しくない。
-21,3,She can run as fast as a professional athlete.,彼女はプロの選手と同じくらい速く走れる。
-22,1,"If I were rich, I would travel the world.",もしお金持ちなら世界を旅するのに。
-22,2,"If she knew the answer, she would tell us.",もし答えを知っていたら教えてくれるのに。
-22,3,"If I had more time, I could learn French.",もっと時間があればフランス語を学べるのに。
-23,1,"If I had studied harder, I would have passed.",もっと勉強していたら合格していたのに。
-23,2,"If it hadn't rained, we could have gone hiking.",雨が降らなければハイキングに行けたのに。
-23,3,"If she had told me, I would have helped her.",彼女が言ってくれたら助けたのに。
-24,1,I wish I could fly.,空を飛べたらいいのに。(現在)
-24,2,I wish I had studied more.,もっと勉強しておけばよかった。(過去)
-24,3,If only she were here now.,彼女が今ここにいてくれたら。
-25,1,"I like coffee, but she prefers tea.",私はコーヒーが好きだが、彼女は紅茶が好きだ。
-25,2,"Study hard, or you will fail.",一生懸命勉強しなさい、さもないと不合格になる。
-25,3,"It was cold, so I wore a jacket.",寒かったのでジャケットを着た。
-26,1,I stayed home because I was sick.,病気だったので家にいた。
-26,2,"Although it was raining, we went out.",雨が降っていたが外出した。
-26,3,"If you need help, let me know.",助けが必要なら教えてください。
-27,1,The meeting starts at 3 p.m.,会議は午後3時に始まる。
-27,2,I was born on March 5th.,私は3月5日に生まれた。
-27,3,It snows a lot in winter.,冬はたくさん雪が降る。
-28,1,I'll meet you at the station.,駅で会いましょう。
-28,2,The book is on the table.,本はテーブルの上にある。
-28,3,She lives in Tokyo.,彼女は東京に住んでいる。
-29,1,This gift is for you.,このプレゼントはあなたへのものだ。
-29,2,I go to work by train.,電車で通勤している。
-29,3,She is worried about the exam.,彼女は試験のことを心配している。
-30,1,Birds sing.,鳥が歌う。
-30,2,The baby is sleeping.,赤ちゃんが寝ている。
-30,3,Time flies.,時は過ぎ去る（光陰矢のごとし）。
-31,1,She is a teacher.,彼女は先生だ。
-31,2,The soup smells delicious.,スープはおいしそうなにおいがする。
-31,3,He became famous.,彼は有名になった。
-32,1,I play tennis.,私はテニスをする。
-32,2,She loves chocolate.,彼女はチョコレートが好きだ。
-32,3,He reads the newspaper every morning.,彼は毎朝新聞を読む。
-33,1,She gave me a present.,彼女は私にプレゼントをくれた。
-33,2,He taught us English.,彼は私たちに英語を教えた。
-33,3,I will show you the way.,道を教えましょう。
-34,1,We call him Bob.,私たちは彼をボブと呼ぶ。
-34,2,The news made her happy.,そのニュースは彼女を幸せにした。
-34,3,I found the book interesting.,その本は面白いと思った。
-35,1,The running water is cold.,流れている水は冷たい。
-35,2,The girl standing by the door is my sister.,ドアのそばに立っている女の子は妹だ。
-35,3,The movie was exciting.,その映画はワクワクするものだった。
-36,1,The broken window needs to be fixed.,壊れた窓を修理する必要がある。
-36,2,I was excited about the trip.,旅行にワクワクしていた。
-36,3,The language spoken in Brazil is Portuguese.,ブラジルで話される言語はポルトガル語だ。
-37,1,"Walking along the street, I met an old friend.",通りを歩いていると旧友に会った。
-37,2,"Written in English, the book is hard for me.",英語で書かれているので、その本は私には難しい。
-37,3,"Not knowing what to do, he asked for help.",何をすべきかわからず、彼は助けを求めた。
-38,1,I saw a cat in the garden.,庭で猫を（1匹）見た。
-38,2,The cat was sleeping under the tree.,その猫は木の下で寝ていた。
-38,3,She is an honest person.,彼女は正直な人だ。
-39,1,I need some water.,水が少し欲しい。(不可算)
-39,2,She gave me a piece of advice.,彼女はアドバイスを1つくれた。(不可算)
-39,3,There are three chairs in the room.,部屋に椅子が3つある。(可算)
-40,1,I lost my pen. Have you seen it?,ペンをなくした。見なかった？(特定)
-40,2,I need a pen. Do you have one?,ペンが必要だ。持っている？(不特定)
-40,3,The climate of Tokyo is milder than that of Sapporo.,東京の気候は札幌の気候より温暖だ。
-41,1,Do you like sushi?,寿司は好きですか？
-41,2,Where did you go yesterday?,昨日どこに行きましたか？
-41,3,How long have you lived here?,ここにどのくらい住んでいますか？
-42,1,"You are a student, aren't you?",あなたは学生ですよね？
-42,2,"She can't swim, can she?",彼女は泳げませんよね？
-42,3,"It was fun, wasn't it?",楽しかったですよね？
-43,1,He said that he was tired.,彼は疲れていると言った。
-43,2,She told me she would come tomorrow.,彼女は明日来ると私に言った。
-43,3,They asked if I had finished.,彼らは私が終わったか尋ねた。
-44,1,It was Tom that broke the window.,窓を壊したのはトムだった。
-44,2,It is in Tokyo that she lives.,彼女が住んでいるのは東京だ。
-44,3,It was yesterday that I met her.,彼女に会ったのは昨日だった。
-45,1,Never have I seen such a beautiful sunset.,こんなに美しい夕焼けは見たことがない。
-45,2,"Not only is he smart, but he is also kind.",彼は賢いだけでなく親切でもある。
-45,3,Hardly had I arrived when it started to rain.,着いたとたんに雨が降り出した。
-46,1,I need to look up this word in the dictionary.,この単語を辞書で調べなければ。
-46,2,Don't give up on your dreams.,夢を諦めないで。
-46,3,Please turn off the lights.,電気を消してください。
-47,1,We had to put off the meeting.,会議を延期しなければならなかった。
-47,2,She came up with a great idea.,彼女は素晴らしいアイデアを思いついた。
-47,3,We ran out of milk.,牛乳を切らしてしまった。
-48,1,There is a park near my house.,私の家の近くに公園がある。
-48,2,There are many students in the library.,図書館にたくさんの学生がいる。
-48,3,Is there a restroom nearby?,近くにトイレはありますか？
-49,1,The teacher made us write an essay.,先生は私たちに作文を書かせた。
-49,2,Let me help you.,手伝わせてください。
-49,3,I had the mechanic fix my car.,整備士に車を修理してもらった。
-50,1,I saw him cross the street.,彼が通りを渡るのを見た。(一部始終)
-50,2,I heard someone knocking on the door.,誰かがドアをノックしているのが聞こえた。(途中)
-50,3,I felt the ground shake.,地面が揺れるのを感じた。
-51,1,I know where she lives.,私は彼女がどこに住んでいるか知っている。
-51,2,Tell me what you want.,何が欲しいか教えて。
-51,3,Do you remember when he left?,彼がいつ出発したか覚えていますか。
-52,1,"Open the window, please.",窓を開けてください。
-52,2,Don't be late.,遅れないで。
-52,3,Turn left at the corner.,角を左に曲がってください。
-53,1,How beautiful!,なんて美しいのだろう。
-53,2,What a big dog!,なんて大きな犬なのだろう。
-53,3,How fast she runs!,彼女はなんて速く走るのだろう。
-54,1,It is important to sleep well.,よく眠ることは大切だ。
-54,2,It is hard for me to get up early.,私にとって早起きは難しい。
-54,3,It was fun to talk with you.,あなたと話すのは楽しかった。
-55,1,I want you to help me.,あなたに手伝ってほしい。
-55,2,She told him to wait.,彼女は彼に待つように言った。
-55,3,He asked me to open the door.,彼は私にドアを開けるように頼んだ。
-56,1,What he said was true.,彼が言ったことは本当だった。
-56,2,"My brother, who lives in Osaka, is a doctor.",兄は大阪に住んでいて、医者をしている。
-56,3,This is what I need.,これが私に必要なものだ。
-57,1,I had been waiting for an hour when he came.,彼が来たとき、私は 1 時間待ち続けていた。
-57,2,She was tired because she had been working all day.,彼女は一日中働いていたので疲れていた。
-57,3,They had been talking before the class began.,授業が始まるまで、彼らは話し続けていた。
-58,1,She must have missed the train.,彼女は電車に乗り遅れたに違いない。
-58,2,He may have forgotten the meeting.,彼は会議を忘れたのかもしれない。
-58,3,I should have studied harder.,もっと勉強すべきだった。
+﻿grammar_id,no,en,ja,also
+1,1,She speaks English fluently.,彼女は英語を流暢に話す。,
+1,2,The sun rises in the east.,太陽は東から昇る。,
+1,3,I usually wake up at seven.,私はいつも7時に起きる。,
+2,1,I am studying for the exam right now.,私は今試験の勉強をしている。,
+2,2,They are building a new bridge.,彼らは新しい橋を建設中だ。,
+2,3,She is living in Tokyo temporarily.,彼女は一時的に東京に住んでいる。,
+3,1,I visited Paris last summer.,去年の夏パリを訪れた。,
+3,2,She wrote a letter to her friend.,彼女は友人に手紙を書いた。,
+3,3,They didn't agree with the plan.,彼らはその計画に同意しなかった。,
+4,1,I was reading when the phone rang.,電話が鳴ったとき私は読書していた。,
+4,2,They were playing soccer at 3 p.m.,午後3時に彼らはサッカーをしていた。,
+4,3,It was raining all morning.,午前中ずっと雨が降っていた。,
+5,1,I have visited London three times.,ロンドンに3回行ったことがある。,
+5,2,She has lived here since 2010.,彼女は2010年からここに住んでいる。,
+5,3,We have already finished the project.,私たちはすでにプロジェクトを終えた。,
+6,1,I have been waiting for two hours.,2時間ずっと待っている。,
+6,2,She has been studying English since high school.,彼女は高校から英語を勉強し続けている。,
+6,3,It has been raining all day.,一日中雨が降り続いている。,
+7,1,I had already eaten when she arrived.,彼女が着いたとき私はすでに食べ終わっていた。,
+7,2,They had never seen snow before.,彼らはそれまで雪を見たことがなかった。,
+7,3,He had left before the meeting started.,会議が始まる前に彼は去っていた。,
+8,1,I will help you with that.,それを手伝いましょう。(意志),
+8,2,It is going to rain tomorrow.,明日は雨になるだろう。(予測),
+8,3,She will be 30 next year.,彼女は来年30歳になる。,
+9,1,I can swim very well.,私は泳ぎがとても上手だ。,
+9,2,Could you open the window?,窓を開けていただけますか？,
+9,3,She could play piano when she was five.,彼女は5歳のときピアノが弾けた。,
+10,1,You must wear a seatbelt.,シートベルトを着用しなければならない。,
+10,2,I have to finish this report by Friday.,金曜日までにこのレポートを終えなければならない。,
+10,3,You must not use your phone here.,ここでは携帯電話を使ってはいけない。,
+11,1,You should see a doctor.,医者に診てもらうべきだ。,
+11,2,She ought to apologize.,彼女は謝るべきだ。,
+11,3,It should be ready by tomorrow.,明日までには準備できるはずだ。,
+12,1,May I sit here?,ここに座ってもよいですか？,
+12,2,It may rain later.,後で雨が降るかもしれない。,
+12,3,She might come to the party.,彼女はパーティーに来るかもしれない。,
+13,1,The book was written by Hemingway.,その本はヘミングウェイによって書かれた。,
+13,2,English is spoken in many countries.,英語は多くの国で話されている。,
+13,3,The meeting has been postponed.,会議は延期された。,
+14,1,I want to travel the world.,世界を旅したい。(名詞的用法),
+14,2,She went to the store to buy milk.,彼女は牛乳を買いに店へ行った。(副詞的用法),
+14,3,I need something to drink.,何か飲むものが欲しい。(形容詞的用法),
+15,1,Swimming is good exercise.,水泳はよい運動だ。(主語),
+15,2,I enjoy reading books.,読書を楽しんでいる。(目的語),
+15,3,His hobby is collecting stamps.,彼の趣味は切手収集だ。(補語),
+16,1,I stopped to smoke. (吸うために立ち止まった),stop + to do: ～するために止まる,
+16,2,I stopped smoking. (吸うのをやめた),stop + doing: ～するのをやめる,
+16,3,Remember to lock the door. (忘れずに鍵をかけて),remember + to do: 忘れずに～する,
+17,1,The man who lives next door is a doctor.,隣に住んでいる男性は医者だ。,
+17,2,The book which I bought yesterday is interesting.,昨日買った本は面白い。,
+17,3,This is the best movie that I have ever seen.,これは今まで見た中で最高の映画だ。,
+18,1,This is the city where I was born.,ここは私が生まれた街だ。,
+18,2,I remember the day when we first met.,初めて会った日を覚えている。,
+18,3,Tell me the reason why you were late.,遅刻した理由を教えて。,
+19,1,She is taller than her sister.,彼女は姉より背が高い。,
+19,2,This problem is more difficult than that one.,この問題はあれより難しい。,
+19,3,He runs faster than anyone in his class.,彼はクラスの誰より速く走る。,
+20,1,Mount Everest is the highest mountain in the world.,エベレストは世界で一番高い山だ。,
+20,2,She is the most talented singer I know.,彼女は私が知る最も才能のある歌手だ。,
+20,3,This is the least expensive option.,これは最も安い選択肢だ。,
+21,1,He is as tall as his father.,彼は父親と同じくらい背が高い。,
+21,2,This test is not as hard as the last one.,このテストは前回ほど難しくない。,
+21,3,She can run as fast as a professional athlete.,彼女はプロの選手と同じくらい速く走れる。,
+22,1,"If I were rich, I would travel the world.",もしお金持ちなら世界を旅するのに。,
+22,2,"If she knew the answer, she would tell us.",もし答えを知っていたら教えてくれるのに。,
+22,3,"If I had more time, I could learn French.",もっと時間があればフランス語を学べるのに。,
+23,1,"If I had studied harder, I would have passed.",もっと勉強していたら合格していたのに。,
+23,2,"If it hadn't rained, we could have gone hiking.",雨が降らなければハイキングに行けたのに。,
+23,3,"If she had told me, I would have helped her.",彼女が言ってくれたら助けたのに。,
+24,1,I wish I could fly.,空を飛べたらいいのに。(現在),
+24,2,I wish I had studied more.,もっと勉強しておけばよかった。(過去),
+24,3,If only she were here now.,彼女が今ここにいてくれたら。,
+25,1,"I like coffee, but she prefers tea.",私はコーヒーが好きだが、彼女は紅茶が好きだ。,
+25,2,"Study hard, or you will fail.",一生懸命勉強しなさい、さもないと不合格になる。,
+25,3,"It was cold, so I wore a jacket.",寒かったのでジャケットを着た。,
+26,1,I stayed home because I was sick.,病気だったので家にいた。,
+26,2,"Although it was raining, we went out.",雨が降っていたが外出した。,
+26,3,"If you need help, let me know.",助けが必要なら教えてください。,
+27,1,The meeting starts at 3 p.m.,会議は午後3時に始まる。,
+27,2,I was born on March 5th.,私は3月5日に生まれた。,
+27,3,It snows a lot in winter.,冬はたくさん雪が降る。,
+28,1,I'll meet you at the station.,駅で会いましょう。,
+28,2,The book is on the table.,本はテーブルの上にある。,
+28,3,She lives in Tokyo.,彼女は東京に住んでいる。,
+29,1,This gift is for you.,このプレゼントはあなたへのものだ。,
+29,2,I go to work by train.,電車で通勤している。,
+29,3,She is worried about the exam.,彼女は試験のことを心配している。,
+30,1,Birds sing.,鳥が歌う。,
+30,2,The baby is sleeping.,赤ちゃんが寝ている。,
+30,3,Time flies.,時は過ぎ去る（光陰矢のごとし）。,
+31,1,She is a teacher.,彼女は先生だ。,
+31,2,The soup smells delicious.,スープはおいしそうなにおいがする。,
+31,3,He became famous.,彼は有名になった。,
+32,1,I play tennis.,私はテニスをする。,
+32,2,She loves chocolate.,彼女はチョコレートが好きだ。,
+32,3,He reads the newspaper every morning.,彼は毎朝新聞を読む。,
+33,1,She gave me a present.,彼女は私にプレゼントをくれた。,
+33,2,He taught us English.,彼は私たちに英語を教えた。,
+33,3,I will show you the way.,道を教えましょう。,
+34,1,We call him Bob.,私たちは彼をボブと呼ぶ。,
+34,2,The news made her happy.,そのニュースは彼女を幸せにした。,
+34,3,I found the book interesting.,その本は面白いと思った。,
+35,1,The running water is cold.,流れている水は冷たい。,
+35,2,The girl standing by the door is my sister.,ドアのそばに立っている女の子は妹だ。,
+35,3,The movie was exciting.,その映画はワクワクするものだった。,
+36,1,The broken window needs to be fixed.,壊れた窓を修理する必要がある。,
+36,2,I was excited about the trip.,旅行にワクワクしていた。,
+36,3,The language spoken in Brazil is Portuguese.,ブラジルで話される言語はポルトガル語だ。,
+37,1,"Walking along the street, I met an old friend.",通りを歩いていると旧友に会った。,
+37,2,"Written in English, the book is hard for me.",英語で書かれているので、その本は私には難しい。,
+37,3,"Not knowing what to do, he asked for help.",何をすべきかわからず、彼は助けを求めた。,
+38,1,I saw a cat in the garden.,庭で猫を（1匹）見た。,
+38,2,The cat was sleeping under the tree.,その猫は木の下で寝ていた。,
+38,3,She is an honest person.,彼女は正直な人だ。,
+39,1,I need some water.,水が少し欲しい。(不可算),
+39,2,She gave me a piece of advice.,彼女はアドバイスを1つくれた。(不可算),
+39,3,There are three chairs in the room.,部屋に椅子が3つある。(可算),
+40,1,I lost my pen. Have you seen it?,ペンをなくした。見なかった？(特定),
+40,2,I need a pen. Do you have one?,ペンが必要だ。持っている？(不特定),
+40,3,The climate of Tokyo is milder than that of Sapporo.,東京の気候は札幌の気候より温暖だ。,
+41,1,Do you like sushi?,寿司は好きですか？,
+41,2,Where did you go yesterday?,昨日どこに行きましたか？,
+41,3,How long have you lived here?,ここにどのくらい住んでいますか？,
+42,1,"You are a student, aren't you?",あなたは学生ですよね？,
+42,2,"She can't swim, can she?",彼女は泳げませんよね？,
+42,3,"It was fun, wasn't it?",楽しかったですよね？,
+43,1,He said that he was tired.,彼は疲れていると言った。,
+43,2,She told me she would come tomorrow.,彼女は明日来ると私に言った。,
+43,3,They asked if I had finished.,彼らは私が終わったか尋ねた。,
+44,1,It was Tom that broke the window.,窓を壊したのはトムだった。,
+44,2,It is in Tokyo that she lives.,彼女が住んでいるのは東京だ。,
+44,3,It was yesterday that I met her.,彼女に会ったのは昨日だった。,
+45,1,Never have I seen such a beautiful sunset.,こんなに美しい夕焼けは見たことがない。,
+45,2,"Not only is he smart, but he is also kind.",彼は賢いだけでなく親切でもある。,"Not only is he smart, but he also is kind."
+45,3,Hardly had I arrived when it started to rain.,着いたとたんに雨が降り出した。,
+46,1,I need to look up this word in the dictionary.,この単語を辞書で調べなければ。,I need to look this word up in the dictionary.
+46,2,Don't give up on your dreams.,夢を諦めないで。,
+46,3,Please turn off the lights.,電気を消してください。,
+47,1,We had to put off the meeting.,会議を延期しなければならなかった。,
+47,2,She came up with a great idea.,彼女は素晴らしいアイデアを思いついた。,
+47,3,We ran out of milk.,牛乳を切らしてしまった。,
+48,1,There is a park near my house.,私の家の近くに公園がある。,
+48,2,There are many students in the library.,図書館にたくさんの学生がいる。,
+48,3,Is there a restroom nearby?,近くにトイレはありますか？,
+49,1,The teacher made us write an essay.,先生は私たちに作文を書かせた。,
+49,2,Let me help you.,手伝わせてください。,
+49,3,I had the mechanic fix my car.,整備士に車を修理してもらった。,
+50,1,I saw him cross the street.,彼が通りを渡るのを見た。(一部始終),
+50,2,I heard someone knocking on the door.,誰かがドアをノックしているのが聞こえた。(途中),
+50,3,I felt the ground shake.,地面が揺れるのを感じた。,
+51,1,I know where she lives.,私は彼女がどこに住んでいるか知っている。,
+51,2,Tell me what you want.,何が欲しいか教えて。,
+51,3,Do you remember when he left?,彼がいつ出発したか覚えていますか。,
+52,1,"Open the window, please.",窓を開けてください。,
+52,2,Don't be late.,遅れないで。,
+52,3,Turn left at the corner.,角を左に曲がってください。,
+53,1,How beautiful!,なんて美しいのだろう。,
+53,2,What a big dog!,なんて大きな犬なのだろう。,
+53,3,How fast she runs!,彼女はなんて速く走るのだろう。,
+54,1,It is important to sleep well.,よく眠ることは大切だ。,
+54,2,It is hard for me to get up early.,私にとって早起きは難しい。,
+54,3,It was fun to talk with you.,あなたと話すのは楽しかった。,
+55,1,I want you to help me.,あなたに手伝ってほしい。,
+55,2,She told him to wait.,彼女は彼に待つように言った。,
+55,3,He asked me to open the door.,彼は私にドアを開けるように頼んだ。,
+56,1,What he said was true.,彼が言ったことは本当だった。,
+56,2,"My brother, who lives in Osaka, is a doctor.",兄は大阪に住んでいて、医者をしている。,
+56,3,This is what I need.,これが私に必要なものだ。,
+57,1,I had been waiting for an hour when he came.,彼が来たとき、私は 1 時間待ち続けていた。,
+57,2,She was tired because she had been working all day.,彼女は一日中働いていたので疲れていた。,
+57,3,They had been talking before the class began.,授業が始まるまで、彼らは話し続けていた。,
+58,1,She must have missed the train.,彼女は電車に乗り遅れたに違いない。,
+58,2,He may have forgotten the meeting.,彼は会議を忘れたのかもしれない。,
+58,3,I should have studied harder.,もっと勉強すべきだった。,

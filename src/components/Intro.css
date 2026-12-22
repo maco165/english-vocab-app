@@ -83,6 +83,70 @@
   box-shadow: var(--shadow-card);
 }
 
+.aim {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 32px;
+  padding: 26px 28px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.aim > div:first-child {
+  flex: 1 1 320px;
+}
+
+.aim h2 {
+  margin: 0;
+  font-size: 24px;
+  word-break: auto-phrase;
+}
+
+.aim p {
+  margin: 6px 0;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.aim a {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-underline-offset: 3px;
+}
+
+.aim-choices {
+  flex: 0 1 340px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.aim-choices button {
+  min-height: 72px;
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.aim-choices button:hover {
+  border-color: var(--accent);
+}
+
+.aim-choices [aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
 .recall {
   width: 100%;
   display: flex;
@@ -189,6 +253,10 @@
 
   .origins-text :is(h1, h2) {
     font-size: 34px;
+  }
+
+  .aim-choices {
+    flex: 1 1 100%;
   }
 
   .origins-actions .cta,

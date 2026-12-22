@@ -232,3 +232,51 @@ figcaption.fact-note {
     font-size: 10.5px;
   }
 }
+
+/* AI に聞くボタン */
+.ask-ai {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ask-ai span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.ask-ai a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-sub);
+  font-family: var(--font-en);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ask-ai a:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+
+@media (max-width: 480px) {
+  .ask-ai {
+    gap: 6px;
+  }
+
+  .ask-ai a {
+    padding: 0 13px;
+  }
+}

@@ -73,8 +73,8 @@ test("今週は月曜から数える", () => {
 test("書き出した記録は読み込むと元に戻り、壊れたファイルは読まない", () => {
   const results = [answer(1, true, 1), answer(2, false, 2)];
   const settings = { ...DEFAULT_SETTINGS, exam: "toeic", examDate: "2027-03-01" };
-  const text = exportText(results, settings, new Date());
-  assert.deepEqual(parseBackup(text, at(3)), { results, settings });
+  const text = exportText(results, settings, { 1: [0, 2] }, new Date());
+  assert.deepEqual(parseBackup(text, at(3)), { results, settings, grammarDone: { 1: [0, 2] } });
   const bad = (change) => {
     const data = JSON.parse(text);
     change(data);
@@ -88,6 +88,9 @@ test("書き出した記録は読み込むと元に戻り、壊れたファイ�
   assert.equal(bad((d) => (d.results[0].timestamp = 1e300)), null);
   assert.equal(bad((d) => (d.results[0].timestamp = at(5))), null);
   assert.notEqual(bad(() => {}), null);
+  // 文法の記録が無い、前の版のファイルも読める
+  assert.deepEqual(bad((d) => delete d.grammarDone).grammarDone, {});
+  assert.deepEqual(bad((d) => (d.grammarDone = { x: [1], 2: "a", 3: [1, 1, "b", -1] })).grammarDone, { 3: [1] });
 });
 
 test("壊れた設定は、その項目だけ既定に戻る", () => {

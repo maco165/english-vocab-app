@@ -247,6 +247,14 @@ li {
   list-style: none;
 }
 
+main > .ask-ai {
+  margin-top: 40px;
+}
+
+.story > .ask-ai {
+  margin-top: 0;
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;

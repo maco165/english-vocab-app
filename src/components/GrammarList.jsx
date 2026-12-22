@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 import grammar from "../data/grammar";
 import { guidesForGrammar } from "../utils/guides";
+import { grammarPrompt } from "../utils/askAi";
+import { GOALS, goalFor, progress } from "../utils/grammarGoals";
+import { getGrammarDone, getSettings, saveGrammarDone } from "../utils/settings";
+import AskAi from "./AskAi";
+import GrammarCheck from "./GrammarCheck";
+import GrammarGoals from "./GrammarGoals";
 import GuideLinks from "./GuideLinks";
 import { STAGE_LABEL } from "../utils/exams";
 import { ChevronDownIcon, ChevronUpIcon, SearchIcon } from "./icons";
@@ -19,10 +25,32 @@ export default function GrammarList({ initialId = null }) {
   const [activeCategory, setActiveCategory] = useState("all");
   const [stage, setStage] = useState("all");
   const [openId, setOpenId] = useState(initialId);
+  const [jump, setJump] = useState({ id: initialId }); // そこまで送る項目。同じ項目へもう一度送れるよう、毎回作り直す
+  const [done, setDone] = useState(getGrammarDone);
+  const [goalKey, setGoalKey] = useState(() => goalFor(getSettings().exam));
 
   useEffect(() => {
-    if (initialId) document.getElementById(`grammar-${initialId}`)?.scrollIntoView({ block: "center" });
-  }, [initialId]);
+    if (jump.id) document.getElementById(`grammar-${jump.id}`)?.scrollIntoView({ block: "start" });
+  }, [jump]);
+
+  // 絞り込みで隠れていても開けるように、条件を戻してから送る
+  const open = (id) => {
+    setSearch("");
+    setActiveCategory("all");
+    setStage("all");
+    setOpenId(id);
+    setJump({ id });
+  };
+  const addDone = (id, no) => {
+    const next = { ...done, [id]: [...new Set([...(done[id] ?? []), no])] };
+    setDone(next);
+    saveGrammarDone(next);
+  };
+  const openNext = () => {
+    const { next } = progress(grammar, done, GOALS.find((g) => g.key === goalKey));
+    if (next) open(next.id);
+    else window.scrollTo(0, 0);
+  };
 
   const filtered = grammar.filter((g) => {
     const matchCategory =
@@ -41,6 +69,8 @@ export default function GrammarList({ initialId = null }) {
         <h1>文法一覧</h1>
         <span className="page-count grammar-count">{filtered.length} / {grammar.length} 項目</span>
       </div>
+
+      <GrammarGoals grammar={grammar} done={done} goalKey={goalKey} onGoal={setGoalKey} onOpen={open} />
 
       <div className="search-box">
         <SearchIcon size={20} />
@@ -109,6 +139,11 @@ export default function GrammarList({ initialId = null }) {
                     )}
                   </strong>
                 </div>
+                <span className="grammar-dots" role="img" aria-label={`例文 ${g.examples.length} 文のうち ${done[g.id]?.length ?? 0} 文できた`}>
+                  {g.examples.map((_, i) => (
+                    <i key={i} className={done[g.id]?.includes(i) ? "on" : undefined} />
+                  ))}
+                </span>
                 <span className="grammar-toggle">
                   {isOpen ? <ChevronUpIcon size={20} /> : <ChevronDownIcon size={20} />}
                 </span>
@@ -123,15 +158,18 @@ export default function GrammarList({ initialId = null }) {
                     <code>{g.structure}</code>
                   </div>
 
-                  <div className="grammar-examples">
-                    <span className="grammar-examples-label">例文</span>
-                    {g.examples.map((ex, i) => (
-                      <div key={i} className="grammar-example">
-                        <p className="grammar-example-en">{ex.en}</p>
-                        <p className="grammar-example-ja">{ex.ja}</p>
-                      </div>
-                    ))}
-                  </div>
+                  <GrammarCheck item={g} doneNos={done[g.id] ?? []} onRight={(no) => addDone(g.id, no)} onFinish={openNext}>
+                    <div className="grammar-examples">
+                      <span className="grammar-examples-label">例文</span>
+                      {g.examples.map((ex, i) => (
+                        <div key={i} className="grammar-example">
+                          <p className="grammar-example-en">{ex.en}</p>
+                          <p className="grammar-example-ja">{ex.ja}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <AskAi text={grammarPrompt(g)} />
+                  </GrammarCheck>
                   <GuideLinks chapters={guidesForGrammar(g.id)} />
                 </div>
               )}

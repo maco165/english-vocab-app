@@ -1,5 +1,6 @@
 import { useState } from "react";
 import words from "../data/words";
+import { getSettings } from "../utils/settings";
 import { saveResult } from "../utils/storage";
 import { clozeOf, makeChoices } from "../utils/question";
 import Result from "./Result";
@@ -21,6 +22,8 @@ export default function Question({ word, form = "en-ja", note, onAnswer, onNext 
 
   const cloze = form === "cloze" ? clozeOf(word) : null;
   const shown = form === "cloze" && !cloze ? "ja-en" : form;
+  // 話せるようになりたい人には、選ぶ前に声に出して言ってもらう
+  const [sayFirst, setSayFirst] = useState(() => shown === "ja-en" && getSettings().aim === "speak");
 
   const handleSelect = (choice) => {
     if (answered) return;
@@ -49,7 +52,16 @@ export default function Question({ word, form = "en-ja", note, onAnswer, onNext 
         {note}
       </div>
 
-      <div className="quiz-choices">
+      {sayFirst && (
+        <div className="quiz-say">
+          <p>選ぶ前に、英語で声に出して言ってみましょう。</p>
+          <button className="btn-primary" onClick={() => setSayFirst(false)}>
+            言ってみた
+          </button>
+        </div>
+      )}
+
+      <div className="quiz-choices" hidden={sayFirst}>
         {choices.map((choice) => {
           let className = "choice-btn";
           let icon = null;
@@ -76,7 +88,7 @@ export default function Question({ word, form = "en-ja", note, onAnswer, onNext 
         })}
       </div>
 
-      {answered && <Result isCorrect={selectedId === word.id} correctWord={word} onNext={onNext} />}
+      {answered && <Result isCorrect={selectedId === word.id} correctWord={word} picked={choices.find((c) => c.id === selectedId)} onNext={onNext} />}
     </>
   );
 }

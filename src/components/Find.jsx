@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { FREQUENCY, QUESTIONS, WALLS } from "../data/find";
+import { sentencePrompt } from "../utils/askAi";
 import { saveFind } from "../utils/settings";
+import AskAi from "./AskAi";
 import Scene from "./Scene";
 import Tape from "./Tape";
 import { ArrowIcon } from "./icons";
@@ -82,6 +84,7 @@ function Tell({ question, picked, onNext }) {
       <button className="find-link" onClick={() => setBeat(0)}>
         もう一度見る
       </button>
+      <AskAi text={sentencePrompt(parts.map((p) => p[0]).join(" "), WALLS.find((w) => w.key === question.wall).name)} />
     </>
   );
 }

@@ -68,11 +68,13 @@ CREATE TABLE grammar (
   stage       TEXT NOT NULL CHECK (stage IN ('elementary', 'junior', 'high', 'none'))
 ) STRICT;
 
+-- also は、並べ替えで正解にする別の語順。無ければ空
 CREATE TABLE grammar_examples (
   grammar_id INTEGER NOT NULL REFERENCES grammar (id),
   no         INTEGER NOT NULL CHECK (no > 0),
   en         TEXT NOT NULL CHECK (en <> ''),
   ja         TEXT NOT NULL CHECK (ja <> ''),
+  also       TEXT NOT NULL CHECK (also <> en),
   PRIMARY KEY (grammar_id, no)
 ) STRICT;
 

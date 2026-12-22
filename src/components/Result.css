@@ -113,5 +113,16 @@
 
 .result-actions {
   display: flex;
-  justify-content: flex-end;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+
+/* 狭い画面では「次の問題へ」を先に置き、AI に聞くボタンの分だけ遠くならないようにする */
+@media (max-width: 480px) {
+  .result-actions .next-btn {
+    order: -1;
+    width: 100%;
+  }
 }
