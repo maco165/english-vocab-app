@@ -2,14 +2,16 @@ import { useState } from "react";
 import words from "../data/words";
 import { EXAMS } from "../utils/exams";
 import { SearchIcon } from "./icons";
+import GuideLinks from "./GuideLinks";
+import { guidesForWord } from "../utils/guides";
 import { MoreSenses, WordLinks, WordTags } from "./WordFacts";
 import "./WordList.css";
 
 const sorted = [...words].sort((a, b) => a.english.localeCompare(b.english, "en"));
 const PAGE = 100; // 一度に描く数。全部描くとスマホで開くのが遅くなる
 
-export default function WordList() {
-  const [search, setSearch] = useState("");
+export default function WordList({ initialSearch = "" }) {
+  const [search, setSearch] = useState(initialSearch);
   const [exam, setExam] = useState("all");
   const [limit, setLimit] = useState(PAGE);
 
@@ -86,6 +88,7 @@ export default function WordList() {
                 window.scrollTo(0, 0);
               }}
             />
+            <GuideLinks chapters={guidesForWord(w.id)} />
           </li>
         ))}
       </ol>

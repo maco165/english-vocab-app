@@ -29,6 +29,10 @@
 - カテゴリ・学校段階（学習指導要領）のフィルターと検索機能
 - アコーディオン形式で開閉表示
 
+### ガイド
+- 英語の歴史と、単語・文法の背景を説明する 8 章。言語学の本を出典にし、主張にページ番号を付ける
+- 章から単語・文法へ、単語・文法から章へ移れる
+
 ### 統計
 - 総回答数・正解数・不正解数・正解率を表示
 - 間違えた単語の一覧（連続正解数バッジ・「復習の N 語へ」ボタン付き）
@@ -97,7 +101,10 @@ english-vocab-app/
 │   ├── grammar_examples.csv  # 文法の例文
 │   ├── LICENSE-lists.md      # 語彙リストの出典とライセンス
 │   └── schema.sql            # 表の決まり（重複・空欄・参照切れを止める）
+├── guide/                    # ガイドの本文（Markdown）と出典（sources.json）
 ├── scripts/
+│   ├── build-guide.mjs       # ガイドの静的なページと sitemap.xml を作る
+│   ├── build-guide.test.mjs  # 出典やリンクの抜けで止まることを確かめる
 │   ├── build-data.mjs        # CSV を検査して JSON を作る
 │   ├── assign-lists.mjs      # 語彙リストを取り、lists.csv を作り直す
 │   ├── assign-units.mjs      # まだ単元の無い語を units.csv に足す
@@ -107,7 +114,9 @@ english-vocab-app/
     ├── main.jsx              # Reactエントリーポイント
     ├── App.jsx               # メインアプリ（ナビゲーション）
     ├── App.css               # ヘッダー・ナビ・レイアウト
-    ├── index.css             # グローバルリセット・デザイントークン・共通部品
+    ├── index.css             # グローバルリセット・共通部品
+    ├── tokens.css            # 色・字体・形の定義（アプリとガイドで共通）
+    ├── guide/guide.css       # ガイドのページの見た目
     ├── data/
     │   ├── words.js          # 英単語データの入口（中身は words.generated.json。Git には入れない）
     │   └── grammar.js        # 文法データの入口（中身は grammar.generated.json）
@@ -125,6 +134,7 @@ english-vocab-app/
     │   ├── Today.jsx         # ホームの「今日の分」と、新しい単語を見る画面
     │   ├── Question.jsx      # 1 問の出題と採点（クイズ・復習・結果画面で共通）
     │   ├── WordFacts.jsx     # 品詞・試験の札、繋がる単語、2 つ目からの意味
+    │   ├── GuideLinks.jsx    # 単語・文法から、触れているガイドの章へのリンク
     │   ├── Settings.jsx      # 設定
     │   ├── QuizEnd.jsx       # クイズ終了画面（結果・セッション復習。Astryx）
     │   ├── QA.jsx            # Q&A（Astryx）
@@ -144,6 +154,7 @@ english-vocab-app/
         ├── exams.js          # 試験・学校段階の目安と、新しい単語を出す順
         ├── backup.js         # 設定の既定値、記録の書き出しと読み込みの検査
         ├── ics.js            # カレンダーの予定
+        ├── guides.js         # 単語・文法に触れているガイドの章
         ├── theme.js          # 画面の色
         ├── utils.test.mjs    # 上の計算のテスト
         ├── question.js       # 4 択の選択肢と穴埋めの作り方
@@ -167,7 +178,7 @@ english-vocab-app/
 
 ### 画面遷移
 
-ページはナビで切り替えます。ナビは、幅が 840px 以上ではヘッダーの中に、839px 以下では画面の下に固定したタブとして並びます。URL は変わらず、`App.jsx` の `page` の状態だけで表示を切り替えます。ナビからはどのページにも直接移れます。図には、ナビ以外の移り方だけを矢印で描いています。復習のページは開くたびに作り直し、最新の記録から出題します（`reviewKey` を 1 つ増やして `key` に渡す）。
+ページはナビで切り替えます。ナビは、幅が 840px 以上ではヘッダーの中に、839px 以下では画面の下に固定したタブとして並びます。`App.jsx` の `page` の状態で表示を切り替えます。`?page=words` のような URL から直接開けますが、ほかの画面へ移ると URL から消します。統計と Q&A は設定の画面から開きます。図には、ナビ以外の移り方だけを矢印で描いています。復習のページは開くたびに作り直し、最新の記録から出題します（`reviewKey` を 1 つ増やして `key` に渡す）。
 
 ```mermaid
 stateDiagram-v2
@@ -180,6 +191,7 @@ stateDiagram-v2
   state "設定 (Settings)" as settings
   state "Q&A (QA)" as qa
   [*] --> quiz: 起動時
+  settings --> stats: 「学習統計」
   stats --> review: 「復習の N 語へ」
   settings --> qa: 「使い方と出典」
 ```
@@ -313,6 +325,16 @@ erDiagram
 
 単語をまとめたり消したりするときは、古い id を `aliases.csv` に足します。CSV は BOM 付きの UTF-8 で、表計算でそのまま開けます。
 
+### ガイドの作り方
+
+`guide/` の Markdown から、`npm run data` が `public/guide/<章>/index.html` を作ります。検索から直接開けるよう、アプリの画面ではなく、章ごとに URL を持つ静的なページにしています。`sitemap.xml` も同時に作ります。
+
+- `[[demand]]`: 単語へのリンク。収録していない語なら止まる
+- `[HW 205]`: 出典と、印刷されたページ番号。出典は `guide/sources.json` に書く
+- 事実を述べる節に出典が 1 つも無ければ止まる。「学習に使うと」と注意の節は助言なので、出典が無くてもよい。部品の表の節は、章の末尾にまとめて出典を書く
+
+アプリは `?page=words`・`?word=demand`・`?grammar=13` で、その画面を直接開けます。
+
 ### Astryx の使い方
 
 結果画面と Q&A は、Meta の OSS のデザインシステム Astryx の部品で描いています。ほかの画面は今までどおり自前の CSS です。2 つの作り方が同じ画面に混ざらないよう、次のように分けています。
@@ -362,12 +384,12 @@ flowchart LR
 ## レスポンシブ対応
 
 - 中身の段組みはブレークポイントを設けず、`flex-wrap` と `repeat(auto-fit, minmax(min(Npx, 100%), 1fr))` で折り返す
-- ヘッダーとナビだけ 839px 以下で組み方を変える（`App.css` の `@media (max-width: 839px)`）。ヘッダーにはロゴと、設定・GitHub のアイコンを置き、ナビは画面の下に固定したタブにする。5 つのタブは 320px まで 1 段に収まる。下のタブに本文の最後が隠れないよう、`.app-main` の下の余白を広げる。GitHub のリンクは文字を消してアイコンだけにする
+- ヘッダーとナビだけ 839px 以下で組み方を変える（`App.css` の `@media (max-width: 839px)`）。ヘッダーにはロゴと、設定・GitHub のアイコンを置き、ナビは画面の下に固定したタブにする。「ガイド」を含む 5 つのタブは 320px まで 1 段に収まる。下のタブに本文の最後が隠れないよう、`.app-main` の下の余白を広げる。GitHub のリンクは文字を消してアイコンだけにする
 - スマホ幅ではカード・選択肢が 1 列になる
 
 ## デザイン
 
-- ダークモードは、同じ役割の色を `index.css` の `:root[data-theme="dark"]` で差し替える
+- ダークモードは、同じ役割の色を `tokens.css` の `:root[data-theme="dark"]` で差し替える
 - 明るく親しみやすいテーマ（生成りの地色＋白カード＋朱色アクセント）
 - 背景: `#FBF8F2`（生成り）/ カード: `#FFFFFF`
 - アクセント: `#C9461F`（朱）/ 復習: `#B7791F`（琥珀）

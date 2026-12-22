@@ -195,7 +195,7 @@ function RecordsCard({ onReplaced }) {
   );
 }
 
-export default function Settings({ onOpenQA }) {
+export default function Settings({ onOpen }) {
   const [settings, setSettings] = useState(getSettings);
   const update = (patch) => {
     const next = { ...settings, ...patch };
@@ -265,10 +265,16 @@ export default function Settings({ onOpenQA }) {
         }}
       />
 
-      <button className="btn-secondary settings-qa" onClick={onOpenQA}>
-        使い方と出典 (Q&amp;A)
-        <ArrowIcon size={16} />
-      </button>
+      <div className="settings-actions settings-more">
+        <button className="btn-secondary" onClick={() => onOpen("stats")}>
+          学習統計
+          <ArrowIcon size={16} />
+        </button>
+        <button className="btn-secondary" onClick={() => onOpen("qa")}>
+          使い方と出典 (Q&amp;A)
+          <ArrowIcon size={16} />
+        </button>
+      </div>
     </div>
   );
 }

@@ -1,0 +1,13 @@
+.guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.guide-links a {
+  color: var(--accent-deep);
+  text-underline-offset: 3px;
+}
