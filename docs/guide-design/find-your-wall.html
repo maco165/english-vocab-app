@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>試作: どこで詰まっているかを見つける | 英単語道場</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF8F2;--surface:#fff;--muted:#F3EEE4;--border:#E9E2D6;--text:#2A2733;--sub:#4A4556;--faint:#6B6577;--accent:#C9461F;--accent-soft:#FFF1EB;--accent-deep:#9A3416;--ok:#1E7F6E;--ok-soft:#E3F3EE;--ok-deep:#155E4C;--jp:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Hiragino Sans',sans-serif;--en:Nunito,'Zen Maru Gothic',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--jp);line-height:1.8;min-width:320px}
+main{max-width:560px;margin:0 auto;padding:28px 18px 80px;min-height:100vh}
+h1{margin:0 0 10px;font-size:29px;line-height:1.5}
+p{margin:8px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sub{color:var(--faint);font-size:15px}
+.btn{display:block;width:100%;min-height:54px;margin-top:20px;border:0;border-radius:99px;background:var(--accent);color:#fff;font-weight:700}
+.link{display:block;margin:16px auto 0;min-height:44px;border:0;background:none;color:var(--faint);text-decoration:underline;text-underline-offset:4px}
+/* 詰まっている場所の地図 */
+.map{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}
+.spot{min-height:92px;padding:14px 16px;border-radius:20px;border:2px solid var(--border);background:var(--surface);transition:filter .9s,opacity .9s,background .9s,border-color .9s}
+.spot b{display:block;line-height:1.5}.spot small{color:var(--faint);line-height:1.5;display:block}
+.spot.fog{filter:blur(7px);opacity:.55}
+.spot.wall{border-color:var(--accent);background:var(--accent-soft)}.spot.wall small{color:var(--accent-deep);font-weight:700}
+.spot.clear{border-color:#BFE3D8;background:var(--ok-soft)}.spot.clear small{color:var(--ok-deep);font-weight:700}
+.sentence{margin:14px 0 18px;font-family:var(--en);font-weight:800;font-size:25px;line-height:1.5}
+.sentence span{border-radius:8px;transition:background .5s,color .5s,opacity .5s,box-shadow .5s}
+.sentence .chunk{background:var(--ok-soft);box-shadow:0 0 0 3px var(--ok-soft);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sentence .verb{color:var(--accent)}
+.sentence .dim{opacity:.25}
+.sentence button{border:0;background:var(--muted);border-radius:10px;padding:2px 8px;margin:3px 1px;font-family:var(--en);font-weight:800;font-size:22px}
+.sentence button[aria-pressed=true]{background:var(--accent);color:#fff}
+.choices{display:grid;gap:12px}
+.pic{display:block;width:100%;padding:8px;border:2px solid var(--border);border-radius:22px;background:var(--surface)}
+.pic:hover{border-color:var(--accent)}
+.pic svg,.stage svg{display:block;width:100%;height:auto}
+.stage{margin:12px 0;padding:8px;border:2px solid var(--border);border-radius:22px;background:var(--surface)}
+.stage.yours{border-color:#F3C9B8}.stage.right{border-color:var(--ok)}
+.who{transition:transform 1.1s cubic-bezier(.5,0,.2,1)}
+.say{min-height:5.6em;margin:12px 0 0;font-size:17px}
+.say b{color:var(--accent-deep)}
+/* 足元に引く線 */
+.tape{display:block;width:100%;height:auto;margin:18px 0 6px;overflow:visible}
+.why{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.why li{padding:14px 18px;background:var(--surface);border:2px solid var(--border);border-radius:20px;line-height:1.7}
+.why b{display:block}.why small{color:var(--faint);display:block;margin-top:2px}
+.think{font-size:19px;font-weight:700;line-height:1.8;color:var(--sub);margin:0 0 6px}
+/* 流れる解説 */
+.timer{height:5px;margin:14px 0 0;border-radius:9px;background:var(--border);overflow:hidden}.timer i{display:block;height:100%;background:var(--accent);transform-origin:left}
+.freq{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:8px 6px}
+.freq div{text-align:center;font-weight:700;line-height:1.5}.freq small{display:block;font-weight:500;color:var(--faint)}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:8px}
+.grid i{aspect-ratio:1;border-radius:50%;background:var(--border)}
+.freq strong{font-family:var(--en);font-size:26px;color:var(--accent)}
+.len{margin:6px 0 0}.len p{margin:0 0 4px;font-size:15px}.len div{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}.len i{width:22px;height:12px;border-radius:5px;background:var(--accent)}.len .talk i{background:#5CA995}
+.dots{display:flex;gap:8px;margin-bottom:16px}.dots i{flex:1;height:6px;border-radius:9px;background:var(--border)}.dots .on{background:var(--accent)}
+.next{margin:24px 0 0;padding:18px 20px;border-radius:22px;background:var(--surface);border:2px solid var(--border)}
+.next b{display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<script>
+// ---- 絵。人と動物は役割の場所に立つだけなので、読み違いの絵から正しい絵へ、そのまま動かせる
+const P=(id,x,y,s,body)=>`<g class="who" data-who="${id}" style="transform:translate(${x}px,${y}px) scale(${s})">${body}</g>`;
+const label=(t,y=44)=>`<text y="${y}" text-anchor="middle" font-size="11" font-weight="700" fill="#4A4556" font-family="Zen Maru Gothic,Hiragino Sans,sans-serif">${t}</text>`;
+const human=(shirt,hair,extra='')=>`<path d="M-13 30v-14a13 13 0 0 1 26 0v14z" fill="${shirt}"/><circle cy="-8" r="11" fill="#F6CFB2"/><path d="M-11.5 -9a11.5 11.5 0 0 1 23 0q-6 -5 -11.5 -5t-11.5 5z" fill="${hair}"/><circle cx="-4" cy="-6" r="1.3" fill="#2A2733"/><circle cx="4" cy="-6" r="1.3" fill="#2A2733"/>${extra}`;
+const SATO=human('#4A6FA5','#55505E','<g fill="none" stroke="#2A2733" stroke-width="1.2"><circle cx="-4" cy="-6" r="3.6"/><circle cx="4" cy="-6" r="3.6"/></g><path d="M-2 4h4l-1 14h-2z" fill="#C9461F"/>')+label('佐藤先生');
+const KIDS='<g transform="translate(-11 3) scale(.82)">'+human('#E0AC55','#5B3A29')+'</g><g transform="translate(11 3) scale(.82)">'+human('#5CA995','#2A2733')+'</g>'+label('生徒');
+const HER=human('#C9461F','#5B3A29')+label('彼女');
+const DOG='<path d="M-20 4q0-9 9-9h20q9 0 9 9v7h-38z" fill="#B98554"/><path d="M-17 10v13M-9 10v13M8 10v13M15 10v13" stroke="#B98554" stroke-width="5" stroke-linecap="round"/><circle cx="21" cy="-9" r="10" fill="#B98554"/><path d="M14 -17q-5 4 -2 13" stroke="#7D5532" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="24" cy="-11" r="1.5" fill="#2A2733"/><circle cx="31" cy="-7" r="2" fill="#2A2733"/><path d="M-19 0q-9-4-8-13" stroke="#B98554" stroke-width="4" stroke-linecap="round" fill="none"/>'+label('犬',40);
+const CAT='<path d="M-18 5q0-8 8-8h17q8 0 8 8v5h-33z" fill="#7B7686"/><path d="M-15 9v13M-8 9v13M6 9v13M12 9v13" stroke="#7B7686" stroke-width="4" stroke-linecap="round"/><path d="M9 -13l1 -9 6 5h5l6 -5 1 9q0 12 -9.500 12t-9.500 -12z" fill="#7B7686"/><circle cx="15" cy="-10" r="1.4" fill="#2A2733"/><circle cx="22" cy="-10" r="1.4" fill="#2A2733"/><path d="M-17 2q-10-6-4-20" stroke="#7B7686" stroke-width="4" stroke-linecap="round" fill="none"/>'+label('ネコ',40);
+const cap=(x,t)=>`<text x="${x}" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#6B6577" font-family="Zen Maru Gothic,Hiragino Sans,sans-serif">${t}</text>`;
+const arrow='<path d="M151 66h16m-6-6l6 6-6 6" stroke="#6B6577" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+const svg=(alt,b)=>`<svg viewBox="0 0 320 128" role="img" aria-label="${alt}">${b}</svg>`;
+// 教える人・教わる人・賞をもらう人
+const school=(t,l,w)=>{const m={s:SATO,k:KIDS},n={s:'佐藤先生',k:'生徒'};
+  return svg(`${n[t]}が${n[l]}に教え、${n[w]}が賞をもらう`,cap(74,'教える')+cap(246,'賞をもらう')+'<rect x="8" y="26" width="46" height="34" rx="4" fill="#2F6458"/><path d="M15 38h26M15 46h18" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/>'
+  +P('t',66,72,.95,m[t])+P('l',118,72,.95,m[l])+arrow+'<path d="M206 104h80v16h-80z" fill="#F0D9A8"/><path d="M270 38h22v8q0 11 -11 11t-11 -11zM279 57h4v8h-4zM274 65h14v4h-14z" fill="#E0AC55"/>'+P('w',240,70,.95,m[w]))};
+// 追いかける側・追われる側・逃げる側
+const chase=(a,b,f)=>{const m={d:DOG,c:CAT},n={d:'犬',c:'ネコ'};
+  return svg(`${n[a]}が${n[b]}を追いかけ、${n[f]}が逃げる`,cap(74,'追いかける')+cap(246,'逃げる')+P('t',34,74,.82,m[a])+P('l',112,74,.82,m[b])+arrow+'<path d="M186 62h18M182 74h20M188 86h14" stroke="#D8CFC0" stroke-width="4" stroke-linecap="round"/>'+P('w',246,74,.95,m[f]))};
+const shop='<path d="M150 34h120v80H150z" fill="#FFF4DC"/><path d="M142 34h136l-8-16H150z" fill="#C9461F"/><text x="210" y="31" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Nunito,sans-serif">RESTAURANT</text>';
+const run=k=>({
+ own:svg('彼女がレストランの店主をしている',shop+P('w',210,64,.9,HER)+'<path d="M160 84h100v30H160z" fill="#B98554"/><text x="210" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Zen Maru Gothic,sans-serif">店主</text>'),
+ dash:svg('彼女がレストランへ走っている',shop+'<path d="M24 62h22M18 74h26M26 86h18" stroke="#D8CFC0" stroke-width="4" stroke-linecap="round"/>'+P('w',84,72,.95,HER)+'<path d="M108 74h22m-7-7l7 7-7 7" stroke="#6B6577" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
+ eat:svg('彼女がレストランで食べている',shop+P('w',190,70,.85,HER)+'<path d="M206 92h50v6h-50zM228 98h6v16h-6z" fill="#B98554"/><path d="M216 90a15 7 0 0 0 30 0z" fill="#fff" stroke="#6B6577" stroke-width="2"/>')})[k];
+// ---- 問題。読み違いごとに絵を 1 枚ずつ用意し、選んだ絵から詰まった場所を決める
+const Q=[
+ {wall:0,parts:[['The students','s'],[' taught by Mr. Sato','c'],[' won','v'],[' the prize.','']],
+  pics:[['k','s','k'],['s','k','k'],['s','k','s']].map(a=>()=>school(...a)),right:1,
+  // 解説の 1 こま: [強調する所, 言葉, 秒, 動き]
+  tell:[[0,'あなたには、こう見えていました。',2.6],['v','では、これについて説明します。<br>本当の動詞は <b>won</b> だけです。',3.8],['hide','<b>taught by Mr. Sato</b> をいったん隠すと、文の芯が残ります。「生徒が賞をもらった」。',5],['c','隠した所は、どんな生徒かの説明。<b>「佐藤先生に教わった」</b>生徒です。',4.6],['all','だから、教えているのは佐藤先生です。',4,'fix'],['all','この形は、会話ではめったに出ません。<br><b>会話ができても、読むと詰まる</b>のはこのためです。',6.4,'freq']]},
+ {wall:1,parts:[['She',''],[' ran','c'],[' a small restaurant.','']],pics:[()=>run('dash'),()=>run('eat'),()=>run('own')],right:2,
+  tell:[[0,'あなたには、こう見えていました。',2.6],['c','では、これについて説明します。<br><b>ran</b> のすぐ後ろを見てください。',3.8],['c','「走る」なら ran <b>to</b> a restaurant。ここには to がありません。',4.8],['c','run ＋ 店や会社は、<b>「経営する」</b>です。',4,'fix']]},
+ {wall:2,parts:[['The dog','s'],[' the cat chased','c'],[' ran','v'],[' away.','']],
+  pics:[['c','d','d'],['d','c','c'],['c','d','c']].map(a=>()=>chase(...a)),right:0,
+  tell:[[0,'あなたには、こう見えていました。',2.6],['v','では、これについて説明します。<br>本当の動詞は <b>ran</b> だけです。',3.8],['hide','<b>the cat chased</b> をいったん隠すと、「犬が逃げた」が残ります。',4.6],['c','隠した所は、どんな犬かの説明。つなぎの that が省かれた、<b>「ネコが追いかけた」</b>犬です。',5.2],['all','だから、追われたのは犬です。',3.6,'fix']]}];
+const WALLS=[['名詞の後ろの説明','taught by ～ のように、後ろから説明する形'],['知っている語の別の意味','run a restaurant の run'],['隠れたつなぎ','the dog (that) the cat chased'],['単語そのもの','意味を知らない語']];
+const app=document.getElementById('app');let i=0,found=[null,null,null,null],unknown=[];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const map=()=>`<div class="map">${WALLS.map((w,k)=>{const s=found[k];return `<div class="spot ${s===null?'fog':s?'wall':'clear'}"${s===null?' aria-label="まだ分からない場所"':''}><b>${w[0]}</b><small>${s===null?w[1]:s?(k===3?unknown.join('、'):'ここで詰まっている'):'読めている'}</small></div>`}).join('')}</div>`;
+const text=(q,on)=>q.parts.map(([t,k])=>`${t[0]===' '?' ':''}<span class="${k==='c'?(on==='hide'?'dim':on==='c'||on==='all'?'chunk':''):''} ${k==='v'&&(on==='v'||on==='all'||on==='hide')?'verb':''}">${t.trim()}</span>`).join('');
+const dots=()=>`<div class="dots" role="img" aria-label="${Q.length} 問中 ${i+1} 問目">${Q.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`;
+const go=h=>{app.innerHTML=h;scrollTo(0,0)};
+// 足元から次の印まで、線を 1 本引く。その先はまだ見えなくてよい
+function tape(marks,to){const X=[24,150,240,320],y=46;return `<svg class="tape" viewBox="0 0 340 84" role="img" aria-label="${marks.filter(Boolean).join('、')}"><path d="M24 ${y}H336" stroke="#E9E2D6" stroke-width="5" stroke-dasharray="1 13" stroke-linecap="round"/><path class="ink" d="M24 ${y}H${X[to]}" stroke="#C9461F" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/>${marks.map((t,k)=>t?`<g class="mk" data-k="${k}"><circle cx="${X[k]}" cy="${y}" r="9" fill="${k<=to?'#fff':'#F3EEE4'}" stroke="${k<=to?'#C9461F':'#D8CFC0'}" stroke-width="4"/><text x="${X[k]}" y="${k%2?22:76}" text-anchor="${k===0?'start':k===3?'end':'middle'}" ${k===0?'dx="-14"':''} font-size="13" font-weight="700" fill="${k<=to?'#2A2733':'#6B6577'}" font-family="Zen Maru Gothic,Hiragino Sans,sans-serif">${t}</text></g>`:'').join('')}</svg>`}
+function draw(){if(calm)return;const p=app.querySelector('.ink');p.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:1500,delay:500,easing:'ease-in-out',fill:'backwards'});app.querySelectorAll('.mk').forEach((g,k)=>g.animate([{opacity:0},{opacity:1}],{duration:400,delay:k?700+k*700:0,fill:'backwards'}))}
+function start(){i=0;found=[null,null,null,null];unknown=[];playing++;go(`<p class="think">自分は、どこが足りないんだろう。<br>どこから、始めればいいんだろう。</p><h1>最初の線は、<br>こちらで引きます。</h1>${tape(['いま','3 問だけ'],1)}<p>ぜんぶやろうとしなくて大丈夫です。まず<b>この線の先まで</b>。英文に合う絵を選ぶだけで、どこから始めればよいかが分かります。</p><button class="btn" id="a">線の先まで行ってみる（約 2 分）</button>
+<ul class="why"><li><b>間違えて大丈夫です。</b>先に当てずっぽうで選んでから答えを見た人は、最初から答えを読んだ人より、よく覚えていました。<small>Pan ほか (2026)。絵と単語の選択問題で調べた 4 つの実験</small></li><li><b>分からなくて当たり前です。</b>自分で見積もった力と実際の成績は、ぴったりとは重なりません。<small>Li と Zhang (2021)。67 の研究のまとめで、相関は 0.47</small></li></ul>`);draw();app.querySelector('#a').onclick=ask}
+function ask(){const q=Q[i];go(`${dots()}<p class="sub">この文に合う絵は、どれ？</p><p class="sentence" lang="en">${text(q,0)}</p><div class="choices">${q.pics.map((f,k)=>`<button class="pic" data-k="${k}">${f()}</button>`).join('')}</div><button class="link" id="w">知らない単語がある</button>`);
+  app.querySelectorAll('.pic').forEach(b=>b.onclick=()=>+b.dataset.k===q.right?ok():fix(+b.dataset.k));app.querySelector('#w').onclick=pick}
+function pick(){const q=Q[i],ws=q.parts.map(p=>p[0]).join('').split(' ');const on=new Set();go(`${dots()}<p class="sub">知らない単語を押してください。</p><p class="sentence" lang="en">${ws.map((w,k)=>`<button aria-pressed="false" data-k="${k}">${w}</button>`).join(' ')}</p><button class="btn" id="n" disabled>この単語を覚える</button><button class="link" id="b">絵を選ぶ画面に戻る</button>`);
+  app.querySelectorAll('.sentence button').forEach(b=>b.onclick=()=>{const w=ws[b.dataset.k].replace(/\W/g,'');on.has(w)?on.delete(w):on.add(w);b.setAttribute('aria-pressed',on.has(w));app.querySelector('#n').disabled=!on.size});
+  app.querySelector('#n').onclick=()=>{unknown.push(...[...on].filter(w=>!unknown.includes(w)));found[3]=true;step()};app.querySelector('#b').onclick=ask}
+function ok(){const q=Q[i];found[q.wall]=false;go(`${dots()}<p class="sentence" lang="en">${text(q,'all')}</p><div class="stage right">${q.pics[q.right]()}</div><p class="say">その場面です。ここでは詰まっていません。</p><button class="btn" id="n">次へ</button>`);app.querySelector('#n').onclick=step}
+// 読み違いの絵から始め、解説を最後まで自動で流す
+const later=ms=>new Promise(f=>setTimeout(f,ms));let playing=0;
+async function fix(k){const q=Q[i],me=++playing;found[q.wall]=true;const total=q.tell.reduce((t,x)=>t+x[2],0);
+  go(`${dots()}<p class="sentence" lang="en" id="t">${text(q,0)}</p><div class="stage yours" id="st">${q.pics[k]()}</div><div class="timer"><i id="bar"></i></div><p class="say" id="say"></p><button class="btn" id="n">次へ</button><button class="link" id="again">もう一度見る</button>`);
+  const $=x=>app.querySelector(x),t=$('#t'),spans=()=>[...t.children];$('#n').onclick=()=>{playing++;step()};$('#again').onclick=()=>fix(k);
+  $('#bar').animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:total*1000,fill:'forwards'});
+  for(const [on,say,sec,act] of q.tell){if(me!==playing)return;
+    const look=document.createElement('p');look.innerHTML=text(q,on);[...look.children].forEach((e,n)=>spans()[n].className=e.className);
+    $('#say').innerHTML=say;if(!calm)$('#say').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],450);
+    if(act==='fix'){$('#st').className='stage right';morph($('#st'),q.pics[q.right]())}
+    if(act==='freq')freq($('#st'));
+    await later(sec*1000)}}
+// 100 文のうち何文に出るか (GUM コーパスを数えた値)
+function freq(st){const g=(n,name)=>`<div><div class="grid" role="img" aria-label="${name}では 100 文のうち ${n} 文">${Array.from({length:100},(_,k)=>`<i data-on="${k<n?1:''}"></i>`).join('')}</div>${name}<small>100 文のうち <strong>${n}</strong> 文</small></div>`;
+  st.className='stage';st.innerHTML=`<div class="freq">${g(2,'会話')}${g(15,'ニュース')}</div>`;
+  st.querySelectorAll('[data-on="1"]').forEach((e,k)=>e.animate([{background:'#E9E2D6',transform:'scale(1)'},{background:'#C9461F',transform:'scale(1.7)',offset:.6},{background:'#C9461F',transform:'scale(1)'}],{duration:calm?1:500,delay:calm?0:300+k*130,fill:'forwards'}))}
+function morph(st,html){const old=[...st.querySelectorAll('.who')].map(g=>({body:g.innerHTML,t:g.style.transform}));st.innerHTML=html;if(calm)return;
+  st.querySelectorAll('.who').forEach(g=>{const from=old.find(o=>o.body===g.innerHTML&&!o.used)||null;const to=g.style.transform;
+    if(from){from.used=true;if(from.t!==to)g.animate([{transform:from.t},{transform:to}],{duration:1100,easing:'cubic-bezier(.5,0,.2,1)'})}else g.animate([{opacity:0},{opacity:1}],{duration:900})})}
+function step(){i++;i<Q.length?ask():result()}
+function result(){if(found[3]===null)found[3]=false;const walls=found.map((f,k)=>f?k:-1).filter(k=>k>=0);const shown=found;found=[null,null,null,null];
+  go(`<h1>${walls.length?'ここから<br>始めましょう。':'この 3 つでは、<br>詰まっていません。'}</h1>${tape(['','ここまで来た',walls.length?'次はここ':'次の 3 問'],2)}${map()}<div class="next">${walls.length?`<b>次の線: ${WALLS[walls[0]][0]}</b><p class="sub">同じ形の文を、あと 3 つだけ。ほかは、今は気にしなくて大丈夫です。</p>`:'<b>次の線: もっと長い文で確かめる</b><p class="sub">あと 3 問だけです。</p>'}<button class="btn">次の線まで行く</button></div><div class="next len"><b>読む英語は、話す英語の 2 倍以上長い</b><p class="sub">1 文の語数の平均</p><p>会話　約 8 語</p><div class="talk">${'<i></i>'.repeat(8)}</div><p>ニュース　約 20 語</p><div>${'<i></i>'.repeat(20)}</div><p class="sub">米ジョージタウン大学の英文資料 GUM の会話 1706 文、ニュース 765 文を数えた値です。</p></div><button class="link" id="r">もう一度見つける</button>`);
+  draw();setTimeout(()=>{found=shown;app.querySelectorAll('.spot').forEach((e,k)=>setTimeout(()=>{e.className='spot '+(found[k]?'wall':'clear');e.querySelector('small').textContent=found[k]?(k===3?unknown.join('、'):'ここで詰まっている'):'読めている'},calm?0:k*450))},calm?0:500);
+  app.querySelector('#r').onclick=start}
+start();
+</script>
+</body>
+</html>
