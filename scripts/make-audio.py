@@ -43,6 +43,17 @@ def phonemes(model, voice, text):
         sounds = sounds.replace(wrong, right)
     return sounds, lang
 
+# このモデルは短い文が苦手で (公式の VOICES.md: 10〜20 記号より短いと弱い)、単語 1 つだと mouth が mouse に、bag が bug に聞こえる。
+# 声の調子は文の長さごとに 1 行ずつあるので、単語 1 つには長い文の行を使う。それでもまぎらわしい語と、聞き取りにくかった短い文は、
+# いくつかの行で作って音声認識に聞かせ、いちばんはっきり聞き分けられた行を audio-takes.json に書いてある
+LONG = 100
+TAKES = json.load(open(f"{ROOT}/scripts/audio-takes.json"))
+
+def style(model, voice, text):
+    rows = model.get_voice_style(voice)
+    row = TAKES[voice].get(text, None if " " in text else LONG)
+    return rows if row is None else rows[[row - 1] * len(rows)]
+
 items = {}
 for voice, text in json.load(sys.stdin):
     k = key(voice, text)
@@ -60,7 +71,7 @@ if todo:
 for n, k in enumerate(todo, 1):
     voice, text = items[k]
     sounds, lang = phonemes(model, voice, text)
-    samples, rate = model.create(sounds, voice=voice, speed=0.9, lang=lang, is_phonemes=True)
+    samples, rate = model.create(sounds, voice=style(model, voice, text), speed=0.9, lang=lang, is_phonemes=True)
     tmp = f"{OUT}/{k}.part"
     subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-",
                     "-af", "loudnorm=I=-18:TP=-2,aresample=24000", "-c:a", "libmp3lame", "-b:a", "40k", "-f", "mp3", tmp],

@@ -57,6 +57,13 @@ test("音声の鍵は重ならず、一覧に載せた音声は全部ある", ()
   }
 });
 
+test("音声の作り方を選んだ表には、いま使う語と文だけがある", () => {
+  const used = new Set(audioList().map(([voice, text]) => `${voice} ${text}`));
+  const takes = JSON.parse(readFileSync(join(import.meta.dirname, "../../scripts/audio-takes.json"), "utf8"));
+  const chosen = Object.entries(takes).flatMap(([voice, rows]) => Object.keys(rows).map((text) => `${voice} ${text}`));
+  assert.deepEqual(chosen.filter((x) => !used.has(x)), []);
+});
+
 test("変化した形も、もとの収録語に結びつく", () => {
   const byText = new Map(words.map((w) => [w.english.toLowerCase(), w]));
   const names = (text) => findWords(text, byText).map((w) => w.english);

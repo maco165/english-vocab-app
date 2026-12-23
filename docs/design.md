@@ -83,7 +83,7 @@
 - 会話の練習（`?page=talk`）: 文法 58 項目に 1 つずつの日常会話。読む・聞く・「なんと言っている？」「どう訳せる？」の問題のあと、役と進め方を書いた文を渡して AI と話す
 - 文を押すと、訳と手がかりのほかに、その文の単語の意味・発音・語源が出る。文字を隠して、耳だけで聞くこともできる。読み上げの速さ（0.6 倍・0.8 倍・ふつう・1.2 倍）を選べて、ほかの画面の「聞く」にも効く
 - 文章は `src/data/readings/`、会話は `src/data/conversations.json`
-- 音声は、前もって合成したファイル（`public/audio/`）を鳴らす。英文を直したら `node scripts/audio-list.mjs | <kokoro-onnx の入った python> scripts/make-audio.py <モデルのフォルダー>` で、変わった文だけ作り直す。日付・時刻・記号などの読み方の直しは、`make-audio.py` の `SPOKEN` と `SOUNDS` に書く。音声の無い文は、端末の読み上げで鳴る
+- 音声は、前もって合成したファイル（`public/audio/`）を鳴らす。英文を直したら `node scripts/audio-list.mjs | <kokoro-onnx の入った python> scripts/make-audio.py <モデルのフォルダー>` で、変わった文だけ作り直す。日付・時刻・記号などの読み方の直しは、`make-audio.py` の `SPOKEN` と `SOUNDS` に書く。聞き分けの組を変えたら、相手の語と聞き分けられるかを確かめ、まぎらわしい語は作り方を `audio-takes.json` で選び直す。音声の無い文は、端末の読み上げで鳴る
 
 ### AI に聞く
 - 単語・文法・解説・静的なページから、質問の文を入れた状態で Claude か ChatGPT を新しいタブで開く。サイトからは何も送らない
@@ -268,6 +268,7 @@ english-vocab-app/
 │   ├── count-coverage.py     # 段階ごとの語で、実際の英文の何割が分かるかを数える
 │   ├── audio-list.mjs        # 音声を作る英文の一覧
 │   ├── make-audio.py         # 音声を作る（Kokoro-82M。無くても、端末の読み上げで動く）
+│   ├── audio-takes.json      # まぎらわしい語の、選んだ作り方
 │   ├── render-og.cjs         # ガイドの章の共有用の画像を作る（playwright が要る）
 │   ├── render-readme.cjs     # README の看板と画面の写真を作る（playwright が要る）
 │   ├── count-path-words.py   # 技術の文書・ログ・会話に、収録語がどれだけ出るかを数える
