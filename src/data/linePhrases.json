@@ -1,0 +1,1874 @@
+{
+ "phrases": {
+  "a few": "少しの",
+  "a lot": "たくさん",
+  "a lot of": "たくさんの",
+  "again and again": "何度も何度も",
+  "all right": "わかりました",
+  "all this time": "この間ずっと",
+  "as long as": "〜しさえすれば",
+  "as soon as": "〜するとすぐに",
+  "ask for": "〜を求める",
+  "at a time": "一度に",
+  "at all": "全然〜ない",
+  "at first": "最初は",
+  "at once": "すぐに",
+  "be careful": "気をつけて",
+  "been to": "〜へ行ったことがある",
+  "by air": "航空便で",
+  "by themselves": "自分で",
+  "can i have": "〜をもらえますか",
+  "care for": "〜の世話をする",
+  "check in": "チェックインする",
+  "city office": "市役所",
+  "coffee maker": "コーヒーメーカー",
+  "coffee shop": "喫茶店",
+  "come on": "さあ、ほら",
+  "come out": "出てくる",
+  "come up with": "〜を思いつく",
+  "convenience store": "コンビニ",
+  "could we have": "〜をいただけますか",
+  "don't have to": "〜しなくてよい",
+  "don't worry": "心配しないで",
+  "even if": "たとえ〜でも",
+  "excuse me": "すみません",
+  "feel like": "〜のように感じる",
+  "find out": "〜を知る",
+  "for a moment": "少しの間",
+  "for free": "無料で",
+  "for here or to go": "店内か、持ち帰りか",
+  "for months": "何か月も",
+  "for themselves": "自分で",
+  "for years": "何年も",
+  "from now on": "これからは",
+  "front door": "玄関",
+  "get up": "起きる",
+  "go back": "戻る",
+  "go out": "出かける",
+  "go to bed": "寝る",
+  "going to": "〜する予定だ",
+  "good evening": "こんばんは",
+  "good for you": "えらいね",
+  "good luck": "幸運を祈ります",
+  "good morning": "おはよう",
+  "good night": "おやすみなさい",
+  "had to": "〜しなければならなかった",
+  "have a good day": "よい一日を",
+  "have a nice day": "よい一日を",
+  "have a nice trip": "よい旅を",
+  "have to": "〜しなければならない",
+  "here it is": "ここにあった",
+  "here they are": "ここにあった",
+  "here you are": "はい、どうぞ",
+  "high school": "高校",
+  "hot chocolate": "ココア",
+  "how about": "〜はどうですか",
+  "how far": "どのくらいの距離",
+  "how long": "どのくらい長く",
+  "how many": "いくつの",
+  "how much": "いくら",
+  "how to": "〜のしかた",
+  "i'd like to": "〜したいのですが",
+  "i'd love to": "ぜひそうしたい",
+  "i'm glad to hear that": "それはよかったです",
+  "i'm sorry": "申し訳ありません",
+  "i'm sorry to hear that": "それは大変でしたね",
+  "if i were you": "私なら",
+  "in front of": "〜の前で",
+  "instead of": "〜の代わりに",
+  "keep going": "続ける",
+  "less than": "〜より少なく",
+  "let me": "〜させてください",
+  "little by little": "少しずつ",
+  "little sister": "妹（いもうと）",
+  "log file": "ログ（記録）ファイル",
+  "log in": "ログインする",
+  "look for": "〜を探す",
+  "look like": "〜のように見える",
+  "look over": "〜に目を通す",
+  "look up": "見上げる",
+  "lucky you": "いいなあ",
+  "made in": "〜製の",
+  "made of": "〜でできた",
+  "make a mistake": "間違える",
+  "make mistakes": "間違える",
+  "me neither": "私も（〜ない）",
+  "me too": "私も",
+  "more than": "〜より多く",
+  "most of": "〜のほとんど",
+  "must not": "〜してはいけない",
+  "next to": "〜の隣に",
+  "nice to meet you": "はじめまして",
+  "no longer": "もう〜ない",
+  "no problem": "大丈夫です",
+  "not have to": "〜しなくてよい",
+  "not once": "一度も〜ない",
+  "not only": "〜だけでなく",
+  "not very": "あまり〜ない",
+  "not yet": "まだです",
+  "o'clock": "〜時",
+  "of course": "もちろん",
+  "oh no": "しまった、大変だ",
+  "on duty": "当番の",
+  "on foot": "歩いて",
+  "on its way": "こちらへ向かって",
+  "on sale": "セール中で",
+  "one day": "ある日",
+  "over there": "向こうに",
+  "pick up": "〜を拾う",
+  "post office": "郵便局",
+  "put off": "〜を延期する",
+  "put on": "〜を着る",
+  "rather than": "〜ではなく",
+  "rice ball": "おにぎり",
+  "right away": "すぐに",
+  "right now": "今すぐ",
+  "run out of": "〜がなくなる",
+  "say hello to": "〜によろしく伝える",
+  "see you": "また会いましょう",
+  "sell out": "売り切れる",
+  "sit down": "座る",
+  "slow down": "〜を遅くする",
+  "so can you": "あなたにもできる",
+  "so that": "〜できるように",
+  "sorry to hear that": "それはお気の毒に",
+  "sound like": "〜のように聞こえる",
+  "sounds good": "いいですね",
+  "source code": "ソースコード",
+  "stay up": "夜ふかしする",
+  "take a bath": "お風呂に入る",
+  "take a picture": "写真をとる",
+  "take care": "気をつけて",
+  "take notes": "メモを取る",
+  "take pictures": "写真をとる",
+  "thank you": "ありがとう",
+  "thank you so much": "本当にありがとう",
+  "thanks so much": "本当にありがとう",
+  "that's right": "そのとおり",
+  "that's too bad": "残念です",
+  "the truth is": "実は",
+  "ticket gate": "改札",
+  "to go please": "持ち帰りでお願いします",
+  "too much": "多すぎる",
+  "turn off": "〜を消す",
+  "turn on": "〜をつける",
+  "tv show": "テレビ番組",
+  "up to": "〜まで",
+  "wake up": "目を覚ます、起きる",
+  "want to": "〜したい",
+  "welcome back": "お帰りなさい",
+  "were born": "生まれた",
+  "what about": "〜はどうですか",
+  "what time": "何時に",
+  "what to do": "どうすればよいか",
+  "what was worse": "さらに悪いことに",
+  "why don't we": "〜しませんか",
+  "would you like": "〜がほしいですか",
+  "would you mind": "〜してもらえますか",
+  "yes please": "はい、お願いします",
+  "you poor thing": "かわいそうに",
+  "you're welcome": "どういたしまして"
+ },
+ "lines": {
+  "It copied 300 files to backup.example.com.": {
+   "copy": "コピーする",
+   "example": ""
+  },
+  "One file was too large, so it was skipped.": {
+   "too": "あまりに〜すぎる"
+  },
+  "The backup finished at 2:15 a.m.": {
+   "finish": "終わる"
+  },
+  "There were no errors.": {
+   "error": "エラー（誤り）"
+  },
+  "This command copies a file to a new place.": {
+   "command": "コマンド（命令）",
+   "copy": "コピーする"
+  },
+  "Type the name of the file first.": {
+   "type": "キーボードで打つ",
+   "first": "最初に"
+  },
+  "Then type the name of the new folder.": {
+   "type": "キーボードで打つ"
+  },
+  "Use -r to copy a folder and all its files.": {
+   "copy": "コピーする"
+  },
+  "The command does not delete the old file.": {
+   "command": "コマンド（命令）",
+   "old": "前の"
+  },
+  "Use -h to see the help page.": {
+   "help": "ヘルプ（使い方）"
+  },
+  "Open the settings page and choose your language.": {
+   "open": "開く",
+   "setting": "（機械の）設定"
+  },
+  "The default language is English.": {
+   "default": "初期設定の"
+  },
+  "You can change the text size, too.": {
+   "text": "文字"
+  },
+  "Click Save before you close the page.": {
+   "save": "（データを）保存する",
+   "before": "〜する前に",
+   "close": "閉じる"
+  },
+  "If you do not save, your changes will be lost.": {
+   "save": "（データを）保存する",
+   "change": "変更",
+   "lost": "失われた"
+  },
+  "We fixed a bug on the login page.": {
+   "fix": "直す",
+   "bug": "バグ（不具合）"
+  },
+  "The search page is faster than before.": {
+   "search": "検索",
+   "fast": "速い",
+   "before": "前に"
+  },
+  "Please update the app today.": {
+   "please": "〜してください"
+  },
+  "10:02:11 Connection to db.example.com failed: timeout after 30 seconds.": {
+   "connection": "接続",
+   "second": "秒",
+   "example": ""
+  },
+  "10:02:12 Trying again in 5 seconds.": {
+   "second": "秒"
+  },
+  "10:02:17 Connection refused by 192.0.2.15.": {
+   "connection": "接続"
+  },
+  "10:02:18 Could not reach the database after 2 attempts.": {
+   "reach": "〜に届く",
+   "attempt": "試み"
+  },
+  "10:02:18 Using saved data until the database is back.": {
+   "save": "（データを）保存する",
+   "until": "〜するまで"
+  },
+  "10:05:41 All services are running again.": {
+   "running": "動いている"
+  },
+  "This command deletes log files that are older than 30 days.": {
+   "command": "コマンド（命令）"
+  },
+  "With --test, it only shows the files and deletes nothing.": {
+   "test": "試す"
+  },
+  "We recommend using --test before you delete anything.": {
+   "test": "試す",
+   "before": "〜する前に"
+  },
+  "Deleted files cannot be recovered.": {
+   "recover": "元に戻す"
+  },
+  "You must be an administrator to run this command.": {
+   "run": "動かす",
+   "command": "コマンド（命令）"
+  },
+  "On May 12, our website was down for 40 minutes.": {
+   "down": "止まって"
+  },
+  "The problem was caused by a wrong setting.": {
+   "setting": "（機械の）設定"
+  },
+  "The setting was changed during a regular update.": {
+   "setting": "（機械の）設定",
+   "regular": "定期的な",
+   "update": "更新"
+  },
+  "We noticed the problem when users could not log in.": {
+   "notice": "気づく",
+   "when": "〜するとき"
+  },
+  "We returned to the old setting, and the site recovered at 3:20 p.m.": {
+   "old": "前の",
+   "setting": "（機械の）設定",
+   "site": "サイト"
+  },
+  "No customer data was lost.": {
+   "lost": "失われた"
+  },
+  "From now on, two people will check every change.": {
+   "change": "変更"
+  },
+  "This API returns the weather for a city.": {
+   "return": "返す"
+  },
+  "Send the name of the city in your request.": {
+   "request": "要求（リクエスト）"
+  },
+  "Each request must include your API key.": {
+   "request": "要求（リクエスト）"
+  },
+  "If the key is missing, the server returns error 401.": {
+   "missing": "欠けている",
+   "return": "返す",
+   "error": "エラー（誤り）"
+  },
+  "The response contains the temperature, which is shown in Celsius.": {
+   "temperature": "気温",
+   "show": "示す"
+  },
+  "You can send up to 100 requests per hour.": {
+   "request": "要求（リクエスト）"
+  },
+  "When you reach the limit, you have to wait until the next hour.": {
+   "when": "〜するとき",
+   "reach": "〜に達する",
+   "limit": "限度"
+  },
+  "Thanks for the quick fix; the code is much easier to read now.": {
+   "thanks": "ありがとう",
+   "fix": "修正",
+   "code": "（プログラムの）コード",
+   "much": "ずっと"
+  },
+  "However, I think this function should be split into two parts.": {
+   "function": "関数",
+   "into": "〜に"
+  },
+  "It reads the file and sends the email, which makes it hard to test.": {
+   "make": "（人を）〜にする",
+   "hard": "難しい",
+   "test": "試す"
+  },
+  "If I were you, I would return an error instead of null.": {
+   "return": "返す",
+   "error": "エラー（誤り）"
+  },
+  "The name 'data' is not clear, so please choose a better one.": {
+   "please": "〜してください"
+  },
+  "Once these points are fixed, I will approve the change.": {
+   "once": "いったん〜したら",
+   "fix": "直す",
+   "change": "変更"
+  },
+  "Starting with version 5.0, the old login method will no longer work.": {
+   "work": "（機械が）動く"
+  },
+  "It was introduced ten years ago, when most sites did not use encryption.": {
+   "introduce": "導入する",
+   "when": "〜するとき",
+   "most": "ほとんどの",
+   "site": "サイト"
+  },
+  "Applications using the old method should be updated before June 30.": {
+   "application": "アプリ"
+  },
+  "If you have already moved to the new method, no action is needed.": {
+   "move": "移る"
+  },
+  "To find out which method you are using, run the status command.": {
+   "run": "動かす",
+   "status": "状態",
+   "command": "コマンド（命令）"
+  },
+  "The settings file does not have to be changed by hand.": {
+   "setting": "（機械の）設定"
+  },
+  "The update tool rewrites it and keeps a copy of the original.": {
+   "original": "原物"
+  },
+  "At 9:40 a.m., users reported that pages were loading slowly.": {
+   "report": "報告する",
+   "load": "（データを）読み込む"
+  },
+  "At first, we suspected the network, but it was working normally.": {
+   "network": "ネットワーク",
+   "working": "動いている",
+   "normally": "正常に"
+  },
+  "Old log files had been growing for months without being noticed.": {
+   "grow": "（数や量が）増える",
+   "being": "〜されること",
+   "notice": "気づく"
+  },
+  "Restarting did not help because the disk was still full.": {
+   "help": "役に立つ"
+  },
+  "If we had set an alert, we could have prevented the trouble.": {
+   "set": "設定する"
+  },
+  "We now delete old logs every week and watch the disk space.": {
+   "log": "ログ（記録）",
+   "watch": "見張る",
+   "space": "空き容量"
+  },
+  "An API key is a secret that identifies your application.": {
+   "application": "アプリ"
+  },
+  "Never share it in public code, even if the project is small.": {
+   "share": "人に見せる",
+   "public": "公開の",
+   "code": "（プログラムの）コード",
+   "project": "プロジェクト"
+  },
+  "Anyone who finds your key may use it and leave you with the bill.": {
+   "leave": "残す"
+  },
+  "Keep it in an environment variable rather than in the source code.": {
+   "variable": "変数"
+  },
+  "The old key stops working as soon as the new one is created.": {
+   "stop": "〜しなくなる",
+   "working": "動くこと"
+  },
+  "It is safer to use a different key for each application.": {
+   "application": "アプリ"
+  },
+  "We are going to clean the room and move some books.": {
+   "clean": "掃除する",
+   "move": "動かす"
+  },
+  "The library will open again on Tuesday at 9 a.m.": {
+   "open": "開く"
+  },
+  "Please return them by December 20.": {
+   "please": "〜してください",
+   "return": "返す"
+  },
+  "But please bring your guitar because we want to sing.": {
+   "please": "〜してください"
+  },
+  "Can you come with your sister?": {
+   "sister": "妹（いもうと）"
+  },
+  "Please call me by Thursday.": {
+   "please": "〜してください"
+  },
+  "Yuki was walking home in the rain.": {
+   "walking": "歩いている",
+   "home": "家へ"
+  },
+  "She saw a small black dog near the station.": {
+   "see": "見る"
+  },
+  "It was wet and looked hungry.": {
+   "look": "〜に見える"
+  },
+  "Then an old man came and said, \"That is my dog!\"": {
+   "old": "年を取った"
+  },
+  "He was very happy, and he thanked her many times.": {
+   "happy": "うれしい",
+   "time": "回"
+  },
+  "We asked 40 students about their favorite subjects.": {
+   "subject": "教科"
+  },
+  "This graph shows the answers.": {
+   "show": "示す"
+  },
+  "English was the most popular subject with 15 students.": {
+   "subject": "教科"
+  },
+  "Science was second, and 12 students chose it.": {
+   "science": "理科"
+  },
+  "Only three students liked math the best.": {
+   "best": "最もよく"
+  },
+  "Dear Mr. and Mrs. Brown, thank you for everything you did for me.": {
+   "brown": ""
+  },
+  "I miss the pancakes that you made every morning.": {
+   "miss": "〜が恋しい"
+  },
+  "They want you to visit us in Japan next spring.": {
+   "want": "〜してほしい"
+  },
+  "Please tell me when you can come.": {
+   "please": "〜してください",
+   "tell": "教える"
+  },
+  "Bees have an interesting way to share information.": {
+   "way": "方法"
+  },
+  "When a bee finds good flowers, it flies back to its home.": {
+   "when": "〜するとき"
+  },
+  "The dance tells them where the flowers are.": {
+   "dance": "踊り",
+   "tell": "教える"
+  },
+  "A longer dance means that the flowers are farther away.": {
+   "dance": "踊り"
+  },
+  "After watching the dance, the other bees fly to the flowers.": {
+   "after": "〜した後で",
+   "dance": "踊り"
+  },
+  "Scientists have studied this dance for many years.": {
+   "study": "研究する",
+   "dance": "踊り"
+  },
+  "Our city will hold a river cleaning day on Sunday, October 4.": {
+   "hold": "（会などを）開く",
+   "clean": "掃除する"
+  },
+  "Children under 12 must come with a parent.": {
+   "under": "〜未満の"
+  },
+  "Gloves and bags will be given to everyone.": {
+   "bag": "袋（ふくろ）",
+   "given": "与えられた"
+  },
+  "If it rains, the event will be moved to the next Sunday.": {
+   "rain": "雨が降る",
+   "move": "動かす"
+  },
+  "I think more people should go to work by bike.": {
+   "work": "仕事"
+  },
+  "First, riding a bike is good for your health.": {
+   "first": "第一に"
+  },
+  "Second, it is cheaper than using a car or a train.": {
+   "second": "第二に"
+  },
+  "Some people say that it is dangerous to ride on busy roads.": {
+   "busy": "混んだ"
+  },
+  "If we had more bike roads, our town would be quieter and cleaner.": {
+   "cleaner": "もっときれいな"
+  },
+  "For these reasons, I believe that bikes are the best choice for short trips.": {
+   "trip": "移動"
+  },
+  "When Mia arrived at the theater, the play had already started.": {
+   "when": "〜するとき",
+   "play": "劇"
+  },
+  "What was worse, she had left her ticket on the kitchen table.": {
+   "leave": "置いてくる"
+  },
+  "If she had checked her bag before leaving, she would have noticed the mistake.": {
+   "before": "〜する前に",
+   "notice": "気づく"
+  },
+  "Feeling disappointed, she sat down on a bench outside.": {
+   "feeling": "（〜と）感じて"
+  },
+  "Then she saw her brother running toward her with the ticket.": {
+   "then": "その時",
+   "brother": "弟（おとうと）",
+   "running": "走っている",
+   "see": "見る"
+  },
+  "He had come by bike so that she could see the play.": {
+   "play": "劇"
+  },
+  "Never had she been so happy to see him.": {
+   "happy": "うれしい",
+   "see": "会う"
+  },
+  "This graph shows how long high school students sleep on weekdays.": {
+   "show": "示す"
+  },
+  "About half of the students surveyed sleep less than seven hours.": {
+   "about": "約",
+   "survey": "調査する"
+  },
+  "First-year students sleep the longest, while third-year students sleep the least.": {
+   "long": "長く",
+   "while": "〜だが一方",
+   "least": "最も少なく",
+   "first": "1 番目の",
+   "year": "学年"
+  },
+  "The main reason given for short sleep was using smartphones late at night.": {
+   "given": "挙げられた",
+   "sleep": "睡眠",
+   "late": "遅く"
+  },
+  "However, the survey does not prove that sleep is the only cause of this.": {
+   "sleep": "睡眠",
+   "only": "唯一の",
+   "cause": "原因"
+  },
+  "In large cities, the summer heat is becoming a serious problem.": {
+   "heat": "暑さ"
+  },
+  "Covered with concrete, the ground stores heat during the day.": {
+   "store": "蓄える",
+   "day": "昼"
+  },
+  "What some cities have started to do is grow plants on roofs.": {
+   "start": "始める",
+   "grow": "育てる",
+   "roof": "屋上"
+  },
+  "The plants keep the buildings cool, which reduces the use of electricity.": {
+   "keep": "（〜の状態に）しておく",
+   "use": "使用"
+  },
+  "Not only do these gardens help nature, but they also please people.": {
+   "help": "助ける",
+   "please": "喜ばせる"
+  },
+  "However, it costs a lot to build and care for them.": {
+   "build": "作る"
+  },
+  "Some people argue that students should not use AI for their homework.": {
+   "argue": "（理由を挙げて）主張する"
+  },
+  "They worry that students will stop thinking for themselves.": {
+   "stop": "やめる",
+   "think": "考える"
+  },
+  "Used carefully, AI can explain a difficult point as many times as you need.": {
+   "used": "使われた",
+   "time": "回"
+  },
+  "What matters is whether students check the answers by themselves.": {
+   "matter": "重要である"
+  },
+  "A student who only copies an answer will learn nothing from it.": {
+   "copy": "書き写す"
+  },
+  "Excuse me, how can I get to the station?": {
+   "get": "着く"
+  },
+  "Go straight and turn left at the bank.": {
+   "left": "左へ"
+  },
+  "Is it far from here?": {
+   "far": "遠い"
+  },
+  "No, it takes about five minutes on foot.": {
+   "take": "（時間が）かかる",
+   "about": "約"
+  },
+  "Great, thank you for your help.": {
+   "help": "助け"
+  },
+  "Hi, what can I get for you?": {
+   "get": "取ってくる"
+  },
+  "Can I have a small coffee and a cheese sandwich, please?": {
+   "please": "お願いします"
+  },
+  "Sure. Do you want your coffee hot or iced?": {
+   "sure": "もちろん",
+   "hot": "熱い",
+   "ice": "氷で冷やした"
+  },
+  "Hot, please, with a little milk.": {
+   "hot": "熱い",
+   "please": "お願いします",
+   "little": "少し"
+  },
+  "OK. For here or to go?": {
+   "ok": "わかりました"
+  },
+  "To go, please, because my bus leaves in ten minutes.": {
+   "leave": "出る"
+  },
+  "Wow, do you play the piano?": {
+   "play": "（楽器を）弾く"
+  },
+  "No, I play the guitar, but I'm not very good yet.": {
+   "play": "（楽器を）弾く",
+   "good": "上手な"
+  },
+  "I like singing, so let's play together sometime.": {
+   "let": "〜しよう",
+   "play": "（楽器を）弾く"
+  },
+  "I'd love to! Are you free this Friday?": {
+   "free": "空いている"
+  },
+  "We have white and gray, and the gray one is the most popular.": {
+   "white": "白",
+   "gray": "灰色"
+  },
+  "Then I'll take the gray one if it isn't too expensive.": {
+   "then": "それなら",
+   "take": "〜に決める",
+   "too": "あまりに〜すぎる"
+  },
+  "Hello, this is room 305. The shower isn't working.": {
+   "hello": "もしもし",
+   "working": "動いている"
+  },
+  "I'm very sorry to hear that. What is wrong with it?": {
+   "sorry to hear that": "それは申し訳ありません",
+   "wrong": "具合が悪い"
+  },
+  "The water comes out, but it never gets hot.": {
+   "get": "（〜の状態に）なる",
+   "hot": "熱い"
+  },
+  "I see. I'll send someone to check it right away.": {
+   "see": "分かる",
+   "send": "（人を）行かせる"
+  },
+  "Then would you like us to fix it while you're out?": {
+   "then": "それなら",
+   "would you like": "〜してほしいですか",
+   "out": "外出して"
+  },
+  "Yes, please. I'll be back around nine.": {
+   "around": "〜ごろ"
+  },
+  "It will be fixed by then. Enjoy your dinner!": {
+   "then": "その時"
+  },
+  "Do you have a minute to talk about tomorrow's meeting?": {
+   "minute": "ちょっとの間"
+  },
+  "Sure. Is there a problem with the time?": {
+   "sure": "もちろん"
+  },
+  "Yes, two people can't come in the morning.": {
+   "morning": "午前"
+  },
+  "How about moving it to three in the afternoon?": {
+   "move": "動かす"
+  },
+  "That works for me, but is the meeting room free then?": {
+   "work": "都合がよい",
+   "free": "空いている",
+   "then": "その時"
+  },
+  "Let me check. It's booked until three thirty.": {
+   "book": "予約する"
+  },
+  "Then why don't we start at four instead?": {
+   "then": "それなら",
+   "start": "始める"
+  },
+  "Sounds good. I'll let everyone know.": {
+   "know": "知る"
+  },
+  "Almost. Could you tell me what this dish is?": {
+   "almost": "もう少しで",
+   "tell": "教える",
+   "dish": "料理"
+  },
+  "It's grilled fish served with rice and vegetables.": {
+   "rice": "ご飯"
+  },
+  "Then I'll have both, please.": {
+   "then": "それなら",
+   "both": "両方",
+   "please": "お願いします"
+  },
+  "Excuse me, my flight was delayed, and I've missed my connection to Boston.": {
+   "connection": "乗り継ぎ（の便）"
+  },
+  "Here you are. Do you know when the next flight leaves?": {
+   "leave": "出る"
+  },
+  "Is there anything you can do to get me there by tomorrow afternoon?": {
+   "get": "着かせる"
+  },
+  "I could put you on the first flight tomorrow, which arrives at ten.": {
+   "put": "乗せる"
+  },
+  "Yes. Because the delay was our fault, we'll cover your room and dinner.": {
+   "delay": "遅れ",
+   "fault": "責任",
+   "cover": "費用を負担する"
+  },
+  "You look tired. Did you stay up late again?": {
+   "look": "〜に見える",
+   "late": "遅く"
+  },
+  "Yeah, I was watching a drama until two in the morning.": {
+   "drama": "ドラマ",
+   "morning": "午前"
+  },
+  "Lucky you! So, was the drama worth staying up for?": {
+   "drama": "ドラマ"
+  },
+  "Absolutely. It's about a doctor who wakes up two hundred years in the past.": {
+   "absolutely": "もちろん",
+   "past": "過去"
+  },
+  "Then start it this weekend, but don't blame me if you can't sleep.": {
+   "then": "それなら",
+   "start": "始める"
+  },
+  "How did the presentation go yesterday?": {
+   "how": "どう",
+   "go": "（物事が）進む"
+  },
+  "Better than I expected, although I forgot to show one slide.": {
+   "better": "もっとよく",
+   "slide": "スライド"
+  },
+  "That's a relief. What worries me is that they want a lower price.": {
+   "worry": "心配させる"
+  },
+  "Did they tell you how much they can pay?": {
+   "tell": "教える"
+  },
+  "They asked for ten percent off, and they need our answer by Friday.": {
+   "off": "（値段を）引いて"
+  },
+  "If I were you, I'd offer five percent and a longer contract.": {
+   "offer": "提案する"
+  },
+  "Good idea. Would you mind looking over my email before I send it?": {
+   "before": "〜する前に"
+  },
+  "It's hard, but I love the smell of fresh bread.": {
+   "hard": "つらい",
+   "love": "大好きだ",
+   "fresh": "焼きたての"
+  },
+  "My dream is to open a shop by the sea.": {
+   "open": "開く"
+  },
+  "Please come and say hello someday.": {
+   "please": "〜してください"
+  },
+  "He took it everywhere when he was young.": {
+   "take": "持っていく",
+   "when": "〜するとき"
+  },
+  "You have to wait, and I love that.": {
+   "love": "大好きだ"
+  },
+  "Every picture feels like a small present.": {
+   "picture": "写真"
+  },
+  "Hello, and welcome back to my channel!": {
+   "welcome back": "またようこそ"
+  },
+  "You need two eggs, some rice, and a little salt.": {
+   "rice": "ご飯",
+   "little": "少し"
+  },
+  "It takes only five minutes, so don't worry.": {
+   "take": "（時間が）かかる"
+  },
+  "Then wash your hands, and let's begin!": {
+   "then": "それなら",
+   "let": "〜しよう",
+   "begin": "始める"
+  },
+  "If you feel stuck today, this is for you.": {
+   "stuck": "行きづまった"
+  },
+  "You just need to take one small step.": {
+   "just": "ただ〜だけ",
+   "take": "（一歩を）踏み出す",
+   "step": "一歩"
+  },
+  "Two years ago, I was afraid of speaking in public.": {
+   "public": "人前"
+  },
+  "My voice shook, and my hands were cold.": {
+   "shake": "震える",
+   "cold": "冷たい"
+  },
+  "But I kept going, one word at a time.": {
+   "word": "言葉"
+  },
+  "Now I'm standing here, talking to all of you.": {
+   "all": "みんな"
+  },
+  "This is the place where I feel most at home.": {
+   "where": "〜する所に",
+   "home": "くつろいで"
+  },
+  "The owner has been making coffee here for forty years.": {
+   "make": "（飲み物を）いれる"
+  },
+  "He never asks me why I look tired.": {
+   "look": "〜に見える"
+  },
+  "He just gives me a hot cup and smiles.": {
+   "just": "ただ〜だけ",
+   "hot": "熱い"
+  },
+  "The music is soft, and the chairs are older than me.": {
+   "soft": "静かな",
+   "old": "年を取った"
+  },
+  "I've written most of my songs at that corner table.": {
+   "corner": "隅（すみ）",
+   "write": "書く"
+  },
+  "If you're ever in town, come and sit with me.": {
+   "ever": "いつか"
+  },
+  "I started running because I couldn't sleep.": {
+   "start": "始める"
+  },
+  "Everyone in the park was faster than me.": {
+   "fast": "速い"
+  },
+  "But the morning air made me feel new.": {
+   "make": "（人に）〜させる"
+  },
+  "I came in almost last, and I've never been happier.": {
+   "come": "（〜着で）入る",
+   "last": "最後に"
+  },
+  "Slow is fine, as long as you keep moving.": {
+   "fine": "大丈夫な",
+   "keep": "〜し続ける"
+  },
+  "I want to say a few words about Emma.": {
+   "word": "言葉"
+  },
+  "She is the kindest person I've ever worked with.": {
+   "kind": "親切な"
+  },
+  "When I made a big mistake, she didn't get angry.": {
+   "when": "〜するとき",
+   "make": "（間違いを）する",
+   "get": "（〜の状態に）なる"
+  },
+  "She said, \"Let's fix it together,\" and stayed until midnight.": {
+   "let": "〜しよう",
+   "fix": "直す"
+  },
+  "Ten years ago, I failed the most important exam of my life.": {
+   "fail": "（試験に）落ちる",
+   "life": "人生"
+  },
+  "I thought that my future had disappeared overnight.": {
+   "overnight": "一晩で",
+   "think": "思う"
+  },
+  "If I had passed that exam, I would never have met her.": {
+   "pass": "合格する"
+  },
+  "So when a door closes, look for the open window.": {
+   "when": "〜するとき",
+   "close": "閉まる",
+   "open": "開いている"
+  },
+  "The truth is, I learned it by making people laugh.": {
+   "make": "（人に）〜させる"
+  },
+  "I'd been studying for years, but I was too shy to speak.": {
+   "too": "あまりに〜すぎる"
+  },
+  "She laughed so hard that she dropped her coffee.": {
+   "hard": "激しく"
+  },
+  "It was that laugh that changed everything for me.": {
+   "laugh": "笑い"
+  },
+  "Suddenly, English wasn't a subject I had to pass.": {
+   "subject": "教科",
+   "pass": "合格する"
+  },
+  "Some of that light left its star before you were born.": {
+   "before": "〜する前に",
+   "leave": "出発する"
+  },
+  "It has been traveling all this time, just to reach you.": {
+   "travel": "（光・音などが）進む",
+   "just": "ただ〜だけ",
+   "reach": "〜に届く"
+  },
+  "I'm not saying that your worries don't matter.": {
+   "worry": "心配",
+   "matter": "重要である"
+  },
+  "Whatever you lost today, tomorrow is still on its way.": {
+   "still": "それでも",
+   "lose": "失う"
+  },
+  "So breathe, rest, and let the morning find you.": {
+   "rest": "休む"
+  },
+  "It snowed last night. Everyone is driving slowly.": {
+   "snow": "雪が降る"
+  },
+  "I see. My train leaves at nine.": {
+   "see": "分かる",
+   "leave": "出る"
+  },
+  "You look tired. Are you OK?": {
+   "look": "〜に見える"
+  },
+  "I'm fine. I'm just sleepy.": {
+   "fine": "大丈夫な",
+   "just": "ただ〜だけ"
+  },
+  "That sounds bad. The school nurse is very kind. Let's go.": {
+   "sound": "〜に聞こえる",
+   "kind": "親切な",
+   "let": "〜しよう"
+  },
+  "Thanks. You're a good friend.": {
+   "thanks": "ありがとう"
+  },
+  "Do you play any sports?": {
+   "play": "（スポーツを）する",
+   "sports": "スポーツ"
+  },
+  "No, but I play the guitar.": {
+   "play": "（楽器を）弾く"
+  },
+  "Cool! I love music. Do you write songs?": {
+   "cool": "かっこいい",
+   "love": "大好きだ"
+  },
+  "I want to hear it. Do you have a band?": {
+   "hear": "聞く"
+  },
+  "Great! Let's start a band.": {
+   "let": "〜しよう",
+   "start": "始める"
+  },
+  "Hello. I'd like to see the dentist this week.": {
+   "hello": "もしもし",
+   "see": "診てもらう"
+  },
+  "Sure. Can you come on Thursday?": {
+   "sure": "もちろん",
+   "come on": "（曜日に）来る"
+  },
+  "Yes, but I work in the morning.": {
+   "morning": "午前"
+  },
+  "Good. When was your last visit?": {
+   "visit": "訪問"
+  },
+  "Great. Let's meet Mom at the station.": {
+   "let": "〜しよう"
+  },
+  "I ski every weekend. Did you ski last winter?": {
+   "ski": "スキーをする"
+  },
+  "My father taught me. When did you start English?": {
+   "start": "始める"
+  },
+  "I started two years ago.": {
+   "start": "始める"
+  },
+  "Wow, your English is very good.": {
+   "good": "上手な"
+  },
+  "Excuse me. How do I get to the museum?": {
+   "get": "着く"
+  },
+  "Turn left at the bank. OK.": {
+   "left": "左へ",
+   "ok": "わかりました"
+  },
+  "Then cross the bridge. Don't take the first street.": {
+   "take": "（道に）入る"
+  },
+  "Thank you. You're very kind.": {
+   "kind": "親切な"
+  },
+  "No problem. Have a nice day!": {
+   "no problem": "いいんですよ"
+  },
+  "Good morning. How was your weekend?": {
+   "how": "どう"
+  },
+  "No, the water was too cold. We played volleyball.": {
+   "too": "あまりに〜すぎる",
+   "cold": "冷たい",
+   "play": "（スポーツを）する"
+  },
+  "That sounds fun.": {
+   "sound": "〜に聞こえる",
+   "fun": "楽しい"
+  },
+  "I stayed home and cleaned my room.": {
+   "home": "家に",
+   "clean": "掃除する"
+  },
+  "Good for you. I didn't clean anything!": {
+   "clean": "掃除する"
+  },
+  "It's only noon, Kate. What can we do until then?": {
+   "only": "まだ",
+   "then": "その時"
+  },
+  "Let's go to the lake. Excuse me, could you keep our bags until three?": {
+   "let": "〜しよう",
+   "keep": "預かる"
+  },
+  "Of course. You can leave them here.": {
+   "leave": "置いていく"
+  },
+  "Yes, you can. It takes ten minutes.": {
+   "take": "（時間が）かかる"
+  },
+  "Great. Could we have a map, please?": {
+   "please": "お願いします"
+  },
+  "Sure. Here you are.": {
+   "sure": "もちろん"
+  },
+  "Good. Let's find a good school to go to.": {
+   "let": "〜しよう"
+  },
+  "Thank you! I'm excited to start.": {
+   "start": "始める"
+  },
+  "Me too. Running helps me sleep well.": {
+   "help": "役に立つ",
+   "well": "よく"
+  },
+  "That's true. When did you start running?": {
+   "start": "始める"
+  },
+  "Last year. I stopped driving to work, too.": {
+   "stop": "やめる",
+   "work": "仕事"
+  },
+  "I'd love to. Thanks for asking me.": {
+   "thanks": "ありがとう",
+   "ask": "（〜に）誘う"
+  },
+  "Oh no! Did you turn off my alarm?": {
+   "turn off": "（目覚ましを）止める",
+   "alarm": "目覚まし"
+  },
+  "OK. Where are my socks?": {
+   "ok": "わかりました"
+  },
+  "All right. Can you turn on the light?": {
+   "light": "明かり"
+  },
+  "Sure. Hurry! The bus won't wait.": {
+   "sure": "もちろん"
+  },
+  "Last year, I gave her a scarf. Let's buy her a cup this time.": {
+   "let": "〜しよう",
+   "time": "回"
+  },
+  "Look, Amy. It's beautiful! Mom loves blue.": {
+   "love": "大好きだ",
+   "blue": "青"
+  },
+  "Then we'll take it. I'll make her a cake, too.": {
+   "then": "それなら",
+   "take": "〜に決める"
+  },
+  "How nice! I'll give you a pretty box for the cup.": {
+   "how": "なんて"
+  },
+  "Yes. We call her Momo.": {
+   "call": "〜と呼ぶ"
+  },
+  "Her nose is pink. My sister named her Momo.": {
+   "sister": "妹（いもうと）",
+   "name": "〜と名づける"
+  },
+  "Her little voice makes me happy.": {
+   "make": "（人を）〜にする",
+   "happy": "うれしい"
+  },
+  "Me too. But she makes my room dirty!": {
+   "make": "（人を）〜にする"
+  },
+  "You should keep the door closed, then.": {
+   "keep": "（〜の状態に）しておく",
+   "then": "それなら"
+  },
+  "Yes, there is. It leaves every twenty minutes.": {
+   "leave": "出る"
+  },
+  "Wow! How small the houses look!": {
+   "how": "なんて",
+   "look": "〜に見える"
+  },
+  "Wait for me, you two! How fast you walk!": {
+   "how": "なんて"
+  },
+  "Come here, Emi. Can you see the lake over there?": {
+   "see": "見える"
+  },
+  "Yes. How blue it is!": {
+   "how": "なんて"
+  },
+  "Let's take a picture. And I have rice balls for us.": {
+   "let": "〜しよう"
+  },
+  "Me too. Let's eat here.": {
+   "let": "〜しよう"
+  },
+  "Good evening. Do you always come home this late?": {
+   "come": "帰ってくる",
+   "home": "家へ",
+   "late": "遅く"
+  },
+  "I teach science at a high school.": {
+   "science": "理科"
+  },
+  "My son loves science! He goes to Minami High School.": {
+   "love": "大好きだ",
+   "science": "理科",
+   "go": "通う"
+  },
+  "Ken Mori. He plays soccer after school.": {
+   "play": "（スポーツを）する"
+  },
+  "Have you ever eaten Thai food, Mark?": {
+   "mark": ""
+  },
+  "No, I haven't. Is it good?": {
+   "good": "おいしい"
+  },
+  "Yes! I've been to the new Thai place three times.": {
+   "place": "料理店",
+   "time": "回"
+  },
+  "Three times? It opened last week, Judy!": {
+   "time": "回",
+   "open": "開く"
+  },
+  "I know. I really like it. Have you two had lunch yet?": {
+   "yet": "もう"
+  },
+  "Then let's all go now.": {
+   "then": "それなら",
+   "let": "〜しよう",
+   "all": "みんな"
+  },
+  "Excuse me. You must not bring drinks inside.": {
+   "drink": "飲み物",
+   "inside": "中へ"
+  },
+  "Oh, sorry. Do I have to throw this away?": {
+   "sorry": "ごめんなさい",
+   "throw": "（away と）捨てる"
+  },
+  "Yes, but you must turn off the flash.": {
+   "flash": "フラッシュ"
+  },
+  "I see. Do I have to pay for the locker?": {
+   "see": "分かる"
+  },
+  "No, it's free. Enjoy the museum.": {
+   "free": "無料の"
+  },
+  "Hello. I have a bad cough. What should I do?": {
+   "bad": "ひどい",
+   "cough": "せき"
+  },
+  "You should take this medicine after meals.": {
+   "take": "（薬を）飲む"
+  },
+  "OK. Should I stay home from work?": {
+   "ok": "わかりました",
+   "home": "家に",
+   "work": "仕事"
+  },
+  "Yes, a little.": {
+   "little": "少し"
+  },
+  "Then you ought to rest today. You shouldn't go out.": {
+   "then": "それなら",
+   "rest": "休む"
+  },
+  "Almost. But it might rain in the afternoon.": {
+   "rain": "雨が降る"
+  },
+  "Really? Then I'll bring my big umbrella.": {
+   "then": "それなら",
+   "bring": "持っていく"
+  },
+  "OK. Is Yuki coming with us?": {
+   "ok": "わかりました"
+  },
+  "She might not come. She has a cold.": {
+   "cold": "風邪"
+  },
+  "Sure. What's in it?": {
+   "sure": "もちろん"
+  },
+  "How long does it take from here?": {
+   "take": "（時間が）かかる"
+  },
+  "About a week by air, or two months by ship.": {
+   "about": "約"
+  },
+  "By air, please. Can I pay with this card?": {
+   "please": "お願いします"
+  },
+  "Excuse me. I like this shirt, but it's too big.": {
+   "too": "あまりに〜すぎる"
+  },
+  "We have a smaller one in blue. Here you are.": {
+   "blue": "青"
+  },
+  "Thanks. Do you have a white one, too?": {
+   "thanks": "ありがとう"
+  },
+  "I'll take the blue one. I love it.": {
+   "take": "〜に決める",
+   "love": "大好きだ"
+  },
+  "Did you remember to bring the shopping list?": {
+   "remember": "忘れずに〜する"
+  },
+  "But I remember putting it in your pocket!": {
+   "put": "入れる"
+  },
+  "Really? Oh, here it is. Sorry.": {
+   "sorry": "ごめんなさい"
+  },
+  "Coffee? I stopped drinking coffee last week.": {
+   "stop": "やめる"
+  },
+  "But I didn't! Don't forget to get some for me.": {
+   "get": "取ってくる"
+  },
+  "Is it difficult to write with a brush?": {
+   "brush": "筆（ふで）"
+  },
+  "It's hard for beginners to write small letters. Start big.": {
+   "hard": "難しい",
+   "letter": "文字",
+   "start": "始める"
+  },
+  "OK. Is this right?": {
+   "ok": "わかりました"
+  },
+  "Good! It's important to hold the brush straight.": {
+   "brush": "筆（ふで）"
+  },
+  "Oh, I made a mistake. Can I fix it?": {
+   "fix": "直す"
+  },
+  "Thank you. It's fun to try new things!": {
+   "fun": "楽しい",
+   "thing": "こと"
+  },
+  "Can I have an egg sandwich and a coffee, please?": {
+   "please": "お願いします"
+  },
+  "Sure. And for you, sir?": {
+   "sure": "もちろん"
+  },
+  "I like chicken, but I had it yesterday. Egg and tea, please.": {
+   "tea": "紅茶",
+   "please": "お願いします"
+  },
+  "OK. To go, please.": {
+   "ok": "わかりました"
+  },
+  "Welcome. This temple was built in 1620.": {
+   "welcome": "ようこそ"
+  },
+  "Yes. No nails were used.": {
+   "used": "使われた"
+  },
+  "Amazing! Who painted that picture on the wall?": {
+   "paint": "（絵を）描く"
+  },
+  "It was painted by a famous monk.": {
+   "paint": "（絵を）描く",
+   "monk": "お坊さん"
+  },
+  "It's beautiful. Is the temple cleaned every day?": {
+   "clean": "掃除する"
+  },
+  "Yes, it's cleaned by local students.": {
+   "clean": "掃除する"
+  },
+  "I need a new computer. Which is better for travel?": {
+   "travel": "旅行"
+  },
+  "This black one. It's lighter than the silver one.": {
+   "lighter": "もっと軽い",
+   "silver": "銀色の"
+  },
+  "Yes, but it's faster than the silver one.": {
+   "fast": "速い",
+   "silver": "銀色の"
+  },
+  "Hmm. The silver one has a bigger screen.": {
+   "silver": "銀色の"
+  },
+  "That's true. Do you travel a lot?": {
+   "a lot": "よく（何度も）"
+  },
+  "Yes, every month. I'll take the lighter one.": {
+   "take": "〜に決める",
+   "lighter": "もっと軽い"
+  },
+  "Yes, I am. Sorry about the noise. Where's Tom?": {
+   "sorry": "ごめんなさい"
+  },
+  "Hi, everyone. Sorry I'm late. What are you drinking, Emma?": {
+   "sorry": "ごめんなさい"
+  },
+  "I'm drinking hot chocolate. It's snowing here!": {
+   "snow": "雪が降る"
+  },
+  "How nice! It's raining here.": {
+   "how": "なんて",
+   "rain": "雨が降る"
+  },
+  "OK, Emma and Tom. Let's start the meeting.": {
+   "ok": "では",
+   "let": "〜しよう",
+   "start": "始める"
+  },
+  "I'm going to visit Grandma in the country, Mom.": {
+   "country": "いなか"
+  },
+  "That sounds nice. How are you going to get there?": {
+   "sound": "〜に聞こえる",
+   "get": "着く"
+  },
+  "Then I'll drive you to the station, Ken.": {
+   "then": "それなら",
+   "drive": "車で送る"
+  },
+  "Thanks, Dad! What are you two going to do?": {
+   "thanks": "ありがとう"
+  },
+  "OK. I'll bring you some of her apples!": {
+   "ok": "わかりました"
+  },
+  "I'm glad we found it. Have a nice trip!": {
+   "find": "見つける"
+  },
+  "Did anyone call while I was out?": {
+   "out": "外出して"
+  },
+  "Yes. Ms. Hill wants you to call her back.": {
+   "hill": "",
+   "want": "〜してほしい",
+   "back": "折り返し"
+  },
+  "OK. Is it about her order?": {
+   "ok": "わかりました",
+   "order": "注文"
+  },
+  "Yes. She wants us to send it tomorrow.": {
+   "want": "〜してほしい"
+  },
+  "Tomorrow? Then I'll ask Tom to help me.": {
+   "then": "それなら",
+   "ask": "頼む"
+  },
+  "He's in a meeting. I'll tell him to come to your desk.": {
+   "tell": "〜するように言う",
+   "come": "（相手のほうへ）行く"
+  },
+  "Thanks. I'll call her now.": {
+   "thanks": "ありがとう"
+  },
+  "Yes, if it doesn't rain.": {
+   "rain": "雨が降る"
+  },
+  "Then let's start early because the top gets cold.": {
+   "then": "それなら",
+   "let": "〜しよう",
+   "start": "出発する",
+   "get": "（〜の状態に）なる"
+  },
+  "OK. Although I hate mornings, I'll get up at five.": {
+   "ok": "わかりました"
+  },
+  "Great! Call me when you leave home.": {
+   "when": "〜するとき"
+  },
+  "Which is the lightest computer in this store?": {
+   "light": "軽い"
+  },
+  "Oh, that's too much for me. What's the cheapest one?": {
+   "too much": "高すぎる"
+  },
+  "This blue one. But it's the heaviest of all.": {
+   "all": "全部"
+  },
+  "Then it's the best one for you.": {
+   "then": "それなら"
+  },
+  "No, it's cheaper. The building is a little old.": {
+   "little": "少し"
+  },
+  "So it isn't as close as the first one.": {
+   "close": "近い"
+  },
+  "I like quiet places. I'll take this one.": {
+   "take": "〜に決める"
+  },
+  "Thank you. Do you know what time it closes?": {
+   "close": "閉まる"
+  },
+  "I think it closes at five.": {
+   "close": "閉まる"
+  },
+  "Can you tell me how long it takes to walk there?": {
+   "tell": "教える",
+   "take": "（時間が）かかる"
+  },
+  "About ten minutes. You still have time.": {
+   "about": "約"
+  },
+  "Great. Thanks so much for your help.": {
+   "help": "助け"
+  },
+  "What were you doing when the lights went out last night?": {
+   "when": "〜するとき",
+   "light": "明かり",
+   "go out": "（明かりが）消える"
+  },
+  "What about Dad? Was he home?": {
+   "home": "家に"
+  },
+  "No. He heard about it this morning!": {
+   "hear": "聞く"
+  },
+  "That's just like Dad!": {
+   "just": "まさに",
+   "like": "〜らしい"
+  },
+  "No, but I haven't been sleeping well.": {
+   "well": "よく"
+  },
+  "Have you been taking any medicine?": {
+   "take": "（薬を）飲む"
+  },
+  "Yes. I've been taking this since Monday.": {
+   "take": "（薬を）飲む"
+  },
+  "I see. I'll give you a stronger one.": {
+   "see": "分かる"
+  },
+  "What would you do if you won a million dollars, Ben?": {
+   "win": "（賞などを）勝ち取る"
+  },
+  "If I won that much, I would travel around the world.": {
+   "win": "（賞などを）勝ち取る",
+   "much": "たくさん",
+   "around": "〜のあちこちを"
+  },
+  "Would you leave your job?": {
+   "leave": "（仕事を）やめる"
+  },
+  "No. I'd get bored if I didn't work. How about you, Lisa?": {
+   "get": "（〜の状態に）なる"
+  },
+  "Then we'd visit you every summer! Right, Ben?": {
+   "then": "それなら",
+   "right": "そうだよね"
+  },
+  "Of course! But first, we have to buy a ticket.": {
+   "first": "最初に",
+   "ticket": "くじ"
+  },
+  "That's true! Let's buy one after work.": {
+   "let": "〜しよう",
+   "work": "仕事"
+  },
+  "Sure. Is it for you?": {
+   "sure": "もちろん"
+  },
+  "Then try this one. The writer cooks at a school.": {
+   "then": "それなら"
+  },
+  "Does it have many pictures?": {
+   "picture": "写真"
+  },
+  "Yes. It has photos that show every step.": {
+   "step": "（手順の）段階"
+  },
+  "And the man holding a baby?": {
+   "hold": "抱く"
+  },
+  "He's my cousin. Come on. Mike, this is my friend Sara.": {
+   "come on": "おいでよ"
+  },
+  "Ha ha! You have a fun family, Emi.": {
+   "fun": "楽しい"
+  },
+  "Not yet, Amy. Finish your homework first.": {
+   "not yet": "まだだめ",
+   "first": "最初に"
+  },
+  "I helped Mom first! She had me wash the car.": {
+   "first": "最初に"
+  },
+  "Mom, you always make me study on Sundays.": {
+   "make": "（人に）〜させる"
+  },
+  "Really? Thanks, Tom!": {
+   "thanks": "ありがとう"
+  },
+  "How's your new life in London?": {
+   "how": "どう"
+  },
+  "It's fun, but I wish I spoke better English.": {
+   "fun": "楽しい"
+  },
+  "You're doing fine. Do you have any friends there?": {
+   "fine": "うまく"
+  },
+  "A few. But I wish you were here.": {
+   "a few": "何人か"
+  },
+  "Then let's talk every Sunday.": {
+   "then": "それなら",
+   "let": "〜しよう"
+  },
+  "Yes. Talk to you then!": {
+   "then": "その時"
+  },
+  "You missed the start of the meeting. What happened?": {
+   "miss": "逃す",
+   "start": "始まり"
+  },
+  "When I got to the station, my train had already left.": {
+   "when": "〜するとき",
+   "get": "着く",
+   "leave": "出発する"
+  },
+  "I couldn't. I had left my phone at home.": {
+   "leave": "置いてくる"
+  },
+  "What a morning! Did you hear Ken's talk?": {
+   "hear": "聞く",
+   "talk": "発表"
+  },
+  "No. He had already finished when I came in.": {
+   "when": "〜するとき",
+   "come": "入ってくる"
+  },
+  "You must have left it at the restaurant.": {
+   "leave": "置いてくる"
+  },
+  "No. I paid for the bus after lunch.": {
+   "pay": "払う"
+  },
+  "Then you may have dropped it on the bus.": {
+   "then": "それなら"
+  },
+  "Let's call the bus company right now.": {
+   "let": "〜しよう"
+  },
+  "Good idea. Someone may have found it.": {
+   "find": "見つける"
+  },
+  "Is there a place where I can see the whole town?": {
+   "where": "〜する所に",
+   "see": "見える"
+  },
+  "Yes. Go to the hill where the old church stands.": {
+   "where": "〜する所に"
+  },
+  "Around six. That's the time when the lights come on.": {
+   "around": "〜ごろ",
+   "when": "〜するとき",
+   "light": "明かり",
+   "come on": "（明かりが）つく"
+  },
+  "Then I'll go this evening. Thank you!": {
+   "then": "それなら"
+  },
+  "I need a present for my sister, who loves coffee.": {
+   "love": "大好きだ"
+  },
+  "I see. Does she make coffee at home?": {
+   "see": "分かる",
+   "make": "（飲み物を）いれる"
+  },
+  "This one, which came in yesterday, is easy to use.": {
+   "come": "入荷する"
+  },
+  "That's exactly what I wanted! I'll take it.": {
+   "exactly": "まさに",
+   "take": "〜に決める"
+  },
+  "Great. I'll put it in a nice box.": {
+   "put": "入れる"
+  },
+  "No, we can't. We already sent the invitations.": {
+   "invitation": "招待状"
+  },
+  "Then how about a picture quiz?": {
+   "then": "それなら",
+   "quiz": "クイズ"
+  },
+  "My kids love quizzes. I'll make one tonight.": {
+   "love": "大好きだ"
+  },
+  "Thanks, Dan! That will save us.": {
+   "thanks": "ありがとう"
+  },
+  "It's just the wind, Tom.": {
+   "just": "ただ〜だけ"
+  },
+  "No, listen. Can you hear someone walking?": {
+   "walking": "歩いている"
+  },
+  "I'll look. Oh, I see a deer eating our bread!": {
+   "see": "見える"
+  },
+  "That's our breakfast! Did you leave it on the table, Mia?": {
+   "leave": "置いていく"
+  },
+  "Sorry. I forgot to put it away.": {
+   "sorry": "ごめんなさい",
+   "put": "（away と）しまう"
+  },
+  "It's OK, Mia. Let's take a picture of the deer!": {
+   "let": "〜しよう"
+  },
+  "Walking home yesterday, I found a little dog.": {
+   "walking": "歩いている",
+   "home": "家へ",
+   "find": "見つける"
+  },
+  "Really? Was it all alone?": {
+   "all": "すっかり"
+  },
+  "Seeing the dog, a woman there started to cry.": {
+   "start": "始める"
+  },
+  "Sorry I'm late! I had been waiting for an hour when the bus came.": {
+   "sorry": "ごめんなさい",
+   "when": "〜するとき"
+  },
+  "It had been snowing all morning, so traffic was slow.": {
+   "snow": "雪が降る",
+   "all": "〜の間ずっと",
+   "morning": "午前"
+  },
+  "You poor thing, Mari! Do you want a hot drink?": {
+   "hot": "温かい",
+   "drink": "飲み物"
+  },
+  "Yes, please. Did I miss the movie?": {
+   "miss": "見逃す"
+  },
+  "Great! Had you two been waiting long when I got here?": {
+   "long": "長く",
+   "when": "〜するとき",
+   "get": "着く"
+  },
+  "No, only five minutes. Let's go in!": {
+   "let": "〜しよう",
+   "go": "（中に）入る"
+  },
+  "We lost by one point. It's my fault.": {
+   "fault": "責任",
+   "lose": "負ける"
+  },
+  "If I had passed the ball, we would have won.": {
+   "pass": "パスする"
+  },
+  "Come on. You got twenty points today!": {
+   "come on": "何言ってるの"
+  },
+  "Yes, but I missed the last shot.": {
+   "miss": "外す",
+   "last": "最後の",
+   "shot": "シュート"
+  },
+  "If you hadn't played, we would have lost by twenty.": {
+   "play": "（試合に）出る",
+   "lose": "負ける"
+  },
+  "Thanks. I feel a little better.": {
+   "thanks": "ありがとう",
+   "little": "少し"
+  },
+  "Good. We'll win next time!": {
+   "time": "回"
+  },
+  "Yes! And you're Dan. You played the guitar, didn't you?": {
+   "play": "（楽器を）弾く"
+  },
+  "That's right! You haven't changed at all.": {
+   "change": "変わる"
+  },
+  "No. I moved to Osaka five years ago.": {
+   "move": "引っ越す"
+  },
+  "Two. That's enough. But we don't have much rice.": {
+   "enough": "十分な",
+   "much": "たくさん"
+  },
+  "OK. How much rice should we get?": {
+   "ok": "わかりました",
+   "how much": "どのくらいの量の"
+  },
+  "One bag is fine. And a bottle of milk, please.": {
+   "bag": "袋（ふくろ）",
+   "fine": "大丈夫な",
+   "please": "お願いします"
+  },
+  "Yes. He said that there was no practice today.": {
+   "practice": "練習"
+  },
+  "Really? Is he all right?": {
+   "all right": "大丈夫な"
+  },
+  "He said that he had a cold.": {
+   "cold": "風邪"
+  },
+  "That's too bad. What about the game on Sunday?": {
+   "that's too bad": "それは心配だね",
+   "game": "試合"
+  },
+  "He said that we would meet here at nine.": {
+   "meet": "集まる"
+  },
+  "OK. I'll tell the other players.": {
+   "ok": "わかりました",
+   "tell": "伝える"
+  },
+  "Thanks! See you on Sunday.": {
+   "thanks": "ありがとう"
+  },
+  "Nice to meet you. When did you start cooking?": {
+   "start": "始める"
+  },
+  "It was my brother that chose them.": {
+   "brother": "弟（おとうと）"
+  },
+  "Then what did you do?": {
+   "then": "それなら"
+  },
+  "Me? I just ate the strawberries!": {
+   "just": "ただ〜だけ"
+  },
+  "Good morning, Ms. Brown. How was your stay?": {
+   "brown": "",
+   "how": "どう",
+   "stay": "滞在"
+  },
+  "Wonderful! Never have I slept so well.": {
+   "well": "よく"
+  },
+  "Really? I took a lot of pictures.": {
+   "take": "（写真を）とる",
+   "picture": "写真"
+  },
+  "Please come and see us again.": {
+   "please": "〜してください",
+   "see": "会う"
+  },
+  "Excuse me. I left an umbrella here this morning.": {
+   "leave": "置いてくる"
+  },
+  "Where did you leave it?": {
+   "leave": "置いていく"
+  },
+  "You're welcome. It's still raining, so take care.": {
+   "rain": "雨が降る"
+  }
+ }
+}

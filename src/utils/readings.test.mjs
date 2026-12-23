@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { buildData } from "../../scripts/build-data.mjs";
 import { audioList } from "../../scripts/audio-list.mjs";
 import { conversationPrompt } from "./askAi.js";
-import { findWords } from "./findWords.js";
+import { findItems, findWords } from "./findWords.js";
 import { audioKey } from "./voice.js";
 
 const read = (name) => JSON.parse(readFileSync(join(import.meta.dirname, "../data", name), "utf8"));
@@ -62,6 +62,9 @@ test("変化した形も、もとの収録語に結びつく", () => {
   const names = (text) => findWords(text, byText).map((w) => w.english);
   assert.deepEqual(names("She went out and carried two boxes to the children."), ["go", "out", "carry", "box", "child"]);
   assert.deepEqual(names("Is it the one that he has?"), []);
+  assert.deepEqual(names("Using two sites, he goes riding."), ["use", "site", "go", "ride"]); // us、sit、rid ではない
+  assert.deepEqual(names("Mom's bus leaves soon, so she won't wait."), ["mom", "bus", "leave", "soon", "wait"]); // leaf、win ではない
+  assert.deepEqual(names("first-year students"), ["first", "year", "student"]); // つないだ語は、収録に無ければ分ける
   let known = 0;
   let lines = 0;
   for (const key of ["tech", "exam", "talk", "admire"]) for (const r of read(`readings/${key}.json`)) for (const l of r.lines) {
@@ -69,4 +72,36 @@ test("変化した形も、もとの収録語に結びつく", () => {
     if (names(l.en).length > 0) known++;
   }
   assert.ok(known / lines > 0.97, `単語が見つかる文 ${known} / ${lines}`);
+});
+
+test("分けると意味が変わる言い方は、ひとかたまりで出す", () => {
+  const byText = new Map(words.map((w) => [w.english.toLowerCase(), w]));
+  const notes = {
+    phrases: { "excuse me": "すみません", "look for": "〜を探す", "look forward to": "〜を楽しみにする", "thank you": "ありがとう", "come on": "さあ" },
+    lines: { "The bus stop is far.": { stop: "停留所" }, "I saw Mr. Brown.": { see: "見かける", brown: "" }, "Can you come on Friday?": { "come on": "（曜日に）来る" } },
+  };
+  const items = (text) => findItems(text, byText, notes).map((x) => `${x.phrase ?? x.word.english} ${x.ja}`);
+  assert.deepEqual(items("Excuse me. Does the bus to the station stop here?"), ["excuse me すみません", "bus バス", "station 駅", "stop 止まる"]);
+  assert.deepEqual(items("He is looking for his key."), ["look for 〜を探す", "key 鍵"]); // 変化した形も同じ言い方
+  assert.deepEqual(items("I look forward to it."), ["look forward to 〜を楽しみにする"]); // 長いほうを先に選ぶ
+  assert.deepEqual(items("The bus stop is far."), ["bus バス", "stop 停留所", "far 遠くに"]); // その文での意味
+  assert.deepEqual([items("Come on, Ken!"), items("Can you come on Friday?")], [["come on さあ"], ["come on （曜日に）来る", "Friday 金曜日"]]); // 言い方の意味も、文ごとに変えられる
+  assert.deepEqual(items("I saw Mr. Brown."), ["see 見かける"]); // saw (のこぎり) でなく see にする。名前は見せない
+  assert.deepEqual(items("Thanks. You are here."), ["thanks 感謝"]); // 文の切れ目をまたいだ thank you にしない
+  assert.deepEqual(findItems("Excuse me.", byText, notes)[0].words.map((w) => w.english), ["excuse"]); // 中の語も見られる
+});
+
+test("言い方と、その文での意味は、実際の文と語に結びつく", () => {
+  const byText = new Map(words.map((w) => [w.english.toLowerCase(), w]));
+  const notes = read("linePhrases.json");
+  const texts = ["tech", "exam", "talk", "admire"].flatMap((key) => read(`readings/${key}.json`)).concat(read("conversations.json"));
+  const lines = new Set(texts.flatMap((t) => t.lines).map((l) => l.en.replace(/^[AB]: /, "")));
+  const used = new Set([...lines].flatMap((en) => findItems(en, byText, notes)).map((x) => x.phrase));
+  assert.deepEqual(Object.keys(notes.phrases).filter((p) => !used.has(p)), [], "どの文にも出てこない言い方");
+  for (const [en, own] of Object.entries(notes.lines)) {
+    assert.ok(lines.has(en), `そのような文は無い: ${en}`);
+    const keys = (notes) => findItems(en, byText, notes).map((x) => x.phrase ?? x.word.english.toLowerCase());
+    const [shown, plain] = [keys(notes), keys({ ...notes, lines: {} })];
+    for (const [key, ja] of Object.entries(own)) assert.ok((ja ? shown : plain).includes(key), `文に出てこない語: ${en} (${key})`);
+  }
 });
