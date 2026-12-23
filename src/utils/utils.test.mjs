@@ -4,7 +4,7 @@ import { buildData } from "../../scripts/build-data.mjs";
 import { cleanSettings, DEFAULT_SETTINGS, exportText, parseBackup } from "./backup.js";
 import { EXAMS, learningOrder } from "./exams.js";
 import { studyPlanIcs } from "./ics.js";
-import { cardStates, dayOf, dueIds, grammarDue, grammarForm, isMastered, planToday, step, studyDaysThisWeek } from "./srs.js";
+import { cardStates, dayOf, dueIds, grammarDue, grammarForm, growth, isMastered, planToday, step, studyDaysThisWeek } from "./srs.js";
 
 const at = (day, hour = 12) => new Date(2027, 0, day, hour).getTime();
 const today = (day) => dayOf(at(day));
@@ -167,4 +167,9 @@ test("文法の復習は、できた項目だけを、単語と同じ間隔で�
   assert.deepEqual(ids(done, [...log, right(4, 9), { grammarId: 1, isCorrect: false, timestamp: at(5) }], today(5)), [1, 3]);
   assert.deepEqual(grammarDue(done, log, today(5)).map((g) => g.stage), [1, 2, 0]);
   assert.deepEqual([0, 1, 2, 3, 4, 5].map(grammarForm), ["choose", "choose", "order", "fix", "say", "order"]);
+});
+
+test("学び始めた語を、答えた日の順に積み上げる", () => {
+  const states = new Map([[1, { firstDay: 100 }], [2, { firstDay: 100 }], [3, { firstDay: 102 }]]);
+  assert.deepEqual(growth(states, 103), [2, 2, 3, 3]);
 });

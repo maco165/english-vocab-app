@@ -2,12 +2,14 @@ import { useState } from "react";
 import words from "../data/words";
 import { getStats, getWordResults } from "../utils/storage";
 import { cardStates, dayOf, dueIds } from "../utils/srs";
+import Progress from "./Progress";
 import { ArrowIcon, CircleIcon, RefreshIcon, XIcon } from "./icons";
 import "./Stats.css";
 
 const load = () => ({
   ...getStats(),
-  reviewCount: dueIds(cardStates(getWordResults()), dayOf(Date.now())).length,
+  states: cardStates(getWordResults()),
+  today: dayOf(Date.now()),
 });
 
 export default function Stats({ onReview }) {
@@ -24,7 +26,7 @@ export default function Stats({ onReview }) {
     .sort((a, b) => b.incorrect - a.incorrect);
 
   const mistakeWords = answeredWords.filter((w) => w.incorrect > 0);
-  const { reviewCount } = stats;
+  const reviewCount = dueIds(stats.states, stats.today).length;
 
   return (
     <div className="stats">
@@ -75,6 +77,8 @@ export default function Stats({ onReview }) {
           </div>
         )}
       </section>
+
+      <Progress states={stats.states} today={stats.today} />
 
       {/* 間違えた単語一覧 */}
       {mistakeWords.length > 0 && (

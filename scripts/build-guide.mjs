@@ -624,7 +624,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     const guide = loadGuide();
     const files = renderGuide(guide);
-    files.set("guide/guide.css", ["tokens.css", "guide/guide.css", "story.css", "mouth.css", "guide/pages.css", "guide/charts.css"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"));
+    files.set("guide/guide.css", ["tokens.css", "guide/guide.css", "story.css", "mouth.css", "guide/pages.css", "charts.css"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"));
     rmSync(join(ROOT, "public/guide"), { recursive: true, force: true });
     for (const [path, text] of files) {
       mkdirSync(join(ROOT, "public", path, ".."), { recursive: true });

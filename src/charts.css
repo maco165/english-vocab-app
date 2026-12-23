@@ -1,7 +1,4 @@
-/* グラフの共通の見た目。作るのは scripts/charts.mjs */
-.c1 { --c: var(--chart-1); }
-.c2 { --c: var(--chart-2); }
-.c3 { --c: var(--chart-3); }
+/* グラフの共通の見た目。静的なページ (scripts/charts.mjs) と、アプリの記録の画面 (Progress.jsx) で使う */
 .c-soft { --c: color-mix(in srgb, var(--chart-1) 45%, var(--surface)); }
 .c-none,
 .is-weak { --c: var(--text-faint); }
@@ -286,6 +283,12 @@ td.g4 {
 .chart-lines .grid {
   stroke: var(--border);
   stroke-width: 1;
+}
+
+.chart-lines .area {
+  fill: var(--c);
+  fill-opacity: 0.12;
+  stroke: none;
 }
 
 .chart-lines .goal {

@@ -21,6 +21,31 @@
   box-shadow: var(--shadow-card);
 }
 
+.summary-card h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.summary-card p {
+  margin: 0;
+}
+
+.progress-next {
+  line-height: 1.8;
+}
+
+.progress-next b {
+  font-family: var(--font-en);
+  font-size: 24px;
+  color: var(--accent);
+}
+
+.progress-next a {
+  display: block;
+  color: var(--accent-deep);
+  text-underline-offset: 3px;
+}
+
 .summary-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
