@@ -34,12 +34,12 @@ function WordChip({ word, onPick }) {
   );
 }
 
-// 語源: 道筋、部品を組み立てる図、もとの意味、同じ語根の語
-export function Etymology({ word, onPick }) {
+// 語源: 道筋、部品を組み立てる図、もとの意味、同じ語根の語。known があれば、仲間はもう覚えた語だけを出す
+export function Etymology({ word, onPick, known }) {
   const e = word.etymology;
   if (!e) return null;
   const roots = e.parts.filter((p) => byRoot.has(p));
-  const related = [...new Set(roots.flatMap((p) => byRoot.get(p).map((x) => x.word)))].filter((w) => w !== word);
+  const related = [...new Set(roots.flatMap((p) => byRoot.get(p).map((x) => x.word)))].filter((w) => w !== word && (!known || known.has(w.id)));
   return (
     <div className="etymology">
       <p className="etymology-head">
@@ -91,9 +91,11 @@ export function WordTags({ word }) {
   );
 }
 
-// 繋がる単語。onPick があれば、押してその単語へ移れる
-export function WordLinks({ word, onPick }) {
-  const groups = Object.keys(LINK_LABEL).filter((type) => word.links[type]);
+// 繋がる単語。onPick があれば、押してその単語へ移れる。
+// known があれば、「同じ仲間」のほかは、もう覚えた語だけを出す。まだ知らない似た語どうしを並べると、取り違えやすい (/connect/)
+export function WordLinks({ word, onPick, known }) {
+  const idsOf = (type) => (word.links[type] ?? []).filter((id) => type === "family" || !known || known.has(id));
+  const groups = Object.keys(LINK_LABEL).filter((type) => idsOf(type).length > 0);
   if (groups.length === 0) return null;
   return (
     <dl className="word-links">
@@ -101,7 +103,7 @@ export function WordLinks({ word, onPick }) {
         <div key={type} className="word-links-row">
           <dt>{LINK_LABEL[type]}</dt>
           <dd>
-            {word.links[type].map((id) => (
+            {idsOf(type).map((id) => (
               <WordChip key={id} word={byId.get(id)} onPick={onPick} />
             ))}
           </dd>

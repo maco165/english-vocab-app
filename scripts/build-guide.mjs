@@ -8,6 +8,7 @@ import { isFocus, perHundred } from "../src/data/focus.js";
 import { EFFECTS, GRAMMAR_FIT, NO_VERB, REAL, REGIONS, STUDY_METHODS } from "../src/data/overlap.js";
 import { USAGE } from "../src/data/usage.js";
 import { COMPARE, NOTES, ROLE_LABEL } from "../src/data/compare.js";
+import { AFTER, APP_TRIAL, MIXED, STAGES, TRY, WAYS } from "../src/data/connect.js";
 import { CHANCE, DISTANCE, HOURS, MEDIA, SCHOOL_WORDS, SHARED, TESTS } from "../src/data/countries.js";
 import { BANDS, COVERAGE, LEVEL_SIZE, LEVELS, NATIVE } from "../src/data/coverage.js";
 import { CORES, IMAGE_USES } from "../src/data/images.js";
@@ -102,7 +103,7 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
   for (const p of PATHS) {
     for (const id of p.grammar) if (!grammar.has(id)) throw new Error(`paths.js の ${p.key}: 文法 ${id} はありません`);
   }
-  return { chapters, sources, extra: [{ ...APPROACH, html: approachPage(grammar) }, { ...GRAMMAR_MAP, html: grammarMapPage(grammar) }, { ...JAPANESE, html: japanesePage(grammar) }, { ...SOUNDS, html: soundsPage() }, { ...IMAGERY, html: imageryPage() }, { ...HOW_MANY, html: howManyPage() }, { ...OVERLAP, html: overlapPage(grammar) }, { ...COUNTRIES, html: countriesPage() }] };
+  return { chapters, sources, extra: [{ ...APPROACH, html: approachPage(grammar) }, { ...GRAMMAR_MAP, html: grammarMapPage(grammar) }, { ...JAPANESE, html: japanesePage(grammar) }, { ...SOUNDS, html: soundsPage() }, { ...IMAGERY, html: imageryPage() }, { ...HOW_MANY, html: howManyPage() }, { ...OVERLAP, html: overlapPage(grammar) }, { ...COUNTRIES, html: countriesPage() }, { ...CONNECT, html: connectPage() }] };
 }
 
 // 学び方の枠組みと 4 つの道すじのページ。中身は src/data/paths.js (アプリの道すじの画面と共通)
@@ -305,9 +306,9 @@ ${IMAGE_USES.map((s) => `<li><b>${esc(s.title)}</b><p>${esc(s.text)}</p><a href=
 </ol>
 </section>
 <section class="story-part">
-<h2>こじつけの語呂合わせは、主役にしない。</h2>
-<div class="fact-card"><p class="fact-text">音の似た日本語と絵を結びつける覚え方 (キーワード法) は有名です。しかし中国の大学生 121 人の実験では、訳を書くテストで、語の部品で覚える方法や、自分なりの覚え方に負けました。</p><p class="fact-note"><a href="https://doi.org/10.1177/1362168814541734">Wei (2014)。要旨で確認</a></p></div>
-<p class="fact-so"><b>だから</b> イメージは入口に使い、覚えるのは、間を空けたクイズに任せます。</p>
+<h2>語呂合わせは、思い出す練習と組む。</h2>
+<div class="fact-card"><p class="fact-text">音の似た日本語と絵を結びつける覚え方 (キーワード法) は有名です。しかし中国の大学生 121 人の実験では、訳を書くテストで、語の部品で覚える方法や、自分なりの覚え方に負けました。一方、思い出す練習と組むと、読み直すだけより多く覚えた実験もあります。</p><p class="fact-note"><a href="https://doi.org/10.1177/1362168814541734">Wei (2014)。要旨で確認</a>、<a href="https://doi.org/10.1016/j.heliyon.2024.e25212">Qu ほか (2024)。中国の大学生 110 人</a></p></div>
+<p class="fact-so"><b>だから</b> イメージは入口に使い、覚えるのは、間を空けたクイズに任せます。<a href="../connect/">ほかのつなげ方と比べる</a></p>
 </section>`,
   `<a class="cta" href="../?page=path">理由を選んで始める${arrow}</a><a class="cta is-sub" href="../japanese-learners/">つまずきやすい所を読む${arrow}</a>`);
 
@@ -636,6 +637,101 @@ ${track({
 </ol>
 </section>`,
   `<a class="cta" href="../?page=path">理由を選んで始める${arrow}</a><a class="cta is-sub" href="../how-many-words/">何語覚えればよいかを見る${arrow}</a>`);
+
+// 単語を何とつなげるか。中身は src/data/connect.js
+const CONNECT = {
+  slug: "connect",
+  title: "英単語は、何とつなげると覚えやすい？",
+  description: "語の部品、カタカナ語、絵、語呂合わせ、2 語セット、自分のこと。何とつなげると覚えやすく、どうつなげると逆効果になるのかを、研究の数字と図で見せます。",
+  updated: "2026-12-23",
+};
+
+const chain = (items) => `<p class="chain">${items.map((x) => (typeof x === "string" ? `<i>${x}</i>` : `<span class="${x[0]}"><b>${x[1]}</b>${x[2]}</span>`)).join("")}</p>`;
+const PICTURES = {
+  slope: '<svg class="way-picture" viewBox="0 0 200 90" aria-hidden="true"><path class="c1 fill" d="M20 80L170 14V80Z"/><g class="c2 line"><circle cx="112" cy="16" r="7"/><path d="M110 24L104 38M104 38L112 44M104 38L94 45M108 29L118 32"/></g></svg>',
+  steps: '<svg class="way-picture" viewBox="0 0 200 90" aria-hidden="true"><path class="c1 line" d="M20 80H60V60H100V40H140V20H180"/><g class="c2 line"><path d="M34 52L96 21M85 19L96 21L91 31"/></g></svg>',
+};
+// 真ん中の語と、つなぐ相手。相手の数は覚え具合で増える
+const net = (links) => {
+  const [y, box] = [null, [[75], "42 340 66"], [[50, 100], "34 340 82"], [[28, 75, 122], "12 340 126"]][links.length];
+  return `<svg class="net" viewBox="0 ${box}" aria-hidden="true">
+${y.map((v) => `<path d="M58 75L118 ${v}"/>`).join("")}<circle class="c2" cx="44" cy="75" r="26"/><text x="44" y="80" class="core">新語</text>
+${links.map((t, i) => `<circle class="c1" cx="122" cy="${y[i]}" r="9"/><text x="140" y="${y[i] + 5}">${t}</text>`).join("")}
+</svg>`;
+};
+const wayChart = (w) => {
+  if (w.bars) return `<p class="fact-note">${w.bars.note}</p>${bars(w.bars.rows.map(([name, value], i) => ({ name, value, text: `${value}${w.bars.unit}`, cls: i === 0 ? "c1" : "is-weak" })), w.bars.max)}`;
+  if (w.pairs) return `<p class="fact-note">${w.pairs.note}</p>${key([["c1", w.pairs.legend[0]], ["c2", w.pairs.legend[1]]])}${pairs(w.pairs.rows.map(([name, a, b]) => ({ name, values: [a, b], texts: [`${a} 点`, `${b} 点`] })), w.pairs.max)}`;
+  return "";
+};
+const connectPage = () => story('<span class="keep">英単語は、<wbr>何とつなげると<wbr>覚えやすい？</span>', "つなげるのは、最初に言えるようになるための手助けです。残すのは、思い出す回数と、間隔でした。",
+  `<section class="story-part">
+<h2>つなげたあとが、いちばん大事。</h2>
+<div class="fact-pair">
+<div class="fact-card">
+<p class="fact-lead">1 回言えたあとに思い出した人は、1 週間後に 73% を言えました。</p>
+${bars(AFTER.map((a, i) => ({ name: a.name, value: a.rate, text: `${a.rate}%`, cls: i === 2 ? "c1" : "is-weak" })), 100)}
+<p class="fact-text">音の似た言葉につなげた人は、言えるようになるのが早くなりました。でも、1 週間後の結果は同じでした。</p>
+<p class="fact-note"><a href="https://doi.org/10.1016/j.jml.2012.02.004">Karpicke と Smith (2012)</a>。英語で育った大学生が、珍しい英単語を覚えた実験</p>
+</div>
+<div class="fact-card">
+<p class="fact-lead">同じ 1 時間でも、思い出す方法のほうが、10 語ほど多く残りました。</p>
+${bars(APP_TRIAL.map((a, i) => ({ name: a.name, value: a.words, text: `約 ${Math.round(a.words)} 語`, cls: i === 0 ? "is-weak" : "c1" })), 40)}
+<p class="fact-text">つなげる工夫の上乗せは、約 25 語から 27 語へ。小さいけれど、足す意味はあります。</p>
+<p class="fact-note"><a href="https://doi.org/10.1037/mac0000224">Potts ほか (2026)</a>。単語アプリの利用者 3,803 人。80 語を学び、6〜9 日後にテスト。「見るだけ」は、論文の平均から計算した値</p>
+</div>
+</div>
+<p class="fact-so"><b>だから</b> つなげたら、すぐ隠して言う。ここまでを、ひと組にします。</p>
+</section>
+<section class="story-part">
+<h2>つなぐ相手は、覚え具合で増やす。</h2>
+<ol class="stages">
+${STAGES.map((s) => `<li class="fact-card"><h3>${s.name}<small>${s.when}</small></h3>${net(s.links)}<p class="fact-text">${s.text}</p></li>`).join("\n")}
+</ol>
+<p class="fact-sub">この順番は、当サイトが研究の結果を組み合わせて作った考え方です。順番そのものの効果を確かめた研究は、見つけられませんでした。</p>
+</section>
+<section class="story-part">
+<h2>8 つのつなげ方。</h2>
+<div class="fact-pair">
+${WAYS.map((w) => `<div class="fact-card way"><h3>${w.title}<small>${w.mark}</small></h3>${w.picture ? PICTURES[w.picture] : ""}${chain(w.chain)}<p class="fact-text">${w.text}</p>${wayChart(w)}<p class="fact-note"><a href="${w.url}">${w.source}</a></p></div>`).join("\n")}
+</div>
+<p class="fact-sub">どれも別々の研究なので、棒の長さをカードどうしで比べることはできません。</p>
+</section>
+<section class="story-part">
+<h2>逆効果になりやすい、つなげ方。</h2>
+<div class="fact-card">
+<p class="fact-lead">同じ分類の新しい語をまとめると、取り違えが増えました。</p>
+<div class="fact-two is-wide">
+<div><b>別の語と取り違えた</b>${bars(MIXED.wrong.map(([name, v], i) => ({ name, value: v, text: `${v}%`, cls: i === 0 ? "c2" : "is-weak" })), 25)}</div>
+<div><b>正しく言えた</b>${bars(MIXED.right.map(([name, v]) => ({ name, value: v, text: `${v}%`, cls: "is-weak" })), 25)}</div>
+</div>
+<p class="fact-text">正しく言えた割合は、ほぼ同じです。それでも、日本の大学生 543 人への調査では、64% が「意味でまとめると覚えやすい」と思っていました。</p>
+<p class="fact-note"><a href="https://doi.org/10.1017/S0272263118000219">Nakata と Suzuki (2019)</a>。日本の大学生 116 人の 1 週間後のテスト。取り違えは、続けて練習した 62 人の値<br><a href="https://doi.org/10.7820/vli.v06.1.Ishii">Ishii (2017)</a>。調査の紹介</p>
+</div>
+<div class="fact-pair">
+<div class="fact-card">
+<h3>気をつける</h3>
+${chain([["c2", "import", "輸入する"], "＋", ["c2", "export", "輸出する"]])}
+<p class="fact-text">どちらも初めての語なら、同じ日に覚えません。片方を言えるようになってから、もう片方を足します。関連する語を図にたくさん書く方法も、初級者 778 人の実験では、訳をくり返す方法に負けました。</p>
+<p class="fact-note"><a href="https://doi.org/10.1111/j.1540-4781.2006.00394.x">Sagarra と Alba (2006)。要旨で確認</a></p>
+</div>
+<div class="fact-card">
+<h3>これは大丈夫</h3>
+${chain([["c1", "start", "もう知っている"], "→", ["c2", "commence", "開始する"]])}
+<p class="fact-text">似た意味でも、もう知っている語に足すのは別の話です。日本の大学生の実験では、知っている類義語がある語のほうが、一緒に使う語まで思い出しやすくなっていました。</p>
+<p class="fact-note"><a href="https://doi.org/10.64152/10125/66814">Webb (2007)</a>。日本の大学生 84 人。差は小さめ</p>
+</div>
+</div>
+<p class="fact-so"><b>だから</b> アプリの新しい単語の画面では、似た意味・反対の意味・つづりの似た語は、もう覚えた語だけを出します。</p>
+</section>
+<section class="story-part">
+<h2><span lang="en">reject</span> で、やってみる。</h2>
+<ol class="try">
+${TRY.map((t) => `<li><b>${t.when}</b><p>${t.text}</p></li>`).join("\n")}
+</ol>
+<p class="fact-so"><b>だから</b> 復習の日はアプリに任せて、つなげることと、言うことに集中します。</p>
+</section>`,
+  `<a class="cta" href="../">今日の分を始める${arrow}</a><a class="cta is-sub" href="../guide/word-parts/">語の部品を見る${arrow}</a>`);
 
 // pages/*.html を読む。地図・丸の並び・矢印は、書くと長いので {europe-map} のような印で置く
 export function loadPages(dir = join(ROOT, "pages")) {

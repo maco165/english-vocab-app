@@ -1196,3 +1196,137 @@ main.story {
   color: var(--accent-deep);
   font-weight: 700;
 }
+
+/* <wbr> の所だけで折り返す */
+.keep {
+  word-break: keep-all;
+}
+
+/* つなげ方の図 */
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.chain i {
+  font-style: normal;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.chain span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 14px;
+  border: 2px solid var(--c);
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.chain b {
+  font-family: var(--font-en);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.way h3,
+.stages h3 {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.way h3 small,
+.stages h3 small {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ok-deep);
+}
+
+.way .fact-note:last-child {
+  margin-top: auto;
+}
+
+.way-picture {
+  width: 200px;
+  height: 90px;
+}
+
+.way-picture .fill {
+  fill: color-mix(in srgb, var(--c) 30%, var(--surface));
+}
+
+.way-picture .line,
+.way-picture .line * {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+}
+
+.net {
+  width: 100%;
+  max-width: 340px;
+}
+
+.net path {
+  stroke: var(--border);
+  stroke-width: 3;
+}
+
+.net circle {
+  fill: var(--c);
+}
+
+.net text {
+  font-size: 14px;
+  fill: var(--text);
+}
+
+.net .core {
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--surface);
+}
+
+.fact-two.is-wide {
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+
+/* 日ごとの進め方 */
+.try {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: 12px;
+}
+
+.try li {
+  position: relative;
+  padding: 18px 20px;
+  border: 2px solid var(--border);
+  border-top: 6px solid var(--chart-1);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.try b {
+  color: var(--ok-deep);
+}
+
+.try p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+}

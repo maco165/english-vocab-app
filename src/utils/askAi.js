@@ -14,6 +14,15 @@ export function wordPrompt(word, picked) {
   );
 }
 
+// 覚えた語を、自分のことに使ってみる
+export function practicePrompt(word) {
+  return lines(
+    `英単語 ${word.english} (${word.japanese}) を使って、自分のことを英語で 1 文言う練習をします。${ROLE}`,
+    "次に私が文を送ります。通じるかどうかを先に教えて、直すとよい所を 1 つだけ、日本語で短く教えてください。",
+    "まず、私が答えやすい質問を英語で 1 つしてください。"
+  );
+}
+
 export function grammarPrompt(item, mistake) {
   return lines(
     `英文法の「${item.title}」について、${ROLE}`,

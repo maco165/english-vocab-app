@@ -68,8 +68,10 @@ td.g4 {
   font-family: var(--font-en);
 }
 
+/* 名前を左に置くのは、入れ物に幅があるときだけ */
 .chart-bars {
   --value-width: 84px;
+  container-type: inline-size;
 }
 
 .chart-bars span {
@@ -80,7 +82,7 @@ td.g4 {
   font-weight: 500;
 }
 
-@media (min-width: 640px) {
+@container (min-width: 540px) {
   .chart-bars li {
     display: grid;
     grid-template-columns: 220px 1fr;

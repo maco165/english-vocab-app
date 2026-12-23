@@ -54,7 +54,7 @@ for (const [name, mutate, expected] of broken) {
 
 test("歴史と研究のページは、つなぎ先・画像・目次の行き先がそろっている", () => {
   const files = renderGuide(loadGuide(GUIDE, data));
-  for (const slug of ["approach", "grammar-map", "japanese-learners", "pronunciation", "imagery", "how-many-words", "overlap", "countries", "history", "research"]) {
+  for (const slug of ["approach", "grammar-map", "japanese-learners", "pronunciation", "imagery", "how-many-words", "overlap", "countries", "connect", "history", "research"]) {
     const html = files.get(`${slug}/index.html`);
     assert.equal(html.match(/<h1/g).length, 1, slug);
     assert.ok(files.get("sitemap.xml").includes(`/${slug}/<`), slug);
