@@ -46,7 +46,7 @@
   font-weight: 700;
 }
 
-/* 部品を組み立てる図。色は接頭辞・語根・接尾辞で分ける */
+/* 組み立ての図。色は、接頭辞・残る語か語根・接尾辞で分ける */
 .etymology-build {
   display: flex;
   flex-wrap: wrap;
@@ -77,8 +77,20 @@
   border-color: var(--chart-3);
 }
 
-.etymology-part.is-root {
+.etymology-part.is-root,
+.etymology-part.is-word {
   border-color: var(--chart-1);
+}
+
+button.etymology-part {
+  font-family: inherit;
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+button.etymology-part:hover {
+  border-color: var(--accent);
 }
 
 .etymology-part b {
@@ -155,22 +167,6 @@ button.word-link:hover {
 .word-link-en {
   font-family: var(--font-en);
   font-weight: 800;
-  color: var(--text);
-}
-
-.more-sense {
-  margin-top: 8px;
-}
-
-.more-sense p {
-  margin-top: 0;
-}
-
-.more-sense-ja {
-  margin-right: 6px;
-  font-family: var(--font-jp);
-  font-size: 14px;
-  font-weight: 700;
   color: var(--text);
 }
 

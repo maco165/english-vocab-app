@@ -10,7 +10,7 @@ const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const cache = new WeakMap();
 function meanings(word) {
   if (!cache.has(word)) {
-    const list = word.japanese.split("、");
+    const list = word.senses.flatMap((s) => s.ja.split("、"));
     const kanji = list.map((g) => g.replace(/（[^）]*）/g, "").replace(/[^一-龠々]/g, "")).filter(Boolean);
     cache.set(word, new Set([...list, ...kanji.map((k) => `漢字:${k}`)]));
   }
@@ -34,9 +34,11 @@ export function makeChoices(word, words, known = new Set()) {
   const distance = (w) =>
     (w.senses[0].pos === pos ? 0 : 10) +
     (level < 0 || !w.cefr ? 1 : Math.abs(LEVELS.indexOf(w.cefr) - level));
+  const byDistance = Map.groupBy(words.filter((w) => !isAmbiguous(word, w)), distance);
   const near = shuffleArray(
-    shuffleArray(words.filter((w) => !isAmbiguous(word, w)))
-      .sort((a, b) => distance(a) - distance(b))
+    [...byDistance.keys()]
+      .sort((a, b) => a - b)
+      .flatMap((d) => shuffleArray(byDistance.get(d)))
       .slice(0, POOL)
   );
   // 誤答どうしも、訳が重ならないように選ぶ
@@ -47,6 +49,23 @@ export function makeChoices(word, words, known = new Set()) {
     if (!wrong.some((x) => isAmbiguous(x, w))) wrong.push(w);
   }
   return shuffleArray([word, ...wrong]);
+}
+
+// 似た語の中から、意味合いで選ぶ問題。list は、その語が入っている仲間 (src/data/groups.js の groupsOf)。
+// 選べる語が 3 つより少ないか、違いがほとんど無い語なら null
+export function nuanceOf(word, list = [], known = new Set()) {
+  const named = new RegExp(`(?<![a-z])${word.english}(?![a-z])`, "i"); // 「baby のかたい言い方」の infant を baby の問題に出すと、正解が 2 つになる
+  for (const { group, member } of list) {
+    if (group.kind === "set" || member.note.startsWith("ほぼ同じ")) continue;
+    const others = shuffleArray(group.words.filter((m) => m !== member && !named.test(m.note)).map((m) => m.word));
+    if (others.length < 2) continue;
+    others.sort((a, b) => known.has(b.id) - known.has(a.id));
+    // 意味合いに「look at の形」のような使い方が書いてあれば、その語を空欄にする。そのまま出すと、答えになってしまう。
+    // lab の「laboratory を短くした」のような別の語は、そのまま出す。頭だけ隠すと、残りの綴りから答えが見える
+    const note = member.note.replace(new RegExp(`(?<![a-z])${word.english}(?=(s|d|ed|ing)?(?![a-z]))`, "gi"), "＿＿");
+    return { title: group.title, note, choices: shuffleArray([word, ...others.slice(0, 3)]) };
+  }
+  return null;
 }
 
 // 例文の中の、その語と同じ形の所を空ける。変化した形しか無ければ null

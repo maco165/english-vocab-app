@@ -1,0 +1,315 @@
+/* 意味の広がり。中心から枝を伸ばす図。線は 1 行ごとに引き、最後の枝で止める */
+.senses-core {
+  position: relative;
+  margin: 0;
+  padding-left: 28px;
+  line-height: 1.5;
+}
+
+.senses-core::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border: 5px solid var(--chart-1);
+  border-radius: 50%;
+}
+
+.senses-core span {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.senses-core b {
+  font-size: 18px;
+}
+
+.senses-core .core-image {
+  display: block;
+  width: 130px;
+  margin-top: 8px;
+}
+
+.senses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.senses-list > li > :first-child {
+  margin-top: 0;
+}
+
+.senses-list.is-spread {
+  gap: 0;
+}
+
+.is-spread > li {
+  position: relative;
+  padding: 14px 0 0 28px;
+}
+
+.is-spread > li::before,
+.is-spread > li::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  background: var(--chart-1);
+}
+
+.is-spread > li::before {
+  top: 0;
+  bottom: 0;
+  width: 2px;
+}
+
+.is-spread > li:last-child::before {
+  bottom: auto;
+  height: 26px;
+}
+
+.is-spread > li::after {
+  top: 25px;
+  width: 14px;
+  height: 2px;
+}
+
+/* 別の語は、枝でつながない */
+.is-spread > .is-apart:last-child::before,
+.is-spread > .is-apart::after {
+  display: none;
+}
+
+.sense-head {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.sense-head b {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.sense-head span {
+  display: inline-block;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.sense-head + .word-example {
+  margin-top: 2px;
+}
+
+/* 「聞く」のボタンだけが、次の行に落ちないようにする */
+.senses-list .word-example {
+  display: flex;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+/* 意味の仲間 */
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.group h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.group-sense {
+  margin-right: 8px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--surface-muted);
+  color: var(--text-sub);
+}
+
+.group > ul {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* 1 行ずつの形。1 本の線でつなぐ。意味合いは語の右に続け、入らなければ次の行へ送る */
+.is-rows > ul > li {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  align-items: baseline;
+  padding: 7px 10px 7px 28px;
+  border-radius: 12px;
+}
+
+/* 広い画面では、意味合いの頭をそろえる */
+@media (min-width: 640px) {
+  .group.is-rows > ul {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  .is-rows > ul > li {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    gap: 0 20px;
+  }
+}
+
+.is-rows > ul > li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 7px;
+  width: 2px;
+  background: var(--border);
+}
+
+/* 線は、最初の点から最後の点まで。程度の順だけは、両端の矢印までのばす */
+.is-rows:not(.is-scale) > ul > li:first-child::before {
+  top: 18px;
+}
+
+.is-rows:not(.is-scale) > ul > li:last-child::before {
+  bottom: auto;
+  height: 18px;
+}
+
+.is-rows:not(.is-scale) > ul > li:only-child::before {
+  display: none;
+}
+
+.is-rows > ul > li::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--text-faint);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.is-rows > ul > .is-learned::after {
+  border-color: var(--chart-1);
+  background: var(--chart-1);
+}
+
+.is-rows > ul > .is-here::after {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.is-rows > ul > .is-here {
+  background: var(--accent-soft);
+}
+
+.group li :is(b, button) {
+  font-family: var(--font-en);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.group li button {
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.group li button:hover {
+  text-decoration-color: var(--accent);
+}
+
+.group-end {
+  position: relative;
+  margin: 0;
+  padding-left: 28px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* 両端の矢印。軸の向きを示す */
+.group-end::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 2px;
+  border: 6px solid transparent;
+  border-top-width: 0;
+  border-bottom: 10px solid var(--border);
+}
+
+ul + .group-end::before {
+  border-top: 10px solid var(--border);
+  border-bottom-width: 0;
+}
+
+/* 札を並べる形。短い説明で足りる、同じ場面や同じ種類の仲間 */
+.is-chips > ul {
+  flex-flow: row wrap;
+  gap: 6px;
+}
+
+.is-chips > ul > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  align-items: center;
+  min-height: 36px;
+  padding: 2px 12px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 14px;
+  color: var(--text-sub);
+}
+
+.is-chips > ul > .is-learned {
+  border-color: var(--chart-1);
+}
+
+.is-chips > ul > .is-here {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.is-chips > ul > li > button {
+  min-height: 32px;
+  text-decoration: none;
+}
+
+.group > ul[hidden] {
+  display: none;
+}
+
+.group-rest {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}

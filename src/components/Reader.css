@@ -407,3 +407,13 @@
   font-family: var(--font-en);
   font-size: 20px;
 }
+
+/* 意味を、途中で折り返さない */
+.line-word > p > span {
+  display: inline-block;
+}
+
+/* 言い方の中の語 */
+.line-word .line-word {
+  padding: 0;
+}

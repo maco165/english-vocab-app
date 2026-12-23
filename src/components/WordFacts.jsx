@@ -13,6 +13,11 @@ const byRoot = Map.groupBy(
   (x) => x.part
 );
 const MAX_RELATED = 6;
+const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+const level = (w) => (w.cefr ? LEVELS.indexOf(w.cefr) : LEVELS.length);
+
+// 語の綴りに見えている語根の形。見えない語根 (strategy の act) は、仲間を並べても手がかりにならない
+const visibleRoot = (part, word) => parts[part].forms.split(", ").sort((a, b) => b.length - a.length).find((f) => word.english.toLowerCase().includes(f));
 
 export function Ipa({ word }) {
   return word.ipa && <span className="word-ipa">{word.ipa}</span>;
@@ -34,34 +39,50 @@ function WordChip({ word, onPick }) {
   );
 }
 
-// 語源: 道筋、部品を組み立てる図、もとの意味、同じ語根の語。known があれば、仲間はもう覚えた語だけを出す
+// 語源: 道筋、分けると分かりやすい語だけの組み立ての図 (決まりは scripts/word-split.mjs)、もとの意味、同じ語根の語。
+// known があれば、仲間はもう覚えた語だけを出す
 export function Etymology({ word, onPick, known }) {
   const e = word.etymology;
   if (!e) return null;
-  const roots = e.parts.filter((p) => byRoot.has(p));
-  const related = [...new Set(roots.flatMap((p) => byRoot.get(p).map((x) => x.word)))].filter((w) => w !== word && (!known || known.has(w.id)));
+  const roots = e.parts.filter((p) => byRoot.has(p) && visibleRoot(p, word));
+  const related = [...new Set(roots.flatMap((p) => byRoot.get(p).map((x) => x.word)))]
+    .filter((w) => w !== word && (!known || known.has(w.id)))
+    .sort((a, b) => level(a) - level(b) || a.order - b.order);
   return (
     <div className="etymology">
       <p className="etymology-head">
         <span className="etymology-label">語源</span> {e.path}
       </p>
       <p className="etymology-build">
-        {e.parts.map((p, i) => (
+        {e.split?.map((piece, i) => (
           <Fragment key={i}>
             {i > 0 && <i>＋</i>}
-            <span className={`etymology-part is-${parts[p].kind}`}>
-              <b lang="en">{parts[p].forms.split(", ")[0]}</b>
-              {parts[p].meaning}
-            </span>
+            {piece.word && onPick ? (
+              <button className="etymology-part is-word" onClick={() => onPick(byId.get(piece.word))}>
+                <b lang="en">{piece.text}</b>
+                {piece.meaning}
+              </button>
+            ) : (
+              <span className={`etymology-part is-${piece.word ? "word" : parts[piece.part].kind}`}>
+                <b lang="en">{piece.text}</b>
+                {piece.meaning}
+              </span>
+            )}
           </Fragment>
         ))}
-        {e.parts.length > 0 && <i>→</i>}
-        <span className="etymology-note">「{e.note}」</span>
+        {e.split && e.note && <i>→</i>}
+        {e.note && <span className="etymology-note">「{e.note}」</span>}
       </p>
       {related.length > 0 && (
         <div className="etymology-related">
           <span>
-            <b lang="en">{roots.map((p) => parts[p].forms.split(", ")[0]).join("・")}</b> の仲間
+            {roots.map((p, i) => (
+              <Fragment key={p}>
+                {i > 0 && "・"}
+                <b lang="en">{visibleRoot(p, word)}</b>（{parts[p].meaning.split("、")[0]}）
+              </Fragment>
+            ))}
+            の仲間
           </span>
           {related.slice(0, MAX_RELATED).map((w) => (
             <WordChip key={w.id} word={w} onPick={onPick} />
@@ -91,10 +112,13 @@ export function WordTags({ word }) {
   );
 }
 
-// 繋がる単語。onPick があれば、押してその単語へ移れる。
-// known があれば、「同じ仲間」のほかは、もう覚えた語だけを出す。まだ知らない似た語どうしを並べると、取り違えやすい (/connect/)
+// 反対の意味・派生語・つづりが似た語。似た意味の語は、違いと一緒に Meaning.jsx が、語源の図に出る語は Etymology が出す。
+// onPick があれば、押してその単語へ移れる。
+// known があれば、派生語のほかは、もう覚えた語だけを出す。まだ知らない似た語どうしを並べると、取り違えやすい (/connect/)
 export function WordLinks({ word, onPick, known }) {
-  const idsOf = (type) => (word.links[type] ?? []).filter((id) => type === "family" || !known || known.has(id));
+  const inPicture = word.etymology?.split?.find((p) => p.word)?.word;
+  const idsOf = (type) =>
+    (word.links[type] ?? []).filter((id) => (type === "family" ? id !== inPicture : !known || known.has(id)));
   const groups = Object.keys(LINK_LABEL).filter((type) => idsOf(type).length > 0);
   if (groups.length === 0) return null;
   return (
@@ -113,7 +137,6 @@ export function WordLinks({ word, onPick, known }) {
   );
 }
 
-// 2 つ目からの意味 (最初の意味の例文は、呼ぶ側が出している)
 // 日本語を話す人がつまずきやすい点
 export function Tip({ word }) {
   return (
@@ -134,15 +157,4 @@ export function TechNote({ word }) {
       </p>
     )
   );
-}
-
-export function MoreSenses({ word }) {
-  return word.senses.slice(1).map((s) => (
-    <div key={s.ja} className="more-sense">
-      <p className="word-example">
-        <span className="more-sense-ja">{s.ja}</span> {s.example}
-      </p>
-      <p className="word-example-ja">{s.exampleJa}</p>
-    </div>
-  ));
 }

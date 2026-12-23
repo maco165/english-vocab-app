@@ -930,22 +930,6 @@ main.story {
   margin: 0 auto;
 }
 
-.cores :is(.g, .d-line) {
-  fill: none;
-  stroke: var(--text-faint);
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.cores .d {
-  fill: var(--accent);
-}
-
-.cores .d-line {
-  stroke: var(--accent);
-}
-
 .cores b {
   font-family: var(--font-en);
   font-size: 26px;

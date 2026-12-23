@@ -54,10 +54,10 @@ export const POS_LABEL = {
   conjunction: "接続詞",
 };
 
+// 単語の画面に出すつながり。似た意味は、違いを添えて「意味の仲間」で見せる
 export const LINK_LABEL = {
-  synonym: "似た意味",
   antonym: "反対の意味",
-  family: "同じ仲間",
+  family: "もとが同じ語",
   confusable: "つづりが似た語",
 };
 

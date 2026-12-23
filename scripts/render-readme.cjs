@@ -59,7 +59,7 @@ const PHONE = { width: 390, height: 844 };
 // [ファイル名, 開く先, 大きさ, 上に出す所]
 const SHOTS = [
   ["home-phone", "", PHONE],
-  ["word-phone", "?word=transport", PHONE, ".word-card"],
+  ["word-phone", "?word=run", PHONE, ".word-card"],
   ["talk-phone", "?talk=2", PHONE],
   ["grammar-phone", "?page=grammar", PHONE, ".grammar-focus"],
   ["sounds-phone", "?page=sounds", PHONE],

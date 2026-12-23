@@ -1,7 +1,7 @@
 {
   "name": "english-vocab-app",
   "version": "1.0.0",
-  "description": "Engle 英単語 — 4択クイズ形式の英単語学習Webアプリ。約5900語の単語データ・復習の時期の管理・語源・文法一覧を搭載。",
+  "description": "Engle 英単語 — 4択クイズ形式の英単語学習Webアプリ。約6000語の単語データ・復習の時期の管理・語源・文法一覧を搭載。",
   "license": "MIT",
   "type": "module",
   "engines": {
