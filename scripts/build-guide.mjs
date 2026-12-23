@@ -4,6 +4,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
+import { MAP_STAGES, ROLES, shortTitle } from "../src/data/grammarRoles.js";
 import { FRAME, GROUPS, PATHS } from "../src/data/paths.js";
 import { aiLinks, pagePrompt } from "../src/utils/askAi.js";
 import { buildData } from "./build-data.mjs";
@@ -82,7 +83,7 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
   for (const p of PATHS) {
     for (const id of p.grammar) if (!grammar.has(id)) throw new Error(`paths.js の ${p.key}: 文法 ${id} はありません`);
   }
-  return { chapters, sources, approach: { ...APPROACH, html: approachPage(grammar) } };
+  return { chapters, sources, extra: [{ ...APPROACH, html: approachPage(grammar) }, { ...GRAMMAR_MAP, html: grammarMapPage(grammar) }] };
 }
 
 // 学び方の枠組みと 4 つの道すじのページ。中身は src/data/paths.js (アプリの道すじの画面と共通)
@@ -125,6 +126,47 @@ ${FRAME.map((f) => `<li><b>${f.name}</b><p>${f.text}</p></li>`).join("\n")}
 </section>
 ${PATHS.map(path).join("\n")}
 <section class="story-actions"><a class="cta" href="../?page=path">理由を選んで始める${arrow}</a><a class="cta is-sub" href="../research/">ほかの研究の結果を見る${arrow}</a></section>`;
+}
+
+// 文法の地図のページ。中身は data/grammar*.csv (アプリの地図と共通)
+const GRAMMAR_MAP = {
+  slug: "grammar-map",
+  title: "英文法を学ぶ順番の地図",
+  description: "英文法 58 項目を、学ぶ順番に並べた地図です。例文を部品に分けて、どこでどの文法が使われているかを見せ、分からないときに戻る場所も示します。",
+  updated: "2026-12-23",
+};
+
+function grammarMapPage(grammar) {
+  const link = (id) => `<a href="#g${id}">${esc(shortTitle(grammar.get(id)))}</a>`;
+  const item = (g) => `<article class="fact-card" id="g${g.id}">
+<h3>${esc(shortTitle(g))} <small>${ROLES[g.role].label}</small></h3>
+<p class="fact-text">${esc(g.explanation)}</p>
+<ul class="parts">
+${g.parts.map((p) => `<li${p.uses === g.id ? ' class="is-self"' : ""}><b lang="en">${esc(p.en)}</b><span>${esc(p.note)}</span></li>`).join("\n")}
+</ul>
+<p class="fact-sub">${esc(g.examples[g.partsExample].ja)}</p>
+<p class="fact-note">${g.needs.length > 0 ? `分からないときは、少し前へ: ${g.needs.map((n) => link(n.id)).join("、")}<br>` : ""}<a href="../?grammar=${g.id}">例文を並べて確かめる</a></p>
+</article>`;
+  const all = [...grammar.values()];
+  return `<section class="story-head">
+<a class="story-back" href="../">トップに戻る</a>
+<h1>${GRAMMAR_MAP.title}</h1>
+<p>上から下へ進みます。例文を部品に分け、色の付いた所がその項目の文法です。分からないときは、1 つ前へ戻ってください。</p>
+</section>
+<section class="story-part">
+<h2>文法は、この 7 つの組み合わせ</h2>
+<ol class="frame">
+${Object.entries(ROLES).map(([key, r]) => `<li><b>${r.label}</b><p>${all.filter((g) => g.role === Number(key)).map(shortTitle).map(esc).join("、")}</p></li>`).join("\n")}
+</ol>
+</section>
+${MAP_STAGES.map(([stage, label]) => `<section class="story-part">
+<h2>${label}</h2>
+<div class="fact-pair">
+${all.filter((g) => g.stage === stage).map(item).join("\n")}
+</div>
+</section>`).join("\n")}
+<p class="fact-sub">段階は学習指導要領に、前後の関係は「この形を使うのに要るか」で当サイトが決めたものです。覚えやすい順は母語でも変わることが分かっています（<a href="https://doi.org/10.1111/j.1467-9922.2009.00524.x">Luk と Shirai (2009)</a>。要旨で確認）。</p>
+<section class="story-actions"><a class="cta" href="../?page=grammar">地図で、できた所を塗っていく${arrow}</a></section>`;
 }
 
 // pages/*.html を読む。地図・丸の並び・矢印は、書くと長いので {europe-map} のような印で置く
@@ -197,7 +239,7 @@ const INDEX = {
   description: "英語の歴史、単語の由来、文法の背景を、言語学の本を出典にして説明するガイドです。つづりと発音のずれ、不規則動詞、do の疑問文などの「なぜ」に答えます。",
 };
 
-export function renderGuide({ chapters, sources, approach }, pages = [approach, ...loadPages()]) {
+export function renderGuide({ chapters, sources, extra }, pages = [...extra, ...loadPages()]) {
   const files = new Map();
   files.set("guide/index.html", page({
     ...INDEX,

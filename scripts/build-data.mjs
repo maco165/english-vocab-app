@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { parseCsv } from "./csv.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
-const TABLES = ["words", "senses", "aliases", "links", "lists", "units", "grammar", "grammar_examples", "etymology", "parts", "word_parts", "pronunciations", "path_words"]; // 参照される表を先に入れる
+const TABLES = ["words", "senses", "aliases", "links", "lists", "units", "grammar", "grammar_examples", "grammar_needs", "grammar_parts", "etymology", "parts", "word_parts", "pronunciations", "path_words"]; // 参照される表を先に入れる
 
 function readCsv(path, table) {
   try {
@@ -40,6 +40,49 @@ function loadTable(db, dir, table) {
       throw new Error(`${table}.csv ${line} 行目: ${e.message}`, { cause: e });
     }
   }
+}
+
+const STAGES = ["elementary", "junior", "high", "none"];
+
+// 文法の地図。先に要る文法をたどって並べ、例文の分解がその範囲に収まっているかを確かめる
+export function grammarMap(rows, needs, parts) {
+  const byId = new Map(rows.map((g) => [g.id, g]));
+  const before = new Map(); // id → 先に要る文法の全部
+  const visit = (id, trail) => {
+    if (trail.includes(id)) throw new Error(`grammar_needs.csv: 文法 ${[...trail, id].join(" → ")} が輪になっています`);
+    if (!before.has(id)) {
+      const all = new Set();
+      for (const n of needs.get(id) ?? []) {
+        if (STAGES.indexOf(byId.get(n.needs_id).stage) > STAGES.indexOf(byId.get(id).stage)) {
+          throw new Error(`grammar_needs.csv: 文法 ${id} が、あとの学校段階の ${n.needs_id} を先に求めています`);
+        }
+        all.add(n.needs_id);
+        for (const x of visit(n.needs_id, [...trail, id])) all.add(x);
+      }
+      before.set(id, all);
+    }
+    return before.get(id);
+  };
+  // 同じ学校段階の中での段。先に要るものより必ず下に来る
+  const row = (id) =>
+    Math.max(0, ...(needs.get(id) ?? []).filter((n) => byId.get(n.needs_id).stage === byId.get(id).stage).map((n) => row(n.needs_id) + 1));
+  return new Map(rows.map(({ id, examples }) => {
+    const all = visit(id, []);
+    const own = parts.get(id) ?? [];
+    const example = examples[(own[0]?.example_no ?? 0) - 1];
+    const en = example?.en.replace(/\s*\([^)]*\)$/, "");
+    if (own.map((p) => p.en).join(" ") !== en) throw new Error(`grammar_parts.csv: 文法 ${id} の部品をつなげても、例文になりません`);
+    if (!own.some((p) => p.uses_id === id)) throw new Error(`grammar_parts.csv: 文法 ${id} の例文に、その文法の部品がありません`);
+    for (const p of own) {
+      if (p.uses_id !== id && !all.has(p.uses_id)) throw new Error(`grammar_parts.csv: 文法 ${id} の「${p.en}」が使う ${p.uses_id} は、先に要る文法に入っていません`);
+    }
+    return [id, {
+      row: row(id),
+      needs: (needs.get(id) ?? []).map((n) => ({ id: n.needs_id, why: n.why })),
+      parts: own.map((p) => ({ en: p.en, uses: p.uses_id, note: p.note })),
+      partsExample: own[0].example_no - 1,
+    }];
+  }));
 }
 
 // 制約では書けない、行をまたぐ決まり。1 行でも返れば誤り。
@@ -139,10 +182,15 @@ export function buildData(dir = join(ROOT, "data")) {
       db.prepare("SELECT * FROM grammar_examples ORDER BY grammar_id, no").all(),
       (e) => e.grammar_id
     );
-    const grammar = db.prepare("SELECT * FROM grammar ORDER BY id").all().map((g) => ({
+    const grammarRows = db.prepare("SELECT * FROM grammar ORDER BY id").all().map((g) => ({
       ...g,
       examples: examples.get(g.id).map(({ en, ja, also }) => (also ? { en, ja, also } : { en, ja })),
     }));
+    const group = (table) => Map.groupBy(db.prepare(`SELECT * FROM ${table} ORDER BY rowid`).all(), (r) => r.grammar_id);
+    const map = grammarMap(grammarRows, group("grammar_needs"), group("grammar_parts"));
+    const grammar = grammarRows
+      .map((g) => ({ ...g, ...map.get(g.id) }))
+      .sort((a, b) => STAGES.indexOf(a.stage) - STAGES.indexOf(b.stage) || a.row - b.row || a.role - b.role || a.id - b.id);
     const aliases = Object.fromEntries(
       db.prepare("SELECT * FROM aliases").all().map((a) => [a.old_id, a.word_id])
     );

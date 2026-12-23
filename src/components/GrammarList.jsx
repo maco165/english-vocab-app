@@ -3,17 +3,18 @@ import grammar from "../data/grammar";
 import { guidesForGrammar } from "../utils/guides";
 import { grammarPrompt } from "../utils/askAi";
 import { pathOf } from "../data/paths";
-import { GOALS, goalFor, pathGoal, progress } from "../utils/grammarGoals";
+import { GOALS, goalFor, isDone, pathGoal, progress } from "../utils/grammarGoals";
 import { getGrammarDone, getSettings, saveGrammarDone } from "../utils/settings";
+import { ROLES } from "../data/grammarRoles";
 import AskAi from "./AskAi";
+import Breakdown from "./Breakdown";
 import GrammarCheck from "./GrammarCheck";
 import GrammarGoals from "./GrammarGoals";
+import GrammarMap from "./GrammarMap";
 import GuideLinks from "./GuideLinks";
 import { STAGE_LABEL } from "../utils/exams";
 import { ChevronDownIcon, ChevronUpIcon, SearchIcon } from "./icons";
 import "./GrammarList.css";
-
-const categories = [...new Set(grammar.map((g) => g.category))];
 
 // "現在形 (Present Simple)" -> ["現在形", "(Present Simple)"]
 function splitTitle(title) {
@@ -23,7 +24,8 @@ function splitTitle(title) {
 
 export default function GrammarList({ initialId = null }) {
   const [search, setSearch] = useState("");
-  const [activeCategory, setActiveCategory] = useState("all");
+  const [role, setRole] = useState("all"); // 何をするための文法か (data/grammarRoles.js の番号)
+  const [view, setView] = useState(initialId ? "list" : "map");
   const [stage, setStage] = useState("all");
   const [openId, setOpenId] = useState(initialId);
   const [jump, setJump] = useState({ id: initialId }); // そこまで送る項目。同じ項目へもう一度送れるよう、毎回作り直す
@@ -39,8 +41,9 @@ export default function GrammarList({ initialId = null }) {
   // 絞り込みで隠れていても開けるように、条件を戻してから送る
   const open = (id) => {
     setSearch("");
-    setActiveCategory("all");
+    setRole("all");
     setStage("all");
+    setView("list");
     setOpenId(id);
     setJump({ id });
   };
@@ -49,32 +52,76 @@ export default function GrammarList({ initialId = null }) {
     setDone(next);
     saveGrammarDone(next);
   };
+  const { next } = progress(grammar, done, goals.find((g) => g.key === goalKey));
+  const [trail, setTrail] = useState(() => (next ? [next.id] : [])); // 地図で開いている文法と、そこまで戻ってきた道
+  const [listTrail, setListTrail] = useState([]);
   const openNext = () => {
-    const { next } = progress(grammar, done, goals.find((g) => g.key === goalKey));
     if (next) open(next.id);
     else window.scrollTo(0, 0);
   };
 
   const filtered = grammar.filter((g) => {
-    const matchCategory =
-      activeCategory === "all" || g.category === activeCategory;
+    const matchRole = role === "all" || g.role === role;
     const matchSearch =
       search === "" ||
       g.title.toLowerCase().includes(search.toLowerCase()) ||
       g.explanation.includes(search) ||
       g.category.includes(search);
-    return matchCategory && matchSearch && (stage === "all" || g.stage === stage);
+    return matchRole && matchSearch && (stage === "all" || g.stage === stage);
   });
 
   return (
     <div className="grammar">
       <div className="page-header grammar-header">
-        <h1>文法一覧</h1>
-        <span className="page-count grammar-count">{filtered.length} / {grammar.length} 項目</span>
+        <h1>文法</h1>
+        <span className="page-count grammar-count">{view === "map" ? grammar.length : `${filtered.length} / ${grammar.length}`} 項目</span>
       </div>
 
       <GrammarGoals goals={goals} grammar={grammar} done={done} goalKey={goalKey} onGoal={setGoalKey} onOpen={open} />
 
+      <div className="grammar-view" role="group" aria-label="見せ方">
+        {[["map", "学ぶ順番の地図"], ["list", "一覧"]].map(([key, label]) => (
+          <button key={key} aria-pressed={view === key} onClick={() => setView(key)}>
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div className="grammar-roles" role="group" aria-label="何をするための文法か">
+        {Object.entries(ROLES).map(([key, r]) => {
+          const items = grammar.filter((g) => g.role === Number(key));
+          const on = role === Number(key);
+          return (
+            <button key={key} aria-pressed={on} onClick={() => setRole(on ? "all" : Number(key))}>
+              <b>{r.label}</b>
+              <small>
+                {items.filter((g) => isDone(g, done)).length} / {items.length}
+              </small>
+            </button>
+          );
+        })}
+      </div>
+
+      {view === "map" && (
+        <>
+          <p className="grammar-map-lead">
+            上から下へ進みます。線は、先に分かっていると楽な文法です。押すと、例文を部品に分けて見せます。
+          </p>
+          <GrammarMap done={done} nextId={next?.id} role={role} trail={trail} onTrail={setTrail} onPractice={open} />
+          <p className="grammar-map-note">
+            段階は学習指導要領に、線は「この形を使うのに要るか」で当サイトが引いたものです。覚えやすい順は母語でも変わることが分かっていて、日本語を話す人は複数の
+            s と冠詞が身につくのが遅めでした（
+            <a href="https://doi.org/10.1111/j.1467-9922.2009.00524.x" target="_blank" rel="noopener noreferrer">
+              Luk と Shirai (2009)
+            </a>
+            。要旨で確認）。順番どおりでなくても、気になる所から始めて大丈夫です。{" "}
+            <a href="grammar-map/">全部の分解を 1 ページで読む</a>
+          </p>
+        </>
+      )}
+
+      {view === "list" && (
+        <>
       <div className="search-box">
         <SearchIcon size={20} />
         <input
@@ -99,24 +146,6 @@ export default function GrammarList({ initialId = null }) {
         ))}
       </div>
 
-      <div className="grammar-categories">
-        <button
-          className={`category-btn ${activeCategory === "all" ? "active" : ""}`}
-          onClick={() => setActiveCategory("all")}
-        >
-          すべて
-        </button>
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            className={`category-btn ${activeCategory === cat ? "active" : ""}`}
-            onClick={() => setActiveCategory(cat)}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
-
       <div className="grammar-items">
         {filtered.map((g) => {
           const isOpen = openId === g.id;
@@ -125,10 +154,13 @@ export default function GrammarList({ initialId = null }) {
             <div key={g.id} id={`grammar-${g.id}`} className={`grammar-item ${isOpen ? "open" : ""}`}>
               <button
                 className="grammar-item-header"
-                onClick={() => setOpenId(isOpen ? null : g.id)}
+                onClick={() => {
+                  setOpenId(isOpen ? null : g.id);
+                  setListTrail([]);
+                }}
               >
                 <div className="grammar-item-title">
-                  <span className="grammar-category-tag">{g.category}</span>
+                  <span className="grammar-category-tag">{ROLES[g.role].short}</span>
                   {g.stage !== "none" && (
                     <span className="grammar-stage-tag">{STAGE_LABEL[g.stage]}</span>
                   )}
@@ -171,6 +203,10 @@ export default function GrammarList({ initialId = null }) {
                         </div>
                       ))}
                     </div>
+                    <details className="grammar-breakdown">
+                      <summary>例文を分解して見る</summary>
+                      <Breakdown trail={listTrail[0] === g.id ? listTrail : [g.id]} onTrail={setListTrail} />
+                    </details>
                     <AskAi text={grammarPrompt(g)} />
                   </GrammarCheck>
                   <GuideLinks chapters={guidesForGrammar(g.id)} />
@@ -180,6 +216,8 @@ export default function GrammarList({ initialId = null }) {
           );
         })}
       </div>
+        </>
+      )}
     </div>
   );
 }

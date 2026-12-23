@@ -62,6 +62,7 @@ CREATE TABLE units (
 CREATE TABLE grammar (
   id          INTEGER PRIMARY KEY CHECK (id > 0),
   category    TEXT NOT NULL CHECK (category <> ''),
+  role        INTEGER NOT NULL CHECK (role BETWEEN 1 AND 7), -- 何をするための文法か (src/data/grammarRoles.js)
   title       TEXT NOT NULL UNIQUE CHECK (title <> ''),
   explanation TEXT NOT NULL CHECK (explanation <> ''),
   structure   TEXT NOT NULL CHECK (structure <> ''),
@@ -124,4 +125,24 @@ CREATE TABLE path_words (
   word    TEXT NOT NULL,
   note    TEXT NOT NULL,
   PRIMARY KEY (path, word_id)
+) STRICT;
+
+-- 文法の地図。needs_id は、先に分かっていると楽な文法。
+CREATE TABLE grammar_needs (
+  grammar_id INTEGER NOT NULL REFERENCES grammar (id),
+  needs_id   INTEGER NOT NULL REFERENCES grammar (id) CHECK (needs_id <> grammar_id),
+  why        TEXT NOT NULL CHECK (why <> ''),
+  PRIMARY KEY (grammar_id, needs_id)
+) STRICT;
+
+-- 例文の分解。part ごとに、使っている文法 (自分か、先に要る文法) と役目を書く。つなげると、もとの例文になる。
+CREATE TABLE grammar_parts (
+  grammar_id INTEGER NOT NULL,
+  example_no INTEGER NOT NULL,
+  no         INTEGER NOT NULL CHECK (no > 0),
+  en         TEXT NOT NULL CHECK (en <> ''),
+  uses_id    INTEGER NOT NULL REFERENCES grammar (id),
+  note       TEXT NOT NULL CHECK (note <> ''),
+  PRIMARY KEY (grammar_id, no),
+  FOREIGN KEY (grammar_id, example_no) REFERENCES grammar_examples (grammar_id, no)
 ) STRICT;

@@ -25,6 +25,7 @@ src/data/*.generated.json
 *.sw?
 public/guide
 public/approach
+public/grammar-map
 public/history
 public/research
 public/sitemap.xml

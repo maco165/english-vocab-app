@@ -114,7 +114,11 @@ const broken = [
   ["発音記号を 2 つ並べた", "pronunciations", (s) => s.replace("/əˈbændən/", "\"/əˈbændən/, /x/\""), /CHECK/],
   ["斜線で囲まない発音記号", "pronunciations", (s) => s.replace("/əˈbændən/", "əˈbændən"), /CHECK/],
   ["別の単語の id を書いた道すじの単語", "path_words", (s) => s.replace(/,node,/, ",nodes,"), /食い違い/],
-  ["例文の無い文法", "grammar_examples", (s) => s.replace(/\n1,\d,[^\n]*/g, ""), /例文の無い文法/],
+  ["輪になった文法の順番", "grammar_needs", (s) => s + "30,31,逆向き\n", /輪になっています/],
+  ["あとの段階を先に求める文法", "grammar_needs", (s) => s + "31,7,逆向き\n", /あとの学校段階/],
+  ["つなげても例文にならない部品", "grammar_parts", (s) => s.replace("30,1,2,sing.", "30,1,2,sang."), /例文になりません/],
+  ["まだ出ていない文法を使う部品", "grammar_parts", (s) => s.replace("30,1,1,Birds,30", "30,1,1,Birds,32"), /先に要る文法に入っていません/],
+  ["例文の無い文法", "grammar_examples", (s) => s.replace(/\n1,\d,[^\n]*/g, ""), /FOREIGN KEY/],
   ["決めていない学校段階", "grammar", (s) => s.replace(",junior\n", ",中学校\n"), /CHECK/],
   ["UTF-8 でない", "senses", () => Buffer.from([0x94, 0x5c, 0x97, 0xcd]), /UTF-8/],
 ];
