@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { parseCsv } from "./csv.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
-const TABLES = ["words", "senses", "aliases", "links", "lists", "units", "grammar", "grammar_examples", "grammar_needs", "grammar_parts", "etymology", "parts", "word_parts", "pronunciations", "path_words"]; // 参照される表を先に入れる
+const TABLES = ["words", "senses", "aliases", "links", "lists", "units", "grammar", "grammar_examples", "grammar_needs", "grammar_parts", "etymology", "parts", "word_parts", "pronunciations", "path_words", "tips"]; // 参照される表を先に入れる
 
 function readCsv(path, table) {
   try {
@@ -94,6 +94,7 @@ const RULES = [
        UNION ALL SELECT word_id, word FROM lists UNION ALL SELECT word_id, word FROM units
        UNION ALL SELECT word_id, word FROM etymology UNION ALL SELECT word_id, word FROM word_parts
        UNION ALL SELECT word_id, word FROM pronunciations UNION ALL SELECT word_id, word FROM path_words
+       UNION ALL SELECT word_id, word FROM tips
      ) c JOIN words w ON w.id = c.id WHERE w.word <> c.word`,
   ],
   ["1 つの単元にレベルが 2 つある", "SELECT unit FROM units GROUP BY unit HAVING count(DISTINCT level) > 1"],
@@ -152,6 +153,7 @@ export function buildData(dir = join(ROOT, "data")) {
     }
     const ipa = new Map(db.prepare("SELECT * FROM pronunciations").all().map((p) => [p.word_id, p.ipa]));
     const tech = new Map(db.prepare("SELECT * FROM path_words WHERE path = 'tech'").all().map((p) => [p.word_id, p.note]));
+    const tips = new Map(db.prepare("SELECT * FROM tips").all().map(({ word_id, kind, text }) => [word_id, { kind, text }]));
     const parts = Object.fromEntries(
       db.prepare("SELECT * FROM parts").all().map(({ part, ...rest }) => [part, rest])
     );
@@ -172,6 +174,7 @@ export function buildData(dir = join(ROOT, "data")) {
         toefl: "NAWL" in on,
         basic: "NGSL" in on,
         tech: tech.get(id) ?? null, // 技術の文書での意味。"" はふだんの意味と同じ
+        tip: tips.get(id) ?? null,
         unit,
         position,
         ipa: ipa.get(id) ?? null,
@@ -200,10 +203,14 @@ export function buildData(dir = join(ROOT, "data")) {
   }
 }
 
+// 最初の画面で使う軽い一覧の 1 行 (src/data/wordIndex.js が読む)
+export const indexRow = (w) => [w.id, w.cefr, w.unit, w.position, (w.toeic && 1) | (w.toefl && 2) | (w.basic && 4) | (w.tech !== null && 8)];
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
-    const { grammar, ...data } = buildData();
+    const { grammar, aliases, ...data } = buildData();
     writeFileSync(join(ROOT, "src/data/words.generated.json"), JSON.stringify(data));
+    writeFileSync(join(ROOT, "src/data/index.generated.json"), JSON.stringify({ aliases, words: data.words.map(indexRow) }));
     writeFileSync(join(ROOT, "src/data/grammar.generated.json"), JSON.stringify(grammar));
     console.log(`単語データ: ${data.words.length} 語、文法 ${grammar.length} 項目`);
   } catch (e) {

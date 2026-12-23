@@ -114,6 +114,17 @@ export function WordLinks({ word, onPick }) {
 }
 
 // 2 つ目からの意味 (最初の意味の例文は、呼ぶ側が出している)
+// 日本語を話す人がつまずきやすい点
+export function Tip({ word }) {
+  return (
+    word.tip && (
+      <p className="word-tip">
+        <b>つまずきやすい点（{word.tip.kind}）</b> {word.tip.text}
+      </p>
+    )
+  );
+}
+
 // 技術の文書やログでの意味 (ふだんの意味と違うときだけ)
 export function TechNote({ word }) {
   return (

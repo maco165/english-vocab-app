@@ -1,7 +1,7 @@
 import { wordPrompt } from "../utils/askAi";
 import AskAi from "./AskAi";
 import { ArrowIcon, CircleIcon, XIcon } from "./icons";
-import { Etymology, Ipa, MoreSenses, WordLinks, WordTags, TechNote } from "./WordFacts";
+import { Etymology, Ipa, MoreSenses, WordLinks, WordTags, TechNote, Tip } from "./WordFacts";
 import "./Result.css";
 
 function escapeRegExp(text) {
@@ -52,6 +52,7 @@ export default function Result({ isCorrect, correctWord, picked, onNext }) {
       </div>
       <WordTags word={correctWord} />
       <TechNote word={correctWord} />
+      <Tip word={correctWord} />
       <WordLinks word={correctWord} />
       <Etymology word={correctWord} />
       <div className="result-actions">

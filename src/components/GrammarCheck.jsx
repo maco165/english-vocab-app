@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { grammarPrompt } from "../utils/askAi";
 import { isRightOrder, orderTask } from "../utils/grammarGoals";
-import { shuffleArray } from "../utils/question";
+import { shuffleArray } from "../utils/shuffle";
 import AskAi from "./AskAi";
 import { ArrowIcon, CheckIcon } from "./icons";
 import "./GrammarGoals.css";

@@ -1,7 +1,7 @@
 [https://maco165.github.io/english-vocab-app/](https://maco165.github.io/english-vocab-app/)
 # Engle 英単語
 
-4択クイズ形式の英単語学習Webアプリ。約2700語の英単語を、復習の時期に合わせて学べます。英検・TOEIC・TOEFL の目安、語源、文法一覧、英語の背景ガイド付き。
+4択クイズ形式の英単語学習Webアプリ。約5900語の英単語を、復習の時期に合わせて学べます。英検・TOEIC・TOEFL の目安、語源、文法一覧、英語の背景ガイド付き。
 
 ## 機能
 
@@ -45,7 +45,7 @@
 - 単語・文法・解説・静的なページから、質問の文を入れた状態で Claude か ChatGPT を新しいタブで開く。サイトからは何も送らない
 
 ### 単語一覧
-- 全2698語の意味・品詞・発音記号・例文・語源（950語）・繋がる単語（似た意味、反対の意味、同じ仲間、つづりが似た語）
+- 全5890語の意味・品詞・発音記号・例文・語源（3392語）・日本人がつまずきやすい点（434語）・繋がる単語（似た意味、反対の意味、同じ仲間、つづりが似た語）
 - 英検・TOEIC・TOEFL・学校段階の目安で絞り込み。繋がる単語を押すとその語へ移る
 
 ### 文法一覧
@@ -68,7 +68,7 @@
 - 間違えた単語の一覧（連続正解数バッジ・「復習の N 語へ」ボタン付き）
 
 ### 設定
-- 1 日の新しい単語の数、週に学ぶ日数、目標の試験・学校、受験日
+- 新しい単語を始める段階、1 日の新しい単語の数、週に学ぶ日数、目標の試験・学校、受験日
 - 学ぶ予定をカレンダーに入れる .ics の書き出し
 - 画面の色（ライト・ダーク・端末に合わせる）
 - 記録の書き出し・読み込み（JSON）・消去
@@ -86,7 +86,7 @@
 | スタイル | CSS（CSS カスタムプロパティによるデザイントークン） |
 | UI 部品（一部） | [Astryx](https://github.com/meta/astryx) 0.7.11。結果画面と Q&A だけで使い、開いたときに読み込む（[Astryx の使い方](#astryx-の使い方)） |
 | データ保存 | localStorage |
-| 単語データ | `data/*.csv`（2698語、例文・日本語訳付き）。ビルド時に SQLite で検査し、JSON にして同梱する（[単語データの直し方](#単語データの直し方)） |
+| 単語データ | `data/*.csv`（5890語、例文・日本語訳付き）。ビルド時に SQLite で検査し、JSON にして同梱する（[単語データの直し方](#単語データの直し方)） |
 | 文法データ | `data/grammar*.csv`（58項目）。単語と同じ検査を通す |
 | API | 不使用（サーバーに何も送らない） |
 
@@ -135,6 +135,7 @@ english-vocab-app/
 │   ├── parts.csv             # 語の部品（接頭辞・語根・接尾辞）と意味
 │   ├── word_parts.csv        # どの語がどの部品でできているか
 │   ├── pronunciations.csv    # 発音記号
+│   ├── tips.csv              # 日本人がつまずきやすい点
 │   ├── path_words.csv        # 学ぶ理由ごとに先に出す単語と、その分野での意味
 │   ├── LICENSE-wiktionary.md # 語源と発音記号の出典とライセンス
 │   ├── LICENSE-lists.md      # 語彙リストの出典とライセンス
@@ -171,6 +172,7 @@ english-vocab-app/
     │   ├── sounds.js         # 発音の進め方と、聞き分けの組
     │   ├── paths.js          # 学ぶ理由・道すじ・学習のタネ
     │   ├── find.js           # 「見つける」の問題・解説
+    │   ├── wordIndex.js      # 番号と分類だけの軽い一覧（最初の画面と記録で使う）
     │   ├── words.js          # 英単語データの入口（中身は words.generated.json。Git には入れない）
     │   └── grammar.js        # 文法データの入口（中身は grammar.generated.json）
     ├── themes/
@@ -198,7 +200,9 @@ english-vocab-app/
     │   ├── Find.jsx          # どこで詰まっているかを見つける 3 問と解説
     │   ├── Scene.jsx         # その絵（人や動物が役割の場所へ動く）
     │   ├── Tape.jsx          # 足元から引く線
-    │   ├── Today.jsx         # ホームの「今日の分」と、新しい単語を見る画面
+    │   ├── Today.jsx         # ホームの「今日の分」
+    │   ├── QuizSession.jsx   # 出題から結果まで（大きい単語データを読む）
+    │   ├── NewWords.jsx      # 新しい単語を見る画面
     │   ├── Question.jsx      # 1 問の出題と採点（クイズ・復習・結果画面で共通）
     │   ├── WordFacts.jsx     # 品詞・試験の札、発音記号、語源、繋がる単語、2 つ目からの意味
     │   ├── GuideLinks.jsx    # 単語・文法から、触れているガイドの章へのリンク
@@ -306,14 +310,16 @@ flowchart TD
   App ==> Stats["Stats.jsx"]
   App ==> Settings["Settings.jsx"]
   App ==> QA["QA.jsx"]
-  Quiz --> Today["Today.jsx<br/>今日の分・新しい単語"]
-  Quiz --> Question["Question.jsx<br/>1 問の出題と採点"]
-  Quiz ==> QuizEnd["QuizEnd.jsx<br/>結果と復習"]
+  Quiz --> Today["Today.jsx<br/>今日の分"]
+  Quiz ==> Session["QuizSession.jsx<br/>出題から結果まで"]
+  Session --> New["NewWords.jsx<br/>新しい単語"]
+  Session --> Question["Question.jsx<br/>1 問の出題と採点"]
+  Session ==> QuizEnd["QuizEnd.jsx<br/>結果と復習"]
   Review --> Question
   QuizEnd --> Question
   Question --> Result["Result.jsx<br/>正誤と例文"]
   Result --> Facts["WordFacts.jsx<br/>札・語源・繋がる単語"]
-  Today --> Facts
+  New --> Facts
   WordList --> Facts
   QuizEnd --> Scope["AstryxScope.jsx<br/>テーマ・CSS・幅"]
   QA --> Scope
@@ -366,7 +372,7 @@ erDiagram
 
 | 置き場所 | 中身 | 件数 |
 |---|---|---|
-| `data/words.csv`・`data/senses.csv` | `WORDS` と `SENSES` | 2698 語・2846 件 |
+| `data/words.csv`・`data/senses.csv` | `WORDS` と `SENSES` | 5890 語・6603 件 |
 | `data/aliases.csv` | `ALIASES`。古い id で残る回答の記録を、今の単語の記録として数える | 1 件 |
 | `data/links.csv` | 単語どうしの繋がり。1 組 1 行 | 646 組 |
 | `data/lists.csv` | 公開の語彙リストでのレベル（CEFR）と順位 | 4680 件 |
@@ -418,7 +424,7 @@ erDiagram
 
 | 決めたこと | 理由 |
 |---|---|
-| Astryx の画面は `React.lazy` で開いたときに読み込む | Astryx の JS と CSS は gzip で約 120 kB ある。最初の読み込み（ヘッダーとメニューまでで gzip の JS 約 65 kB、単語データが約 275 kB）を変えないため |
+| Astryx の画面は `React.lazy` で開いたときに読み込む | Astryx の JS と CSS は gzip で約 120 kB ある。最初の読み込み（ヘッダーとメニューまでで gzip の JS 約 72 kB）を変えないため |
 | Astryx の `reset.css` は全体に読み込まない。部品が前提にする指定だけを `astryx-scope-reset.css` に写し、`@scope ([data-astryx-theme])` で Astryx の画面の中に限る | 全体に読み込むと、行の高さ・見出し・余白・`color-scheme` が変わり、Astryx を使っていない画面の見た目が変わる |
 | テーマは neutral を受け継ぎ、字体だけを丸ゴシックにした `themes/vocab` | 他の画面と字体をそろえるため。`tokens` で字体を上書きしても反映されないので `typography` で指定している |
 | テーマの明暗は、アプリの `data-theme` に合わせる（`utils/theme.js` の `useTheme`） | Astryx の画面だけ明るさが変わるのを防ぐ |

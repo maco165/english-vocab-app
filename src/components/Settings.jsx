@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import words from "../data/words";
+import words from "../data/wordIndex";
 import { exportText, isDate, DAILY_CHOICES, MAX_IMPORT_BYTES, parseBackup } from "../utils/backup";
 import { PATHS } from "../data/paths";
-import { EXAMS } from "../utils/exams";
+import { EXAMS, STARTS } from "../utils/exams";
 import { studyPlanIcs } from "../utils/ics";
 import { cardStates, isMastered } from "../utils/srs";
 import { choosePath, clearFind, clearGrammarDone, getGrammarDone, getSettings, saveSettings } from "../utils/settings";
@@ -242,6 +242,12 @@ export default function Settings({ onOpen }) {
           value={settings.exam}
           options={[["all", "決めない"], ...Object.entries(EXAMS).map(([key, e]) => [key, e.label])]}
           onChange={(exam) => update({ exam })}
+        />
+        <Choices
+          label="新しい単語を、どこから始める？"
+          value={settings.start}
+          options={Object.entries(STARTS)}
+          onChange={(start) => update({ start })}
         />
         <p>
           新しい単語を {count} 語から、易しい順に出します。1 日 {settings.dailyNew} 語なら、最初から始めて約{" "}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { CONTRASTS } from "../data/sounds";
-import { shuffleArray } from "../utils/question";
+import { shuffleArray } from "../utils/shuffle";
 import { ArrowIcon, CircleIcon, SpeakerIcon, XIcon } from "./icons";
 import "./Sounds.css";
 

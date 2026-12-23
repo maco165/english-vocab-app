@@ -6,7 +6,7 @@ import { wordPrompt } from "../utils/askAi";
 import AskAi from "./AskAi";
 import GuideLinks from "./GuideLinks";
 import { guidesForWord } from "../utils/guides";
-import { Etymology, Ipa, MoreSenses, WordLinks, WordTags, TechNote } from "./WordFacts";
+import { Etymology, Ipa, MoreSenses, WordLinks, WordTags, TechNote, Tip } from "./WordFacts";
 import "./WordList.css";
 
 const sorted = [...words].sort((a, b) => a.english.localeCompare(b.english, "en"));
@@ -88,6 +88,7 @@ export default function WordList({ initialSearch = "" }) {
             </div>
             <WordTags word={w} />
             <TechNote word={w} />
+            <Tip word={w} />
             <div>
               <p className="word-example wordlist-example">{w.example}</p>
               <p className="word-example-ja wordlist-example-ja">{w.exampleJa}</p>
