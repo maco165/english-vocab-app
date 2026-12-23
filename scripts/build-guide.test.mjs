@@ -15,6 +15,7 @@ test("どの章も、リンクの行き先・出典・説明文がそろって�
   for (const c of guide.chapters) {
     const html = files.get(`guide/${c.slug}/index.html`);
     assert.ok(c.used.size > 0, c.slug);
+    assert.ok(html.includes(`og/${c.slug}.png`) && existsSync(join(GUIDE, `../public/og/${c.slug}.png`)), `${c.slug}: 共有用の画像`);
     assert.ok(c.description.length <= 120, `${c.slug}: 説明文 ${c.description.length} 字`);
     assert.ok(!/\[\[|\]\]|\[(HW|J|W) /.test(html.replace(/<a class="cite"[^]*?<\/a>/g, "")), c.slug);
     for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), id);
@@ -53,7 +54,7 @@ for (const [name, mutate, expected] of broken) {
 
 test("歴史と研究のページは、つなぎ先・画像・目次の行き先がそろっている", () => {
   const files = renderGuide(loadGuide(GUIDE, data));
-  for (const slug of ["approach", "grammar-map", "history", "research"]) {
+  for (const slug of ["approach", "grammar-map", "japanese-learners", "pronunciation", "imagery", "how-many-words", "history", "research"]) {
     const html = files.get(`${slug}/index.html`);
     assert.equal(html.match(/<h1/g).length, 1, slug);
     assert.ok(files.get("sitemap.xml").includes(`/${slug}/<`), slug);

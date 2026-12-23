@@ -1,0 +1,8 @@
+<svg class="art" viewBox="0 0 1200 480" aria-hidden="true">
+<rect width="1200" height="480" fill="var(--accent-soft)"/>
+<path d="M90 90H470q30 0 30 30V230q0 30-30 30H240l-56 56V260H90q-30 0-30-30V120q0-30 30-30Z" fill="var(--surface)" stroke="var(--border)" stroke-width="5"/>
+<text x="280" y="196" class="t" font-size="60" text-anchor="middle" fill="var(--text-faint)">Know you?</text>
+<path d="M540 250Q590 290 640 290M618 268L642 290 616 308" fill="none" stroke="var(--text)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M700 160H1130q34 0 34 34V320q0 34-34 34H1030l50 60-120-60H700q-34 0-34-34V194q0-34 34-34Z" fill="var(--surface)" stroke="var(--accent)" stroke-width="7"/>
+<g class="t" font-size="60"><rect x="696" y="206" width="112" height="102" rx="24" fill="var(--accent)"/><text x="752" y="278" text-anchor="middle" fill="var(--surface)">Do</text><text x="826" y="278" fill="var(--text)">you know?</text></g>
+</svg>

@@ -1,9 +1,13 @@
 // guide/*.md と pages/*.html から、1 つずつ URL を持つ静的なページと sitemap.xml を public/ に作る。
 // 本文で使う書き方: [[demand]] は単語へのリンク、[HW 205] は出典と印刷ページ、_ask_ は英語の語。
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
+import { COMPARE, NOTES, ROLE_LABEL } from "../src/data/compare.js";
+import { COVERAGE, LEVELS } from "../src/data/coverage.js";
+import { CORES, IMAGE_USES } from "../src/data/images.js";
+import { CONTRASTS, SOUND_STEPS } from "../src/data/sounds.js";
 import { MAP_STAGES, ROLES, shortTitle } from "../src/data/grammarRoles.js";
 import { FRAME, GROUPS, PATHS } from "../src/data/paths.js";
 import { aiLinks, pagePrompt } from "../src/utils/askAi.js";
@@ -45,6 +49,10 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
     const fail = (message) => {
       throw new Error(`${c.file}: ${message}`);
     };
+    // トップの絵は guide/art/<章>.svg、共有用の画像は scripts/render-og.cjs で作る
+    const art = join(dir, "art", `${c.slug}.svg`);
+    if (!existsSync(art)) fail(`トップの絵 art/${c.slug}.svg がありません`);
+    c.art = readFileSync(art, "utf8").trim();
     c.used = new Set();
     c.words = new Set();
     for (const id of c.grammar) if (!grammar.has(id)) fail(`文法 ${id} はありません`);
@@ -83,7 +91,7 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
   for (const p of PATHS) {
     for (const id of p.grammar) if (!grammar.has(id)) throw new Error(`paths.js の ${p.key}: 文法 ${id} はありません`);
   }
-  return { chapters, sources, extra: [{ ...APPROACH, html: approachPage(grammar) }, { ...GRAMMAR_MAP, html: grammarMapPage(grammar) }] };
+  return { chapters, sources, extra: [{ ...APPROACH, html: approachPage(grammar) }, { ...GRAMMAR_MAP, html: grammarMapPage(grammar) }, { ...JAPANESE, html: japanesePage(grammar) }, { ...SOUNDS, html: soundsPage() }, { ...IMAGERY, html: imageryPage() }, { ...HOW_MANY, html: howManyPage() }] };
 }
 
 // 学び方の枠組みと 4 つの道すじのページ。中身は src/data/paths.js (アプリの道すじの画面と共通)
@@ -169,6 +177,166 @@ ${all.filter((g) => g.stage === stage).map(item).join("\n")}
 <section class="story-actions"><a class="cta" href="../?page=grammar">地図で、できた所を塗っていく${arrow}</a></section>`;
 }
 
+const story = (head, lead, body, actions) => `<section class="story-head">
+<a class="story-back" href="../">トップに戻る</a>
+<h1>${head}</h1>
+<p>${lead}</p>
+</section>
+${body}
+<section class="story-actions">${actions}</section>`;
+
+// 日本語を話す人がつまずきやすい所。中身は src/data/compare.js
+const JAPANESE = {
+  slug: "japanese-learners",
+  title: "日本人が英語でつまずきやすい所",
+  description: "語順、前置詞、後ろからの説明、主語、疑問詞、冠詞、カタカナ語。日本語・韓国語・トルコ語・中国語・スペイン語・英語を並べて、日本語と英語のどこが違うのかを図で見せます。",
+  updated: "2026-12-23",
+};
+
+function japanesePage(grammar) {
+  const practice = (id) => (id ? `<a href="../?grammar=${id}">${esc(shortTitle(grammar.get(id)))}を練習する</a>` : "");
+  const compare = (c) => `<section class="story-part">
+<h2 id="${c.id}">${c.title}</h2>
+<div class="fact-card">
+<p class="fact-text">${esc(c.lead)}</p>
+<p class="order-key">${[...new Set(c.rows.flatMap((r) => r.parts.map((p) => p[0])))].map((k) => `<span class="o-${k}">${ROLE_LABEL[k]}</span>`).join("")}</p>
+<table class="orders">
+<tbody>
+${c.rows.map((r) => `<tr${["ja", "en"].includes(r.code) ? ' class="is-main"' : ""}><th scope="row">${r.lang}</th><td lang="${r.code}">${r.parts.map(([k, t]) => `<span class="o-${k}">${esc(t)}</span>`).join(" ")}</td></tr>`).join("\n")}
+</tbody>
+</table>
+${c.note ? `<p class="fact-sub">${esc(c.note)}</p>` : ""}
+<p class="fact-text">${esc(c.world)} <a class="cite" href="https://wals.info/feature/${c.feature}">[WALS ${c.feature}]</a></p>
+</div>
+<p class="fact-so"><b>だから</b> ${esc(c.tip)} ${practice(c.grammar)}</p>
+</section>`;
+  const note = (n) => `<section class="story-part">
+<h2 id="${n.id}">${n.title}</h2>
+<div class="fact-card"><p class="fact-text">${esc(n.text)}</p><p class="fact-note"><a href="${n.url}">${esc(n.source)}</a></p></div>
+<p class="fact-so"><b>だから</b> ${esc(n.tip)} ${practice(n.grammar)}</p>
+</section>`;
+  return story(JAPANESE.title, "英語が難しいのは、才能の問題ではありません。日本語と英語で、逆になっている所があるからです。どこが逆かを知ると、直す所が見えます。",
+    `${COMPARE.map(compare).join("\n")}
+${NOTES.map(note).join("\n")}
+<section class="story-part">
+<h2 id="how">日本語を、英語の順に並べてみる。</h2>
+<div class="fact-card"><p class="fact-text">「私は、する、テニスを」のように、日本語を英語の順に並べてから英語にする練習があります。日本の大学生 28 人が 15 週続けた研究では、成績が上の組は、言える文が増えました。下の組では、はっきりした変化がありませんでした。練習しなかった人との比べは、要旨には書かれていません。</p><p class="fact-note"><a href="https://doi.org/10.34388/1157.00002130">Nakayama (2020)。要旨で確認</a></p></div>
+<p class="fact-so"><b>だから</b> 文法のページの「並べて確かめる」で、日本語を見ながら英語の順に語を並べます。</p>
+</section>
+<p class="fact-sub">言語の数は <a href="https://wals.info/">WALS Online</a>（Dryer と Haspelmath 編、CC BY 4.0）のデータを、当サイトで数えたものです。ほかの言語の例文は、ふつうの言い方を 1 つずつ選びました。言い方はほかにもあります。</p>`,
+    `<a class="cta" href="../?page=grammar">文法の地図へ${arrow}</a><a class="cta is-sub" href="../pronunciation/">発音の進め方を読む${arrow}</a>`);
+}
+
+// 発音の進め方。中身は src/data/sounds.js (アプリの聞き分けの画面と共通)
+const SOUNDS = {
+  slug: "pronunciation",
+  title: "英語の発音は、どう進める？",
+  description: "目標は、なまりを消すことではなく通じること。日本語を話す人が先に直すとよい音、聞き分けの練習、口の形、機械に聞き取らせる練習を、論文をもとに順番で説明します。",
+  updated: "2026-12-23",
+};
+
+const soundsPage = () => story(SOUNDS.title, "全部の音を直そうとすると、続きません。研究をもとに、効きやすい順に並べました。",
+  `<section class="story-part">
+<h2>進め方は、この順番。</h2>
+<ol class="sound-steps">
+${SOUND_STEPS.map((s) => `<li><b>${esc(s.title)}</b><p>${esc(s.text)}</p><a href="${s.url}">${esc(s.source)}</a></li>`).join("\n")}
+</ol>
+<p class="fact-sub">並べた順番は、当サイトが研究の結果を組み合わせたものです。順番そのものを確かめた研究ではありません。</p>
+</section>
+<section class="story-part">
+<h2>先に練習する、5 つの音。</h2>
+<div class="fact-pair">
+${CONTRASTS.map((c) => `<div class="fact-card"><h3>${esc(c.label)}</h3><ul class="mouth">${c.how.map((h) => `<li>${esc(h)}</li>`).join("")}</ul><p class="sound-pairs" lang="en">${c.pairs.slice(0, 4).map(([a, b]) => `<span>${a} / ${b}</span>`).join("")}</p></div>`).join("\n")}
+</div>
+<p class="fact-so"><b>だから</b> アプリで、どちらに聞こえたかを選ぶ練習ができます。声は端末の読み上げで、選べる声の中から変えて出します。</p>
+</section>`,
+  `<a class="cta" href="../?page=sounds">聞き分けを練習する${arrow}</a><a class="cta is-sub" href="../japanese-learners/">つまずきやすい所を読む${arrow}</a>`);
+
+// イメージの使い方。中身は src/data/images.js
+const IMAGERY = {
+  slug: "imagery",
+  title: "英語は、どうイメージするとよい？",
+  description: "in・on・at・to・for などの前置詞の中心のイメージを図で見せます。絵・由来・身ぶり・使っている自分の姿を、いつ使うと効くのかを、論文をもとに説明します。",
+  updated: "2026-12-23",
+};
+
+const imageryPage = () => story(IMAGERY.title, "日本語の訳を 1 つずつ当てるより、図や場面で持つほうが楽な所があります。ただし、何でも絵にすればよいわけではありません。",
+  `<section class="story-part">
+<h2>前置詞は、1 つの図から広がる。</h2>
+<div class="cores">
+${CORES.map((c) => `<div class="fact-card"><svg viewBox="0 0 100 80" role="img" aria-label="${c.word}: ${c.core}">${c.svg}</svg><b lang="en">${c.word}</b><strong>${c.core}</strong><p lang="en">${c.ex}</p></div>`).join("\n")}
+</div>
+<p class="fact-sub">図は、よく使われる説明をもとに当サイトが描いたものです。例外もあるので、迷ったら例文ごと覚えてください。</p>
+</section>
+<section class="story-part">
+<h2>イメージは、使い分ける。</h2>
+<ol class="sound-steps">
+${IMAGE_USES.map((s) => `<li><b>${esc(s.title)}</b><p>${esc(s.text)}</p><a href="${s.url}">${esc(s.source)}</a></li>`).join("\n")}
+</ol>
+</section>
+<section class="story-part">
+<h2>こじつけの語呂合わせは、主役にしない。</h2>
+<div class="fact-card"><p class="fact-text">音の似た日本語と絵を結びつける覚え方 (キーワード法) は有名です。しかし中国の大学生 121 人の実験では、訳を書くテストで、語の部品で覚える方法や、自分なりの覚え方に負けました。</p><p class="fact-note"><a href="https://doi.org/10.1177/1362168814541734">Wei (2014)。要旨で確認</a></p></div>
+<p class="fact-so"><b>だから</b> イメージは入口に使い、覚えるのは、間を空けたクイズに任せます。</p>
+</section>`,
+  `<a class="cta" href="../?page=path">理由を選んで始める${arrow}</a><a class="cta is-sub" href="../japanese-learners/">つまずきやすい所を読む${arrow}</a>`);
+
+// 何語覚えればよいか。中身は src/data/coverage.js
+const HOW_MANY = {
+  slug: "how-many-words",
+  title: "英単語は、何語覚えればよい？",
+  description: "会話なら約 2,400 語で 94%。会話・動画・旅行案内・ニュース・論文の実際の英文を数え、何語でどこまで分かるかを図で見せます。学習指導要領の語数、論文の目安、1 日の量も。",
+  updated: "2026-12-23",
+};
+
+const n = (x) => x.toLocaleString("en-US");
+const howManyPage = () => story(HOW_MANY.title, "答えは、何をしたいかで変わります。会話なら約 2,400 語。ニュースなら、まず約 4,500 語です。",
+  `<section class="story-part">
+<h2>覚えた数と、分かる割合。</h2>
+<div class="fact-card">
+<div class="coverage-scroll" tabindex="0" role="region" aria-label="覚えた語の数ごとの、分かる割合の表">
+<table class="coverage">
+<thead><tr><th scope="col">読む・聞くもの</th>${LEVELS.map((l) => `<th scope="col"><b>${n(l.words)}</b> 語<small>${l.label}</small></th>`).join("")}</tr></thead>
+<tbody>
+${COVERAGE.map((c) => `<tr><th scope="row">${c.name}</th>${c.known.map((k) => `<td class="${k >= 95 ? "is-95" : k >= 90 ? "is-90" : ""}">${k.toFixed(1)}%</td>`).join("")}</tr>`).join("\n")}
+</tbody>
+</table>
+</div>
+<p class="order-key"><span class="is-95">95% 以上</span><span class="is-90">90% 以上</span></p>
+<p class="fact-note">語の段階は <a href="https://github.com/openlanguageprofiles/olp-en-cefrj">CEFR-J Wordlist 1.5</a> の A1・A2・B1・B2。英文は <a href="https://github.com/UniversalDependencies/UD_English-GUM">英文資料 GUM</a> の各 1 万 4 千語前後を、当サイトで数えました。人名や地名は「分かる」に入れ、見出し語が合えば知っているものとしています。実際には、知っている語の別の意味でつまずくことがあります。</p>
+</div>
+<p class="fact-so"><b>だから</b> 会話が目的なら、難しい語を増やすより、最初の約 2,400 語をすぐ使えるようにします。</p>
+</section>
+<section class="story-part">
+<h2>何 % 分かれば、足りる？</h2>
+<div class="fact-pair">
+<div class="fact-card"><h3>聞くなら、95% が目安</h3><p class="fact-text">話を聞く実験では、90% でも大半の人が内容をつかめ、95% だと差が小さくなりました。95% に要るのは 2,000〜3,000 の語族という見積もりです。</p><p class="fact-note"><a href="https://doi.org/10.1093/applin/ams074">van Zeeland と Schmitt (2012)。要旨で確認</a></p></div>
+<div class="fact-card"><h3>辞書なしで読むなら、98%</h3><p class="fact-text">98% は、50 語に 1 語だけ知らない状態です。ここまで来るには、文章で 8,000〜9,000、話し言葉で 6,000〜7,000 の語族が要る、とされます。</p><p class="fact-note"><a href="https://doi.org/10.3138/cmlr.63.1.59">Nation (2006)。要旨で確認</a></p></div>
+</div>
+<p class="fact-sub">語族は、use・user・useful などをまとめて 1 つと数える単位です。上の表の「語」とは数え方が違うので、数をそのまま比べることはできません。</p>
+</section>
+<section class="story-part">
+<h2>日本で習う量は、4,000〜5,000 語。</h2>
+<div class="fact-card">
+<ul class="bars">
+<li><b>小学校</b><i style="width:14%"></i><span>600〜700 語</span></li>
+<li><b>中学校</b><i style="width:36%"></i><span>1,600〜1,800 語</span></li>
+<li><b>高校</b><i style="width:50%"></i><span>1,800〜2,500 語</span></li>
+</ul>
+<p class="fact-text">ただし、習った語を全部覚えているとは限りません。日本の大学生 3,449 人のテストでは、平均は約 3,700 の語族でした。</p>
+<p class="fact-note"><a href="https://www.mext.go.jp/content/1407073_09_1_2.pdf">文部科学省『高等学校学習指導要領解説 外国語編・英語編』</a><br><a href="https://doi.org/10.7820/vli.v03.2.mclean.et.al">McLean ほか (2014)。要旨で確認</a></p>
+</div>
+</section>
+<section class="story-part">
+<h2>1 日 10 語なら、どのくらい？</h2>
+<div class="fact-pair">
+${LEVELS.slice(0, 3).map((l) => `<div class="fact-card pace"><strong>${n(l.words)} 語</strong><p>約 ${Math.round(l.words / 10 / 30.4)} か月</p><small>${l.label}</small></div>`).join("\n")}
+</div>
+<p class="fact-sub">新しい語を毎日 10 語、休まずに進めた計算です。復習の時間は別に要ります。知っている語は飛ばせるので、実際はもっと短くなります。</p>
+<p class="fact-so"><b>だから</b> 1 日の数は少なく決めて、復習を優先します。数は、設定からいつでも変えられます。</p>
+</section>`,
+  `<a class="cta" href="../?page=path">目的を選んで始める${arrow}</a><a class="cta is-sub" href="../research/">ほかの研究の結果を見る${arrow}</a>`);
+
 // pages/*.html を読む。地図・丸の並び・矢印は、書くと長いので {europe-map} のような印で置く
 export function loadPages(dir = join(ROOT, "pages")) {
   const map = readFileSync(join(dir, "europe-map.html"), "utf8").trim();
@@ -190,7 +358,7 @@ const icon = (size, width, body) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const arrow = icon(18, 2.5, '<path d="M5 12h14M13 6l6 6-6 6"/>');
 
-function page({ path, title, description, body, jsonLd, type, section = "guide/", mainClass }) {
+function page({ path, title, description, body, jsonLd, type, section = "guide/", mainClass, image = "og.png" }) {
   const up = "../".repeat(path.split("/").length - 1);
   const url = SITE + path;
   return `<!doctype html>
@@ -207,7 +375,7 @@ function page({ path, title, description, body, jsonLd, type, section = "guide/"
 <meta property="og:url" content="${url}">
 <meta property="og:site_name" content="Engle 英単語">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="${SITE}og.png">
+<meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="${up}favicon.svg">
 <script>try{var m=JSON.parse(localStorage.getItem("vocab-settings")||"{}").colorMode;if(m==="dark"||(m==="system"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.theme="dark"}catch(e){}</script>
@@ -249,7 +417,7 @@ export function renderGuide({ chapters, sources, extra }, pages = [...extra, ...
     body: `<h1>${INDEX.title}</h1>
 <p class="question">「なぜそうなるのか」が分かると、単語も文法も覚えやすくなります。言語学の本を出典に、英語の成り立ちを説明します。</p>
 <ol class="chapters">
-${chapters.map((c) => `<li><a href="${c.slug}/"><strong>${esc(c.title)}</strong><span>${esc(c.question)}</span></a></li>`).join("\n")}
+${chapters.map((c) => `<li><a href="${c.slug}/">${c.art}<strong>${esc(c.title)}</strong><span>${esc(c.question)}</span></a></li>`).join("\n")}
 </ol>`,
   }));
 
@@ -263,13 +431,15 @@ ${c.grammar.map((g) => `<li><a href="../../?grammar=${g.id}">${esc(g.title)}</a>
       title: c.title,
       description: c.description,
       type: "article",
+      image: `og/${c.slug}.png`,
       jsonLd: {
         "@context": "https://schema.org", "@type": "Article", headline: c.title, description: c.description,
-        url: `${SITE}guide/${c.slug}/`, dateModified: c.updated, inLanguage: "ja", image: `${SITE}og.png`,
+        url: `${SITE}guide/${c.slug}/`, dateModified: c.updated, inLanguage: "ja", image: `${SITE}og/${c.slug}.png`,
         author: { "@type": "Organization", name: "Engle 英単語", url: SITE },
         citation: [...c.used].map((k) => sources[k].text),
       },
       body: `<p class="crumb"><a href="../">ガイド</a> / ${i + 1} 章</p>
+${c.art}
 <h1>${esc(c.title)}</h1>
 <p class="question">${esc(c.question)}</p>
 ${c.html}

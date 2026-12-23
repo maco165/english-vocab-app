@@ -35,6 +35,12 @@
 - 「学習のタネ」を 1 日 1 つ出す。短い英文と読み方、実際の英語で試すことの組
 - 枠組みと根拠は `/approach/` でも読める。中身は `src/data/paths.js` の 1 か所で直す
 
+### 学ぶ前の読み物
+- `/how-many-words/`: 何語覚えると、会話・ニュース・論文の何割が分かるか（実際の英文を数えた表）
+- `/japanese-learners/`: 日本人がつまずきやすい所を、6 つの言語の語順と並べて見せる
+- `/pronunciation/`: 発音の進め方を、論文をもとに順番で説明する。アプリの「音の聞き分け」（`?page=sounds`）で、端末の読み上げを使って練習できる。音声は外へ送らない
+- `/imagery/`: 前置詞の中心のイメージと、絵・由来・身ぶりの使い分け
+
 ### AI に聞く
 - 単語・文法・解説・静的なページから、質問の文を入れた状態で Claude か ChatGPT を新しいタブで開く。サイトからは何も送らない
 
@@ -133,7 +139,7 @@ english-vocab-app/
 │   ├── LICENSE-wiktionary.md # 語源と発音記号の出典とライセンス
 │   ├── LICENSE-lists.md      # 語彙リストの出典とライセンス
 │   └── schema.sql            # 表の決まり（重複・空欄・参照切れを止める）
-├── guide/                    # ガイドの本文（Markdown）と出典（sources.json）
+├── guide/                    # ガイドの本文（Markdown）、出典（sources.json）、章のトップの絵（art/）
 ├── pages/                    # 「英語の歴史」と「調べて分かったこと」の本文、トップと共通の地図（europe-map.html）
 ├── public/maps/              # 地図（Natural Earth から作成）
 ├── scripts/
@@ -143,6 +149,8 @@ english-vocab-app/
 │   ├── assign-lists.mjs      # 語彙リストを取り、lists.csv を作り直す
 │   ├── assign-units.mjs      # まだ単元の無い語を units.csv に足す
 │   ├── build-data.test.mjs   # 壊したデータで検査が落ちることを確かめる
+│   ├── count-coverage.py     # 段階ごとの語で、実際の英文の何割が分かるかを数える
+│   ├── render-og.cjs         # ガイドの章の共有用の画像を作る（playwright が要る）
 │   ├── count-path-words.py   # 技術の文書・ログ・会話に、収録語がどれだけ出るかを数える
 │   ├── count-gum.py          # 会話とニュースの違いを、公開コーパスで数える
 │   └── csv.mjs               # CSV の読み書き
@@ -157,6 +165,10 @@ english-vocab-app/
     ├── guide/pages.css       # 歴史・研究のページだけの見た目
     ├── data/
     │   ├── grammarRoles.js   # 文法の 7 つの分類
+    │   ├── compare.js        # 6 つの言語の比較
+    │   ├── coverage.js       # 語の数と、分かる割合
+    │   ├── images.js         # 前置詞のイメージ
+    │   ├── sounds.js         # 発音の進め方と、聞き分けの組
     │   ├── paths.js          # 学ぶ理由・道すじ・学習のタネ
     │   ├── find.js           # 「見つける」の問題・解説
     │   ├── words.js          # 英単語データの入口（中身は words.generated.json。Git には入れない）
@@ -177,6 +189,7 @@ english-vocab-app/
     │   ├── Path.jsx          # あなたの道すじ（枠組みの 5 つと、いまの進み具合）
     │   ├── PathCard.jsx      # ホームの、理由の選択と今日のタネ
     │   ├── Seed.jsx          # 学習のタネ
+    │   ├── Sounds.jsx        # 音の聞き分け
     │   ├── AskAi.jsx         # AI に聞くボタン
     │   ├── GrammarMap.jsx    # 学ぶ順番の地図
     │   ├── Breakdown.jsx     # 例文の分解

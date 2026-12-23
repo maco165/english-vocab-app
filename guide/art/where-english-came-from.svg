@@ -1,0 +1,10 @@
+<svg class="art" viewBox="0 0 1200 480" aria-hidden="true">
+<rect width="1200" height="480" fill="var(--ok-soft)"/>
+<path d="M0 330q50-22 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0V480H0Z" fill="var(--ok-border)"/>
+<path d="M150 390C110 330 170 290 160 230 150 180 200 110 250 130 300 150 270 200 300 240 340 290 380 320 350 370 330 400 190 420 150 390Z" fill="var(--text)"/>
+<path d="M1200 90C1120 80 1060 130 1040 200 1020 270 950 300 930 370 920 420 960 450 1010 480H1200Z" fill="var(--ok)"/>
+<path d="M880 250Q640 150 400 262" fill="none" stroke="var(--ok)" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 18"/>
+<g transform="translate(610 238)"><path d="M-90 60H90Q70 112 40 112H-40Q-72 112-90 60Z" fill="var(--accent)"/><path d="M0 52V-70" stroke="var(--text)" stroke-width="8" stroke-linecap="round"/><path d="M-8 34C-60 24-78-20-66-60-40-50-20-54-8-62Z" fill="var(--surface)" stroke="var(--accent)" stroke-width="5"/><path d="M-62-30L-8-34M-66 0L-8-6" stroke="var(--accent)" stroke-width="5"/><circle cx="-46" cy="84" r="9" fill="var(--surface)"/><circle cx="0" cy="84" r="9" fill="var(--surface)"/><circle cx="46" cy="84" r="9" fill="var(--surface)"/></g>
+<text x="250" y="345" class="t" fill="var(--bg)" font-size="34" text-anchor="middle">English</text>
+<text x="1090" y="300" class="t" fill="var(--surface)" font-size="34" text-anchor="middle">Deutsch</text>
+</svg>

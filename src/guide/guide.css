@@ -264,9 +264,9 @@ main > .ask-ai {
 }
 
 .chapters {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
   margin: 28px 0 0;
   padding: 0;
   list-style: none;
@@ -278,7 +278,8 @@ main > .ask-ai {
 
 .chapters a {
   display: block;
-  padding: 18px 24px;
+  height: 100%;
+  padding: 14px 14px 18px;
   background: var(--surface);
   border: 2px solid var(--border);
   border-radius: 20px;
@@ -288,6 +289,24 @@ main > .ask-ai {
 
 .chapters a:hover {
   border-color: var(--accent);
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 24px;
+  border-radius: var(--radius-card);
+}
+
+.art .t {
+  font-family: var(--font-en);
+  font-weight: 800;
+}
+
+.chapters .art {
+  margin-bottom: 14px;
+  border-radius: 14px;
 }
 
 .chapters strong {

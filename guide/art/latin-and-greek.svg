@@ -1,0 +1,8 @@
+<svg class="art" viewBox="0 0 1200 480" aria-hidden="true">
+<rect width="1200" height="480" fill="var(--warn-soft)"/>
+<path d="M300 130L600 30 900 130Z" fill="var(--warn)"/><rect x="290" y="130" width="620" height="26" fill="var(--warn-deep)"/>
+<g fill="var(--surface)" stroke="var(--warn-border)" stroke-width="4"><rect x="330" y="166" width="120" height="210" rx="8"/><rect x="540" y="166" width="120" height="210" rx="8"/><rect x="750" y="166" width="120" height="210" rx="8"/></g>
+<g stroke="var(--warn-border)" stroke-width="4"><path d="M360 176V366M390 176V366M420 176V366M570 176V366M600 176V366M630 176V366M780 176V366M810 176V366M840 176V366"/></g>
+<rect x="280" y="378" width="640" height="24" fill="var(--warn-deep)"/><rect x="250" y="402" width="700" height="28" fill="var(--warn)"/>
+<g class="t" font-size="34" text-anchor="middle"><rect x="300" y="238" width="180" height="60" rx="16" fill="var(--ok)"/><text x="390" y="280" fill="var(--surface)">ask</text><rect x="500" y="238" width="200" height="60" rx="16" fill="var(--accent)"/><text x="600" y="280" fill="var(--surface)">question</text><rect x="716" y="238" width="220" height="60" rx="16" fill="var(--text)"/><text x="826" y="280" fill="var(--bg)">interrogate</text></g>
+</svg>

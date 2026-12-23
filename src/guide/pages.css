@@ -760,3 +760,286 @@ main.story {
   font-size: 13px;
   line-height: 1.5;
 }
+
+/* 語順の比較 */
+.orders {
+  background: none;
+  font-size: 16px;
+}
+
+.order-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.orders :is(th, td) {
+  padding: 8px 6px;
+  border: none;
+  border-top: 1px solid var(--border);
+  background: none;
+  vertical-align: middle;
+}
+
+.orders th {
+  width: 88px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.orders .is-main th {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.orders span,
+.order-key span {
+  display: inline-block;
+  margin: 2px 0;
+  padding: 3px 10px;
+  border-radius: 10px;
+  background: var(--surface-muted);
+}
+
+.orders td span {
+  font-weight: 700;
+}
+
+.orders .is-main span {
+  outline: 2px solid var(--border);
+}
+
+.story .o-v,
+.story .o-link,
+.story .o-mod,
+.story .o-ask {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.story .o-s,
+.story .o-noun {
+  background: var(--ok-soft);
+  color: var(--ok-deep);
+}
+
+.story .o-o,
+.story .o-place {
+  background: var(--warn-soft);
+  color: var(--warn-deep);
+}
+
+/* 発音 */
+.sound-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  counter-reset: sound;
+}
+
+.sound-steps li {
+  counter-increment: sound;
+  position: relative;
+  padding: 20px 24px 20px 76px;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.sound-steps li::before {
+  content: counter(sound);
+  position: absolute;
+  left: 22px;
+  top: 18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--surface);
+  font-family: var(--font-en);
+  font-weight: 800;
+  line-height: 36px;
+  text-align: center;
+}
+
+.sound-steps b {
+  font-size: 18px;
+}
+
+.sound-steps p {
+  margin: 4px 0;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.sound-steps a {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.mouth li {
+  padding: 4px 0;
+  font-size: 15px;
+}
+
+.sound-pairs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sound-pairs span {
+  padding: 4px 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  font-family: var(--font-en);
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .sound-steps li {
+    padding: 62px 18px 18px;
+  }
+
+  .sound-steps li::before {
+    left: 18px;
+  }
+
+  .orders th {
+    width: 70px;
+    font-size: 13px;
+  }
+
+  .orders td {
+    font-size: 15px;
+  }
+}
+
+/* 前置詞のイメージ */
+.cores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 46%), 1fr));
+  gap: 14px;
+}
+
+.cores .fact-card {
+  gap: 4px;
+  padding: 16px 18px;
+}
+
+.cores svg {
+  width: 100%;
+  max-width: 170px;
+  margin: 0 auto;
+}
+
+.cores :is(.g, .d-line) {
+  fill: none;
+  stroke: var(--text-faint);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cores .d {
+  fill: var(--accent);
+}
+
+.cores .d-line {
+  stroke: var(--accent);
+}
+
+.cores b {
+  font-family: var(--font-en);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.cores p {
+  font-family: var(--font-en);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* 何語覚えればよいか */
+.coverage-scroll {
+  overflow-x: auto;
+}
+
+.coverage {
+  min-width: 520px;
+  border-collapse: separate;
+  border-spacing: 4px;
+  background: none;
+}
+
+.coverage :is(th, td) {
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  background: var(--surface-muted);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.coverage th {
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.coverage tbody th {
+  text-align: left;
+  font-weight: 700;
+}
+
+.coverage thead b {
+  font-family: var(--font-en);
+  font-size: 20px;
+}
+
+.coverage small {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.coverage td {
+  font-family: var(--font-en);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.coverage .is-90,
+.order-key .is-90 {
+  background: var(--warn-soft);
+  color: var(--warn-deep);
+}
+
+.coverage .is-95,
+.order-key .is-95 {
+  background: var(--ok-soft);
+  color: var(--ok-deep);
+}
+
+.pace {
+  gap: 2px;
+}
+
+.pace strong {
+  font-family: var(--font-en);
+  font-size: 26px;
+  color: var(--accent);
+}
+
+.pace p {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.pace small {
+  color: var(--text-muted);
+}
