@@ -12,5 +12,55 @@
   "W": {
     "text": "Wiktionary, the free dictionary. CC BY-SA 4.0",
     "url": "https://en.wiktionary.org/"
+  },
+  "JP": {
+    "text": "文部科学省 (2017). 中学校学習指導要領解説 外国語編",
+    "url": "https://www.mext.go.jp/content/20210531-mxt_kyoiku01-100002608_010.pdf",
+    "pages": 153
+  },
+  "ENG": {
+    "text": "Department for Education (2013). National curriculum in England, English Appendix 2: Vocabulary, grammar and punctuation",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7d913aed915d3fb959486f/English_Appendix_2_-_Vocabulary_grammar_and_punctuation.pdf",
+    "pages": 6
+  },
+  "ENP": {
+    "text": "Department for Education (2013). English programmes of study: key stages 1 and 2",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7de93840f0b62305b7f8ee/PRIMARY_national_curriculum_-_English_220714.pdf",
+    "pages": 88
+  },
+  "ENC": {
+    "text": "Department for Education (2026). Education for all: a national curriculum with ambition for every child (意見募集中の改訂案)",
+    "url": "https://assets.publishing.service.gov.uk/media/6b0aa0c31467fac8f01bd88e/Consultation_document_-_Education_for_all_-_a_national_curriculum_with_ambition_for_every_child_accessible.pdf",
+    "pages": 150
+  },
+  "US": {
+    "text": "Common Core State Standards for English Language Arts & Literacy (2010)",
+    "url": "https://www.thecorestandards.org/wp-content/uploads/ELA_Standards1.pdf",
+    "pages": 66
+  },
+  "SG": {
+    "text": "Ministry of Education, Singapore (2020). English Language Syllabus: Primary",
+    "url": "https://www.moe.gov.sg/media/files/primary/b8eb0437-67fb-4042-a26c-64fef2af12df.pdf",
+    "pages": 54
+  },
+  "SGT": {
+    "text": "Ministry of Education, Singapore (2010). English Language Syllabus 2010: Primary & Secondary",
+    "url": "https://www.moe.gov.sg/media/files/secondary/syllabuses/eng/18db95d0-b0e5-48ca-a5ef-a28510530247.pdf",
+    "pages": 144
+  },
+  "PH": {
+    "text": "Department of Education, Philippines (2023). MATATAG Curriculum: English (Grades 2-10)。写しで確認",
+    "url": "https://www.deped.gov.ph/matatagcurriculumk147/",
+    "pages": 184
+  },
+  "IN": {
+    "text": "NCERT (2017). Learning Outcomes at the Elementary Stage。写しで確認",
+    "url": "https://cprindia.org/wp-content/uploads/2023/04/Learning-Outcomes-at-the-Elementary-Stage-2017.pdf",
+    "pages": 128
+  },
+  "CBSE": {
+    "text": "CBSE (2019). English Language and Literature, Class IX-X 2019-20",
+    "url": "https://cbseacademic.nic.in/web_material/CurriculumMain20/Language-Secondary/English_Sec_2019-20.pdf",
+    "pages": 14
   }
 }

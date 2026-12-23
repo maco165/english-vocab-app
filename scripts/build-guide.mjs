@@ -509,7 +509,7 @@ export function renderGuide({ chapters, sources, extra }, pages = [...extra, ...
     type: "website",
     jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: INDEX.title, description: INDEX.description, url: `${SITE}guide/`, inLanguage: "ja" },
     body: `<h1>${INDEX.title}</h1>
-<p class="question">「なぜそうなるのか」が分かると、単語も文法も覚えやすくなります。言語学の本を出典に、英語の成り立ちを説明します。</p>
+<p class="question">「なぜそうなるのか」が分かると、単語も文法も覚えやすくなります。言語学の本と各国の公式文書を出典に、英語の成り立ちと学ばれ方を説明します。</p>
 <ol class="chapters">
 ${chapters.map((c) => `<li><a href="${c.slug}/">${c.art}<strong>${esc(c.title)}</strong><span>${esc(c.question)}</span></a></li>`).join("\n")}
 </ol>`,

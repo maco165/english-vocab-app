@@ -1,0 +1,8 @@
+<svg class="art" viewBox="0 0 1200 480" aria-hidden="true">
+<rect width="1200" height="480" fill="var(--warn-soft)"/>
+<g fill="none" stroke="var(--text)" stroke-width="9" stroke-linecap="round"><circle cx="600" cy="250" r="160" fill="var(--surface)"/><ellipse cx="600" cy="250" rx="70" ry="160"/><path d="M440 250H760M462 170H738M462 330H738"/></g>
+<g class="t" font-size="50" text-anchor="middle"><path d="M330 158l110 38-60-66z" fill="var(--ok)"/><rect x="90" y="60" width="270" height="110" rx="26" fill="var(--ok)"/><text x="225" y="132" fill="var(--surface)">colour</text>
+<path d="M870 158l-110 38 60-66z" fill="var(--accent)"/><rect x="840" y="60" width="270" height="110" rx="26" fill="var(--accent)"/><text x="975" y="132" fill="var(--surface)">color</text>
+<path d="M330 332l110-28-60 66z" fill="var(--warn)"/><rect x="90" y="310" width="270" height="110" rx="26" fill="var(--warn)"/><text x="225" y="382" fill="var(--surface)">カラー</text>
+<path d="M870 332l-110-28 60 66z" fill="var(--text)"/><rect x="840" y="310" width="270" height="110" rx="26" fill="var(--text)"/><text x="975" y="382" fill="var(--surface)">kulay</text></g>
+</svg>
