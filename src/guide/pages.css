@@ -1083,3 +1083,110 @@ main.story {
   font-size: 13px;
   color: var(--text-muted);
 }
+
+/* 重なりの図 */
+.venn {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.venn circle {
+  fill-opacity: 0.22;
+  stroke-width: 4;
+}
+
+.v-s { fill: var(--ok); stroke: var(--ok); }
+.v-t { fill: var(--accent); stroke: var(--accent); }
+.v-a { fill: var(--warn); stroke: var(--warn); }
+
+.venn text {
+  text-anchor: middle;
+  fill: var(--text);
+}
+
+.v-name {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.v-num,
+.v-big {
+  font-family: var(--font-en);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.v-big {
+  font-size: 46px;
+}
+
+.v-text {
+  font-size: 15px;
+}
+
+.real {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.real-bar {
+  display: flex;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.real-bar i {
+  display: flex;
+  align-items: center;
+  padding-left: 0;
+  font-family: var(--font-en);
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 800;
+  text-indent: 12px;
+}
+
+.story .r-center {
+  background: var(--ok);
+  color: var(--surface);
+}
+
+.story .r-title {
+  background: var(--ok-border);
+  color: var(--text);
+}
+
+.story .r-part {
+  background: var(--warn);
+  color: var(--surface);
+}
+
+.story .r-none {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.usage li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  align-items: baseline;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+}
+
+.usage span {
+  min-width: 76px;
+  font-size: 13px;
+  text-align: right;
+  color: var(--text-muted);
+}
+
+/* 2 列だけの表は、スマホでも横に送らずに見せる */
+.coverage.is-narrow {
+  min-width: 0;
+}

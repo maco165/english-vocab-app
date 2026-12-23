@@ -4,6 +4,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
+import { isFocus, perHundred } from "../src/data/focus.js";
+import { GRAMMAR_FIT, REAL, REGIONS, STUDY_METHODS } from "../src/data/overlap.js";
+import { USAGE } from "../src/data/usage.js";
 import { COMPARE, NOTES, ROLE_LABEL } from "../src/data/compare.js";
 import { COVERAGE, LEVELS } from "../src/data/coverage.js";
 import { CORES, IMAGE_USES } from "../src/data/images.js";
@@ -91,7 +94,7 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
   for (const p of PATHS) {
     for (const id of p.grammar) if (!grammar.has(id)) throw new Error(`paths.js の ${p.key}: 文法 ${id} はありません`);
   }
-  return { chapters, sources, extra: [{ ...APPROACH, html: approachPage(grammar) }, { ...GRAMMAR_MAP, html: grammarMapPage(grammar) }, { ...JAPANESE, html: japanesePage(grammar) }, { ...SOUNDS, html: soundsPage() }, { ...IMAGERY, html: imageryPage() }, { ...HOW_MANY, html: howManyPage() }] };
+  return { chapters, sources, extra: [{ ...APPROACH, html: approachPage(grammar) }, { ...GRAMMAR_MAP, html: grammarMapPage(grammar) }, { ...JAPANESE, html: japanesePage(grammar) }, { ...SOUNDS, html: soundsPage() }, { ...IMAGERY, html: imageryPage() }, { ...HOW_MANY, html: howManyPage() }, { ...OVERLAP, html: overlapPage(grammar) }] };
 }
 
 // 学び方の枠組みと 4 つの道すじのページ。中身は src/data/paths.js (アプリの道すじの画面と共通)
@@ -345,6 +348,88 @@ ${LEVELS.slice(0, 3).map((l) => `<div class="fact-card pace"><strong>${n(l.words
 <p class="fact-so"><b>だから</b> 1 日の数は少なく決めて、復習を優先します。数は、設定からいつでも変えられます。</p>
 </section>`,
   `<a class="cta" href="../?page=path">目的を選んで始める${arrow}</a><a class="cta is-sub" href="../research/">ほかの研究の結果を見る${arrow}</a>`);
+
+// 試験・学校の範囲と、実際の英語の重なり。中身は src/data/overlap.js・usage.js
+const OVERLAP = {
+  slug: "overlap",
+  title: "英検・学校・TOEIC・TOEFL は、実際の英語と重なる？",
+  description: "学校で習う単語、TOEIC、TOEFL の単語はどこが重なり、日常会話やニュースはどこに当たるのか。ベン図と実際の英文の数え上げで示し、重点的にやる文法と学び方をまとめます。",
+  updated: "2026-12-23",
+};
+
+function overlapPage(grammar) {
+  const r = REGIONS;
+  const label = (x, y, count, text, big) => `<text x="${x}" y="${y}" class="${big ? "v-big" : "v-num"}">${n(count)}</text>${text ? `<text x="${x}" y="${y + (big ? 26 : 20)}" class="v-text">${text}</text>` : ""}`;
+  const items = [...grammar.values()];
+  const show = (list) => `<ul class="usage">
+${list.map((g) => `<li><a href="../?grammar=${g.id}">${esc(shortTitle(g))}</a><span>会話 ${perHundred(USAGE[g.id][0])}</span><span>ニュース ${perHundred(USAGE[g.id][2])}</span></li>`).join("\n")}
+</ul>`;
+  const counted = items.filter((g) => USAGE[g.id]);
+  const by = (at) => (a, b) => USAGE[b.id][at] - USAGE[a.id][at];
+  const both = counted.filter((g) => isFocus(g.id, "talk") && isFocus(g.id, "read")).sort(by(0));
+  const talk = counted.filter((g) => isFocus(g.id, "talk") && !isFocus(g.id, "read")).sort(by(0));
+  const read = counted.filter((g) => !isFocus(g.id, "talk") && isFocus(g.id, "read")).sort(by(2));
+  const rare = counted.filter((g) => USAGE[g.id].every((x) => x < 1));
+  return story(OVERLAP.title, "単語も文法も、真ん中の重なりがいちばん大事でした。日常会話のほとんどは、そこに入っています。",
+    `<section class="story-part">
+<h2>単語は、ここが重なる。</h2>
+<div class="fact-card">
+<svg class="venn" viewBox="0 0 640 520" role="img" aria-label="学校・TOEIC・TOEFL などの学術語の重なり。3 つとも重なるのは ${n(r.STA)} 語">
+<circle cx="320" cy="190" r="170" class="v-s"/><circle cx="225" cy="330" r="170" class="v-t"/><circle cx="415" cy="330" r="170" class="v-a"/>
+<text x="320" y="48" class="v-name">学校・英検</text><text x="92" y="440" class="v-name">TOEIC</text><text x="548" y="440" class="v-name">学術・TOEFL</text>
+${label(320, 100, r.S, "学校だけ")}${label(125, 350, r.T, "TOEIC だけ")}${label(515, 350, r.A, "学術だけ")}
+${label(195, 235, r.ST)}${label(445, 235, r.SA)}${label(320, 430, r.TA)}
+${label(320, 285, r.STA, "3 つとも", true)}
+</svg>
+<p class="fact-note">学校は <a href="https://github.com/openlanguageprofiles/olp-en-cefrj">CEFR-J Wordlist 1.5</a> の A1〜B1 (学習指導要領の語数の合計に合わせた範囲)。TOEIC と学術は、<a href="https://www.newgeneralservicelist.com">New General Service List</a> の基本語に、TOEIC Service List か New Academic Word List を足したもの。英検は出題する単語を公表していないので、公式の目安 (2級が高校卒業程度) に合わせて、学校と同じ円に入れました。どれも、試験の実施団体が公表した一覧ではありません。</p>
+</div>
+</section>
+<section class="story-part">
+<h2>日常会話は、ほとんど真ん中。</h2>
+<div class="fact-card">
+<ul class="real">
+${REAL.map((x) => `<li><b>${x.name}</b><div class="real-bar" role="img" aria-label="${x.name}: 3 つの重なり ${x.center}%、人名や相づち ${x.title}%、重なっていない所 ${x.part}%、どれにも無い ${x.none}%"><i class="r-center" style="width:${x.center}%">${x.center}%</i><i class="r-title" style="width:${x.title}%"></i><i class="r-part" style="width:${x.part}%"></i><i class="r-none" style="width:${x.none}%"></i></div></li>`).join("\n")}
+</ul>
+<p class="order-key"><span class="r-center">3 つの重なり</span><span class="r-title">人名・地名と、oh などの相づち</span><span class="r-part">重なっていない所</span><span class="r-none">どれにも無い語</span></p>
+<p class="fact-note"><a href="https://github.com/UniversalDependencies/UD_English-GUM">英文資料 GUM</a> の各 1 万 4 千語前後を、当サイトで数えました。</p>
+</div>
+<p class="fact-so"><b>だから</b> どの試験を受けるにしても、先に真ん中の約 ${n(Math.round(r.STA / 100) * 100)} 語です。試験だけの語は、そのあとで足ります。</p>
+</section>
+<section class="story-part">
+<h2>文法は、学校の範囲で足りている？</h2>
+<div class="fact-card">
+<p class="fact-lead">会話の文の 97% は、中学までの文法でできていました。</p>
+<div class="coverage-scroll" tabindex="0" role="region" aria-label="段階ごとに、その文法だけでできている文の割合">
+<table class="coverage is-narrow"><thead><tr><th scope="col"></th><th scope="col">中学まで</th><th scope="col">高校まで</th></tr></thead><tbody>
+${GRAMMAR_FIT.map((x) => `<tr><th scope="row">${x.name}</th><td class="${x.junior >= 95 ? "is-95" : ""}">${x.junior}%</td><td class="is-95">${x.high}%</td></tr>`).join("\n")}
+</tbody></table></div>
+<p class="fact-text"><b>学校であまり扱わない所</b>もあります。会話の文の 32% は、No way. や Just a minute. のような、動詞の無い短い言葉でした。um や yeah のような相づちやつなぎの語も、会話の語の約 7% を占めます。</p>
+<p class="fact-note">機械で見分けた目安です。見分けにくい 6 項目は、数えに入れていません。文に使われた文法を知っていても、すぐ聞き取れる・言えるとは限りません。</p>
+</div>
+<p class="fact-so"><b>だから</b> 会話で足りないのは、新しい文法より、知っている形をすぐ使う練習です。<a href="../?page=talk">会話の練習へ</a></p>
+</section>
+<section class="story-part">
+<h2 id="focus">どの文法を、重点的にやる？</h2>
+<p class="fact-text">数字は、100 文のうち何文に出るかです。</p>
+<div class="fact-pair">
+<div class="fact-card"><h3>どちらでも多い</h3><p class="fact-sub">まず、ここから。</p>${show(both)}</div>
+<div class="fact-card"><h3>会話で多い</h3><p class="fact-sub">話したい人は、次にここ。</p>${show(talk)}</div>
+<div class="fact-card"><h3>ニュースで多い</h3><p class="fact-sub">読みたい人は、次にここ。会話だけでは慣れない所です。</p>${show(read)}</div>
+<div class="fact-card"><h3>めったに出ない</h3><p class="fact-sub">どの英文でも 100 文に 1 文未満。試験に出るなら、最後に。</p><p class="fact-text">${rare.map((g) => `<a href="../?grammar=${g.id}">${esc(shortTitle(g))}</a>`).join("、")}</p></div>
+</div>
+</section>
+<section class="story-part">
+<h2 id="methods">学び方は、どれがいちばん？</h2>
+<div class="fact-card">
+<ul class="methods">
+${STUDY_METHODS.map((m) => `<li><b>${m.name}</b><p><strong>${m.kind}</strong> ${esc(m.result)}</p><a href="${m.url}">${m.source}。要旨で確認</a></li>`).join("\n")}
+</ul>
+<p class="fact-note">見た力も相手も違うので、数字の大きさで順位は付けられません。</p>
+</div>
+<p class="fact-so"><b>だから</b> 土台は、どの目的でも「間を空けて、思い出す」。その上に、読みたい人は読む練習、話したい人は会話と音の練習を足します。<a href="../approach/#no-silver-bullet">どれか 1 つで足りる方法は、ありません。</a></p>
+</section>`,
+    `<a class="cta" href="../?page=grammar">重点を、文法の地図で見る${arrow}</a><a class="cta is-sub" href="../how-many-words/">何語覚えればよいかを見る${arrow}</a>`);
+}
 
 // pages/*.html を読む。地図・丸の並び・矢印は、書くと長いので {europe-map} のような印で置く
 export function loadPages(dir = join(ROOT, "pages")) {

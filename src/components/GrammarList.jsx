@@ -5,6 +5,7 @@ import { grammarPrompt } from "../utils/askAi";
 import { pathOf } from "../data/paths";
 import { GOALS, goalFor, isDone, orderTask, pathGoal, progress } from "../utils/grammarGoals";
 import { addGrammarResult, getGrammarDone, getSettings, saveGrammarDone } from "../utils/settings";
+import { FOCUS } from "../data/focus";
 import { ROLES } from "../data/grammarRoles";
 import AskAi from "./AskAi";
 import Breakdown from "./Breakdown";
@@ -26,6 +27,7 @@ function splitTitle(title) {
 export default function GrammarList({ initialId = null, onTalk }) {
   const [search, setSearch] = useState("");
   const [role, setRole] = useState("all"); // 何をするための文法か (data/grammarRoles.js の番号)
+  const [focus, setFocus] = useState(null); // 実際の英文で多い文法だけを目立たせる ("talk" か "read")
   const [view, setView] = useState(initialId ? "list" : "map");
   const [stage, setStage] = useState("all");
   const [openId, setOpenId] = useState(initialId);
@@ -110,7 +112,16 @@ export default function GrammarList({ initialId = null, onTalk }) {
           <p className="grammar-map-lead">
             上から下へ進みます。線は、先に分かっていると楽な文法です。押すと、例文を部品に分けて見せます。
           </p>
-          <GrammarMap done={done} nextId={next?.id} role={role} trail={trail} onTrail={setTrail} onPractice={open} onTalk={onTalk} />
+          <div className="grammar-focus" role="group" aria-label="実際の英文で多い文法">
+            <span>重点</span>
+            {Object.entries(FOCUS).map(([key, f]) => (
+              <button key={key} className={`category-btn ${focus === key ? "active" : ""}`} aria-pressed={focus === key} onClick={() => setFocus(focus === key ? null : key)}>
+                {f.label}
+              </button>
+            ))}
+            <a href="overlap/#focus">数えた結果を見る</a>
+          </div>
+          <GrammarMap focus={focus} done={done} nextId={next?.id} role={role} trail={trail} onTrail={setTrail} onPractice={open} onTalk={onTalk} />
           <p className="grammar-map-note">
             段階は学習指導要領に、線は「この形を使うのに要るか」で当サイトが引いたものです。覚えやすい順は母語でも変わることが分かっていて、日本語を話す人は複数の
             s と冠詞が身につくのが遅めでした（

@@ -1,5 +1,7 @@
 import grammar from "../data/grammar";
+import { perHundred } from "../data/focus";
 import { ROLES, shortTitle } from "../data/grammarRoles";
+import { USAGE } from "../data/usage";
 import { grammarPrompt } from "../utils/askAi";
 import AskAi from "./AskAi";
 import { ArrowIcon } from "./icons";
@@ -29,6 +31,11 @@ export default function Breakdown({ trail, onTrail, onPractice, onTalk }) {
         <span>{ROLES[g.role].label}</span>
       </div>
       <p className="breakdown-what">{g.explanation}</p>
+      {USAGE[g.id] && (
+        <p className="breakdown-usage">
+          実際の英文 100 文のうち、会話で <b>{perHundred(USAGE[g.id][0])}</b> 文、ニュースで <b>{perHundred(USAGE[g.id][2])}</b> 文に出ます。
+        </p>
+      )}
       <div className="breakdown-parts">
         {g.parts.map((p, i) =>
           p.uses === g.id ? (
