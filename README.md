@@ -24,12 +24,12 @@
 <table>
   <tr>
     <td width="33%"><img alt="ホーム: 今日の復習と新しい単語の数、今日のタネ" src="docs/images/home-phone.png"></td>
-    <td width="33%"><img alt="単語: transport を trans- と port に分けた語源の図と、port の仲間" src="docs/images/word-phone.png"></td>
+    <td width="33%"><img alt="単語: run の中心のイメージから、走る・経営する・流れる・動くへ広がる図と、似た語の意味合いの違い" src="docs/images/word-phone.png"></td>
     <td width="33%"><img alt="会話: 3 人の会話と、読み上げの速さのボタン" src="docs/images/talk-phone.png"></td>
   </tr>
   <tr>
     <td>ホーム</td>
-    <td>単語と語源</td>
+    <td>単語の意味の広がり</td>
     <td>会話の練習</td>
   </tr>
   <tr>
