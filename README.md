@@ -1,534 +1,65 @@
-[https://maco165.github.io/english-vocab-app/](https://maco165.github.io/english-vocab-app/)
-# Engle 英単語
-
-4択クイズ形式の英単語学習Webアプリ。約5900語の英単語を、復習の時期に合わせて学べます。英検・TOEIC・TOEFL の目安、語源、文法一覧、英語の背景ガイド付き。
-
-## 機能
-
-### どこで詰まっているかを見つける
-- 英文に合う絵を選ぶ 3 問。絵はよくある読み違いから作ってあり、選んだ絵から詰まった所の目安が分かる
-- 読み違えると、自分の選んだ絵から正しい絵へ変わる解説が、最後まで自動で流れる
-- トップの「まず 3 問やってみる」から始める。前に見つけた結果は、その下に出す
-
-### 英語の成り立ちと、調べて分かったこと
-- トップで、英語がどこから来たかを地図で見せる。初めての人にはいちばん上に、学び始めた人には「今日の分」の下に出す
-- 「単語は、思い出すほど残る。」では、研究の結果と、その場で試せる 1 問を並べる
-- 「英語の歴史」（`/history/`）と「調べて分かったこと」（`/research/`）は、URL を持つ静的なページ
-
-### 今日の分
-- 復習の時期が来た単語と、新しい単語を、1 日の量に収めて出す
-- 新しい単語は、意味・例文・繋がる単語を見てからクイズで確かめる
-- 復習が溜まった日は、新しい単語を自動で減らす
-
-### 自由練習
-- **30問 / 100問 / 全問 / カスタム** から問題数を選び、4 択で英単語の意味を答える
-- 終了時の結果画面から、間違えた問題だけをその場で復習できる
-
-### 復習モード
-- 間違えたままの単語と、復習の時期が来た単語を出題
-- 正解するたびに次は 1・3・7・14・30 日後と間が空き、出題の形も「英→日」「日→英」「例文の穴埋め」「音を聞いて意味を選ぶ」と変わる
-- 文法も、例文を 3 つ並べられた項目が、同じ間隔で復習に出る（1 度に 5 項目まで）
-
-### 学ぶ理由と、あなたの道すじ
-- 学び方の枠組みは「なぜ → どこで詰まる → 何から → どう練習 → 本物で試す」。サイトの機能をこの順につなぐ
-- 理由は 4 つ。読むため（技術の文書やログ・試験）と、話すため（海外の人と話す・話せる人への憧れ）
-- 選んだ理由で、最初に出す単語、先にやる文法、復習の向きが変わる。話すためなら、3 日後からの復習が「日→英」になり、選ぶ前に声に出して言う
-- 「学習のタネ」を 1 日 1 つ出す（理由ごとに 30 個。試したものを記録する）。短い英文と読み方、実際の英語で試すことの組
-- 枠組みと根拠は `/approach/` でも読める。中身は `src/data/paths.js` の 1 か所で直す
-
-### 学ぶ前の読み物
-- `/overlap/`: 学校・英検・TOEIC・TOEFL の単語の重なりと、実際の会話・ニュースがどこに当たるか。重点的にやる文法と、学び方の比較
-- `/how-many-words/`: 何語覚えると、会話・ニュース・論文の何割が分かるか（実際の英文を数えた値）と、みんなが実際に何語知っているか
-- `/countries/`: 日本とほかの国の差（授業の時間・習う語の数・言葉の遠さ・教室の外で触れる量）と、共通点。比べてはいけない数字も理由つきで書く
-- `/connect/`: 単語を何とつなげると覚えやすいか。8 つのつなげ方の効き目と、逆効果になるつなげ方
-- `/japanese-learners/`: 日本人がつまずきやすい所を、6 つの言語の語順と並べて見せる
-- `/pronunciation/`: 発音の進め方を、論文をもとに順番で説明する。アプリの「音の聞き分け」（`?page=sounds`）で、端末の読み上げを使って練習できる。音声は外へ送らない。5 組の音は、舌と唇の位置を横から見た図で見せる
-- `/imagery/`: 前置詞の中心のイメージと、絵・由来・身ぶりの使い分け
-
-### 読む練習・会話の練習
-- 読む練習（`?page=read`）: 学ぶ理由ごとに短い文章を 10〜12 本。文を押すと訳と手がかりが出て、文法の分解までさかのぼれる
-- 会話の練習（`?page=talk`）: 文法 58 項目に 1 つずつの日常会話。読む・聞く・「なんと言っている？」「どう訳せる？」の問題のあと、役と進め方を書いた文を渡して AI と話す
-- 文を押すと、訳と手がかりのほかに、その文の単語の意味・発音・語源が出る。文字を隠して、耳だけで聞くこともできる。読み上げの速さ（0.6 倍・0.8 倍・ふつう・1.2 倍）を選べて、ほかの画面の「聞く」にも効く
-- 文章は `src/data/readings/`、会話は `src/data/conversations.json`
-
-### AI に聞く
-- 単語・文法・解説・静的なページから、質問の文を入れた状態で Claude か ChatGPT を新しいタブで開く。サイトからは何も送らない
-
-### 単語一覧
-- 全6130語の意味・品詞・発音記号・例文・語源（4830語）・日本人がつまずきやすい点（809語）・繋がる単語（似た意味、反対の意味、同じ仲間、つづりが似た語）
-- 語源は、部品（接頭辞・語根・接尾辞）を組み立てる図で見せ、同じ語根の語を並べる
-- 英検・TOEIC・TOEFL・学校段階の目安で絞り込み。繋がる単語を押すとその語へ移る
-
-### 文法一覧
-- 「小学校」「中学校まで」「高校まで」の 3 つのゴールと、いま何項目できたかを出す。範囲は学習指導要領、英検の級は公式の推奨目安に合わせる
-- 練習は 5 つの工程（気づく → 形を選ぶ → 並べる → 間違いを直す → 自分で言う）。復習も、進むほど後ろの工程から出る。問題は `src/data/grammarTasks.json`
-- 例文を 3 つとも正しい語順に並べられた項目を「できた」と数え、次の項目へ案内する
-- 58 項目を、何をするための文法かで 7 つに整理（骨組み・いつ・気持ち・名詞・動詞・つなぐ・見せ方）
-- **学ぶ順番の地図**: 学校段階ごとに上から下へ並べ、先に分かっていると楽な文法を線でつなぐ。できた項目は色が変わる
-- **例文の分解**: 例文を部品に分け、どこでどの文法が使われているかを見せる。分からない部品を押すと地図の上で前の文法へ戻り、分かったら先へ進める
-- 「会話で多い」「ニュースで多い」で、実際の英文によく出る文法を目立たせる
-- 同じ中身を `/grammar-map/` に 1 ページで載せる
-- 各項目に説明・構文パターン・例文3つ付き
-- 7 つの分類・学校段階（学習指導要領）のフィルターと検索機能
-- アコーディオン形式で開閉表示
-
-### ガイド
-- 英語の歴史と、単語・文法の背景を説明する 9 章。言語学の本と各国の公式文書を出典にし、主張にページ番号を付ける
-- 章から単語・文法へ、単語・文法から章へ移れる
-
-### 統計
-- 総回答数・正解数・不正解数・正解率を表示
-- 覚え具合（次に出るまでの日数）ごとの語の数、学び始めた語の積み上げ、次の目安までの残りをグラフで見せる
-- 間違えた単語の一覧（連続正解数バッジ・「復習の N 語へ」ボタン付き）
-
-### 設定
-- 新しい単語を始める段階、1 日の新しい単語の数、週に学ぶ日数、目標の試験・学校、受験日
-- 学ぶ予定をカレンダーに入れる .ics の書き出し
-- 画面の色（ライト・ダーク・端末に合わせる）
-- 記録の書き出し・読み込み（JSON）・消去
-
-### Q&A
-- アプリの使い方の質問 9 つと答え。設定の画面から開く
-- 質問を押すと答えが開く。開くのは一度に 1 つ
-
-## 技術構成
-
-| 項目 | 技術 |
-|------|------|
-| フレームワーク | React 19 |
-| ビルドツール | Vite 7 |
-| スタイル | CSS（CSS カスタムプロパティによるデザイントークン） |
-| UI 部品（一部） | [Astryx](https://github.com/meta/astryx) 0.7.11。結果画面と Q&A だけで使い、開いたときに読み込む（[Astryx の使い方](#astryx-の使い方)） |
-| データ保存 | localStorage |
-| 単語データ | `data/*.csv`（5890語、例文・日本語訳付き）。ビルド時に SQLite で検査し、JSON にして同梱する（[単語データの直し方](#単語データの直し方)） |
-| 文法データ | `data/grammar*.csv`（58項目）。単語と同じ検査を通す |
-| API | 不使用（サーバーに何も送らない） |
-
-## セットアップ
-
-```bash
-# リポジトリをクローン
-git clone https://github.com/<your-username>/english-vocab-app.git
-cd english-vocab-app
-
-# 依存パッケージをインストール
-npm install   # Node 22.13 以上
-
-# 開発サーバーを起動
-npm run dev
-
-# 単語データの検査と、復習の間隔などの計算のテスト
-npm test
-
-# プロダクションビルド
-npm run build
-
-# ビルド結果をプレビュー
-npm run preview
-```
-
-## プロジェクト構成
-
-```
-english-vocab-app/
-├── index.html               # HTMLエントリーポイント
-├── package.json
-├── vite.config.js
-├── data/                     # 単語データの正本
-│   ├── words.csv             # 単語
-│   ├── senses.csv            # 意味・例文（1 行に 1 つの意味）
-│   ├── aliases.csv           # 使うのをやめた id の読み替え
-│   ├── links.csv             # 類義語・反意語・派生語・綴りの似た語
-│   ├── lists.csv             # 公開の語彙リストでのレベルと順位
-│   ├── units.csv             # 10 語までの単元
-│   ├── grammar.csv           # 文法と、学習指導要領での学校段階
-│   ├── grammar_examples.csv  # 文法の例文
-│   ├── grammar_needs.csv     # 先に要る文法と、その理由
-│   ├── grammar_parts.csv     # 例文の分解（部品ごとに使っている文法と役目）
-│   ├── etymology.csv         # 語源（英語に入るまでの道筋、もとの意味）
-│   ├── parts.csv             # 語の部品（接頭辞・語根・接尾辞）と意味
-│   ├── word_parts.csv        # どの語がどの部品でできているか
-│   ├── pronunciations.csv    # 発音記号
-│   ├── tips.csv              # 日本人がつまずきやすい点
-│   ├── path_words.csv        # 学ぶ理由ごとに先に出す単語と、その分野での意味
-│   ├── LICENSE-wiktionary.md # 語源と発音記号の出典とライセンス
-│   ├── LICENSE-lists.md      # 語彙リストの出典とライセンス
-│   └── schema.sql            # 表の決まり（重複・空欄・参照切れを止める）
-├── guide/                    # ガイドの本文（Markdown）、出典（sources.json）、章のトップの絵（art/）
-├── pages/                    # 「英語の歴史」と「調べて分かったこと」の本文、トップと共通の地図（europe-map.html）
-├── public/maps/              # 地図（Natural Earth から作成）
-├── scripts/
-│   ├── build-guide.mjs       # ガイド・歴史・研究の静的なページと sitemap.xml を作る
-│   ├── build-guide.test.mjs  # 出典やリンクの抜けで止まることを確かめる
-│   ├── charts.mjs            # 静的なページのグラフ（棒・帯・目盛り・折れ線・散らばり）
-│   ├── figures.mjs           # ガイドの本文に入る図（`{図 名前}`）
-│   ├── build-data.mjs        # CSV を検査して JSON を作る
-│   ├── assign-lists.mjs      # 語彙リストを取り、lists.csv を作り直す
-│   ├── assign-units.mjs      # まだ単元の無い語を units.csv に足す
-│   ├── build-data.test.mjs   # 壊したデータで検査が落ちることを確かめる
-│   ├── count-overlap.py      # 語彙リストの重なりと、文法が実際の英文に出る割合を数える
-│   ├── count-coverage.py     # 段階ごとの語で、実際の英文の何割が分かるかを数える
-│   ├── audio-list.mjs        # 音声を作る英文の一覧
-│   ├── make-audio.py         # 音声を作る（Kokoro-82M。無くても、端末の読み上げで動く）
-│   ├── render-og.cjs         # ガイドの章の共有用の画像を作る（playwright が要る）
-│   ├── count-path-words.py   # 技術の文書・ログ・会話に、収録語がどれだけ出るかを数える
-│   ├── count-gum.py          # 会話とニュースの違いを、公開コーパスで数える
-│   └── csv.mjs               # CSV の読み書き
-└── src/
-    ├── main.jsx              # Reactエントリーポイント
-    ├── App.jsx               # メインアプリ（ナビゲーション）
-    ├── App.css               # ヘッダー・ナビ・レイアウト
-    ├── index.css             # グローバルリセット・共通部品
-    ├── tokens.css            # 色・字体・形の定義（アプリとガイドで共通）
-    ├── story.css             # トップ・歴史・研究で共通の見た目（地図・2 枚組のカード）
-    ├── charts.css            # グラフの見た目（静的なページと統計画面で共通）
-    ├── mouth.css             # 横から見た口の図の見た目
-    ├── guide/guide.css       # 静的なページの共通の見た目
-    ├── guide/pages.css       # 歴史・研究のページだけの見た目
-    ├── data/
-    │   ├── grammarRoles.js   # 文法の 7 つの分類
-    │   ├── compare.js        # 6 つの言語の比較
-    │   ├── overlap.js        # 語彙リストの重なり
-    │   ├── usage.js          # 文法が実際の英文に出る割合（focus.js が重点を決める）
-    │   ├── coverage.js       # 語の数と、分かる割合
-    │   ├── countries.js      # 国の差と共通点の値
-    │   ├── connect.js        # つなげ方の研究の値と例
-    │   ├── mouths.js         # 横から見た口の図の形
-    │   ├── images.js         # 前置詞のイメージ
-    │   ├── sounds.js         # 発音の進め方と、聞き分けの組
-    │   ├── paths.js          # 学ぶ理由・道すじ・学習のタネ
-    │   ├── find.js           # 「見つける」の問題・解説
-    │   ├── wordIndex.js      # 番号と分類だけの軽い一覧（最初の画面と記録で使う）
-    │   ├── words.js          # 英単語データの入口（中身は words.generated.json。Git には入れない）
-    │   └── grammar.js        # 文法データの入口（中身は grammar.generated.json）
-    ├── themes/
-    │   └── vocab/            # Astryx のテーマ（neutral の字体を丸ゴシックにしたもの）
-    │       ├── vocabTheme.ts       # テーマの元（defineTheme）
-    │       ├── vocabTheme.doc.mjs  # テーマの説明（CLI が読む）
-    │       └── vocab.js / vocab.css / *.d.ts  # theme build の出力（手で直さない）
-    ├── components/
-    │   ├── icons.jsx         # インライン SVG アイコン
-    │   ├── LoadError.jsx     # 画面を読み込めなかったときの案内
-    │   ├── AstryxScope.jsx   # Astryx の画面の土台（テーマ・CSS の読み込み・幅）
-    │   ├── astryx-scope-reset.css  # Astryx の画面の中だけに効かせる reset
-    │   ├── Quiz.jsx          # クイズ画面（モード選択・出題）
-    │   ├── Quiz.css
-    │   ├── Intro.jsx         # トップの、英語の成り立ちと「思い出すほど残る」
-    │   ├── Readings.jsx      # トップの、読み物の入口（小さな絵つき）
-    │   ├── Path.jsx          # あなたの道すじ（枠組みの 5 つと、いまの進み具合）
-    │   ├── PathCard.jsx      # ホームの、理由の選択と今日のタネ
-    │   ├── Seed.jsx          # 学習のタネ
-    │   ├── Read.jsx          # 読む練習
-    │   ├── Talk.jsx          # 会話の練習
-    │   ├── Reader.jsx        # 文章と会話を読む画面（読む練習と会話で共通）
-    │   ├── LineWords.jsx     # 文に出てくる単語の、意味・発音・語源
-    │   ├── Practice.jsx      # ホームの、使ってみる練習への入口
-    │   ├── Sounds.jsx        # 音の聞き分け
-    │   ├── AskAi.jsx         # AI に聞くボタン
-    │   ├── GrammarMap.jsx    # 学ぶ順番の地図
-    │   ├── Breakdown.jsx     # 例文の分解
-    │   ├── GrammarGoals.jsx  # 文法のゴールと到達度
-    │   ├── GrammarStage.jsx  # 並べる以外の工程の問題
-    │   ├── GrammarReview.jsx # 文法の復習
-    │   ├── Say.jsx           # 「聞く」ボタン（端末の読み上げ）
-    │   ├── GrammarCheck.jsx  # 例文の並べ替え
-    │   ├── Find.jsx          # どこで詰まっているかを見つける 3 問と解説
-    │   ├── Scene.jsx         # その絵（人や動物が役割の場所へ動く）
-    │   ├── Tape.jsx          # 足元から引く線
-    │   ├── Today.jsx         # ホームの「今日の分」
-    │   ├── QuizSession.jsx   # 出題から結果まで（大きい単語データを読む）
-    │   ├── NewWords.jsx      # 新しい単語を見て、英語を隠して言ってみる画面
-    │   ├── Question.jsx      # 1 問の出題と採点（クイズ・復習・結果画面で共通）
-    │   ├── WordFacts.jsx     # 品詞・試験の札、発音記号、語源、繋がる単語、2 つ目からの意味
-    │   ├── GuideLinks.jsx    # 単語・文法から、触れているガイドの章へのリンク
-    │   ├── Settings.jsx      # 設定
-    │   ├── QuizEnd.jsx       # クイズ終了画面（結果・セッション復習。Astryx）
-    │   ├── QA.jsx            # Q&A（Astryx）
-    │   ├── Result.jsx        # 1問ごとの正誤フィードバック
-    │   ├── Result.css
-    │   ├── Review.jsx        # 復習モード（間違えたままの語と、時期が来た語）
-    │   ├── Review.css
-    │   ├── Stats.jsx         # 統計画面
-    │   ├── Progress.jsx      # 覚え具合と積み上げのグラフ
-    │   ├── Stats.css
-    │   ├── WordList.jsx      # 単語一覧（検索付き）
-    │   ├── WordList.css
-    │   ├── GrammarList.jsx   # 文法一覧（カテゴリ・検索付き）
-    │   └── GrammarList.css
-    └── utils/
-        ├── aliases.js        # 使うのをやめた id の記録の読み替え
-        ├── paths.test.mjs    # 理由・タネ・単語の数のテスト
-        ├── findWords.js      # 英文の中の語を、収録語に結びつける
-        ├── speak.js          # 英語を鳴らす（作った音声か、端末の読み上げ）
-        ├── voice.js          # 作った音声の声と、ファイル名の決まり
-        ├── practice.js       # 読んだ・話した・試した記録
-        ├── askAi.js          # AI に渡す質問の文とリンク
-        ├── grammarGoals.js   # 文法のゴール・到達度・並べ替えの答え合わせ
-        ├── goals.test.mjs    # ゴール・並べ替え・目指す力・AI に聞くリンクのテスト
-        ├── srs.js            # 復習の間隔と今日の分の計算
-        ├── exams.js          # 試験・学校段階の目安と、新しい単語を出す順
-        ├── backup.js         # 設定の既定値、記録の書き出しと読み込みの検査
-        ├── settings.js       # 設定の読み書き
-        ├── ics.js            # カレンダーの予定
-        ├── guides.js         # 単語・文法に触れているガイドの章
-        ├── theme.js          # 画面の色
-        ├── utils.test.mjs    # 上の計算のテスト
-        ├── question.js       # 4 択の選択肢と穴埋めの作り方
-        └── storage.js        # localStorage操作ユーティリティ
-```
-
-`.claude/CLAUDE.md` は Claude Code などの AI 向けの説明です。Astryx の部品の一覧と使い方を `astryx init` が書き込み、版を上げたときは `npm run astryx -- upgrade` で直します。
-
-## 設計
-
-### 構成
-
-サーバーを持たない静的なアプリです。GitHub Pages が配る HTML・JS・CSS がブラウザの中だけで動き、単語と文法のデータは JS に同梱されています。回答の記録はブラウザの localStorage に保存するので、外部との通信はページの読み込みだけです。結果画面と Q&A は Astryx の部品で描き、その JS と CSS は画面を開いたときに読み込みます（`React.lazy`）。
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-  <img src="docs/architecture.png" alt="構成図: 利用者がブラウザの React アプリを操作し、正誤を localStorage に保存する。main への push で GitHub Actions が Vite でビルドし、GitHub Pages に公開する">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.png">
+  <img alt="Engle 英単語: 語源とつながりで、約 6,000 語を覚える、無料の学習サイト。記録は、ブラウザの中だけに残ります" src="docs/images/banner-light.png">
 </picture>
 
-図の元は [`docs/architecture.html`](docs/architecture.html) です（stack-diagram で作成）。
+**Engle 英単語**は、英単語と文法を、語源・例文・会話とつなげて覚える、無料の学習サイトです。
 
-### 画面遷移
+**サイト: https://maco165.github.io/english-vocab-app/**
 
-ページはナビで切り替えます。ナビは、幅が 840px 以上ではヘッダーの中に、839px 以下では画面の下に固定したタブとして並びます。`App.jsx` の `page` の状態で表示を切り替えます。`?page=words` のような URL から直接開けますが、ほかの画面へ移ると URL から消します。統計と Q&A は設定の画面から開きます。図には、ナビ以外の移り方だけを矢印で描いています。復習のページは開くたびに作り直し、最新の記録から出題します（`reviewKey` を 1 つ増やして `key` に渡す）。
+登録は要りません。学習の記録は、お使いのブラウザの中だけに残ります。
 
-```mermaid
-stateDiagram-v2
-  direction LR
-  state "クイズ (Quiz)" as quiz
-  state "復習 (Review)" as review
-  state "単語一覧 (WordList)" as words
-  state "文法 (GrammarList)" as grammar
-  state "統計 (Stats)" as stats
-  state "設定 (Settings)" as settings
-  state "Q&A (QA)" as qa
-  [*] --> quiz: 起動時
-  settings --> stats: 「学習統計」
-  stats --> review: 「復習の N 語へ」
-  settings --> qa: 「使い方と出典」
-```
+## できること
 
-クイズのページの中では、次の順に状態が移ります。`Quiz.jsx` の `phase` と、`QuizEnd.jsx` の `reviewMode` で管理しています。1 問ごとの出題と採点は `Question.jsx` が受け持ちます。
+- **単語**: 約 6,000 語を、例文・発音・語源・つまずきやすい点と一緒に覚える。英検・TOEIC・TOEFL・学校の目安で絞れる
+- **復習**: 正解するたびに、次に出る日が 1・3・7・14・30 日後と延び、問題の形も変わる
+- **学ぶ理由**: 「技術の文書を読む」「試験」「海外の人と話す」「憧れ」から選ぶと、先に出る単語と文法が変わる
+- **文法**: 58 項目を、学ぶ順番の地図で進める。例文を部品に分け、分からない所は前の文法に戻る
+- **読む・話す**: 短い文章 44 本と会話 58 本。読み上げの速さを選んで聞き、AI と役を分けて話す練習へ進む
+- **発音**: 取り違えやすい 5 組の音を、口の図を見て、聞き分ける
+- **読み物**: 何語覚えればよいか、日本とほかの国の差、何とつなげると覚えやすいかを、研究の数字とグラフで読む
+- **ガイド**: つづりや文法の「なぜ」を、英語の歴史から 9 章で読む
 
-```mermaid
-stateDiagram-v2
-  state "ホーム (phase=start)" as home
-  state "新しい単語を見る (phase=study)" as study
-  state "出題 (phase=playing)" as ask
-  state "結果 (phase=end)" as result
-  state "間違えた問題の復習 (reviewMode)" as again
-  state "復習完了" as done
-  [*] --> home
-  home --> study: 今日の分（新しい単語がある）
-  home --> ask: 今日の分（復習だけ）・自由練習
-  study --> ask: クイズへ
-  ask --> ask: 次の問題へ
-  ask --> result: 最後の問題
-  result --> again: 間違えた問題を復習
-  again --> again: 未正解の語が残る
-  again --> done: 全部正解した
-  result --> home
-  done --> home
-```
+<table>
+  <tr>
+    <td width="33%"><img alt="ホーム: 今日の復習と新しい単語の数、今日のタネ" src="docs/images/home-phone.png"></td>
+    <td width="33%"><img alt="単語: transport を trans- と port に分けた語源の図と、port の仲間" src="docs/images/word-phone.png"></td>
+    <td width="33%"><img alt="会話: 3 人の会話と、読み上げの速さのボタン" src="docs/images/talk-phone.png"></td>
+  </tr>
+  <tr>
+    <td>ホーム</td>
+    <td>単語と語源</td>
+    <td>会話の練習</td>
+  </tr>
+  <tr>
+    <td width="33%"><img alt="文法の地図: 学ぶ順番と、例文を部品に分けた図" src="docs/images/grammar-phone.png"></td>
+    <td width="33%"><img alt="音の聞き分け: L と R の、舌の位置の図" src="docs/images/sounds-phone.png"></td>
+    <td width="33%"><img alt="国の差と共通点: 英語に触れる量と、中学生の英語の力のグラフ" src="docs/images/countries-phone.png"></td>
+  </tr>
+  <tr>
+    <td>文法の地図</td>
+    <td>音の聞き分け</td>
+    <td>日本とほかの国の差</td>
+  </tr>
+</table>
 
-### コンポーネント構成
+<img alt="PC で開いた読み物: 単語を何とつなげると覚えやすいかを、研究の数字の棒グラフで比べている" src="docs/images/connect-pc.png">
 
-実線は描画の親子、太い線は開いたときに読み込む部品（`React.lazy`）、点線はデータと保存処理の参照です。アイコン（`icons.jsx`）はほぼすべての画面が使うので省いています。
+## 開発
 
-```mermaid
-flowchart TD
-  main["main.jsx"] --> App["App.jsx<br/>ヘッダー・ナビ・page の状態"]
-  App ==> Quiz["Quiz.jsx"]
-  App ==> Path["Path.jsx<br/>あなたの道すじ"]
-  App ==> Review["Review.jsx"]
-  App ==> WordList["WordList.jsx"]
-  App ==> GrammarList["GrammarList.jsx"]
-  App ==> Stats["Stats.jsx"]
-  App ==> Settings["Settings.jsx"]
-  App ==> QA["QA.jsx"]
-  Quiz --> Today["Today.jsx<br/>今日の分"]
-  Quiz ==> Session["QuizSession.jsx<br/>出題から結果まで"]
-  Session --> New["NewWords.jsx<br/>新しい単語"]
-  Session --> Question["Question.jsx<br/>1 問の出題と採点"]
-  Session ==> QuizEnd["QuizEnd.jsx<br/>結果と復習"]
-  Review --> Question
-  QuizEnd --> Question
-  Question --> Result["Result.jsx<br/>正誤と例文"]
-  Result --> Facts["WordFacts.jsx<br/>札・語源・繋がる単語"]
-  New --> Facts
-  WordList --> Facts
-  QuizEnd --> Scope["AstryxScope.jsx<br/>テーマ・CSS・幅"]
-  QA --> Scope
-  Question -.-> storage[["utils/storage.js"]]
-  Today -.-> srs[["utils/srs.js"]]
-  Review -.-> srs
-  Stats -.-> srs
-  Settings -.-> storage
-```
-
-### データ
-
-単語も文法も `data/` の CSV が正本で、ビルドして JS に同梱します。回答の記録だけが localStorage に入ります。
-
-```mermaid
-erDiagram
-  WORDS ||--|{ SENSES : "word_id で参照"
-  WORDS ||--o{ ALIASES : "word_id で参照"
-  WORDS ||--o{ RESULT : "wordId で参照"
-  WORDS {
-    number id "一度使った番号は使い回さない"
-    string word
-  }
-  SENSES {
-    number word_id
-    number no "1 からの連番"
-    string pos "品詞"
-    string ja
-    string example "英語の例文"
-    string example_ja "例文の日本語訳"
-  }
-  ALIASES {
-    number old_id "使うのをやめた id"
-    number word_id
-  }
-  RESULT {
-    number wordId
-    boolean isCorrect
-    number timestamp "Date.now() のミリ秒"
-  }
-  GRAMMAR {
-    number id
-    string category "19 種類"
-    string title
-    string explanation
-    string structure "構文のパターン"
-    string stage "学習指導要領で初めて出る学校段階"
-  }
-```
-
-| 置き場所 | 中身 | 件数 |
-|---|---|---|
-| `data/words.csv`・`data/senses.csv` | `WORDS` と `SENSES` | 5890 語・6603 件 |
-| `data/aliases.csv` | `ALIASES`。古い id で残る回答の記録を、今の単語の記録として数える | 1 件 |
-| `data/links.csv` | 単語どうしの繋がり。1 組 1 行 | 646 組 |
-| `data/lists.csv` | 公開の語彙リストでのレベル（CEFR）と順位 | 4680 件 |
-| `data/units.csv` | 単元。レベルごとに、よく使う語から 10 語までで区切る | 272 単元 |
-| `data/etymology.csv`・`data/word_parts.csv`・`data/parts.csv` | 語源と語の部品。出典に説明の無い語には付けない | 950 語・174 部品 |
-| `data/pronunciations.csv` | 発音記号 | 2617 語 |
-| `data/grammar.csv`・`data/grammar_examples.csv` | `GRAMMAR` と例文 | 58 項目（19 カテゴリ） |
-| localStorage の `vocab-quiz-results` | `RESULT` の配列を JSON にしたもの。回答するたびに末尾に 1 件足す | 回答した数だけ増える。上限は無い |
-
-統計は、保存した `RESULT` をその都度読み直して計算します（`utils/storage.js`）。
-
-- `getStats()`: 総回答数・正解数・不正解数・正解率と、単語ごとの正解数・不正解数・連続正解数（`streak`）を出す。`streak` は正解で 1 増え、不正解で 0 に戻る
-- `resetResults()`: 設定の「記録を消す」で、キーごと消す
-
-単語データは大きいので、ヘッダーとメニューを先に描き、画面と単語データはそのあとに読み込みます（`App.jsx` の `React.lazy`）。設定の読み書き（`utils/settings.js`）は、単語データに頼らないように分けています。
-
-覚え具合は、回答の記録だけから `utils/srs.js` が計算します。予定日より前の正解では間隔を延ばさず、間違えると最初に戻します。日付は端末の 0 時で変わります。設定は localStorage の `vocab-settings` に別に保存します。
-
-### 単語データの直し方
-
-1. `data/` の CSV を直す。単語を足すときは、`words.csv` に使っていない id で 1 行、`senses.csv` に意味を 1 行以上足す
-2. 単語を足したときは `node scripts/assign-lists.mjs` と `node scripts/assign-units.mjs` を走らせ、分類と単元を付ける。決まった割り当ては動かない
-3. `npm run data` で検査する。誤りがあれば、ファイル名と行番号（行をまたぐ誤りは単語の id）を出して止まる
-
-`npm run data` は、メモリの中に作った SQLite の表（`schema.sql`）に CSV を入れて検査し、`src/data/` の `words.generated.json` と `grammar.generated.json` を書き出します。`npm run dev` と `npm run build` の前にも自動で動くので、誤ったデータは公開されません。SQLite はこのときだけ使い、ブラウザでは動きません。
-
-分類と単元の決まりは次のとおりです。
-
-- 試験の分類は、実施団体の公表した一覧ではなく、公開の語彙リストから推した目安です（出典は [`data/LICENSE-lists.md`](data/LICENSE-lists.md)）。英検は CEFR から読み替え、A1 を 3 級、A2 を準 2 級、B1 を 2 級、B2 を準 1 級、C1 と C2 を 1 級とします（[英検協会の対応表](https://www.eiken.or.jp/cse/)で、そのレベルを判定できる一番下の級）
-- 同じ単元に、類義語と綴りの似た語を並べません。新しい単語を出すときは、反対語も含めて 10 語以上離します。一緒に覚えると混ざりやすいためです
-- 新しい単語と答え合わせの画面では、類義語・反対語・綴りの似た語・同じ語根の語は、もう正解したことのある語だけを出します（根拠は `/connect/`）。単語一覧では、すべて出します
-- クイズの誤答は、正解と同じ品詞でレベルの近い語から選び、類義語と訳の重なる語を除きます。綴りの似た語をもう覚えていれば、並べて比べられるように 1 つ混ぜます（`src/utils/question.js`）
-- 文法の学校段階は、学習指導要領の解説（[中学校](https://www.mext.go.jp/content/20210531-mxt_kyoiku01-100002608_010.pdf)・[高等学校](https://www.mext.go.jp/content/1407073_09_1_2.pdf)）で初めて出てくる段階です。書かれていないものは `none` にします
-
-単語をまとめたり消したりするときは、古い id を `aliases.csv` に足します。CSV は BOM 付きの UTF-8 で、表計算でそのまま開けます。
-
-### ガイドの作り方
-
-`guide/` の Markdown から、`npm run data` が `public/guide/<章>/index.html` を作ります。検索から直接開けるよう、アプリの画面ではなく、章ごとに URL を持つ静的なページにしています。`sitemap.xml` も同時に作ります。
-
-- `[[demand]]`: 単語へのリンク。収録していない語なら止まる
-- `[HW 205]`: 出典と、印刷されたページ番号。出典は `guide/sources.json` に書く
-- `{図 受け身を習う学年}`: `scripts/figures.mjs` の図。値は、その章の本文か表にあるものだけを使う
-- 事実を述べる節に出典が 1 つも無ければ止まる。「学習に使うと」と注意の節は助言なので、出典が無くてもよい。部品の表の節は、章の末尾にまとめて出典を書く
-
-### グラフの決まり
-
-- 値は、いつも文字でも書く。長さや色が読み取れなくても分かるように
-- 色は `tokens.css` の `--chart-1`〜`--chart-3`。色の見え方が違っても見分けられるか、検査して決めた。4 つ目が要るときは、灰色か濃淡を使う
-- 違う研究や、上限の違うテストの数字を、1 つのグラフに並べない
-- 図の中の文字は図と一緒に縮むので、狭い画面では大きめに書く
-
-アプリは `?page=words`・`?word=demand`・`?grammar=13` で、その画面を直接開けます。
-
-### Astryx の使い方
-
-結果画面と Q&A は、Meta の OSS のデザインシステム Astryx の部品で描いています。ほかの画面は今までどおり自前の CSS です。2 つの作り方が同じ画面に混ざらないよう、次のように分けています。
-
-| 決めたこと | 理由 |
-|---|---|
-| Astryx の画面は `React.lazy` で開いたときに読み込む | Astryx の JS と CSS は gzip で約 120 kB ある。最初の読み込み（ヘッダーとメニューまでで gzip の JS 約 72 kB）を変えないため |
-| Astryx の `reset.css` は全体に読み込まない。部品が前提にする指定だけを `astryx-scope-reset.css` に写し、`@scope ([data-astryx-theme])` で Astryx の画面の中に限る | 全体に読み込むと、行の高さ・見出し・余白・`color-scheme` が変わり、Astryx を使っていない画面の見た目が変わる |
-| テーマは neutral を受け継ぎ、字体だけを丸ゴシックにした `themes/vocab` | 他の画面と字体をそろえるため。`tokens` で字体を上書きしても反映されないので `typography` で指定している |
-| テーマの明暗は、アプリの `data-theme` に合わせる（`utils/theme.js` の `useTheme`） | Astryx の画面だけ明るさが変わるのを防ぐ |
-| Astryx の CSS はすべて `@layer` の中に入る | 層の外にある `index.css` などの既存の指定が常に勝つので、既存の画面に影響しない |
-
-テーマを変えたときと、Astryx の版を上げたときは、次を実行します。
+React と Vite で作り、GitHub Pages で配っています。単語と文法のデータは `data/` の CSV です。
 
 ```bash
-npm run astryx -- theme build src/themes/vocab/vocabTheme.ts   # テーマを組み立て直す（出力もコミットする）
-npm run astryx -- upgrade --from <前の版> --apply                # 版を上げたあと、.claude/CLAUDE.md などを直す
-npm run build && npm run astryx -- doctor --built dist          # 納品前の検査
+npm ci
+npm run dev    # 手元で開く (Node 22.13 以上)
+npm test       # テスト
+npm run build  # 組み立て
 ```
 
-版を上げたら、`astryx-scope-reset.css` と写し元の `@astryxdesign/core/src/reset.css` の差分も見直します。CLI（`@astryxdesign/cli`）は Node 22.13 以上が要ります。GitHub Actions のビルドは Node 22 です。
-
-### ビルドと公開
-
-`main` に push すると、GitHub Actions（`.github/workflows/deploy.yml`）がビルドして GitHub Pages に公開します。公開先は `https://maco165.github.io/english-vocab-app/` で、`vite.config.js` の `base` を `/english-vocab-app/` にしてパスを合わせています。
-
-```mermaid
-flowchart LR
-  push["main に push"] --> build
-  subgraph build["build ジョブ"]
-    direction TB
-    co["checkout"] --> node["setup-node（Node 22, npm のキャッシュ）"] --> ci["npm ci"] --> t["npm test"] --> vb["npm run build<br/>（単語データの検査 → vite build → dist/）"] --> up["upload-pages-artifact<br/>（dist）"]
-  end
-  build --> deploy["deploy ジョブ<br/>deploy-pages"]
-  deploy --> site["GitHub Pages"]
-```
-
-同じグループ（`pages`）の実行が重なったときは、古いほうを取り消します（`concurrency.cancel-in-progress`）。PR の段階で動くチェックはありません。
-
-### 既知の課題
-
-| 課題 | 場所 | 中身 |
-|---|---|---|
-| Astryx の画面を初めて開くとき、一瞬だけ何も出ない | `Quiz.jsx` と `App.jsx` の `Suspense` | 読み込みのあいだの表示（`fallback`）を `null` にしている |
-| `@scope` に対応していないブラウザでは、Q&A の質問の行がブラウザ標準のボタンの見た目になる | `src/components/astryx-scope-reset.css` | 操作はできる。主なブラウザは対応済み |
-
-## レスポンシブ対応
-
-- 中身の段組みはブレークポイントを設けず、`flex-wrap` と `repeat(auto-fit, minmax(min(Npx, 100%), 1fr))` で折り返す
-- ヘッダーとナビだけ 839px 以下で組み方を変える（`App.css` の `@media (max-width: 839px)`）。ヘッダーにはロゴと、設定・GitHub のアイコンを置き、ナビは画面の下に固定したタブにする。「ガイド」を含む 5 つのタブは 320px まで 1 段に収まる。下のタブに本文の最後が隠れないよう、`.app-main` の下の余白を広げる。GitHub のリンクは文字を消してアイコンだけにする
-- スマホ幅ではカード・選択肢が 1 列になる
-
-## デザイン
-
-- ダークモードは、同じ役割の色を `tokens.css` の `:root[data-theme="dark"]` で差し替える
-- 明るく親しみやすいテーマ（生成りの地色＋白カード＋朱色アクセント）
-- 背景: `#FBF8F2`（生成り）/ カード: `#FFFFFF`
-- アクセント: `#C9461F`（朱）/ 復習: `#B7791F`（琥珀）
-- 正解: `#1E7F6E`（ティール）/ 不正解: `#C9461F`（朱）。赤／緑の対比は使わない
-- フォント: Zen Maru Gothic（日本語）＋ Nunito（英単語・数字）
-- Astryx の画面（結果画面・Q&A）は、Astryx の neutral テーマの配色に、字体だけ Zen Maru Gothic を合わせている。数字は色を付けず、主なボタンは黒
+くわしい作りとデータの直し方は [docs/design.md](docs/design.md) にあります。誤りを見つけたら [Issue](https://github.com/maco165/english-vocab-app/issues) で教えてください。
 
 ## ライセンス
 
-[MIT](./LICENSE)。ただし、公開の語彙リストから作った `data/lists.csv` と `data/units.csv`（出典は [`data/LICENSE-lists.md`](data/LICENSE-lists.md)）、Wiktionary をもとに作った語源と発音記号の 4 ファイル（出典は [`data/LICENSE-wiktionary.md`](data/LICENSE-wiktionary.md)）は CC BY-SA 4.0 です
+[MIT](LICENSE)。ただし、公開の語彙リストから作った `data/lists.csv` と `data/units.csv`（[出典](data/LICENSE-lists.md)）と、Wiktionary をもとにした語源と発音記号のファイル（[出典](data/LICENSE-wiktionary.md)）は CC BY-SA 4.0 です。
+
+試験の分類は、公開の語彙リストから推した目安です。このサイトは、英検・TOEIC・TOEFL を実施する団体とは関係ありません。
