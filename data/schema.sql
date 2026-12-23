@@ -7,15 +7,51 @@ CREATE TABLE words (
 ) STRICT;
 
 -- 1 行に 1 つの意味。no は 1 からの連番で、1 が最初に出す意味。
+-- how は、中心のイメージ (cores) からその意味への広がり方。「別の語」は、もとが違う語が同じつづりになったもの。
 CREATE TABLE senses (
   word_id    INTEGER NOT NULL REFERENCES words (id),
-  no         INTEGER NOT NULL CHECK (no > 0),
+  no         INTEGER NOT NULL CHECK (no BETWEEN 1 AND 5),
   pos        TEXT NOT NULL CHECK (pos IN ('noun', 'verb', 'adjective', 'adverb', 'preposition', 'conjunction')),
   ja         TEXT NOT NULL CHECK (ja <> ''),
+  how        TEXT NOT NULL CHECK (how <> '別の語' OR no > 1),
   example    TEXT NOT NULL CHECK (example <> ''),
   example_ja TEXT NOT NULL CHECK (example_ja <> ''),
   PRIMARY KEY (word_id, no)
 ) STRICT;
+
+-- 中心のイメージ。いくつもの意味を持つ語が、もとにしている 1 つの絵。説明が要らない語 (vacuum 掃除機 / 掃除機をかける) には書かない
+CREATE TABLE cores (
+  word_id INTEGER PRIMARY KEY REFERENCES words (id),
+  word    TEXT NOT NULL,
+  core    TEXT NOT NULL CHECK (core <> '')
+) STRICT;
+
+-- 意味の仲間。similar 似た意味 / scale 程度の順 / set 同じ場面・同じ種類・全体と部分。
+-- title は、仲間がどれも持っている意味。low と high は、scale の両端の言葉。field は src/data/fields.js の分野
+CREATE TABLE word_groups (
+  id    INTEGER PRIMARY KEY CHECK (id > 0),
+  field TEXT NOT NULL CHECK (field <> ''),
+  kind  TEXT NOT NULL CHECK (kind IN ('similar', 'scale', 'set')),
+  title TEXT NOT NULL CHECK (title <> ''),
+  low   TEXT NOT NULL,
+  high  TEXT NOT NULL,
+  CHECK ((kind = 'scale') = (low <> '') AND (low <> '') = (high <> '')),
+  UNIQUE (title, kind)
+) STRICT;
+
+-- 仲間の語。note は、その語だけの意味合い (set では、和訳で足りれば空)。
+-- sense は、どの意味で仲間に入るか (senses の no)。
+CREATE TABLE group_words (
+  group_id INTEGER NOT NULL REFERENCES word_groups (id),
+  no       INTEGER NOT NULL CHECK (no > 0),
+  word_id  INTEGER NOT NULL REFERENCES words (id),
+  word     TEXT NOT NULL,
+  sense    INTEGER NOT NULL CHECK (sense > 0),
+  note     TEXT NOT NULL,
+  PRIMARY KEY (group_id, no),
+  UNIQUE (group_id, word_id)
+) STRICT;
+CREATE INDEX group_words_by_word ON group_words (word_id); -- 語から仲間を引く検査に使う
 
 -- 使うのをやめた id。ブラウザに残る古い回答記録を、今の単語に読み替える。
 CREATE TABLE aliases (

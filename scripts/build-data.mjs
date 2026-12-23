@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { parseCsv } from "./csv.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
-const TABLES = ["words", "senses", "aliases", "links", "lists", "units", "grammar", "grammar_examples", "grammar_needs", "grammar_parts", "etymology", "parts", "word_parts", "pronunciations", "path_words", "tips"]; // 参照される表を先に入れる
+const TABLES = ["words", "senses", "cores", "word_groups", "group_words", "aliases", "links", "lists", "units", "grammar", "grammar_examples", "grammar_needs", "grammar_parts", "etymology", "parts", "word_parts", "pronunciations", "path_words", "tips"]; // 参照される表を先に入れる
 
 function readCsv(path, table) {
   try {
@@ -91,8 +91,9 @@ const APART = 10; // 似た意味・反対の意味・つづりの似た語は�
 // and や of のような語は、いちばん多く出るが、単語カードで覚えるものではない。物や動きの語を先に出す
 const LATER = { preposition: 400, conjunction: 400, adverb: 150 };
 
-// 新しい単語を出す順。段階ごとに、よく使う語から。混ざりやすい組が 1 日の中に並ばないよう、後ろへずらす
-export function studyOrder(words, rank) {
+// 新しい単語を出す順。段階ごとに、よく使う語から。混ざりやすい組が 1 日の中に並ばないよう、後ろへずらす。
+// near は、単語の id → 似た意味・程度の仲間の id
+export function studyOrder(words, rank, near = new Map()) {
   const at = (w) => (rank.get(w.id) ?? Infinity) + (LATER[w.senses[0].pos] ?? 0);
   const order = new Map();
   for (const level of LEVELS) {
@@ -101,7 +102,7 @@ export function studyOrder(words, rank) {
       .sort((a, b) => at(a) - at(b) || a.unit - b.unit || a.position - b.position);
     const recent = [];
     while (waiting.length > 0) {
-      const clash = (w) => [...(w.links.synonym ?? []), ...(w.links.antonym ?? []), ...(w.links.confusable ?? [])].some((id) => recent.includes(id));
+      const clash = (w) => [...(near.get(w.id) ?? []), ...(w.links.synonym ?? []), ...(w.links.antonym ?? []), ...(w.links.confusable ?? [])].some((id) => recent.includes(id));
       const next = waiting.slice(0, 60).find((w) => !clash(w)) ?? waiting[0];
       waiting = waiting.filter((w) => w !== next);
       order.set(next.id, order.size);
@@ -121,7 +122,8 @@ const RULES = [
        UNION ALL SELECT word_id, word FROM lists UNION ALL SELECT word_id, word FROM units
        UNION ALL SELECT word_id, word FROM etymology UNION ALL SELECT word_id, word FROM word_parts
        UNION ALL SELECT word_id, word FROM pronunciations UNION ALL SELECT word_id, word FROM path_words
-       UNION ALL SELECT word_id, word FROM tips
+       UNION ALL SELECT word_id, word FROM tips UNION ALL SELECT word_id, word FROM cores
+       UNION ALL SELECT word_id, word FROM group_words
      ) c JOIN words w ON w.id = c.id WHERE w.word <> c.word`,
   ],
   ["1 つの単元にレベルが 2 つある", "SELECT unit FROM units GROUP BY unit HAVING count(DISTINCT level) > 1"],
@@ -145,6 +147,39 @@ const RULES = [
     `WITH RECURSIVE n (id) AS (SELECT 1 UNION ALL SELECT id + 1 FROM n WHERE id < (SELECT max(id) FROM words))
      SELECT id FROM n WHERE id NOT IN (SELECT id FROM words UNION SELECT old_id FROM aliases)`,
   ],
+  [
+    "中心のイメージがあるのに、広がり方の無い意味",
+    "SELECT c.word, s.no FROM cores c JOIN senses s ON s.word_id = c.word_id WHERE s.how = ''",
+  ],
+  [
+    "中心のイメージが無いのに、広がり方がある (書けるのは「別の語」だけ)",
+    "SELECT word_id, no, how FROM senses WHERE how NOT IN ('', '別の語') AND word_id NOT IN (SELECT word_id FROM cores)",
+  ],
+  [
+    "広がる先の無い中心のイメージ",
+    "SELECT word FROM cores c WHERE (SELECT count(*) FROM senses s WHERE s.word_id = c.word_id AND s.how <> '別の語') < 2",
+  ],
+  ["意味の仲間に入っていない単語", "SELECT id, word FROM words WHERE id NOT IN (SELECT word_id FROM group_words)"],
+  ["6 つ以上の仲間に入っている単語", "SELECT word FROM group_words GROUP BY word_id HAVING count(*) > 5"],
+  ["仲間の no が 1 からの連番でないか、1 語しかいない", "SELECT group_id FROM group_words GROUP BY group_id HAVING max(no) <> count(*) OR count(*) < 2"],
+  [
+    "似た意味か程度の仲間なのに、意味合いが書かれていない",
+    "SELECT g.title, w.word FROM word_groups g JOIN group_words w ON w.group_id = g.id WHERE g.kind <> 'set' AND w.note = ''",
+  ],
+  [
+    "同じ仲間の中に、同じ意味合いが 2 つある",
+    "SELECT group_id, note FROM group_words WHERE note <> '' GROUP BY group_id, note HAVING count(*) > 1",
+  ],
+  [
+    "仲間が指す番号の意味が無い",
+    "SELECT group_id, word, sense FROM group_words w WHERE NOT EXISTS (SELECT 1 FROM senses s WHERE s.word_id = w.word_id AND s.no = w.sense)",
+  ],
+  [
+    "似た意味の語なのに、違いを書いた仲間で一緒にいない",
+    `SELECT a_word, b_word FROM links l WHERE type = 'synonym' AND NOT EXISTS (
+       SELECT 1 FROM group_words a JOIN group_words b ON b.group_id = a.group_id JOIN word_groups g ON g.id = a.group_id
+       WHERE a.word_id = l.a_id AND b.word_id = l.b_id AND g.kind <> 'set')`,
+  ],
   ["やめた id が words.csv に残っている", "SELECT old_id FROM aliases WHERE old_id IN (SELECT id FROM words)"],
   ["単元に入っていない単語 (scripts/assign-units.mjs を走らせる)", "SELECT id, word FROM words WHERE id NOT IN (SELECT word_id FROM units)"],
 ];
@@ -153,7 +188,9 @@ export function buildData(dir = join(ROOT, "data")) {
   const db = new DatabaseSync(":memory:"); // 外部キーの検査は既定で有効
   try {
     db.exec(readFileSync(join(dir, "schema.sql"), "utf8"));
+    db.exec("BEGIN"); // 1 行ずつ確定すると遅い。検査は、行を入れるたびに効く
     for (const table of TABLES) loadTable(db, dir, table);
+    db.exec("COMMIT");
     for (const [message, sql] of RULES) {
       const bad = db.prepare(sql).all();
       if (bad.length > 0) throw new Error(`${message}: ${JSON.stringify(bad.slice(0, 5))}`);
@@ -181,6 +218,12 @@ export function buildData(dir = join(ROOT, "data")) {
     const ipa = new Map(db.prepare("SELECT * FROM pronunciations").all().map((p) => [p.word_id, p.ipa]));
     const tech = new Map(db.prepare("SELECT * FROM path_words WHERE path = 'tech'").all().map((p) => [p.word_id, p.note]));
     const tips = new Map(db.prepare("SELECT * FROM tips").all().map(({ word_id, kind, text }) => [word_id, { kind, text }]));
+    const cores = new Map(db.prepare("SELECT * FROM cores").all().map((c) => [c.word_id, c.core]));
+    const members = Map.groupBy(db.prepare("SELECT * FROM group_words ORDER BY group_id, no").all(), (m) => m.group_id);
+    const groups = db.prepare("SELECT * FROM word_groups ORDER BY id").all().map(({ id, ...g }) => ({
+      ...g,
+      words: members.get(id).map((m) => [m.word_id, m.sense, m.note]),
+    }));
     const parts = Object.fromEntries(
       db.prepare("SELECT * FROM parts").all().map(({ part, ...rest }) => [part, rest])
     );
@@ -191,10 +234,11 @@ export function buildData(dir = join(ROOT, "data")) {
       return {
         id,
         english: word,
-        japanese: own.map((s) => s.ja).join("、"),
+        japanese: own.slice(0, 2).map((s) => s.ja).join("、"), // 問題と一覧に出す和訳。3 つ目からの意味は、広がりの図だけに出す
+        core: cores.get(id) ?? null,
         example: own[0].example,
         exampleJa: own[0].example_ja,
-        senses: own.map((s) => ({ pos: s.pos, ja: s.ja, example: s.example, exampleJa: s.example_ja })),
+        senses: own.map((s) => ({ pos: s.pos, ja: s.ja, how: s.how, example: s.example, exampleJa: s.example_ja })),
         links: links.get(id) ?? {},
         cefr: on["CEFR-J"] ?? on.Octanove ?? null,
         toeic: "TSL" in on,
@@ -214,7 +258,11 @@ export function buildData(dir = join(ROOT, "data")) {
     for (const [id, list] of lists) {
       for (const l of list) if (l.list in base) rank.set(id, Math.min(rank.get(id) ?? Infinity, base[l.list] + Number(l.value)));
     }
-    const order = studyOrder(words, rank);
+    const near = new Map();
+    for (const g of groups.filter((x) => x.kind !== "set")) {
+      for (const [id] of g.words) near.set(id, [...(near.get(id) ?? []), ...g.words.map((w) => w[0]).filter((x) => x !== id)]);
+    }
+    const order = studyOrder(words, rank, near);
     for (const w of words) w.order = order.get(w.id);
     const examples = Map.groupBy(
       db.prepare("SELECT * FROM grammar_examples ORDER BY grammar_id, no").all(),
@@ -232,7 +280,7 @@ export function buildData(dir = join(ROOT, "data")) {
     const aliases = Object.fromEntries(
       db.prepare("SELECT * FROM aliases").all().map((a) => [a.old_id, a.word_id])
     );
-    return { words, aliases, parts, grammar };
+    return { words, aliases, parts, grammar, groups };
   } finally {
     db.close();
   }
@@ -243,11 +291,12 @@ export const indexRow = (w) => [w.id, w.cefr, w.order, (w.toeic && 1) | (w.toefl
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
-    const { grammar, aliases, ...data } = buildData();
+    const { grammar, aliases, groups, ...data } = buildData();
     writeFileSync(join(ROOT, "src/data/words.generated.json"), JSON.stringify(data));
     writeFileSync(join(ROOT, "src/data/index.generated.json"), JSON.stringify({ aliases, words: data.words.map(indexRow) }));
     writeFileSync(join(ROOT, "src/data/grammar.generated.json"), JSON.stringify(grammar));
-    console.log(`単語データ: ${data.words.length} 語、文法 ${grammar.length} 項目`);
+    writeFileSync(join(ROOT, "src/data/groups.generated.json"), JSON.stringify(groups));
+    console.log(`単語データ: ${data.words.length} 語、意味の仲間 ${groups.length} 組、文法 ${grammar.length} 項目`);
   } catch (e) {
     console.error(`単語データの誤り: ${e.message}`);
     process.exit(1);

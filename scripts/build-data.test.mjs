@@ -5,6 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { buildData } from "./build-data.mjs";
+import { FIELDS } from "../src/data/fields.js";
+import { CORES } from "../src/data/images.js";
 import { applyAliases } from "../src/utils/aliases.js";
 import { isAmbiguous, makeChoices } from "../src/utils/question.js";
 import { formatCsv, parseCsv } from "./csv.mjs";
@@ -29,6 +31,24 @@ test("使わなくなった id の記録を、今の単語の記録として読�
   assert.deepEqual(read, [{ wordId: 37, isCorrect: false }, { wordId: 5, isCorrect: true }]);
 });
 
+test("どの語も意味の仲間に入り、どの分野にも仲間がある", () => {
+  const { words, groups } = buildData();
+  const inGroups = new Set(groups.flatMap((g) => g.words.map((w) => w[0])));
+  assert.deepEqual(words.filter((w) => !inGroups.has(w.id)).map((w) => w.english), []);
+  assert.deepEqual([...new Set(groups.map((g) => g.field))].sort(), Object.keys(FIELDS).sort());
+});
+
+test("中心のイメージから、2 つより多くの意味へ広がる", () => {
+  const run = buildData().words.find((w) => w.english === "run");
+  assert.ok(run.core && run.senses.length > 2 && run.senses.every((s) => s.how));
+  assert.equal(run.japanese, run.senses.slice(0, 2).map((s) => s.ja).join("、")); // 問題に出す和訳は 2 つまで
+});
+
+test("前置詞の中心のイメージは、図のページと同じ言い方にする", () => {
+  const core = new Map(buildData().words.map((w) => [w.english, w.core]));
+  assert.deepEqual(CORES.map((c) => [c.word, core.get(c.word)]), CORES.map((c) => [c.word, c.core]));
+});
+
 test("選択肢は同じ品詞の 4 語で、正解が 2 つにならない", () => {
   const { words } = buildData();
   for (const word of words) {
@@ -44,7 +64,7 @@ test("選択肢は同じ品詞の 4 語で、正解が 2 つにならない", ()
 });
 
 test("誤答はレベルの近い語から選ぶ", () => {
-  const make = (id, cefr) => ({ id, cefr, japanese: `訳${id}`, senses: [{ pos: "noun" }], links: {} });
+  const make = (id, cefr) => ({ id, cefr, senses: [{ pos: "noun", ja: `訳${id}` }], links: {} });
   const near = Array.from({ length: 20 }, (_, i) => make(i + 1, "A1"));
   const far = Array.from({ length: 200 }, (_, i) => make(i + 100, "C1"));
   for (let i = 0; i < 50; i++) {
@@ -84,18 +104,31 @@ const broken = [
   ["id の重複", "words", (s) => s + "1,newword\n", /UNIQUE/],
   ["数字でない id", "words", (s) => s + "5x,newword\n", /words\.csv \d+ 行目/],
   ["空の単語", "words", (s) => s + `${NEXT},\n`, /CHECK/],
-  ["存在しない単語の意味", "senses", (s) => s + "9999,1,noun,訳,Ex.,例。\n", /FOREIGN KEY/],
+  ["存在しない単語の意味", "senses", (s) => s + "9999,1,noun,訳,,Ex.,例。\n", /FOREIGN KEY/],
   ["空の和訳", "senses", (s) => s.replace("能力,", ","), /senses\.csv 3 行目: CHECK/],
   ["列の過不足", "senses", (s) => s + "1,2,訳\n", /列が 3 個/],
   ["意味の無い単語", "words", (s) => s + `${NEXT},newword\n`, /意味が 1 つも無い/],
-  ["意味の番号が飛ぶ", "senses", (s) => s + "1,3,verb,訳,Ex.,例。\n", /連番でない/],
+  ["意味の番号が飛ぶ", "senses", (s) => s + "1,5,verb,訳,,Ex.,例。\n", /意味の no が 1 からの連番でない/],
+  ["6 つ目の意味", "senses", (s) => s + "1,6,verb,訳,,Ex.,例。\n", /CHECK/],
+  ["1 つ目の意味が別の語", "senses", (s) => s.replace(/(\n1,1,verb,[^\n]*?,),He/, "$1別の語,He"), /CHECK/],
+  ["中心があるのに、広がり方が無い", "cores", (s) => s + "1,abandon,置いて行く\n", /広がり方の無い意味/],
+  ["中心が無いのに、広がり方がある", "cores", (s) => s.replace(/\n\d+,run,[^\n]*/, ""), /中心のイメージが無いのに/],
+  ["仲間に入っていない単語", "group_words", (s) => s.replace(/\n\d+,\d+,1,abandon,[^\n]*/g, ""), /仲間に入っていない/],
+  ["仲間の番号が飛ぶ", "group_words", (s) => s.replace(/\n1,1,/, "\n1,99,"), /仲間の no/],
+  ["決めていない種類の仲間", "word_groups", (s) => s.replace(",similar,", ",似た意味,"), /CHECK/],
+  ["端の言葉が無い、程度の順", "word_groups", (s) => s.replace(/(,scale,[^,\n]*,)[^,\n]*,/, "$1,"), /CHECK/],
+  ["違いの書かれていない似た語", "group_words", (s) => s.replace(/(,1,abandon,1),[^\n]*/, "$1,"), /意味合いが書かれていない/],
+  ["同じ仲間に、同じ意味合い", "group_words", (s) => s.replace(/(\n\d+,1,\d+,[^,\n]*,\d,)([^,\n]+)(\n\d+,2,\d+,[^,\n]*,\d,)[^\n]+/, "$1$2$3$2"), /同じ意味合いが 2 つ/],
+  ["無い意味を指す仲間", "group_words", (s) => s.replace(",1,abandon,1,", ",1,abandon,5,"), /番号の意味が無い/],
+  ["仲間の id と単語の食い違い", "group_words", (s) => s.replace(",1,abandon,", ",1,ability,"), /食い違い/],
+  ["違いを書いた仲間に、一緒にいない似た語", "links", (s) => s + "1,abandon,2,ability,synonym\n", /一緒にいない/],
   ["やめた id の再利用", "aliases", (s) => s + "1,2\n", /やめた id/],
   ["見出しの違い", "words", (s) => s.replace("id,word", "id,english"), /見出し/],
   ["閉じていない引用符", "words", (s) => s + `${NEXT},"newword\n`, /words\.csv: \d+ 行目: 引用符/],
   ["閉じた引用符の後ろの文字", "senses", (s) => s.replace("能力,", '"能力"x,'), /閉じた引用符/],
   ["全角空白だけの和訳", "senses", (s) => s.replace("能力,", "\u3000,"), /前後の空白/],
   ["改行しない空白の付いた重複", "words", (s) => s + `${NEXT},\u00a0abandon\n`, /前後の空白/],
-  ["消した単語の読み替え忘れ", "words", (s) => s + `${NEXT + 1},newword\n`, /aliases\.csv にも無い/, `${NEXT + 1},1,noun,訳,Ex.,例。\n`],
+  ["消した単語の読み替え忘れ", "words", (s) => s + `${NEXT + 1},newword\n`, /aliases\.csv にも無い/, `${NEXT + 1},1,noun,訳,,Ex.,例。\n`],
   ["決めていない品詞", "senses", (s) => s.replace("2,1,noun,", "2,1,名詞,"), /CHECK/],
   ["存在しない単語への繋がり", "links", (s) => s + "1,abandon,9999,x,synonym\n", /FOREIGN KEY/],
   ["逆向きの繋がり", "links", (s) => s + "9,adequate,1,abandon,antonym\n", /CHECK/],
