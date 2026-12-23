@@ -3,7 +3,8 @@ import words from "../data/wordIndex";
 import { shuffleArray } from "../utils/shuffle";
 import { getFind } from "../utils/settings";
 import { getResults } from "../utils/storage";
-import { ForJapanese, Origins, Recall } from "./Intro";
+import { Origins, Recall } from "./Intro";
+import Readings from "./Readings";
 import PathCard from "./PathCard";
 import Practice from "./Practice";
 import Today from "./Today";
@@ -30,7 +31,7 @@ function QuizStart({ onStart, onStartToday, onFind, onPath, onReview, onOpen }) 
       <Practice onOpen={onOpen} />
       {!isNew && <Origins onFind={onFind} titleAs="h2" />}
       <Recall />
-      <ForJapanese />
+      <Readings />
 
       <section className="free-practice">
         <div className="free-practice-head">
