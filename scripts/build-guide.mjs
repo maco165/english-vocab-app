@@ -706,8 +706,8 @@ ${chain([["c1", "on", "面にくっついている"], "→", ["c2", "on the wall
 <p class="fact-text">いくつもの意味を、中心のイメージから広がるものとして覚えます。前置詞では、6 週間後の点が上がりました。</p>
 ${key([["c1", "教える前"], ["c2", "6 週間後"]])}
 ${pairs(PREPOSITIONS.map(([name, a, b]) => ({ name, values: [a, b], texts: [`${Math.round(a)} 点`, `${Math.round(b)} 点`] })), 100)}
-<p class="fact-text">動詞では、訳と例文で覚えた人と、差がありませんでした。図を見せるだけ、言葉で言うだけでも、足りません。</p>
-<p class="fact-note"><a href="https://doi.org/10.20581/arele.23.0_153">長と川瀬 (2012)</a>。日本の大学生 133 人、in・on・at<br><a href="https://doi.org/10.15077/jjet.S45060">古荘 (2021)</a>。日本の大学生 32 人、動詞 22 語<br><a href="https://doi.org/10.24675/helesje.14.0_3">三ツ木と長嶋 (2015)</a>。図と説明の比較</p>
+<p class="fact-text">動詞では、訳と例文で覚えた人と、差がありませんでした。別の実験では、訳で習った人を上回ったのは、図に「どう広がるか」の説明も付けた人だけでした。</p>
+<p class="fact-note"><a href="https://doi.org/10.20581/arele.23.0_153">長と川瀬 (2012)</a>。日本の大学生 133 人、in・on・at<br><a href="https://doi.org/10.15077/jjet.S45060">古荘 (2021)</a>。日本の大学生 32 人、動詞 22 語<br><a href="https://doi.org/10.24675/helesje.14.0_3">三ツ木と長嶋 (2015)</a>。日本の大学生 119 人、in・on・at。習った直後のテスト</p>
 </div>
 <div class="fact-card">
 <h3>似た語の間で</h3>
@@ -723,7 +723,7 @@ ${bars(SOUND.map(([name, v], i) => ({ name, value: v, text: `約 ${v}%`, cls: i 
 <p class="fact-note">意味を 1 つずつカードで覚えて、1 週間後に書けた割合</p>
 ${bars(SECOND.map(([name, v], i) => ({ name, value: v, text: `${v}%`, cls: i === 2 ? "is-weak" : "c1" })), 100)}
 <p class="fact-text">知っている語の別の意味でも、新しい語を 1 つ覚えるのと、同じくらい手間がかかりました。3 つの差は、たまたまでも出るくらいの大きさです。</p>
-<p class="fact-note"><a href="https://doi.org/10.1017/S0272263124000317">González-Fernández と Webb (2024)</a>。スペインの大学生 66 人</p>
+<p class="fact-note"><a href="https://doi.org/10.1017/S0272263124000317">González-Fernández と Webb (2024)</a>。スペインの大学生。カードで習った 36 人の値</p>
 </div>
 <p class="fact-so"><b>だから</b> アプリの単語の画面では、中心のイメージ・訳・例文を一緒に見せ、似た語には意味合いの違いを 1 行ずつ書いています。新しい単語では意味を 2 つまでにして、30 日後の復習で、似た語の中から選びます。<a href="../?page=map">意味の地図を開く</a></p>
 </section>

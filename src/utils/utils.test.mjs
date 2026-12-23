@@ -220,7 +220,7 @@ test("最後の復習は、似た語の中から意味合いで選ぶ。似た�
   assert.equal(nuanceOf(glance, inside(big, glance)), null);
   big.words[3].note = "see と同じ意味で使う、かたい語"; // see の問題に並べると、正解が 2 つになる
   for (let i = 0; i < 20; i++) assert.ok(!nuanceOf(see, inside(big, see)).choices.includes(stare));
-  assert.ok(nuanceOf(stare, inside(big, stare)).choices.includes(see));
+  assert.ok(nuanceOf(stare, inside(big, stare), new Set([see.id])).choices.includes(see)); // 逆向きは、選択肢に残す
   assert.equal(nuanceOf(see), null);
 });
 
