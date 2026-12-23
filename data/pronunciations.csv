@@ -295,7 +295,7 @@
 292,reduce,,/ɹəˈdus/
 293,refer,,/ɹɪˈfɝ/
 294,reflect,,/ɹɪˈflɛkt/
-295,reform,,/ˌɹiˈfɔɹm/
+295,reform,,/ɹɪˈfɔɹm/
 296,region,,/ˈɹid͡ʒən/
 297,register,,/ˈɹɛd͡ʒɪstɚ/
 298,regulate,,/ˈɹɛɡjəleɪt/
@@ -400,7 +400,7 @@
 397,suggest,,/səɡˈd͡ʒɛst/
 398,summary,,/ˈsʌməɹi/
 399,superior,,/sʊˈpɪɹiɚ/
-400,supplement,,/ˈsʌpləmənt/
+400,supplement,,/ˈsʌpləˌmɛnt/
 401,supply,,/səˈplaɪ/
 402,support,,/səˈpɔɹt/
 403,suppress,,/səˈpɹɛs/
@@ -619,7 +619,7 @@
 614,compel,,/kəmˈpɛl/
 615,compensate,,/ˈkɑmpənˌseɪt/
 616,compile,,/kəmˈpaɪl/
-617,complement,,/ˈkɑmpləmənt/
+617,complement,,/ˈkɑmpləˌmɛnt/
 618,comply,,/kəmˈplaɪ/
 619,component,,/kəmˈpoʊnənt/
 620,compose,,/kəmˈpoʊz/
@@ -753,6 +753,7 @@
 748,dividend,,/ˈdɪvɪdɛnd/
 749,doctrine,,/ˈdɑktɹɪn/
 750,document,,/ˈdɑkjʊmənt/
+750,document,verb,/ˈdɑkjʊˌmɛnt/
 751,domain,,/ˌdoʊˈmeɪn/
 752,dominant,,/ˈdɑmənənt/
 753,donate,,/ˈdoʊˌneɪt/
@@ -1441,6 +1442,7 @@
 1083,appetizer,,/ˈæpəˌtaɪzɚ/
 1166,biography,,/baɪˈɑɡɹəfi/
 1301,compliment,,/ˈkɑmpləmənt/
+1301,compliment,verb,/ˈkɑmpləˌmɛnt/
 1416,departmental,,/dɪpɑɹtˈmɛntəl/
 1482,donut,,/ˈdoʊˌnʌt/
 1553,euro,,/ˈjʊɹoʊ/
@@ -2252,7 +2254,8 @@
 2166,prominent,,/ˈpɹɑmɪnənt/
 2317,rug,,/ɹʌɡ/
 2448,stereo,,/ˈstɛɹioʊ/
-2596,underground,,/ˌʌndɚˈɡɹaʊnd/
+2596,underground,,/ˈʌndɚˌɡɹaʊnd/
+2596,underground,adverb,/ˌʌndɚˈɡɹaʊnd/
 2694,wrinkle,,/ˈɹɪŋkəl/
 1130,backpack,,/ˈbækpæk/
 1248,cheeseburger,,/ˈt͡ʃizˌbɝɡɚ/
@@ -3529,7 +3532,7 @@
 3587,advise,,/ədˈvaɪz/
 3588,affair,,/əˈfɛɹ/
 3589,against,,/əˈɡɛnst/
-3590,aged,,/ˈeɪd͡ʒɪd/
+3590,aged,,/eɪd͡ʒd/
 3591,agency,,/ˈeɪd͡ʒənsi/
 3592,agent,,/ˈeɪd͡ʒənt/
 3593,ahead,,/əˈhɛd/
@@ -3560,7 +3563,7 @@
 3618,appear,,/əˈpɪɹ/
 3619,appearance,,/əˈpɪɹəns/
 3620,apply,,/əˈplaɪ/
-3621,appointment,,/əˈpɔɪntmɛnt/
+3621,appointment,,/əˈpɔɪntmənt/
 3622,architecture,,/ˈɑɹkɪˌtɛkt͡ʃɚ/
 3623,area,,/ˈɛɹiə/
 3624,argument,,/ˈɑɹɡjʊmənt/
