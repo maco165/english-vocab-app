@@ -1,4 +1,4 @@
-/* 「英語の歴史」と「調べて分かったこと」だけの見た目 (pages/*.html) */
+/* 章でない読み物と、読み物の目次の見た目 */
 main.story {
   max-width: 1168px;
   padding: 56px 32px 80px;

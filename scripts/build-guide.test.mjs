@@ -64,6 +64,26 @@ test("歴史と研究のページは、つなぎ先・画像・目次の行き�
   assert.equal(files.get("research/index.html").match(/<i class="on">/g).length, 17);
 });
 
+test("読み物の目次にすべてのページと章が並び、どのページからも目次へ戻れる", () => {
+  const files = renderGuide(loadGuide(GUIDE, data));
+  const paths = [...files.keys()].filter((p) => p.endsWith("/index.html")).map((p) => p.replace("index.html", ""));
+  const linked = [...files.get("guide/index.html").matchAll(/<li><a class="fact-card" href="([^"]+)"/g)].map(([, href]) => join("guide", href));
+  assert.deepEqual(linked.sort(), paths.filter((p) => p !== "guide/").sort());
+  for (const path of paths) {
+    const html = files.get(`${path}index.html`);
+    const lit = [...html.matchAll(/<a href="([^"]*)" aria-current="page">([^<]*)</g)];
+    assert.deepEqual(lit.map(([, , label]) => label), ["読み物"], path);
+    if (path !== "guide/") assert.ok([...html.matchAll(/href="(\.\.\/[^"]*)"/g)].filter(([, href]) => join(path, href) === "guide/").length >= 2, `${path}: 目次へ戻るリンク`);
+  }
+});
+
+test("目次に無いページや、ページの無い札があれば止める", () => {
+  const guide = loadGuide(GUIDE, data);
+  const pages = [...guide.extra, ...loadPages()];
+  assert.throws(() => renderGuide(guide, [...pages, { ...pages[0], slug: "new-page" }]), /new-page がありません/);
+  assert.throws(() => renderGuide(guide, pages.slice(1)), /approach というページはありません/);
+});
+
 test("知らない印が残っているページは止める", () => {
   const dir = mkdtempSync(join(tmpdir(), "pages-"));
   cpSync(join(GUIDE, "../pages"), dir, { recursive: true });

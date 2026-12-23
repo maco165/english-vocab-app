@@ -12,6 +12,7 @@ import { AFTER, APP_TRIAL, MIXED, OPPOSITE, PREPOSITIONS, SECOND, SOUND, STAGES,
 import { CHANCE, DISTANCE, HOURS, MEDIA, SCHOOL_WORDS, SHARED, TESTS } from "../src/data/countries.js";
 import { BANDS, COVERAGE, LEVEL_SIZE, LEVELS, NATIVE } from "../src/data/coverage.js";
 import { CORES, IMAGE_USES } from "../src/data/images.js";
+import { MENU } from "../src/data/menu.js";
 import { mouth, MOUTH_BOX } from "../src/data/mouths.js";
 import { CONTRASTS, SOUND_STEPS } from "../src/data/sounds.js";
 import { MAP_STAGES, ROLES, shortTitle } from "../src/data/grammarRoles.js";
@@ -20,10 +21,10 @@ import { aiLinks, pagePrompt } from "../src/utils/askAi.js";
 import { buildData } from "./build-data.mjs";
 import { bars, key, lines, pairs, scatter, stack, track } from "./charts.mjs";
 import { FIGURES, gradeStep } from "./figures.mjs";
+import { BEFORE, HISTORY } from "./reading-cards.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const SITE = "https://maco165.github.io/english-vocab-app/";
-const NAV = [["", "クイズ"], ["?page=review", "復習"], ["?page=words", "単語"], ["?page=grammar", "文法"], ["guide/", "ガイド"]];
 
 const esc = (s) =>
   String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -136,7 +137,7 @@ ${p.grammar.length === 0 ? "" : `<p class="fact-note">先にやる文法: ${p.gr
 </div>
 </section>`;
   return `<section class="story-head">
-<a class="story-back" href="../">トップに戻る</a>
+<a class="story-back" href="../guide/">読み物の一覧へ</a>
 <h1>${APPROACH.title}</h1>
 <p>全部をやろうとすると、続きません。理由を 1 つ決めて、要るものから始めます。</p>
 </section>
@@ -181,7 +182,7 @@ ${g.parts.map((p) => `<li${p.uses === g.id ? ' class="is-self"' : ""}><b lang="e
 </article>`;
   const all = [...grammar.values()];
   return `<section class="story-head">
-<a class="story-back" href="../">トップに戻る</a>
+<a class="story-back" href="../guide/">読み物の一覧へ</a>
 <h1>${GRAMMAR_MAP.title}</h1>
 <p>上から下へ進みます。例文を部品に分け、色の付いた所がその項目の文法です。分からないときは、1 つ前へ戻ってください。</p>
 </section>
@@ -205,7 +206,7 @@ const dots = (n, all = 100) =>
   `<div class="dots" role="img" aria-label="${all} 文のうち約 ${n} 文">${'<i class="on"></i>'.repeat(n)}${"<i></i>".repeat(all - n)}</div>`;
 
 const story = (head, lead, body, actions) => `<section class="story-head">
-<a class="story-back" href="../">トップに戻る</a>
+<a class="story-back" href="../guide/">読み物の一覧へ</a>
 <h1>${head}</h1>
 <p>${lead}</p>
 </section>
@@ -786,7 +787,7 @@ const icon = (size, width, body) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const arrow = icon(18, 2.5, '<path d="M5 12h14M13 6l6 6-6 6"/>');
 
-function page({ path, title, description, body, jsonLd, type, section = "guide/", mainClass, image = "og.png" }) {
+function page({ path, title, description, body, jsonLd, type, mainClass, image = "og.png" }) {
   const up = "../".repeat(path.split("/").length - 1);
   const url = SITE + path;
   return `<!doctype html>
@@ -817,7 +818,7 @@ function page({ path, title, description, body, jsonLd, type, section = "guide/"
 <header class="site-header">
 <a class="brand" href="${up}"><span class="brand-mark" aria-hidden="true">E</span><span><span lang="ang">Engle</span> 英単語</span></a>
 <nav class="site-nav" aria-label="メニュー">
-${NAV.map(([href, label]) => `<a href="${up}${href}"${href === section ? ' aria-current="page"' : ""}>${label}</a>`).join("\n")}
+${MENU.map(([key, label, href]) => `<a href="${up}${href}"${key === "guide" ? ' aria-current="page"' : ""}>${label}</a>`).join("\n")}
 </nav>
 <a class="header-icon" href="${up}?page=settings" aria-label="設定">${icon(22, 2, '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>')}</a>
 </header>
@@ -831,22 +832,42 @@ ${body}
 }
 
 const INDEX = {
-  title: "英語の背景ガイド",
-  description: "英語の歴史、単語の由来、文法の背景を、言語学の本を出典にして説明するガイドです。つづりと発音のずれ、不規則動詞、do の疑問文などの「なぜ」に答えます。",
+  title: "英語の読み物: 学び方と、英語の背景ガイド",
+  description: "何語覚えればよいか、日本人がつまずきやすい所、発音の進め方など、学ぶ前に知っておくと楽なことと、つづりや不規則動詞の「なぜ」に答える英語の背景ガイドの一覧です。",
+  updated: "2026-12-24",
 };
+
+const card = (href, art, title, note) => `<li><a class="fact-card" href="${href}">${art}<strong>${esc(title)}</strong><small>${esc(note)}</small></a></li>`;
+const pageCard = (r) => card(`../${r.slug}/`, `<svg class="mini" viewBox="0 0 200 84" aria-hidden="true">${r.art}</svg>`, r.title, r.note);
+// 章の絵は 1200 x 480。札では、ほかの小さな絵と同じ枠に、はみ出す分を切って収める
+const chapterCard = (c) => card(`${c.slug}/`, c.art.replace("<svg ", '<svg preserveAspectRatio="xMidYMid slice" '), c.title, c.question);
 
 export function renderGuide({ chapters, sources, extra }, pages = [...extra, ...loadPages()]) {
   const files = new Map();
+  const listed = [...BEFORE, HISTORY].map((r) => r.slug);
+  const slugs = pages.map((p) => p.slug);
+  for (const slug of slugs) if (!listed.includes(slug)) throw new Error(`reading-cards.mjs: 読み物の目次に ${slug} がありません`);
+  for (const slug of listed) if (!slugs.includes(slug)) throw new Error(`reading-cards.mjs: ${slug} というページはありません`);
+
   files.set("guide/index.html", page({
     ...INDEX,
     path: "guide/",
     type: "website",
     jsonLd: { "@context": "https://schema.org", "@type": "CollectionPage", name: INDEX.title, description: INDEX.description, url: `${SITE}guide/`, inLanguage: "ja" },
-    body: `<h1>${INDEX.title}</h1>
-<p class="question">「なぜそうなるのか」が分かると、単語も文法も覚えやすくなります。言語学の本と各国の公式文書を出典に、英語の成り立ちと学ばれ方を説明します。</p>
-<ol class="chapters">
-${chapters.map((c) => `<li><a href="${c.slug}/">${c.art}<strong>${esc(c.title)}</strong><span>${esc(c.question)}</span></a></li>`).join("\n")}
-</ol>`,
+    mainClass: "story",
+    body: `<h1>読み物</h1>
+<section class="readings">
+<h2>学ぶ前に、知っておくと楽なこと</h2>
+<ul class="readings-cards">
+${BEFORE.map(pageCard).join("\n")}
+</ul>
+</section>
+<section class="readings">
+<h2>英語の背景: なぜ、そうなっている？</h2>
+<ul class="readings-cards">
+${[pageCard(HISTORY), ...chapters.map(chapterCard)].join("\n")}
+</ul>
+</section>`,
   }));
 
   chapters.forEach((c, i) => {
@@ -866,7 +887,7 @@ ${c.grammar.map((g) => `<li><a href="../../?grammar=${g.id}">${esc(g.title)}</a>
         author: { "@type": "Organization", name: "Engle 英単語", url: SITE },
         citation: [...c.used].map((k) => sources[k].text),
       },
-      body: `<p class="crumb"><a href="../">ガイド</a> / ${i + 1} 章</p>
+      body: `<p class="crumb"><a href="../">読み物</a> / 背景ガイド ${i + 1} 章</p>
 ${c.art}
 <h1>${esc(c.title)}</h1>
 <p class="question">${esc(c.question)}</p>
@@ -885,7 +906,6 @@ ${[...c.used].map((k) => `<dt id="source-${k}">${k}</dt><dd>${esc(sources[k].tex
       title: p.title,
       description: p.description,
       type: "article",
-      section: "",
       mainClass: "story",
       jsonLd: {
         "@context": "https://schema.org", "@type": "Article", headline: p.title, description: p.description,
@@ -897,7 +917,7 @@ ${[...c.used].map((k) => `<dt id="source-${k}">${k}</dt><dd>${esc(sources[k].tex
   }
 
   const newest = (list) => list.map((c) => c.updated).sort().at(-1);
-  const urls = [["", newest([...chapters, ...pages])], ...pages.map((p) => [`${p.slug}/`, p.updated]), ["guide/", newest(chapters)], ...chapters.map((c) => [`guide/${c.slug}/`, c.updated])];
+  const urls = [["", newest([...chapters, ...pages])], ...pages.map((p) => [`${p.slug}/`, p.updated]), ["guide/", newest([INDEX, ...chapters, ...pages])], ...chapters.map((c) => [`guide/${c.slug}/`, c.updated])];
   files.set("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([path, date]) => `  <url><loc>${SITE}${path}</loc><lastmod>${date}</lastmod></url>`).join("\n")}
@@ -910,7 +930,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     const guide = loadGuide();
     const files = renderGuide(guide);
-    files.set("guide/guide.css", ["tokens.css", "guide/guide.css", "story.css", "mouth.css", "core-image.css", "guide/pages.css", "charts.css"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"));
+    files.set("guide/guide.css", ["tokens.css", "guide/guide.css", "story.css", "mouth.css", "core-image.css", "guide/pages.css", "guide/readings.css", "charts.css"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"));
     rmSync(join(ROOT, "public/guide"), { recursive: true, force: true });
     for (const [path, text] of files) {
       mkdirSync(join(ROOT, "public", path, ".."), { recursive: true });
