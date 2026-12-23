@@ -412,7 +412,7 @@ english-vocab-app/
         ├── route.js          # 画面と URL の対応
         ├── history.js        # 「戻る」のための、履歴の扱い
         ├── follow.js         # アプリの中のリンク（新しいタブで開く操作はブラウザに任せる）
-        ├── route.test.mjs / menu.test.mjs  # URL とメニューのテスト
+        ├── route.test.mjs / history.test.mjs / menu.test.mjs  # URL・「戻る」・メニューのテスト
         ├── aliases.js        # 使うのをやめた id の記録の読み替え
         ├── paths.test.mjs    # 理由・タネ・単語の数のテスト
         ├── findWords.js      # 英文の中の語を、収録語に結びつける

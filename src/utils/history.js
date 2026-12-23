@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { toUrl } from "./route";
+import { toUrl } from "./route.js";
 
 // ブラウザの「戻る」のための、履歴の扱い
 const { history, location } = window;
