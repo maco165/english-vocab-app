@@ -8,7 +8,8 @@ import { isFocus, perHundred } from "../src/data/focus.js";
 import { EFFECTS, GRAMMAR_FIT, NO_VERB, REAL, REGIONS, STUDY_METHODS } from "../src/data/overlap.js";
 import { USAGE } from "../src/data/usage.js";
 import { COMPARE, NOTES, ROLE_LABEL } from "../src/data/compare.js";
-import { COVERAGE, KNOWN, LEVEL_SIZE, LEVELS } from "../src/data/coverage.js";
+import { CHANCE, DISTANCE, HOURS, MEDIA, SCHOOL_WORDS, SHARED, TESTS } from "../src/data/countries.js";
+import { BANDS, COVERAGE, LEVEL_SIZE, LEVELS, NATIVE } from "../src/data/coverage.js";
 import { CORES, IMAGE_USES } from "../src/data/images.js";
 import { mouth, MOUTH_BOX } from "../src/data/mouths.js";
 import { CONTRASTS, SOUND_STEPS } from "../src/data/sounds.js";
@@ -16,7 +17,7 @@ import { MAP_STAGES, ROLES, shortTitle } from "../src/data/grammarRoles.js";
 import { FRAME, GROUPS, METHODS, PATHS } from "../src/data/paths.js";
 import { aiLinks, pagePrompt } from "../src/utils/askAi.js";
 import { buildData } from "./build-data.mjs";
-import { bars, key, lines, pairs, stack, track } from "./charts.mjs";
+import { bars, key, lines, pairs, scatter, stack, track } from "./charts.mjs";
 import { FIGURES, gradeStep } from "./figures.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
@@ -101,7 +102,7 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
   for (const p of PATHS) {
     for (const id of p.grammar) if (!grammar.has(id)) throw new Error(`paths.js の ${p.key}: 文法 ${id} はありません`);
   }
-  return { chapters, sources, extra: [{ ...APPROACH, html: approachPage(grammar) }, { ...GRAMMAR_MAP, html: grammarMapPage(grammar) }, { ...JAPANESE, html: japanesePage(grammar) }, { ...SOUNDS, html: soundsPage() }, { ...IMAGERY, html: imageryPage() }, { ...HOW_MANY, html: howManyPage() }, { ...OVERLAP, html: overlapPage(grammar) }] };
+  return { chapters, sources, extra: [{ ...APPROACH, html: approachPage(grammar) }, { ...GRAMMAR_MAP, html: grammarMapPage(grammar) }, { ...JAPANESE, html: japanesePage(grammar) }, { ...SOUNDS, html: soundsPage() }, { ...IMAGERY, html: imageryPage() }, { ...HOW_MANY, html: howManyPage() }, { ...OVERLAP, html: overlapPage(grammar) }, { ...COUNTRIES, html: countriesPage() }] };
 }
 
 // 学び方の枠組みと 4 つの道すじのページ。中身は src/data/paths.js (アプリの道すじの画面と共通)
@@ -113,7 +114,7 @@ const APPROACH = {
 };
 
 // 高いほうを目立たせる。2 本ずつの組で比べる
-const methodChart = ({ name, unit = "", rows, max = 100 }) => `${name ? `<p>${name}</p>` : ""}${bars(rows.map(([label, value], i) => ({ name: label, value, text: value.toFixed(unit ? 0 : 2) + unit, weak: value < rows[i ^ 1][1] })), max)}`;
+const methodChart = ({ name, unit = "", rows, max = 100 }) => `${name ? `<p>${name}</p>` : ""}${bars(rows.map(([label, value], i) => ({ name: label, value, text: value.toFixed(unit ? 0 : 2) + unit, cls: value < rows[i ^ 1][1] ? "is-weak" : "" })), max)}`;
 
 function approachPage(grammar) {
   const path = (p) => `<section class="story-part">
@@ -356,15 +357,28 @@ ${COVERAGE.map((c) => `<tr><th scope="row">${c.name}</th>${c.known.map((k) => `<
 <section class="story-part">
 <h2 id="known">みんなは、実際に何語知っている？</h2>
 <div class="fact-card">
-<p class="fact-lead">日本の大学生は、平均で約 3,700 の語族。会話を聞く目安は超え、辞書なしで読む目安の半分に届きません。</p>
+<p class="fact-lead">日本の大学生は、よく使う 8,000 の語族のうち、約 3,700。いちばんよく使う 1,000 にも、抜けがあります。</p>
+${lines({
+    label: "日本の大学生が、1,000 の語族ごとの段で正しく選べた割合。学部の偏差値で 3 つに分けた",
+    xs: BANDS[0].values.map((_, i) => [i + 1, `${i + 1}`]),
+    xMin: 0.5,
+    yMin: 0,
+    step: 20,
+    line: 25,
+    series: BANDS.map((g, i) => ({ ...g, note: i === 1 ? undefined : [0, `${g.values[0]}%`, i === 2] })),
+  })}
+<p class="fact-sub">横は、よく使う順に 1,000 の語族ずつ分けた段。縦は、意味を正しく選べた割合。線は学部の偏差値ごとです。灰色の線は、当てずっぽうでも当たる 25%。</p>
+<p class="fact-note"><a href="https://doi.org/10.7820/vli.v03.2.mclean.et.al">McLean ほか (2014) の表 5</a>。日本の大学生 3,427 人</p>
+</div>
+<div class="fact-card">
+<p class="fact-lead">英語で育った人は、大人になっても増え続けます。</p>
 ${track({
-    rows: KNOWN.map((k) => ({ ...k, text: `約 ${n(Math.round(k.at / 100) * 100)}` })),
-    bands: [{ from: 2000, to: 3000, name: "会話を聞いて分かる目安 2,000〜3,000" }, { from: 8000, to: 9000, name: "辞書なしで読む目安 8,000〜9,000" }],
+    rows: NATIVE.map((k) => ({ ...k, text: `約 ${n(k.at)}` })),
     ticks: [0, 5000, 10000, 15000].map((x) => [x, n(x)]),
     max: 17000,
   })}
-<p class="fact-text">点が平均か真ん中の人、太い線は 10 人中 9 人が入る幅です。日本の大学生には、いちばんよく使う語にも抜けがありました。先に埋めるのは、難しい語ではなく、この抜けです。</p>
-<p class="fact-note">日本: <a href="https://doi.org/10.7820/vli.v03.2.mclean.et.al">McLean ほか (2014)。要旨で確認</a>。意味を選ぶテスト<br>英語で育った人: <a href="https://doi.org/10.3389/fpsyg.2016.01116">Brysbaert ほか (2016)</a>。「見たことがある」程度も、知っている数に入る測り方<br>テストが違うので、細かい差は比べられません。</p>
+<p class="fact-text">語のもと（unhappy なら happy）で数えた値です。点が真ん中の人、太い線は 10 人中 9 人が入る幅。「見たことがある」程度も入ります。</p>
+<p class="fact-note"><a href="https://doi.org/10.3389/fpsyg.2016.01116">Brysbaert ほか (2016)</a>。テストも数え方も違うので、上の大学生の数とは比べられません。<a href="../countries/#caution">国ごとの数を比べられない理由</a></p>
 </div>
 <div class="fact-card">
 <p class="fact-lead">段階ごとに見ると、よく使う 5,000 語のうち、このくらい。</p>
@@ -374,8 +388,9 @@ ${track({
     max: 5000,
   })}
 <p class="fact-text">ギリシャの英語学校では、年に約 100 時間の授業で、約 500 語ずつ増えていました。</p>
-<p class="fact-note"><a href="https://www.enl.auth.gr/gala/14th/Papers/English%20papers/Milton&amp;Alexiou.pdf">Milton と Alexiou (2010) の表 2</a>。5,000 語より先の語は数えていないので、上の図の数とは比べられません。</p>
+<p class="fact-note"><a href="https://www.enl.auth.gr/gala/14th/Papers/English%20papers/Milton&amp;Alexiou.pdf">Milton と Alexiou (2010) の表 2</a>。5,000 語より先は数えていません。</p>
 </div>
+<p class="fact-so"><b>だから</b> 先に埋めるのは、難しい語ではなく、よく使う語の抜けです。アプリは、よく使う語から順に出します。</p>
 </section>
 <section class="story-part">
 <h2>日本で習う量は、4,000〜5,000 語。</h2>
@@ -477,7 +492,7 @@ ${stack(GRAMMAR_FIT.map((x) => ({ name: x.name, values: [x.junior, x.high - x.ju
 <h2 id="methods">学び方は、どれがいちばん？</h2>
 <div class="fact-card">
 <p class="fact-lead">10 の学び方を比べると、「間を空ける」と「思い出す」が抜けていました。</p>
-${bars(EFFECTS.map((e, i) => ({ name: e.name, value: e.d, text: e.d.toFixed(2), weak: i > 1 })))}
+${bars(EFFECTS.map((e, i) => ({ name: e.name, value: e.d, text: e.d.toFixed(2), cls: i > 1 ? "is-weak" : "" })))}
 <p class="fact-note"><a href="https://doi.org/10.3389/feduc.2021.581216">Donoghue と Hattie (2021)。242 の研究、169,179 人のまとめ</a><br>数字は効果量 (d)。0 なら差が無く、0.5 で中くらいの差です。英語に限らない学習ぜんぱんの結果で、覚えたことをすぐ確かめるテストが中心です。</p>
 </div>
 <div class="fact-card">
@@ -491,6 +506,136 @@ ${STUDY_METHODS.map((m) => `<li><b>${m.name}</b><p><strong>${m.kind}</strong> ${
 </section>`,
     `<a class="cta" href="../?page=grammar">重点を、文法の地図で見る${arrow}</a><a class="cta is-sub" href="../how-many-words/">何語覚えればよいかを見る${arrow}</a>`);
 }
+
+// 日本とほかの国の差と共通点。中身は src/data/countries.js
+const COUNTRIES = {
+  slug: "countries",
+  title: "日本とほかの国の英語は、どこが違って、どこが同じ？",
+  description: "授業の時間、習う語の数、言葉の遠さ、教室の外で触れる量を、日本・韓国・中国・台湾・北欧などで比べました。国が違っても英語の力と結び付いていたことも、公式の調査から図で見せます。",
+  updated: "2026-12-23",
+};
+
+// 日本だけ色を変える
+const japan = (r) => ({ ...r, cls: r.name.startsWith("日本") ? "c2" : "c1" });
+const countriesPage = () => story(COUNTRIES.title, "授業の時間は、スウェーデンとほぼ同じです。差を生んでいそうなのは、言葉の遠さと、教室の外で触れる量でした。",
+  `<section class="story-part">
+<h2>授業の時間は、北欧と大きくは違わない。</h2>
+<div class="fact-card">
+<p class="fact-lead">義務教育の間に外国語を習う時間は、日本が約 508 時間。スウェーデンやフィンランドに近く、ドイツやフランスより短めです。</p>
+${bars(HOURS.map((h) => japan({ ...h, value: h.hours, text: `${h.hours}${h.to ? `〜${h.to}` : ""} 時間` })))}
+<p class="fact-note">欧州: <a href="https://eurydice.eacea.ec.europa.eu/media/3041/download">Eurydice (2023)</a>。第一外国語の最低の時間で、フランスとフィンランドは英語とは限りません。<br>日本・韓国・中国・台湾: 国の課程の授業時間から計算。中国と台湾は、年の週数や 1 コマの長さに幅があるので、薄い色で延ばしています。塾や宿題は入っていません。<br>日本で小学 3 年生から始まったのは 2020 年度です。いまの大人は、この時間では習っていません。</p>
+</div>
+</section>
+<section class="story-part">
+<h2>習う語の数を決めているのは、東アジア。</h2>
+<div class="fact-card">
+<p class="fact-lead">点は左から、小学校・中学校・高校の終わりまでに習う語の数です。</p>
+${track({ rows: SCHOOL_WORDS.map(japan), ticks: [0, 1000, 2000, 3000, 4000].map((x) => [x, n(x)]), max: 4800 })}
+<p class="fact-text"><b>多い順には並べられません。</b>韓国は act・action・active をまとめて 1 語、日本は別々に数えます。日本の数は「少なくとも」、韓国の数は「ここまで」という決まりです。韓国には 3,500 語まで進む科目もあります。</p>
+<p class="fact-text">調べた 10 の国・地域のうち、数を決めていたのは、この 4 つだけです。ノルウェーの課程は、「いろいろな語を使って表す」のように、質で書いています。</p>
+<p class="fact-note"><a href="https://www.mext.go.jp/content/20210531-mxt_kyoiku01-100002608_010.pdf">日本 (2017・2018)</a>、<a href="http://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582349487953.pdf">中国 (2022、高校は 2020 年の改訂)</a>、<a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&amp;boardSeq=93458&amp;lev=0&amp;searchType=null&amp;statusYN=W&amp;page=1&amp;s=moe&amp;m=0404&amp;opType=N">韓国 (2022)</a>、台湾 (2018)、<a href="https://data.udir.no/kl06/v201906/laereplaner-lk20/ENG01-06.pdf?lang=eng">ノルウェー</a>の課程の文書</p>
+</div>
+</section>
+<section class="story-part">
+<h2>大きな違いの 1 つは、言葉の遠さ。</h2>
+<div class="fact-card">
+<p class="fact-lead">英語を話す人が日本語を習うには、ノルウェー語の 3 倍以上の時間がかかります。</p>
+${bars(DISTANCE.map((d) => ({ name: d.name, value: d.weeks, text: `約 ${d.weeks} 週`, cls: d.name.startsWith("日本") ? "c2" : "c1" })))}
+<p class="fact-text">語順も、文字も、音も、語のもとも違うからです。<b>北欧の人と同じ速さで進まなくても、努力が足りないわけではありません。</b></p>
+<p class="fact-note"><a href="https://csclub.uwaterloo.ca/~rfburger/fsi-gurt-1999-07.pdf">Jackson と Kaplan (1999)</a>。アメリカの外交官が、仕事で使えるようになるまでの週数です。日本人が英語を習う時間を測ったものではありません。</p>
+</div>
+<p class="fact-so"><b>だから</b> 違う所を先に知っておくと、楽になります。<a href="../japanese-learners/">日本人がつまずきやすい所を見る</a></p>
+</section>
+<section class="story-part">
+<h2>もう 1 つの手がかりは、教室の外で触れる量。</h2>
+<div class="fact-card">
+<p class="fact-lead">欧州では、映画やゲームで英語によく触れる国ほど、中学生の英語の力が高い傾向でした。</p>
+${key([["c1", "外国の番組や映画は、字幕かそのまま"], ["c2", "吹き替えや語りが入る"]])}
+${scatter({
+    label: "欧州 13 の国と地域の、メディアで英語に触れる量と、B1 以上に届いた中学生の割合",
+    points: MEDIA.map((m) => ({ name: m.name, x: m.media, y: m.level, cls: m.dub ? "c2" : "c1", side: m.side })),
+    x: { min: 0.9, max: 3.1, ticks: [[0.9, "← 触れる量が少ない", "start"], [3.1, "多い →", "end"]] },
+    y: { min: 0, max: 92, ticks: [0, 20, 40, 60, 80].map((v) => [v, `${v}%`]) },
+  })}
+<p class="fact-sub">縦は、英検 2級くらい（B1）以上に届いた中学生の割合です。</p>
+<p class="fact-text">オランダのように、触れる量が中くらいでも力の高い国があり、同じくらい触れていても届かない国もあります。国の平均どうしの関係なので、「触れたから伸びた」とまでは言えません。</p>
+<p class="fact-note"><a href="https://ec.europa.eu/assets/eac/languages/library/studies/executive-summary-eslc_en.pdf">欧州委員会の調査 (2012)</a>。約 54,000 人、2011 年に実施。触れる量は、報告の図の棒の長さから読み取った値です。ベルギーはフランス語圏。日本は参加していません。</p>
+</div>
+<div class="fact-card">
+<p class="fact-lead">日本の中学 3 年生も、授業の外で英語を使う機会があった人ほど、正答率が高くなっていました。</p>
+${bars(CHANCE.map((c, i) => ({ name: `${c.name}<small>生徒の ${c.share.toFixed(1)}%</small>`, value: c.score, text: `${c.score.toFixed(1)}%`, cls: i === 0 ? "c2" : "is-weak" })), 100)}
+<p class="fact-text">「授業やそのための学習以外で、英語を使う機会が十分にあった」に、はっきり当てはまると答えたのは 8 人に 1 人ほど。いちばん多い答えは「当てはまらない」でした。</p>
+<p class="fact-note"><a href="https://www.nier.go.jp/23chousakekkahoukoku/report/data/23summary.pdf">国立教育政策研究所 (2023) 全国学力・学習状況調査</a>。棒は、聞く・読む・書くの平均正答率。英語が好きだから使う、という向きもありえます。</p>
+</div>
+<p class="fact-sub">日本と北欧を、同じ質問で比べた調査は見つかりませんでした。スウェーデンの小学 4 年生 76 人の日記では、学校の外で週に約 7 時間、英語に触れていました（<a href="https://www5.kau.se/sites/default/files/Dokument/subpage/2014/01/sundqvist_sylv_n_2014_language_related_computer_79189.pdf">Sundqvist と Sylvén, 2014</a>）。</p>
+<p class="fact-so"><b>だから</b> 教室と問題集の外に、英語を使う時間を少し作ります。<a href="../?page=read">短い文章を読む</a>、<a href="../?page=talk">会話を練習する</a></p>
+</section>
+<section class="story-part">
+<h2 id="shared">国が違っても、同じこと。</h2>
+<div class="fact-card">
+<p class="fact-lead">英語の力と結び付いていたものは、欧州でも日本でも重なりました。</p>
+<ul class="shared">
+<li><b>教室の外で触れる量</b><p>映画・ゲーム・音楽など。ほとんどの国で、いちばんはっきりした関係でした。</p></li>
+<li><b>授業の中で英語を使う量</b><p>先生も生徒も、英語で話す量が多いほど、力が高い傾向でした。</p></li>
+<li><b>役に立つと思う気持ち</b><p>欧州ではすべての国で関係がありました。日本でも、弱い関係があります。</p></li>
+</ul>
+<p class="fact-text"><b>早く始めること</b>は、条件しだいです。欧州の調査では、同じ国の中で早く始めた人のほうが高い傾向でした。一方、スイスの研究では、週に数時間だけの授業だと、早く始めた差は残りませんでした。</p>
+<p class="fact-note"><a href="https://ec.europa.eu/assets/eac/languages/library/studies/executive-summary-eslc_en.pdf">欧州委員会の調査 (2012)</a>、<a href="https://www.mext.go.jp/content/20240517-mxt_chousa02-000034685_011.pdf">横浜国立大学 (2024)。全国調査の分析</a>、<a href="https://doi.org/10.14746/ssllt.2014.4.3.8">スイスの研究 (2014)。要旨で確認</a></p>
+</div>
+<div class="fact-pair">
+<div class="fact-card">
+<p class="fact-lead">よく使う語から覚えるのも、共通です。</p>
+<p class="fact-text">150 を超える母語の人を調べた研究では、どの語が知られやすいかの半分近く（46%）を、よく使うかどうかと、語の長さで説明できました。例外は外来語です。日本の大学生は、まれな語でも、カタカナ語になっていれば知っていました。</p>
+${bars([{ name: "カタカナ語がある語", value: 83.9, text: "83.9%", cls: "c2" }, { name: "ほかの語", value: 49.9, text: "49.9%", cls: "is-weak" }], 100)}
+<p class="fact-note"><a href="https://doi.org/10.1177/0267658320934526">Brysbaert ほか (2021)</a>。棒は <a href="https://doi.org/10.29140/vli.v13n1.1234">Aizawa (2024)</a>。日本の大学生 134 人が、正しく選べた割合</p>
+</div>
+<div class="fact-card">
+<p class="fact-lead">文法が身につく順番は、似ているけれど、母語で変わります。</p>
+<div class="order-table">
+<table><thead><tr><th scope="col"></th><th scope="col">日本語の人</th><th scope="col">スペイン語の人</th></tr></thead><tbody>
+<tr><th scope="row">a と the</th><td class="late">いつも後ろ</td><td class="early">前のほう</td></tr>
+<tr><th scope="row">複数の -s</th><td class="middle">真ん中</td><td class="early">前のほう</td></tr>
+<tr><th scope="row">持ち主の 's</th><td class="middle">少し後ろ</td><td class="late">後ろのほう</td></tr>
+</tbody></table>
+</div>
+<p class="fact-text">正しく使えるようになる順番です。母語に同じ仕組みがあるほど、前に来やすくなります。日本語には a と the がなく、「の」は 's に似ています。</p>
+<p class="fact-note"><a href="https://doi.org/10.1017/S0272263115000352">Murakami と Alexopoulou (2016)</a>。7 つの母語、約 10,000 本の英作文</p>
+</div>
+</div>
+<div class="fact-card">
+<p class="fact-lead">9 つの国・地域の課程に、共通して書かれていること。</p>
+${bars(SHARED.map((x) => ({ name: x.name, value: x.count, text: `${x.count} / 9`, cls: "c1" })), 9)}
+<p class="fact-text">日本の課程の解説には、「多読」という言葉が出てきません。中国の課程は、中学 3 年生の終わりまでに、学校の外で合わせて 15 万語以上読むことを求めています。</p>
+<p class="fact-note">日本・韓国・中国・台湾・イングランド・アメリカ・シンガポール・フィリピン・インドの文書を、当サイトで読んで数えました。イングランドとアメリカは、国語にあたる教科です。<a href="../guide/english-classes-around-the-world/">文法を習う学年の比較へ</a></p>
+</div>
+</section>
+<section class="story-part">
+<h2 id="caution">国で比べられない数字も、ある。</h2>
+<div class="fact-card">
+<p class="fact-lead">知っている語の数は、テストの上限と、受けた人で大きく変わります。</p>
+${track({
+    rows: TESTS.map((t) => japan({ ...t, from: 0, text: `約 ${n(Math.round(t.at / 100) * 100)}` })),
+    ticks: [0, 5000, 10000, 15000, 20000].map((x) => [x, n(x)]),
+    max: 20000,
+  })}
+<p class="fact-text">太い線は、そのテストで測れる上限まで。日本の大学生の約 3,700 は、8,000 の語族までしか聞かないテストの値です。英語を専攻する学生に広いテストをすると、約 8,100 になりました。4 択なので、どれも少し多めに出ます。</p>
+<p class="fact-note"><a href="https://doi.org/10.7820/vli.v03.2.mclean.et.al">McLean ほか (2014)</a>、<a href="https://doi.org/10.18823/asiatefl.2020.17.2.2.335">Nakata ほか (2020)</a>、<a href="https://doi.org/10.7146/aul.348.99">Horslund (2019)</a></p>
+</div>
+<div class="fact-card">
+<p class="fact-lead">TOEFL の平均点の「国別ランキング」は、作っている団体が誤用だと書いています。</p>
+<p class="fact-text">受けるのは留学したい人などに限られ、その国の英語の力を表さないからです。だから、このページにも順位は載せていません。</p>
+<p class="fact-note"><a href="https://www.ets.org/pdfs/toefl/toefl-ibt-test-score-data-summary-2025.pdf">ETS (2025) TOEFL iBT Test and Score Data Summary</a></p>
+</div>
+</section>
+<section class="story-part">
+<h2>今日から、できること。</h2>
+<ol class="sound-steps">
+<li><b>教室の外で、英語に触れる時間を決める</b><p>好きな動画やゲームを、英語のまま 10 分から。</p></li>
+<li><b>よく使う語の抜けを、先に埋める</b><p>カタカナ語は近道になります。ただし、意味や音がずれる語もあります。</p></li>
+<li><b><a href="../?grammar=38">a と the</a>、<a href="../?grammar=39">数えられる名詞</a> は、長く付き合う</b><p>日本語に無いので、だれでも時間がかかります。読むときに気にする所から始めます。</p></li>
+</ol>
+</section>`,
+  `<a class="cta" href="../?page=path">理由を選んで始める${arrow}</a><a class="cta is-sub" href="../how-many-words/">何語覚えればよいかを見る${arrow}</a>`);
 
 // pages/*.html を読む。地図・丸の並び・矢印は、書くと長いので {europe-map} のような印で置く
 export function loadPages(dir = join(ROOT, "pages")) {

@@ -60,7 +60,7 @@ td.g4 {
   min-width: 2px;
   height: 14px;
   border-radius: 0 4px 4px 0;
-  background: var(--c, var(--chart-1));
+  background: linear-gradient(90deg, var(--c, var(--chart-1)) var(--solid, 100%), color-mix(in srgb, var(--c, var(--chart-1)) 40%, var(--surface)) 0);
 }
 
 :is(.chart-bars, .chart-pairs, .chart-track) span,
@@ -387,4 +387,12 @@ td.g4 {
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* 棒の名前の下の、小さな説明 */
+.chart-bars small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
 }

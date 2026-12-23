@@ -1136,3 +1136,63 @@ main.story {
     transform: translateY(9px);
   }
 }
+
+/* 国が違っても同じこと */
+.shared {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 12px;
+}
+
+.shared li {
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--ok-soft);
+}
+
+.shared b {
+  color: var(--ok-deep);
+}
+
+.shared p {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* 早い・遅いの表 */
+.order-table table {
+  border-collapse: separate;
+  border-spacing: 4px;
+  background: none;
+  font-size: 15px;
+}
+
+.order-table :is(th, td) {
+  padding: 10px 8px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  text-align: center;
+}
+
+.order-table tbody th {
+  text-align: left;
+}
+
+.order-table .early {
+  background: var(--ok-soft);
+  color: var(--ok-deep);
+  font-weight: 700;
+}
+
+.order-table .middle {
+  background: var(--surface-muted);
+  font-weight: 700;
+}
+
+.order-table .late {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-weight: 700;
+}
