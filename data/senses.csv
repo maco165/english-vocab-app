@@ -3750,6 +3750,7 @@
 3410,1,noun,春,Many flowers open in spring after the cold winter.,寒い冬の後、春にはたくさんの花が咲く。
 3411,1,noun,スパイ,The spy found the secret plans.,そのスパイは秘密の計画書を見つけた。
 3412,1,noun,舞台、ステージ,The singer danced on the stage.,その歌手は舞台の上で踊った。
+3412,2,noun,段階,We are still in the early stages of the project.,私たちの計画は、まだ初めの段階だ。
 3413,1,verb,立つ,We had to stand on the bus.,私たちはバスで立っていなければならなかった。
 3413,2,noun,売店、屋台,I bought a hot dog at the stand.,私は屋台でホットドッグを買った。
 3414,1,noun,星,We can see many stars in the night sky.,夜空にたくさんの星が見える。
@@ -6602,3 +6603,267 @@
 5890,1,adjective,書かれた、筆記の,We have a written test on Monday.,月曜日に筆記の試験がある。
 5891,1,verb,大声で叫ぶ、どなる,Don't yell at me. I can hear you.,私にどならないで。聞こえているから。
 5891,2,noun,叫び声、大声,He gave a yell when he hit his thumb.,親指をぶつけたとき、彼は叫び声を上げた。
+5892,1,noun,地域社会、共同体,Our community cleans the park every month.,私たちの地域社会は毎月、公園を掃除する。
+5893,1,adjective,特別な、特定の,He left early for no particular reason.,彼は特別な理由もなく早く帰った。
+5894,1,noun,計画、企画,Our team started a new project last week.,私たちのチームは先週、新しい計画を始めた。
+5894,2,verb,映し出す,The teacher projected the map on the wall.,先生は地図を壁に映し出した。
+5895,1,noun,協定、合意,The two countries signed a peace accord.,2 つの国は和平の協定に署名した。
+5896,1,noun,データ、資料,We collected data from 200 students.,私たちは 200 人の学生からデータを集めた。
+5897,1,noun,従業員、社員,This company has about fifty employees.,この会社には約 50 人の従業員がいる。
+5898,1,noun,在庫,We have no more stock of this size.,このサイズの在庫はもうない。
+5898,2,noun,株、株式,He bought stock in a car company.,彼は自動車会社の株を買った。
+5899,1,noun,投資,Buying this house was a good investment.,この家を買ったのは良い投資だった。
+5900,1,noun,エネルギー、元気,We should save energy at home.,私たちは家でエネルギーを節約すべきだ。
+5901,1,noun,参考、参照,Keep this book for future reference.,今後の参考のために、この本を取っておきなさい。
+5902,1,noun,利益,The shop made a small profit last year.,その店は去年、わずかな利益を出した。
+5903,1,verb,購入する,You can purchase tickets online.,チケットはオンラインで購入できる。
+5903,2,noun,購入、買った物,Please keep the receipt for every purchase.,購入のたびに、レシートを取っておいてください。
+5904,1,noun,重役、経営幹部,She is an executive at a large bank.,彼女は大手銀行の重役だ。
+5905,1,adjective,主な、第一の,Our primary goal is the safety of children.,私たちの主な目標は子どもたちの安全だ。
+5906,1,adjective,全体の、全体的な,The overall cost was higher than we expected.,全体の費用は、私たちの予想より高かった。
+5907,1,noun,利用者、使う人,This app has millions of users.,このアプリには何百万人もの利用者がいる。
+5908,1,noun,割合,A small percentage of students walk to school.,歩いて通学する学生の割合は小さい。
+5909,1,verb,わくわくさせる、興奮させる,The news excited everyone in the class.,その知らせはクラスの全員をわくわくさせた。
+5910,1,noun,反応,What was his reaction to the news?,その知らせに対する彼の反応はどうだった？
+5911,1,noun,支払い,You can make the payment by card.,支払いはカードでできます。
+5912,1,verb,雇う,The factory employs over 300 people.,その工場は 300 人以上を雇っている。
+5913,1,adjective,実際の,The actual price was lower than I thought.,実際の値段は、私が思っていたより安かった。
+5914,1,noun,経路、道順,This is the shortest route to the station.,これが駅への一番短い経路だ。
+5915,1,verb,引用する,He often quotes lines from old movies.,彼はよく古い映画のせりふを引用する。
+5915,2,noun,引用、名言,Her speech began with a famous quote.,彼女のスピーチは有名な引用で始まった。
+5916,1,noun,大臣,The minister answered questions from reporters.,大臣は記者たちの質問に答えた。
+5917,1,noun,軍隊、部隊,The troops returned home after the war.,軍隊は戦争のあと、国に帰った。
+5918,1,adjective,技術的な、専門的な,The flight was late because of a technical problem.,技術的な問題で、その便は遅れた。
+5919,1,adjective,難しい、厳しい,It was a tough decision for all of us.,それは私たち全員にとって難しい決断だった。
+5919,2,adjective,丈夫な,These tough boots will last for years.,この丈夫なブーツは何年ももつだろう。
+5920,1,noun,評価,The teacher gave an honest assessment of my work.,先生は私の作品に正直な評価をした。
+5921,1,verb,〜すべきである,You ought to see a doctor soon.,あなたは早く医者に診てもらうべきである。
+5922,1,adverb,必ずしも,Expensive food is not necessarily better.,高い食べ物が必ずしも良いとは限らない。
+5923,1,verb,おびやかす、脅す,Strong storms threaten the small island.,強い嵐が、その小さな島をおびやかしている。
+5924,1,noun,部門、分割,She works in the sales division.,彼女は販売の部門で働いている。
+5925,1,verb,とても驚かせる,Her voice always amazes the audience.,彼女の声はいつも、聴衆をとても驚かせる。
+5926,1,noun,ラベル、札,Read the label before you take the medicine.,薬を飲む前にラベルを読みなさい。
+5927,1,noun,おすすめ、推薦,We chose this hotel on your recommendation.,私たちはあなたのおすすめで、このホテルを選んだ。
+5928,1,adjective,親しみやすい、友好的な,Our new neighbors are very friendly.,新しい隣の人たちはとても親しみやすい。
+5929,1,noun,提供、備え,The city is responsible for the provision of clean water.,市はきれいな水の提供に責任がある。
+5930,1,noun,名人、主人,He is a master of traditional cooking.,彼は伝統料理の名人だ。
+5930,2,verb,習得する,It takes years to master a language.,言語を習得するには何年もかかる。
+5931,1,adverb,以前、前に,She previously worked at a bookstore.,彼女は以前、本屋で働いていた。
+5932,1,verb,結婚する,They will wed in a small church.,2 人は小さな教会で結婚する。
+5933,1,noun,テーマ、主題,The theme of this festival is peace.,この祭りのテーマは平和だ。
+5934,1,adjective,奇妙な、変な,I heard an odd noise in the kitchen.,台所で変な音が聞こえた。
+5934,2,adjective,奇数の,Three and five are odd numbers.,3 と 5 は奇数だ。
+5935,1,verb,選挙で選ぶ,We elect a new class leader every April.,私たちは毎年 4 月に、新しい学級委員を選挙で選ぶ。
+5936,1,noun,投資家,The investor bought shares in three companies.,その投資家は 3 つの会社の株を買った。
+5937,1,noun,期待、予想,We had high expectations for the new movie.,私たちは、その新しい映画に大きな期待をしていた。
+5938,1,adjective,性の、性的な,The school teaches students about sexual health.,その学校は生徒に性の健康について教える。
+5939,1,noun,出演者、配役,The movie has a famous cast.,その映画は有名な出演者がそろっている。
+5939,2,verb,（影などを）落とす、投げる,The tall tree casts a long shadow.,その高い木は長い影を落とす。
+5940,1,adverb,特に、具体的に,This course is specifically for beginners.,この講座は特に初心者向けだ。
+5941,1,noun,頂上、頂点,We reached the peak of the mountain at noon.,私たちは正午に山の頂上に着いた。
+5942,1,adverb,かなり、著しく,Prices rose significantly this year.,今年、物価はかなり上がった。
+5943,1,adverb,いくぶん、やや,The second test was somewhat easier.,2 回目のテストはいくぶん簡単だった。
+5944,1,noun,世論調査,A recent poll shows support for the plan.,最近の世論調査は、その計画への支持を示している。
+5945,1,noun,段階,The project is now in its final phase.,その計画は今、最後の段階にある。
+5946,1,noun,雇い主、雇用主,My employer lets us work from home.,私の雇い主は、在宅で働くことを認めてくれる。
+5947,1,verb,禁止する,The city will ban smoking in parks.,市は公園での喫煙を禁止する。
+5947,2,noun,禁止令,The ban on large trucks starts today.,大型トラックの禁止令は今日始まる。
+5948,1,adjective,複数の、多くの,The store has multiple entrances on each side.,その店は、それぞれの側に複数の入り口がある。
+5949,1,noun,地獄,"In the story, bad people go to hell.",その物語では、悪い人は地獄へ行く。
+5950,1,noun,有権者、投票する人,Many young voters chose the new leader.,多くの若い有権者が新しい指導者を選んだ。
+5951,1,noun,地所、財産,He owns a large estate in the country.,彼はいなかに広い地所を持っている。
+5952,1,adjective,事前の、前の,No prior experience is needed for this job.,この仕事に事前の経験は要らない。
+5953,1,noun,決意、解決,My New Year's resolution is to read more.,私の新年の決意は、もっと本を読むことだ。
+5954,1,noun,給料,She gets her salary on the 25th.,彼女は 25 日に給料をもらう。
+5955,1,noun,航空機,The aircraft landed safely in the storm.,その航空機は嵐の中、無事に着陸した。
+5956,1,noun,（専門家の）一団、板,A panel of experts answered our questions.,専門家の一団が私たちの質問に答えた。
+5957,1,adjective,最も重要な、主要な,The prime reason for the delay was the weather.,遅れの最も重要な理由は天気だった。
+5958,1,adverb,効果的に,This tool helps you study more effectively.,この道具は、より効果的に勉強するのに役立つ。
+5959,1,noun,自発性、取り組み,She showed initiative and started the work early.,彼女は自発性を見せて、早く仕事を始めた。
+5960,1,noun,動き、運動,The motion of the boat made me sick.,船の動きで気分が悪くなった。
+5961,1,noun,思い込み、仮定,Don't make assumptions about people you don't know.,知らない人について思い込みをしてはいけない。
+5962,1,noun,影響、含み,We discussed the implications of the new law.,私たちは新しい法律の影響を話し合った。
+5963,1,adjective,大統領の,The presidential election is held every four years.,大統領の選挙は 4 年ごとに行われる。
+5964,1,noun,メーカー、製造業者,The manufacturer will repair your watch for free.,メーカーが無料であなたの時計を直してくれる。
+5965,1,noun,宿泊、宿泊施設,The price includes accommodation and breakfast.,料金には宿泊と朝食が含まれる。
+5966,1,noun,例外,There are a few exceptions to this rule.,この規則にはいくつか例外がある。
+5967,1,noun,大企業、法人,He works for a large corporation in Osaka.,彼は大阪の大企業で働いている。
+5968,1,noun,（電子の）チップ、かけら,This tiny chip controls the whole machine.,この小さなチップが機械全体を動かしている。
+5969,1,adjective,都市の、都会の,Urban life is busy but exciting.,都会の生活は忙しいが、わくわくする。
+5970,1,noun,生産高、出力,The factory doubled its output in a year.,その工場は 1 年で生産高を 2 倍にした。
+5971,1,noun,作り出すこと、創造,The creation of new jobs takes time.,新しい仕事を作り出すことには時間がかかる。
+5972,1,verb,揺れる、振る,The children swing on the old tire.,子どもたちは古いタイヤに乗って揺れる。
+5972,2,noun,ぶらんこ,She pushed her son on the swing.,彼女はぶらんこに乗った息子を押した。
+5973,1,adverb,もともとは、最初は,This building was originally a school.,この建物は、もともとは学校だった。
+5974,1,adverb,第二に,"Secondly, we need to check the budget.",第二に、予算を確認する必要がある。
+5975,1,noun,（物語の）筋,The plot of this novel is hard to follow.,この小説の筋は、追うのが難しい。
+5975,2,noun,小さな土地,They grow vegetables on a small plot.,彼らは小さな土地で野菜を育てている。
+5976,1,noun,批判、批評,He listened to the criticism without getting angry.,彼は怒らずに批判を聞いた。
+5977,1,noun,（大勢が集まる）大会、慣習,Hundreds of teachers came to the convention.,何百人もの教師が、その大会に集まった。
+5978,1,noun,前提,The whole plan is based on a false premise.,計画全体が、誤った前提に基づいている。
+5979,1,noun,タンパク質,Eggs and beans are full of protein.,卵と豆にはタンパク質がたっぷり含まれている。
+5980,1,noun,解釈,There are many interpretations of this poem.,この詩には多くの解釈がある。
+5981,1,noun,仕入れ先、供給業者,We changed our coffee supplier last month.,私たちは先月、コーヒーの仕入れ先を変えた。
+5982,1,noun,同年代の仲間、同僚,Teenagers often listen to their peers.,10 代の子は、同年代の仲間の話をよく聞く。
+5983,1,noun,年金,My grandfather lives on his pension.,私の祖父は年金で暮らしている。
+5984,1,noun,習得、獲得,Reading is important for language acquisition.,言語の習得には、読むことが大切だ。
+5985,1,noun,認識、認められること,The office door opens with face recognition.,会社のドアは、顔認識で開く。
+5986,1,noun,退職、引退,He started painting after his retirement.,彼は退職のあと、絵を描き始めた。
+5987,1,adverb,それぞれ,"The red and blue bags cost $20 and $30, respectively.",赤と青のかばんは、それぞれ 20 ドルと 30 ドルだ。
+5988,1,noun,変化、違い,There is little variation in temperature here.,ここでは気温の変化がほとんどない。
+5989,1,adverb,最終的に、結局,"Ultimately, the choice is yours.",最終的に、選ぶのはあなただ。
+5990,1,noun,表したもの、代表,The map is a simple representation of the town.,その地図は、町を簡単に表したものだ。
+5991,1,noun,出版、出版物,The publication of her first book made her famous.,最初の本の出版で、彼女は有名になった。
+5992,1,noun,（音の）高さ、調子,The pitch of her voice changes when she is angry.,怒ると、彼女の声の高さが変わる。
+5992,2,verb,投げる,He will pitch in tomorrow's game.,彼は明日の試合で投げる。
+5993,1,noun,容易さ、気楽さ,She solved the problem with ease.,彼女はその問題を容易に解いた。
+5993,2,verb,和らげる,This medicine will ease your pain.,この薬が、あなたの痛みを和らげるだろう。
+5994,1,noun,人物紹介、横顔,She wrote a short profile for the website.,彼女はウェブサイトに短い人物紹介を書いた。
+5995,1,noun,ひび、割れ目,There is a crack in this cup.,このカップにはひびがある。
+5995,2,verb,割る、ひびが入る,Crack two eggs into the bowl.,卵を 2 つ割って、ボウルに入れなさい。
+5996,1,adverb,ほとんど、事実上,Virtually everyone in the town knows him.,町のほとんど全員が彼を知っている。
+5997,1,noun,報道、対象範囲,The news coverage of the storm lasted all night.,嵐の報道は一晩中続いた。
+5998,1,noun,ケーブル、太い綱,Plug this cable into the computer.,このケーブルをコンピューターに差し込みなさい。
+5999,1,adjective,敏感な、傷つきやすい,My skin is sensitive to the sun.,私の肌は日光に敏感だ。
+6000,1,noun,意見、入力,We need your input on this plan.,この計画について、あなたの意見が必要だ。
+6001,1,adjective,二次的な、中等教育の,The color is of secondary importance to me.,私にとって、色の重要さは二次的なものだ。
+6002,1,verb,募集する、採用する,The company will recruit ten new engineers.,その会社は新しい技術者を 10 人募集する。
+6003,1,adjective,壮大な、堂々とした,The king lived in a grand palace.,王は壮大な宮殿に住んでいた。
+6004,1,verb,変える、変換する,They converted the old factory into apartments.,彼らは古い工場をアパートに変えた。
+6005,1,verb,航海する、帆走する,They sailed across the Pacific in a small boat.,彼らは小さな船で太平洋を航海した。
+6005,2,noun,帆,The boat has a white sail.,その船には白い帆がある。
+6006,1,adjective,予備の、余分な,I keep a spare key in my desk.,私は机に予備の鍵を入れている。
+6006,2,verb,（時間などを）割く,Can you spare me five minutes?,5 分、時間を割いてくれますか？
+6007,1,verb,〜の根底にある,Trust and respect underlie a good friendship.,信頼と尊敬が、良い友情の根底にある。
+6008,1,verb,掃く,I sweep the floor every morning.,私は毎朝、床を掃く。
+6009,1,noun,義務,You have no obligation to buy anything.,あなたには、何かを買う義務はない。
+6010,1,noun,認識、知覚,Her perception of the problem is different from mine.,その問題についての彼女の認識は、私のと違う。
+6011,1,adjective,西の、西洋の,The western side of the city is quieter.,その都市の西の側は、もっと静かだ。
+6012,1,noun,拡張、拡大,The expansion of the airport will finish next year.,空港の拡張は来年終わる。
+6013,1,noun,比率、割合,The ratio of students to teachers is 20 to 1.,学生と教師の比率は 20 対 1 だ。
+6014,1,noun,アナリスト、分析の専門家,The analyst explained why sales fell.,そのアナリストは、売り上げが落ちた理由を説明した。
+6015,1,noun,制限,There are restrictions on water use this summer.,この夏は、水の使用に制限がある。
+6016,1,noun,延長、拡張,The teacher gave us a two-day extension.,先生は私たちに 2 日間の延長を認めてくれた。
+6017,1,adjective,邪悪な,The hero fights an evil king in the story.,物語の中で、主人公は邪悪な王と戦う。
+6018,1,noun,モード、方式,Put your phone in silent mode.,電話をサイレントモードにしなさい。
+6019,1,verb,ポーズをとる,The family posed for a photo by the lake.,その家族は湖のそばで、写真のポーズをとった。
+6019,2,verb,（問題などを）もたらす,Plastic waste poses a danger to sea life.,プラスチックごみは、海の生き物に危険をもたらす。
+6020,1,noun,神,People built this temple for the god of war.,人々は戦いの神のために、この神殿を建てた。
+6021,1,noun,介入、仲裁,The fight ended without the intervention of the police.,けんかは警察の介入なしに終わった。
+6022,1,adjective,その後の,Subsequent tests showed better results.,その後の検査は、より良い結果を示した。
+6023,1,noun,統計の数値,This statistic shows how many people moved here.,この統計の数値は、何人がここに移ってきたかを示している。
+6024,1,adjective,血まみれの,His shirt was bloody after the accident.,事故のあと、彼のシャツは血まみれだった。
+6025,1,adjective,平行な,The two roads are parallel to each other.,その 2 本の道は、互いに平行だ。
+6026,1,noun,仲間、友達,He went fishing with his mates.,彼は仲間と釣りに行った。
+6027,1,noun,株主,The shareholders voted against the plan.,株主たちは、その計画に反対の票を入れた。
+6028,1,noun,抵抗、反対,The plan met strong resistance from local people.,その計画は、地元の人々の強い抵抗にあった。
+6029,1,verb,権利を与える,This ticket entitles you to a free drink.,この券は、無料の飲み物をもらう権利を与える。
+6030,1,noun,参加、関わり,Thank you for your involvement in the project.,この計画への参加、ありがとうございます。
+6031,1,noun,さらされること,Too much exposure to the sun is bad for you.,日光にさらされることが多すぎるのは、体に悪い。
+6032,1,verb,編集する,I need an hour to edit this video.,この動画を編集するのに 1 時間必要だ。
+6033,1,noun,形成、隊形,The formation of ice begins at zero degrees.,氷の形成は 0 度で始まる。
+6034,1,verb,封をする、密閉する,Seal the envelope before you mail it.,郵送する前に、封筒に封をしなさい。
+6034,2,noun,アザラシ,A seal was sleeping on the rocks.,アザラシが岩の上で眠っていた。
+6035,1,verb,指定する、具体的に述べる,Please specify the size and color.,サイズと色を指定してください。
+6036,1,verb,くるくる回る、回す,The dancer can spin very fast.,そのダンサーは、とても速くくるくる回ることができる。
+6037,1,noun,操作する人、交換手,The crane operator works high above the street.,クレーンを操作する人は、通りのはるか上で働く。
+6038,1,adverb,ちょうど、正確に,The train leaves at precisely nine o'clock.,列車はちょうど 9 時に出る。
+6039,1,noun,ライバル、競争相手,The two schools have been rivals for years.,その 2 つの学校は、何年もライバルだ。
+6040,1,noun,違反、犯罪,Driving without a license is a serious offense.,無免許で運転するのは、重い違反だ。
+6041,1,noun,コンサルタント、相談役,The firm hired a consultant to cut costs.,その会社は費用を減らすため、コンサルタントを雇った。
+6042,1,adjective,臨床の,The new drug is now in clinical trials.,その新薬は今、臨床試験の段階にある。
+6043,1,noun,部分、区分,This segment of the road is closed.,道路のこの部分は閉鎖されている。
+6044,1,adjective,すばやい、即座の,Thank you for your prompt reply.,すばやい返信をありがとう。
+6044,2,verb,促す,The news prompted him to call his mother.,その知らせは、母親に電話するよう彼を促した。
+6045,1,noun,対戦相手、反対者,Our opponents scored in the first minute.,対戦相手は、最初の 1 分で点を入れた。
+6046,1,noun,能力,This robot has the capability to learn.,このロボットには学習する能力がある。
+6047,1,noun,脳卒中、一打ち,Her grandfather had a stroke last year.,彼女の祖父は去年、脳卒中を起こした。
+6047,2,verb,なでる,The girl stroked the sleeping cat.,少女は眠っている猫をなでた。
+6048,1,noun,離婚,The divorce was hard on the children.,その離婚は、子どもたちにはつらかった。
+6048,2,verb,離婚する,His parents divorced when he was ten.,彼の両親は、彼が 10 歳のときに離婚した。
+6049,1,noun,進化,We learned about the evolution of birds.,私たちは鳥の進化について学んだ。
+6050,1,adjective,裕福な,A wealthy man gave the land to the city.,ある裕福な男が、その土地を市に贈った。
+6051,1,adjective,無作為の、でたらめの,The computer picks a random number.,コンピューターが無作為の数を選ぶ。
+6052,1,noun,挿絵、実例,The illustrations in this book are beautiful.,この本の挿絵は美しい。
+6053,1,noun,特権、名誉,Members have the privilege of free parking.,会員には、無料で駐車できる特権がある。
+6054,1,noun,住宅ローン,They will finish paying their mortgage this year.,彼らは今年、住宅ローンを払い終える。
+6055,1,noun,州、省,My uncle lives in a small province of Canada.,私のおじは、カナダの小さな州に住んでいる。
+6056,1,noun,評価,Each student gets an evaluation after the course.,講座のあと、それぞれの学生が評価を受ける。
+6057,1,noun,補償金、補償,The airline paid compensation for the lost bag.,航空会社は、なくしたかばんの補償金を払った。
+6058,1,preposition,〜対〜,Tonight's game is Japan versus Brazil.,今夜の試合は、日本対ブラジルだ。
+6059,1,adverb,文字どおり,His name literally means little tree.,彼の名前は、文字どおり「小さな木」という意味だ。
+6060,1,noun,職員、人員,Only hospital personnel can enter this room.,この部屋に入れるのは、病院の職員だけだ。
+6061,1,noun,のど,I have a sore throat today.,今日はのどが痛い。
+6062,1,verb,取り組む,We must tackle this problem together.,私たちは一緒に、この問題に取り組まなければならない。
+6063,1,noun,支出,The city cut its expenditure on roads.,市は道路への支出を減らした。
+6064,1,noun,混ぜたもの、混合,Pour the mixture into a hot pan.,混ぜたものを、熱いフライパンに注ぎなさい。
+6065,1,adverb,劇的に,Her life changed dramatically after the move.,引っ越しのあと、彼女の生活は劇的に変わった。
+6066,1,noun,利害関係、賭け金,Every worker has a stake in the company's future.,どの従業員も、会社の将来に利害関係がある。
+6066,2,noun,（地面に打つ）くい,He tied the young tree to a stake.,彼は若い木を、くいに結んだ。
+6067,1,noun,提携、協力関係,The two firms formed a partnership last spring.,2 つの会社は去年の春、提携を結んだ。
+6068,1,noun,参加,Class participation is part of your grade.,授業への参加は、成績の一部だ。
+6069,1,noun,条項、節,Read every clause before you sign the contract.,契約に署名する前に、すべての条項を読みなさい。
+6070,1,noun,罰金、罰,There is a penalty for late payment.,支払いが遅れると、罰金がある。
+6071,1,noun,（大きな）部屋、議院,The king met them in a large chamber.,王は大きな部屋で彼らに会った。
+6072,1,noun,衣類,Bring warm clothing for the trip.,旅行には、暖かい衣類を持ってきなさい。
+6073,1,noun,しっぽ、尾,My cat has a long black tail.,うちの猫は、長くて黒いしっぽをしている。
+6074,1,noun,（妊娠の）中絶,The two parties disagree about abortion.,その 2 つの政党は、中絶について意見が合わない。
+6075,1,conjunction,〜する間に、〜の一方で,He read a book whilst he waited for the train.,彼は電車を待つ間に、本を読んだ。
+6076,1,adverb,潜在的に、もしかすると,This plant is potentially dangerous to pets.,この植物は、もしかするとペットに危険かもしれない。
+6077,1,noun,多様性,The city is famous for its cultural diversity.,その都市は、文化の多様性で有名だ。
+6078,1,verb,（証拠なしに）主張する,They allege that he took the money.,彼らは、彼がその金を取ったと主張している。
+6079,1,noun,コンクリート,The bridge is made of concrete.,その橋はコンクリートでできている。
+6079,2,adjective,具体的な,Can you give me a concrete example?,具体的な例を挙げてくれますか？
+6080,1,noun,しるし、兆候,There was no indication of a problem.,問題のしるしは何もなかった。
+6081,1,noun,安定,The country needs political stability now.,その国には今、政治の安定が必要だ。
+6082,1,verb,放っておく、怠る,Don't neglect your health when you are busy.,忙しいときも、健康を放っておいてはいけない。
+6083,1,noun,炭素,All living things contain carbon.,すべての生き物は炭素を含む。
+6084,1,adjective,後ろの、後部の,Please use the rear door of the bus.,バスの後ろのドアを使ってください。
+6084,2,verb,育てる,They rear sheep on a small farm.,彼らは小さな農場で羊を育てている。
+6085,1,noun,（生物の）種,Many species of birds live in this forest.,この森には、多くの種の鳥がすんでいる。
+6086,1,adverb,おそらく、たぶん,"He is not here, so presumably he went home.",彼はここにいないので、おそらく家に帰ったのだろう。
+6087,1,noun,改正、修正,The amendment to the law passed yesterday.,その法律の改正は昨日、可決された。
+6088,1,noun,協力,Thank you for your cooperation.,ご協力ありがとうございます。
+6089,1,adverb,かまわずに、それでも,"It was raining, but we went out regardless.",雨が降っていたが、私たちはかまわずに出かけた。
+6090,1,noun,制裁,The country faced sanctions after the war.,その国は戦争のあと、制裁を受けた。
+6091,1,noun,使用人、召し使い,The rich family had three servants.,その裕福な家族には 3 人の使用人がいた。
+6092,1,noun,複雑さ,I was surprised by the complexity of the game.,私は、そのゲームの複雑さに驚いた。
+6093,1,noun,実施、実行,The implementation of the plan will take two years.,その計画の実施には 2 年かかる。
+6094,1,adjective,生物の、生物学の,Sleep is a basic biological need.,睡眠は、生物の基本的な欲求だ。
+6095,1,adverb,第一に、まず,"Firstly, I want to thank everyone here.",まず、ここにいる皆さんに感謝したい。
+6096,1,noun,退役軍人、経験の長い人,The city built a hospital for war veterans.,市は退役軍人のための病院を建てた。
+6097,1,noun,神経、度胸,The nerves in my leg hurt at night.,夜、脚の神経が痛む。
+6098,1,noun,ヒント、手がかり,Give me a hint about the answer.,答えのヒントをください。
+6099,1,noun,フック,Hang your coat on the hook.,コートをフックに掛けなさい。
+6100,1,verb,〜だと思う,I reckon it will rain soon.,もうすぐ雨が降ると思う。
+6101,1,noun,調整,The chair needs a small adjustment.,そのいすには、少し調整が必要だ。
+6102,1,adverb,ほどほどに、まあまあ,The food was good and reasonably cheap.,料理はおいしくて、値段もまあまあ安かった。
+6103,1,noun,穀物、粒,The farmer sells grain at the market.,その農家は市場で穀物を売っている。
+6104,1,verb,位置させる、置く,The hotel is situated near the beach.,そのホテルは海辺の近くに位置している。
+6105,1,verb,ぽきっと折れる,The dry branch snapped under his foot.,乾いた枝が、彼の足の下でぽきっと折れた。
+6106,1,noun,難民,The refugees crossed the border at night.,難民たちは夜に国境を越えた。
+6107,1,noun,妊娠,She stopped drinking coffee during her pregnancy.,彼女は妊娠中、コーヒーを飲むのをやめた。
+6108,1,adjective,実験的な,The restaurant serves experimental dishes.,そのレストランは実験的な料理を出す。
+6109,1,adjective,制度の、組織の,The country needs institutional change.,その国には、制度の変更が必要だ。
+6110,1,adverb,その後,He subsequently became a famous writer.,彼はその後、有名な作家になった。
+6111,1,noun,出席、出席者数,Attendance at the meeting is required.,その会議への出席は必須だ。
+6112,1,noun,所有権、所有,The ownership of the land is not clear.,その土地の所有権は、はっきりしない。
+6113,1,noun,資格,What qualifications do I need for this job?,この仕事には、どんな資格が必要ですか？
+6114,1,adjective,機能的な、実用的な,The kitchen is small but functional.,その台所は小さいが、機能的だ。
+6115,1,noun,しみ、汚れ,There is a coffee stain on your shirt.,あなたのシャツに、コーヒーのしみがある。
+6116,1,adjective,構造の、構造上の,The earthquake caused structural damage to the bridge.,地震は、橋に構造上の損害を与えた。
+6117,1,preposition,〜と並んで、〜のそばに,A small path runs alongside the river.,小さな道が、川と並んで続いている。
+6118,1,adverb,そっと、優しく,She gently put the baby on the bed.,彼女は赤ちゃんを、そっとベッドに寝かせた。
+6119,1,verb,ふく、ぬぐう,Please wipe the table after dinner.,夕食のあと、テーブルをふいてください。
+6120,1,verb,見つめる、じっと見る,We gazed at the stars all night.,私たちは一晩中、星を見つめた。
+6121,1,adjective,理論的な、理論上の,This is still only a theoretical possibility.,これはまだ、理論的な可能性にすぎない。
+6122,1,noun,聞き手,A good friend is a good listener.,良い友人は、良い聞き手だ。
+6123,1,adjective,柔らかい、優しい,Cook the meat until it is tender.,肉が柔らかくなるまで煮なさい。
+6124,1,noun,密度,The population density of Tokyo is very high.,東京の人口密度は、とても高い。
+6125,1,noun,（教材の）単元、組み立て部品,The course has six modules in total.,その講座は、全部で 6 つの単元から成る。
+6126,1,adverb,忠実に,The dog waited faithfully for its owner.,その犬は、忠実に飼い主を待った。
+6127,1,noun,持っている人、入れ物,Card holders can enter the museum for free.,カードを持っている人は、無料で美術館に入れる。
+6128,1,adjective,太陽の,We put solar panels on our roof.,私たちは屋根に、太陽のエネルギーを使うパネルを付けた。
+6129,1,verb,にっこり笑う,He grinned when he saw the present.,彼は贈り物を見て、にっこり笑った。
+6130,1,verb,保険をかける,You should insure your house against fire.,家に、火災の保険をかけるべきだ。
+6131,1,verb,設立する,They founded the school in 1950.,彼らは 1950 年に、その学校を設立した。

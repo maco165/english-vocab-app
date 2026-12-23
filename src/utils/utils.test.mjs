@@ -144,6 +144,13 @@ test("最初の画面の軽い一覧は、元のデータと同じ順番と分�
   }
 });
 
+test("よく使う基本の語が、代名詞などを除いてそろっている", () => {
+  const { words } = buildData();
+  const have = new Set(words.map((w) => w.english.toLowerCase()));
+  assert.deepEqual(["data", "energy", "community", "project", "user", "found"].filter((w) => !have.has(w)), []);
+  assert.ok(words.filter((w) => w.basic).length > 2900);
+});
+
 test("新しい単語はよく使う語から出て、混ざりやすい語が 10 語の中に並ばない", () => {
   const order = learningOrder(buildData().words, "all");
   const at = (word) => order.findIndex((w) => w.english === word);

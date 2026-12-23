@@ -11,7 +11,7 @@
 | TSL | Browne, C. and Culligan, B. TOEIC Service List 1.2. https://www.newgeneralservicelist.com/toeic-service-list | CC BY-SA 4.0 |
 | NAWL | Browne, C., Culligan, B., and Phillips, J. New Academic Word List 1.2. https://www.newgeneralservicelist.com/new-academic-word-list | CC BY-SA 4.0 |
 
-id が 2700 以上の収録語は、CEFR-J の A1〜B1 の見出し語から選びました（学習指導要領の語数の合計 4,000〜5,000 語に合わせた範囲）。和訳と例文は書き下ろしです。
+id が 2700 以上の収録語は、CEFR-J の A1〜B1 の見出し語から選びました（学習指導要領の語数の合計 4,000〜5,000 語に合わせた範囲）。id が 5892 以上の収録語は、NGSL の見出し語のうち、まだ無かったものです。冠詞・代名詞・助動詞・数は、単語カードではなく文法で扱うので入れていません。和訳と例文は書き下ろしです。
 
 変えた点: 収録語だけを抜き出した。CEFR は、最初に出す意味の品詞に合うレベルを採った。NGSL・TSL・NAWL は変化形も見出し語とみなし、順位だけを残した。
 
