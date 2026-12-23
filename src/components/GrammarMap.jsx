@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import grammar from "../data/grammar";
+import { isFocus } from "../data/focus";
 import { MAP_STAGES, ROLES, shortTitle } from "../data/grammarRoles";
 import { isDone } from "../utils/grammarGoals";
 import Breakdown from "./Breakdown";
@@ -20,7 +21,7 @@ function road(id, found = new Set()) {
 }
 
 // 学ぶ順番の地図。上から下へ進む。trail の最後が、いま開いている文法
-export default function GrammarMap({ done, nextId, role, trail, onTrail, onPractice, onTalk }) {
+export default function GrammarMap({ done, nextId, role, focus, trail, onTrail, onPractice, onTalk }) {
   const box = useRef(null);
   const [lines, setLines] = useState([]);
   const current = trail.at(-1) ?? null;
@@ -78,7 +79,7 @@ export default function GrammarMap({ done, nextId, role, trail, onTrail, onPract
                     g.id === current && "is-current",
                     ok && "is-done",
                     before.has(g.id) && "is-before",
-                    role !== "all" && g.role !== role && "is-dim",
+                    ((role !== "all" && g.role !== role) || (focus && !isFocus(g.id, focus))) && "is-dim",
                   ];
                   return (
                     <button

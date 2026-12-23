@@ -1,4 +1,308 @@
 ﻿word_id,word,kind,text
+2,ability,うしろの形,「〜する能力」は ability of doing ではなく ability to do。
+8,adapt,似た語,adapt は「適応する」、adopt は「採用する」。adopt a plan は「案を採用する」。
+15,affect,似た語,affect は動詞で「影響を与える」。名詞の「影響」は effect で、つづりが違う。
+16,afford,うしろの形,「買う余裕がない」は can't afford buying ではなく can't afford to buy。
+25,appreciate,使い方,「〜だと助かります」は I would appreciate it if you ...。it を抜かない。
+26,approach,うしろの形,動詞は approach to the station ではなく approach the station。
+29,argue,似た語,argue は意見をぶつけて言い争うときにも使う。おだやかに話し合うなら discuss。
+49,complex,カタカナ,劣等感の「コンプレックス」は inferiority complex。形容詞の complex は「複雑な」。
+50,concentrate,うしろの形,「〜に集中する」は concentrate to ではなく on。concentrate on my work と言う。
+58,considerable,似た語,considerable は「かなりの」、considerate は「思いやりのある」。語の終わりが違う。
+66,contribute,うしろの形,「〜することに貢献する」は contribute to save ではなく contribute to saving。
+68,convenient,使い方,「都合がいい」は you are convenient ではなく it is convenient for you。
+83,depend,うしろの形,「天気による」は depend of the weather ではなく depend on the weather。
+87,despite,うしろの形,despite of the rain とは言わない。despite the rain と言う。
+91,device,似た語,device は名詞で「装置」、devise は動詞で「考案する」。つづりは c と s が違う。
+128,evidence,数え方,ふつう数えないので an evidence と言わない。a piece of evidence と言う。
+134,expect,使い方,よいことだけでなく悪いことの「予想」にも使う。「楽しみに待つ」なら look forward to。
+148,familiar,うしろの形,人が主語なら with、物が主語なら to。「この歌を知っている」は I am familiar with it。
+166,guarantee,カタカナ,出演料の「ギャラ」は guarantee ではなく fee。guarantee は「保証する」「保証」。
+174,ignorance,似た語,ignorance は「知らないこと、無知」。「無視する」は動詞の ignore。
+208,launch,発音,「ローンチ」に近い。昼食の lunch は「ランチ」に近く、母音が違う。
+213,likely,使い方,-ly で終わるが形容詞としてよく使う。「雨が降りそうだ」は It is likely to rain。
+222,media,数え方,もとは medium の複数形。1 つの媒体を指すときは a media ではなく a medium。
+223,mental,カタカナ,「メンタルが強い」は mentally strong。mental は形容詞なので my mental とは言わない。
+230,moral,カタカナ,道徳心の「モラル」は名詞で morals。形容詞の moral は「道徳的な」、名詞の a moral は「教訓」。
+243,occur,使い方,受け身にしない。「起きた」は was occurred ではなく occurred。
+246,oppose,うしろの形,動詞は oppose to the plan ではなく oppose the plan。
+254,participate,うしろの形,participate the event ではなく participate in the event。
+261,phenomenon,数え方,複数形は phenomenons ではなく、ふつう phenomena。many phenomena と言う。
+268,prefer,うしろの形,「コーヒーより紅茶が好き」は than でなく to を使い、prefer tea to coffee。
+270,prevent,うしろの形,「人が〜するのを防ぐ」は prevent him to go ではなく prevent him from going。
+272,principle,似た語,principle は「原則」、principal は「校長」「主な」。発音は同じで、つづりが違う。
+293,refer,うしろの形,「その本を参照する」は refer the book ではなく refer to the book。
+295,reform,カタカナ,家の「リフォーム」は reform ではなく renovate や remodel。reform は制度などの「改革」。
+317,request,うしろの形,動詞は request for help ではなく request help。for は名詞のときに使う。
+319,research,数え方,ふつう数えないので a research と言わない。「研究をする」は do research。
+320,resemble,うしろの形,「母に似ている」は resemble to my mother ではなく resemble my mother。
+323,resign,似た語,resign は自分から職を辞めること。年齢などで仕事生活を終えるのは retire。
+340,role,似た語,role は「役割」、roll は「転がる」「巻いたもの」。発音は同じで、つづりが違う。
+341,rough,カタカナ,「ラフな服装」は rough clothes ではなく casual clothes。rough は「粗い」。
+345,sake,発音,for the sake of の sake は「セイク」に近い。日本酒の sake とはつづりが同じでも発音が違う。
+351,scheme,カタカナ,アメリカ英語では「悪だくみ」の意味になりやすい。ふつうの「計画」は plan が無難。
+366,similar,うしろの形,「〜に似ている」は similar with ではなく similar to。例は similar to yours。
+370,site,似た語,site は「場所、用地」、sight は「光景、視力」。発音は同じで、つづりが違う。
+382,statistics,数え方,「統計学」の意味なら単数扱い (Statistics is ...)、「統計の数字」なら複数扱い。
+393,substitute,うしろの形,substitute A for B は「B の代わりに A を使う」。A と B の順を逆にしやすい。
+394,subtle,発音,b は読まない。「サブトル」ではなく「サトル」に近い。
+395,succeed,うしろの形,「〜することに成功する」は succeed to do ではなく succeed in doing。
+397,suggest,うしろの形,suggest me a plan とは言わない。suggest a plan to me と言う。
+399,superior,うしろの形,「〜より優れた」は superior than ではなく superior to。
+409,suspect,似た語,suspect は「そうだろうと疑う」、doubt は「そうではないだろうと疑う」。向きが逆になる。
+420,tension,カタカナ,「テンションが高い」は high tension ではなく excited など。tension は「緊張」。
+426,thorough,似た語,thorough は「徹底的な」、through は「〜を通って」。つづりは o が 1 つ多く、発音も違う。
+454,unique,カタカナ,「おもしろい」という意味の「ユニーク」は funny など。unique は「ほかにない、独特の」。
+464,vehicle,発音,「ビークル」より「ヴィーイクル」に近い。h はふつう読まない。
+467,version,カタカナ,「バージョンアップ」は version up ではなく update や upgrade。
+480,wage,似た語,wage は時給や週給などで払う賃金によく使う。月給や年俸で決まる給料は salary。
+498,access,うしろの形,動詞は access to the site ではなく access the site。to は名詞のときに使う。
+502,accuse,うしろの形,「〜のことで人を責める」は for でなく of。accuse him of lying と言う。
+517,annoy,使い方,「私はいらいらしている」は I'm annoying ではなく I'm annoyed。
+521,appoint,カタカナ,面会の約束の「アポ」は appoint ではなく appointment。appoint は「任命する」。
+537,assure,似た語,assure は人に「大丈夫だ」と請け合うこと。物事を確実にするのは ensure。
+549,bacteria,数え方,bacterium の複数形なので a bacteria と言わない。bacteria are と複数で受ける。
+551,barely,似た語,barely は「かろうじて〜する」、hardly は「ほとんど〜ない」。barely passed は合格している。
+552,bargain,カタカナ,店の「バーゲン」は a sale。a bargain は 1 つ 1 つの「お買い得品」。
+570,campaign,カタカナ,店の値引きの「キャンペーン」は special offer や sale。campaign は選挙などの組織だった活動。
+583,challenge,カタカナ,「英語にチャレンジする」は challenge English ではなく try English。
+595,claim,カタカナ,苦情の「クレーム」は complaint。claim は「主張する」で、「苦情を言う」は complain。
+599,climate,似た語,climate はその土地の長い目で見た「気候」。今日の「天気」は weather。
+617,complement,似た語,complement は「補う」、compliment は「ほめる」「ほめ言葉」。つづりは e と i が違う。
+618,comply,うしろの形,「規則に従う」は comply the rules ではなく comply with the rules。
+622,comprise,うしろの形,comprise of とは言わない。「10 人から成る」は comprise ten people。
+634,conscience,似た語,conscience は名詞で「良心」、conscious は形容詞で「意識している」。
+647,contract,似た語,contract は「契約」、contact は「連絡、接触」。r があるかないかで意味が変わる。
+654,cope,うしろの形,「問題に対処する」は cope the problem ではなく cope with the problem。
+656,corporate,似た語,corporate は「企業の」、cooperate は動詞で「協力する」。つづりも発音も違う。
+659,council,似た語,council は「議会、評議会」、counsel は「助言する」。発音は同じで、つづりが違う。
+662,county,似た語,county は「郡」、country は「国」。r があるかないかで意味が変わる。
+666,crash,似た語,crash は「衝突する」、crush は「押しつぶす」。カタカナはどちらも「クラッシュ」だが母音が違う。
+669,crew,数え方,a crew は乗組員の一団。1 人を指すときは a crew ではなく a crew member。
+672,criteria,数え方,criterion の複数形。1 つの基準なら a criteria ではなく a criterion と言う。
+682,custom,似た語,custom は社会や地域の慣習。個人の癖や習慣は habit。税関は s を付けて customs。
+686,deal,うしろの形,「問題に対処する」は deal the problem と言わない。deal with the problem。
+689,decent,発音,「デセント」でなく「ディースント」に近い。前を強く読む。
+700,delicate,カタカナ,delicate は壊れやすい・繊細なこと。傷つきやすい人は sensitive と言う。
+702,demand,うしろの形,動詞は demand for と言わない。demand an answer。名詞は demand for water。
+707,depart,うしろの形,depart for Osaka は「大阪へ向けて出発」。「大阪から出発」は depart from Osaka。
+708,dependent,うしろの形,うしろは on。dependent of とは言わない。He is dependent on his parents.。
+734,discrete,似た語,discrete は「別々の」。同じ発音の discreet は「慎重な、口の堅い」。
+735,discrimination,うしろの形,「〜に対する差別」は to でなく against。discrimination against women。
+754,dose,発音,「ドーズ」でなく「ドウス」に近い。終わりの音は濁らない。
+757,drought,発音,gh は読まない。「ドラウト」に近い。
+765,eligible,うしろの形,「〜の資格がある」は eligible for the prize。動詞なら eligible to vote。
+779,equip,うしろの形,「〜を備え付ける」は with を使う。The room is equipped with a camera.。
+784,essay,カタカナ,日本の「エッセイ」は気軽な随筆。学校で essay と言えば、意見を書く小論文や作文。
+794,exchange,うしろの形,「A を B と交換する」は exchange A for B。exchange yen for dollars。
+803,expertise,数え方,数えられない。an expertise や expertises とは言わない。a lot of expertise。
+811,fare,似た語,fare は乗り物の運賃。入場料や専門家に払う料金は fee。
+812,fascinate,使い方,「私は魅了された」は I am fascinated. I am fascinating. は「私は魅力的だ」。
+847,genius,使い方,「彼は天才だ」は He is genius. でなく、a を付けて He is a genius.。
+859,grocery,数え方,買った食料品を言うときは複数の groceries。buy groceries。
+861,ground,カタカナ,サッカーなどをする「グラウンド」は、ふつう field。ground は地面。
+867,handicap,カタカナ,人の障害を handicap と言うのは古く、失礼に聞こえることがある。disability を使う。
+871,heal,似た語,heal は傷が治る・傷を治す。病気を治すのは cure。手当てや治療をするのは treat。
+876,horizon,発音,「ホリゾン」でなく「ホライズン」に近い。「ライ」を強く読む。
+883,immigrant,似た語,immigrant は外国から入ってきた移民。自分の国から出ていく移民は emigrant。
+900,inhabit,うしろの形,inhabit in と言わない。inhabit the island。live は on が要る。
+907,insight,うしろの形,「〜への洞察」は insight into を使う。insight into the problem。
+919,interfere,うしろの形,「〜のじゃまをする」は interfere with。interfere with my work。
+928,invest,うしろの形,「〜に投資する」は to でなく in。invest money in stocks。
+931,iron,発音,「アイロン」でなく「アイアン」に近い。つづりの順に「ロ」と読まない。
+935,jealous,うしろの形,「〜に嫉妬している」は to でなく of。She is jealous of her sister.。
+943,kneel,発音,はじめの k は読まない。「ニール」に近い。
+954,leisure,カタカナ,日本の「レジャー」は遊びや行楽。leisure は仕事のない自由な時間のこと。
+955,lens,数え方,s で終わるが単数。1 枚なら a lens、2 枚以上は lenses。
+964,lively,発音,「リブリー」でなく「ライヴリー」に近い。-ly で終わるが形容詞。
+971,loyal,似た語,loyal は「忠実な」。r で始まる royal は「王の」。l と r の違いに注意。
+981,medium,数え方,「媒体」の複数は media。1 つなら a medium。
+984,mention,うしろの形,mention about とは言わない。mention the plan。
+988,merit,カタカナ,日本の「メリット、デメリット」は、ふつう advantages and disadvantages と言う。
+1003,abide,うしろの形,「規則に従う」は by が要る。abide the rules でなく abide by the rules。
+1004,aboard,似た語,aboard は「乗り物に乗って」。つづりの似た abroad は「外国で、外国へ」。
+1005,absent,うしろの形,「〜を欠席している」は from を使う。He is absent from school.。
+1011,accessory,カタカナ,指輪やネックレスは jewelry。accessory はかばんやベルト、機器の付属品も含む。
+1019,accustom,うしろの形,be accustomed to の後は ing。I am accustomed to driving.。
+1030,adhere,うしろの形,to が要る。adhere the rules でなく adhere to the rules。
+1031,adjacent,うしろの形,「〜に隣接した」は to を使う。a parking lot adjacent to the hotel。
+1050,aisle,発音,s は読まない。「アイル」に近く、isle (島) と同じ発音。
+1055,alike,使い方,名詞の前には置かない。alike dresses でなく similar dresses。They look alike. は可。
+1056,allergy,発音,「アレルギー」はドイツ語の読み方から。英語は「アラジー」に近く、はじめを強く読む。
+1062,aluminum,発音,「アルミニウム」でなく、アメリカでは「アルーミナム」に近い。「ルー」を強く読む。
+1072,announcer,カタカナ,ニュース番組の「アナウンサー」は、アメリカではふつう newscaster や anchor と言う。
+1084,applause,数え方,数えられない。an applause と言わない。a round of applause。
+1103,asleep,使い方,名詞の前には置かない。an asleep baby でなく a sleeping baby。
+1114,attorney,発音,「アトーニー」でなく「アターニー」に近い。「ター」を強く読む。
+1127,await,うしろの形,await for と言わない。await your reply。wait なら for が要る。
+1134,baggage,数え方,数えられない。baggages と言わない。two pieces of baggage。
+1144,banquet,発音,「バンケット」でなく「バンクウィット」に近い。qu の w の音を入れる。
+1153,bathroom,使い方,アメリカではトイレの意味でもよく使う。Where is the bathroom? は「トイレはどこ」。
+1170,bizarre,似た語,bizarre は「奇妙な」。発音のよく似た bazaar は「市場、バザー」。
+1182,bound,うしろの形,「〜行きの」は to でなく for。a train bound for Tokyo。
+1185,brake,似た語,brake は「ブレーキ」。発音が同じ break は「壊す、休憩」。
+1196,buffet,発音,「ビュッフェ」でなく、アメリカでは「バフェイ」に近い。「フェイ」を強く読む。
+1202,businessman,カタカナ,日本の「ビジネスマン」は会社員全般。ふつうの会社員は office worker と言う。
+1208,cafeteria,カタカナ,cafeteria は自分で料理を取って運ぶ食堂。コーヒーを飲む「カフェ」は cafe。
+1218,candy,カタカナ,日本の「キャンディー」はあめ。アメリカの candy はチョコレートなども含む。
+1232,cattle,数え方,いつも複数として扱う。a cattle や cattles と言わない。The cattle are here.。
+1244,cheat,使い方,試験の「カンニングをする」は cheat on a test。cunning は「ずるい」という意味。
+1250,chemistry,発音,ch は「ク」の音。「チェミストリー」でなく「ケミストリー」に近い。
+1274,cloth,似た語,cloth は「布」。「服」は clothes で、いつも複数の形で使う。
+1284,comb,発音,終わりの b は読まない。「コウム」に近い。
+1291,commute,うしろの形,「仕事に通う」は to を使う。commute to work。commute my office とは言わない。
+1301,compliment,似た語,compliment は「褒め言葉」。発音が同じ complement は「補って完全にするもの」。
+1312,condominium,カタカナ,日本の「分譲マンション」に当たる語。mansion と言うと大邸宅の意味になる。
+1319,conform,うしろの形,「規則に従う」は conform the rules と言わない。conform to the rules。
+1322,congratulate,うしろの形,祝う相手をすぐ後に置き、理由は on。congratulate her on her success。
+1330,considerate,似た語,considerate は「思いやりのある」。considerable は「かなりの」。
+1347,convenience,カタカナ,「コンビニ」は convenience だけでは通じない。convenience store と言う。
+1353,cooler,カタカナ,部屋を冷やす「クーラー」は air conditioner。cooler は飲み物などを冷やしておく箱。
+1365,correspondence,数え方,手紙の意味では数えない。a correspondence と言わず、1 通なら a letter と言う。
+1372,countryside,使い方,the を付ける。「田舎に住む」は live in the countryside で、in countryside とは言わない。
+1395,decorate,うしろの形,「部屋に花を飾る」は decorate the room with flowers。飾られる場所が目的語になる。
+1419,dependence,うしろの形,「石油への依存」は dependence on oil。日本語の「〜への」につられて to にしない。
+1425,dessert,似た語,desert (砂漠) は s が 1 つで前を強く、dessert は s が 2 つで後ろを強く読む。
+1438,diary,似た語,dairy (乳製品の) とつづりが似ている。日記は i が先の diary。
+1439,dictionary,使い方,「辞書を引く」は draw でなく look up を使う。look up a word in a dictionary。
+1447,diner,似た語,dinner (夕食) と違って n は 1 つ。diner は「ダイナー」に近く読み、食事をする客や食堂のこと。
+1462,dislike,うしろの形,「運転が嫌い」は dislike driving。like と違い、dislike to drive とは普通言わない。
+1486,downstairs,使い方,副詞なので「下の階へ行く」は go downstairs。go to downstairs とは言わない。
+1487,downtown,カタカナ,日本語の「下町」ではない。downtown はビルや店が集まる町の中心部のこと。
+1491,drawer,発音,引き出しは「ドロワー」でなく「ドロー」に近く、1 音節で読むことが多い。
+1492,drill,カタカナ,問題集の「ドリル」は workbook。drill は繰り返しの練習や、穴を開ける道具のこと。
+1496,dye,似た語,die (死ぬ) と同じ発音。ing 形は dye が dyeing、die が dying になる。
+1499,ecology,カタカナ,環境にやさしい意味の「エコ」は eco-friendly。ecology は生態学や生態系のこと。
+1500,economical,似た語,economical は「節約になる」。「経済の」は economic で、経済成長は economic growth。
+1530,enjoyable,使い方,楽しい物や時間に使う。「私は楽しかった」は I was enjoyable でなく I enjoyed it。
+1535,enthusiastic,うしろの形,「音楽に熱心だ」は to でなく about。enthusiastic about music と言う。
+1585,feedback,数え方,数えない名詞。a feedback や feedbacks と言わず、some feedback と言う。
+1589,fever,使い方,「熱がある」は I am fever ではない。a を付けて I have a fever と言う。
+1595,firework,数え方,打ち上げ花火や花火大会は普通、複数形で言う。「花火を見る」は watch fireworks。
+1600,flesh,似た語,食べる肉は普通 meat。flesh は体の肉や果肉のこと。fresh (新鮮な) とも混ざりやすい。
+1604,flour,発音,flower (花) と同じ発音。「フロア」ではなく「フラウア」に近い。
+1605,flu,使い方,「インフルエンザにかかっている」は I have the flu。the を付けて言うことが多い。
+1606,fluent,うしろの形,言語の前は in を使う。「英語が流ちょうだ」は fluent in English と言う。
+1613,footwear,数え方,数えない名詞。a footwear と言わず、1 足なら a pair of shoes のように言う。
+1637,garage,発音,「ガレージ」でなく、後ろを強く「ガラージ」に近く読む (アメリカ英語)。
+1638,garbage,数え方,数えない名詞。garbages と言わず、「ごみ 1 袋」は a bag of garbage と言う。
+1641,gasoline,カタカナ,「ガソリンスタンド」は gasoline stand でなく gas station。ガソリンも普通 gas と言う。
+1652,glove,数え方,両手分は gloves と複数で言う。1 組は a pair of gloves で、a glove は片方だけ。
+1655,goods,数え方,「商品」の意味ではふつう複数形。a goods や one goods と言わず、goods are と続ける。
+1658,graduation,うしろの形,「大学の卒業」は graduation from college。学校の名前の前に from を置く。
+1666,guidance,数え方,数えない名詞。a guidance や guidances と言わず、some guidance と言う。
+1667,gum,数え方,かむガムは数えない。a gum と言わず、1 枚は a piece of gum と言う。
+1675,hamburger,カタカナ,皿にのせて食べる「ハンバーグ」は hamburger steak。hamburger はパンにはさんだもの。
+1677,handout,カタカナ,配る紙の「プリント」は handout。print は印刷するという意味で、紙のことは普通指さない。
+1678,handy,カタカナ,不利な条件の「ハンディ」は handicap。handy は「便利な、手近な」という意味。
+1684,headache,使い方,「頭が痛い」は I have a headache。a を付ける。I am headache とは言わない。
+1699,hip,カタカナ,日本語の「ヒップ」(お尻) とは違う。hip は腰の横の張り出した部分で、お尻は buttocks。
+1705,homework,数え方,数えない名詞。homeworks や a homework と言わず、a lot of homework と言う。
+1720,identical,うしろの形,「〜とまったく同じ」は identical to。the same as につられて as を使わない。
+1753,inferior,うしろの形,「〜より劣る」は inferior to。比べる語でも inferior than とは言わない。
+1785,internet,使い方,「インターネットで」は on the internet。the を付け、前置詞は in でなく on を使う。
+1787,interpreter,似た語,interpreter は話し言葉をその場で訳す通訳者。書いた文章を訳す翻訳者は translator。
+1793,invaluable,似た語,「価値がない」ではなく、値が付けられないほど貴重という意味。「価値がない」は worthless。
+1801,irrelevant,うしろの形,「〜に関係がない」は irrelevant to。related と同じく to を使い、with は使わない。
+1806,jeans,数え方,いつも複数形。1 本でも a jeans と言わず、a pair of jeans と言う。
+1808,jewelry,数え方,数えない名詞。jewelries と言わず、1 点は a piece of jewelry と言う。
+1811,juice,カタカナ,日本語の「ジュース」と違い、juice は果汁や野菜の汁。コーラなどは soda や soft drink。
+1826,laptop,カタカナ,「ノートパソコン」は laptop。note personal computer では通じにくい。
+1827,lately,似た語,late は「遅く」、lately は「最近」。「遅く起きた」は I got up late と言う。
+1829,laundry,数え方,洗濯物は数えない。laundries と言わず、「洗濯をする」は do the laundry と言う。
+1854,liver,カタカナ,食べる「レバー」は liver。lever と書くと、てこや操作用のレバーになる。
+1865,luggage,数え方,数えない名詞。luggages と言わず、「荷物 2 つ」は two pieces of luggage と言う。
+1870,machinery,数え方,機械類をまとめて言う数えない名詞。machineries と言わず、1 台なら a machine と言う。
+1889,meantime,使い方,「その間に」は in the meantime。the を抜いて in meantime とは言わない。
+1895,memo,カタカナ,自分用に書き留める「メモ」は note で、「メモを取る」は take notes。memo は社内の連絡文書。
+1899,merchandise,数え方,数えない名詞。merchandises と言わず、1 点は a piece of merchandise と言う。
+1927,morale,似た語,moral (道徳の) と違い、後ろを強く読む。morale はチームのやる気、士気のこと。
+1935,motorcycle,カタカナ,日本語の「バイク」は motorcycle。bike は普通、自転車のこと。
+1938,multiply,うしろの形,「3 に 4 を掛ける」は multiply 3 by 4。掛ける数の前には by を使う。
+1942,naked,発音,「ネイクト」と 1 音節では読まない。「ネイキッド」に近く、ed をはっきり読む。
+1944,nap,使い方,「昼寝をする」は take a nap。sleep a nap とは言わない。
+1971,notify,うしろの形,知らせる相手を直後に置く。notify to me でなく notify me of the change と言う。
+1977,objection,うしろの形,「計画への反対」は objection to the plan。to の後に動詞なら ing 形。
+1986,offspring,数え方,複数でも形は同じ。two offspring と言い、offsprings とは普通言わない。
+1992,opt,うしろの形,名詞の前は for、動詞の前は to。opt the plan でなく opt for the plan と言う。
+2008,outdoor,似た語,outdoor は名詞の前に置く形容詞。「外で遊ぶ」は play outdoors と s を付ける。
+2011,outlet,カタカナ,壁の「コンセント」も outlet と言う (アメリカ英語)。consent は「同意」という意味。
+2015,oven,発音,「オーブン」と伸ばさない。o は「ア」に近い音で、「アヴン」に近い。
+2024,overtime,使い方,「残業する」は work overtime。overwork は「働きすぎる」という意味になる。
+2032,pamphlet,カタカナ,旅行や商品を案内する「パンフレット」は brochure がふつう。pamphlet は薄い小冊子。
+2033,pan,カタカナ,pan は平鍋やフライパン。食べる「パン」は bread で、I ate pan. とは言わない。
+2035,paperwork,数え方,a paperwork や paperworks と言わない。a lot of paperwork と言う。
+2065,pepper,使い方,調味料のこしょうは数えず some pepper。a pepper はピーマンや唐辛子の実を指す。
+2075,pet,カタカナ,「ペットボトル」は pet bottle と言わない。plastic bottle と言う。
+2091,physician,似た語,physician は「医師」。「物理学者」は physicist で、別の語。
+2092,physics,数え方,s で終わるが単数として扱う。Physics are でなく Physics is と言う。
+2094,picnic,うしろの形,「ピクニックに行く」は go to picnic と言わない。go on a picnic と言う。
+2098,pizza,発音,「ピザ」でなく「ピーツァ」に近い。zz を「ツ」のように読む。
+2103,plow,発音,「プロウ」でなく「プラウ」に近い。ow は now と同じ音。
+2104,plug,カタカナ,plug は差し込む側。壁の「コンセント」は consent でなく outlet と言う。
+2105,plumber,発音,b は読まない。「プランバー」でなく「プラマー」に近い。
+2126,postpone,うしろの形,postpone to meet と言わない。postpone meeting のように ing 形か名詞を続ける。
+2132,precede,似た語,precede は「先に起こる」。proceed は「進む、続ける」。
+2163,prohibit,うしろの形,prohibit 人 to do と言わない。prohibit people from smoking のように from と ing 形。
+2169,pronounce,似た語,「発音」という名詞は pronounciation でなく pronunciation。つづりも音も nun になる。
+2179,psychology,発音,はじめの p は読まない。「プサイ」でなく「サイ」に近い音で始まる。
+2190,purse,使い方,アメリカ英語の purse は女性用のハンドバッグ。札入れは wallet と言う。
+2198,questionnaire,カタカナ,「アンケート」はフランス語から来た語で、英語では通じない。questionnaire や survey と言う。
+2199,quit,うしろの形,「たばこをやめる」は quit to smoke と言わない。quit smoking と言う。
+2200,quiz,カタカナ,クイズ番組のクイズだけでなく、授業の小テストも指す。We had a quiz today. のように使う。
+2223,rebate,カタカナ,日本語の「リベート」は裏金の意味もあるが、rebate は正規の払い戻し。裏金は kickback。
+2224,receipt,発音,p は読まない。「レシート」でなく「リスィート」に近い。
+2225,reception,カタカナ,ホテルの「フロント」は front だけでは通じない。reception か front desk と言う。
+2229,recipe,発音,「レシピ」でなく「レサピ」に近い。はじめの re を強く読む。
+2241,referee,似た語,サッカーやバスケットボールの審判は referee。野球やテニスの審判は umpire。
+2245,refresh,使い方,「リフレッシュした」は I refreshed. でなく I feel refreshed. と言う。
+2266,remodel,カタカナ,家の「リフォーム」は reform と言わず remodel や renovate と言う。reform は制度などの改革。
+2268,renewal,カタカナ,renewal は契約や免許の更新。店の「リニューアル」は renovation、サイトなら redesign が近い。
+2297,resume,発音,「履歴書」は「レザメイ」、動詞「再開する」は「リズーム」に近い。つづりは同じでも別の音。
+2329,scarf,カタカナ,首に巻く防寒用の「マフラー」も英語では scarf。muffler は車の消音器の意味になりやすい。
+2331,scenery,数え方,a scenery や sceneries と言わない。beautiful scenery と言う。
+2336,seafood,数え方,seafoods とはふつう言わない。I like seafood. のように数えずに使う。
+2343,seldom,使い方,「めったに〜ない」までを含む語。I don't seldom go. でなく I seldom go. と言う。
+2351,sensible,似た語,sensible は「分別のある」。「敏感な、傷つきやすい」は sensitive。
+2357,sew,発音,「スー」でなく「ソウ」に近い。so と同じ音。
+2366,shortly,使い方,shortly は「まもなく」。「手短に話す」は speak shortly でなく speak briefly と言う。
+2370,sightsee,使い方,「観光に行く」は go to sightsee でなく go sightseeing と言うのがふつう。
+2371,signature,カタカナ,書類の「サイン」は a sign でなく signature。有名人にもらうサインは autograph。
+2378,sin,似た語,sin は宗教や道徳の上の罪。法律に触れる犯罪は crime。
+2393,snack,カタカナ,袋菓子に限らず、果物なども含む軽食を広く指す。お酒を飲む店の「スナック」は snack と言わない。
+2398,soap,数え方,石けん 1 個は a soap と言わない。a bar of soap と言う。
+2403,sock,数え方,左右で 2 つなので socks と複数で言う。一足は a sock でなく a pair of socks。
+2410,sometime,似た語,sometime は「いつか」。s の付く sometimes は「ときどき」。
+2411,soup,使い方,スプーンで口に運ぶスープには、drink soup でなく eat soup を使うのがふつう。
+2435,stadium,発音,「スタジアム」でなく「ステイディアム」に近い。
+2439,stapler,カタカナ,「ホチキス」は英語では通じない。道具は stapler、針は staple と言う。
+2441,stationery,似た語,stationery は「文房具」。a の stationary は「動かない」。文房具は数えない。
+2446,steak,発音,ea でも「スティーク」とは読まない。「ステイク」に近く、break と同じ母音。
+2450,sticker,カタカナ,貼って遊ぶ「シール」は seal でなく sticker。seal は封印やアザラシ。
+2451,stimulus,数え方,複数形は stimuluses でなく stimuli。
+2472,suburb,うしろの形,「郊外に住む」は live in suburb でなく live in the suburbs と言う。
+2477,suite,カタカナ,sweet (甘い) と同じ音だが別の語。「スイートルーム」は suite room でなく suite だけでよい。
+2493,sweater,発音,「セーター」では通じにくい。w の音を入れて「スウェター」に近く読む。
+2495,sword,発音,w は読まない。「スワード」でなく「ソード」に近い。
+2516,teen,使い方,teen は 13〜19 歳 (thirteen〜nineteen)。10〜12 歳は teen と言わない。
+2519,temporal,似た語,temporal は「時間の」。「一時的な」は temporary で、a temporary job と言う。
+2529,terrific,似た語,terrific は「すばらしい」とほめる語。terrible は「ひどい」で、反対の意味になる。
+2531,theft,似た語,theft は「盗み」という行為。盗む人は thief で、複数形は thieves。
+2536,thesis,数え方,複数形は thesises でなく theses。最後は「スィーズ」に近い音。
+2543,thumb,発音,最後の b は読まない。「サムブ」でなく「サム」に近い。
+2552,tomato,発音,「トマト」では通じにくい。アメリカ英語では「トメイトウ」に近く、「メイ」を強く読む。
+2561,trainer,カタカナ,服の「トレーナー」は sweatshirt。trainer は指導する人。
+2574,trash,数え方,a trash や trashes と言わない。「ごみを出す」は take out the trash と言う。
+2587,tunnel,発音,「トンネル」では通じにくい。「タヌル」に近く、はじめを強く読む。
+2623,upstairs,うしろの形,「上の階へ行く」は go to upstairs と言わない。go upstairs と言う。
+2633,vacation,うしろの形,「休暇で出かける」は go to vacation と言わない。go on vacation と言う。
+2657,visa,発音,「ビザ」でなく「ヴィーザ」に近い。はじめの i を伸ばす。
+2658,vitamin,発音,アメリカ英語では「ビタミン」でなく「ヴァイタミン」に近い。
+2659,vocabulary,数え方,知っている語の全体を指す。「語彙が多い」は many vocabularies でなく a large vocabulary。
+2661,volleyball,カタカナ,「バレー」と略すと valley (谷) や ballet (踊り) に聞こえる。volleyball と全部言う。
+2681,wildlife,数え方,a wildlife や wildlives と言わない。protect wildlife のように数えずに使う。
+2687,wool,発音,「ウール」と伸ばさない。wood と同じ短い母音で「ウル」に近い。
+2692,worldwide,うしろの形,副詞なので in worldwide と言わない。It is used worldwide. と言う。
 2700,a.m.,使い方,数字の後ろに置く。a.m. 9 でなく 9 a.m. と言う。o'clock と一緒には使わない。
 2708,afraid,うしろの形,「〜が怖い」は of を付ける。I'm afraid dogs. でなく I'm afraid of dogs. と言う。
 2713,ago,使い方,過去の文で使う。I have met him two days ago. でなく I met him two days ago. と言う。

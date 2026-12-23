@@ -147,3 +147,12 @@
     width: 100%;
   }
 }
+
+.breakdown-usage {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: var(--warn-soft);
+  color: var(--warn-deep);
+  font-size: 14px;
+}

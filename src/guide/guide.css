@@ -359,3 +359,15 @@ main > .ask-ai {
     font-size: 28px;
   }
 }
+
+/* 列の多い表は、文字を割らずに横へ送る。1 列目は残す */
+.table-wrap table:has(th:nth-child(6)) :is(th, td) {
+  white-space: nowrap;
+}
+
+.table-wrap table:has(th:nth-child(6)) :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  background: var(--surface-muted);
+  font-weight: 700;
+}

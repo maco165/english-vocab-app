@@ -131,12 +131,22 @@ export function Recall() {
   );
 }
 
-// 日本語を話す人向けの 4 つの読み物への入口
+// 日本語を話す人向けの 5 つの読み物への入口
 export function ForJapanese() {
   return (
     <section className="for-japanese">
       <h2>学ぶ前に、知っておくと楽なこと。</h2>
       <div className="for-japanese-cards">
+        <a className="fact-card" href="overlap/">
+          <span className="for-japanese-demo">
+            学校 ∩ TOEIC ∩ TOEFL
+          </span>
+          <span className="for-japanese-demo">
+            ＝ 会話の <b>86%</b>
+          </span>
+          <strong>試験と実際の英語の重なりを見る</strong>
+          <small>どの単語と文法を、重点的にやればよいか。</small>
+        </a>
         <a className="fact-card" href="how-many-words/">
           <span className="for-japanese-demo">
             <b>2,400</b> 語で

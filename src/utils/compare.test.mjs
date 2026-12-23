@@ -20,3 +20,15 @@ test("聞き分けの組は、別々の語で 5 組以上ある", () => {
   }
   for (const s of SOUND_STEPS) assert.ok(s.source && s.url.startsWith("https://doi.org/"), s.title);
 });
+
+test("重なりと使われ方の数字が、ページの説明と合う", async () => {
+  const { GRAMMAR_FIT, REAL, REGIONS } = await import("../data/overlap.js");
+  const { USAGE } = await import("../data/usage.js");
+  const { isFocus } = await import("../data/focus.js");
+  assert.deepEqual(Object.keys(USAGE).map(Number).sort((a, b) => a - b), buildData().grammar.map((g) => g.id).sort((a, b) => a - b));
+  for (const x of REAL) assert.ok(Math.abs(x.center + x.title + x.part + x.none - 100) < 0.3, x.name);
+  assert.equal(REGIONS.S + REGIONS.ST + REGIONS.SA + REGIONS.STA, 4530);
+  assert.equal(GRAMMAR_FIT[0].junior, 97.2);
+  assert.ok(isFocus(13, "read") && !isFocus(13, "talk")); // 受け身は、ニュースで多く会話で少ない
+  assert.ok(isFocus(41, "talk") && !isFocus(41, "read")); // 質問は、その逆
+});

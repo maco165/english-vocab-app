@@ -247,3 +247,21 @@
 .grammar-talk {
   align-self: flex-start;
 }
+
+.grammar-focus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  font-size: 15px;
+}
+
+.grammar-focus > span {
+  font-weight: 700;
+}
+
+.grammar-focus a {
+  color: var(--accent-deep);
+  font-size: 14px;
+  text-underline-offset: 3px;
+}
