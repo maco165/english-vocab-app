@@ -1,6 +1,6 @@
-import { useState } from "react";
 import words from "../data/words";
 import { EXAMS } from "../utils/exams";
+import { push, useKept } from "../utils/history";
 import { SearchIcon } from "./icons";
 import { wordPrompt } from "../utils/askAi";
 import AskAi from "./AskAi";
@@ -16,11 +16,8 @@ const sorted = [...words].sort((a, b) => a.english.localeCompare(b.english, "en"
 const PAGE = 50; // 一度に描く数。全部描くとスマホで開くのが遅くなる
 
 export default function WordList({ initialSearch = "", initialView = "list" }) {
-  const [view, setView] = useState(initialView); // "list" (A–Z 順) | "map" (意味の仲間)
-  const [place, setPlace] = useState({ field: null }); // 意味の地図で見ていた所。語を押して一覧へ移っても、戻れば同じ所から続けられる
-  const [search, setSearch] = useState(initialSearch);
-  const [exam, setExam] = useState("all");
-  const [limit, setLimit] = useState(PAGE);
+  // view は "list" (A–Z 順) か "map" (意味の仲間)、place は意味の地図で見ていた所
+  const [{ view, place, search, exam, limit }, keep] = useKept({ view: initialView, place: { field: null }, search: initialSearch, exam: "all", limit: PAGE });
 
   const text = search.trim().toLowerCase();
   const filtered = sorted.filter(
@@ -31,16 +28,16 @@ export default function WordList({ initialSearch = "", initialView = "list" }) {
   // 打った語そのものを先頭に出す
   if (text) filtered.sort((a, b) => (b.english.toLowerCase() === text) - (a.english.toLowerCase() === text));
 
-  const show = (nextSearch, nextExam) => {
-    setSearch(nextSearch);
-    setExam(nextExam);
-    setLimit(PAGE);
-  };
+  const show = (nextSearch, nextExam) => keep({ search: nextSearch, exam: nextExam, limit: PAGE });
 
   const goTo = (word) => {
-    show(word.english, "all");
-    setView("list");
+    push({ page: "words", word: word.english });
+    keep({ view: "list", search: word.english, exam: "all", limit: PAGE });
     window.scrollTo(0, 0);
+  };
+  const moveOnMap = (next) => {
+    if (next.field !== place.field) push({ page: "words", view: "map" });
+    keep({ place: next });
   };
 
   return (
@@ -52,12 +49,12 @@ export default function WordList({ initialSearch = "", initialView = "list" }) {
 
       <div className="filter-row" role="group" aria-label="並べ方">
         {[["list", "A–Z 順"], ["map", "意味の地図"]].map(([key, label]) => (
-          <button key={key} className={`category-btn ${view === key ? "active" : ""}`} aria-pressed={view === key} onClick={() => setView(key)}>
+          <button key={key} className={`category-btn ${view === key ? "active" : ""}`} aria-pressed={view === key} onClick={() => keep({ view: key })}>
             {label}
           </button>
         ))}
       </div>
-      {view === "map" ? <MeaningMap place={place} onMove={setPlace} onPick={goTo} /> : (
+      {view === "map" ? <MeaningMap place={place} onMove={moveOnMap} onPick={goTo} /> : (
       <>
       <div className="search-box">
         <SearchIcon size={20} />
@@ -114,7 +111,7 @@ export default function WordList({ initialSearch = "", initialView = "list" }) {
         ))}
       </ol>
       {filtered.length > limit && (
-        <button className="btn-secondary wordlist-more" onClick={() => setLimit(limit + PAGE)}>
+        <button className="btn-secondary wordlist-more" onClick={() => keep({ limit: limit + PAGE })}>
           続きを見る（残り {filtered.length - limit} 語）
         </button>
       )}

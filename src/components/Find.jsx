@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { FREQUENCY, QUESTIONS, WALLS } from "../data/find";
 import { sentencePrompt } from "../utils/askAi";
+import { useKept } from "../utils/history";
 import { saveFind } from "../utils/settings";
 import AskAi from "./AskAi";
 import Scene from "./Scene";
@@ -160,11 +161,10 @@ function Result({ found, unknown, onGrammar, onHome, onRetry }) {
 }
 
 export default function Find({ onGrammar, onHome }) {
-  const [index, setIndex] = useState(0);
+  // 何問目か (index)、詰まる所 → 詰まった (true) / 読めた (false) (found)、知らないと答えた語 (unknown)
+  const [{ index, found, unknown }, keep] = useKept({ index: 0, found: {}, unknown: [] });
   const [mode, setMode] = useState("ask"); // ask | tell | right | words
   const [picked, setPicked] = useState(null);
-  const [found, setFound] = useState({}); // 詰まる所 → 詰まった (true) / 読めた (false)
-  const [unknown, setUnknown] = useState([]);
   const top = useRef(null);
   const question = QUESTIONS[index];
 
@@ -176,9 +176,8 @@ export default function Find({ onGrammar, onHome }) {
   const next = (result) => {
     const all = { ...found, ...result };
     if (index + 1 === QUESTIONS.length && !("word" in all)) all.word = false;
-    setFound(all);
     if (index + 1 === QUESTIONS.length) saveFind(WALLS.filter((w) => all[w.key]).map((w) => w.key));
-    setIndex(index + 1);
+    keep({ index: index + 1, found: all });
     setMode("ask");
   };
   const pick = (i) => {
@@ -194,11 +193,7 @@ export default function Find({ onGrammar, onHome }) {
           unknown={unknown}
           onGrammar={onGrammar}
           onHome={onHome}
-          onRetry={() => {
-            setFound({});
-            setUnknown([]);
-            setIndex(0);
-          }}
+          onRetry={() => keep({ index: 0, found: {}, unknown: [] })}
         />
       </div>
     );
@@ -234,7 +229,7 @@ export default function Find({ onGrammar, onHome }) {
           parts={question.parts}
           onBack={() => setMode("ask")}
           onDone={(words) => {
-            setUnknown([...new Set([...unknown, ...words])]);
+            keep({ unknown: [...new Set([...unknown, ...words])] });
             next({ word: true });
           }}
         />

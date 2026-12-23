@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from "react";
 import words from "../data/words";
+import { leaveRun, startRun } from "../utils/history";
 import { cardStates, dayOf, dueIds, formFor, grammarDue } from "../utils/srs";
 import { getGrammarDone, getGrammarLog, getSettings } from "../utils/settings";
 import { getStats, getWordResults } from "../utils/storage";
@@ -102,19 +103,14 @@ function WordReview() {
 
 // 復習の画面。文法の復習があれば上に置き、始めたらそれだけを見せる
 export default function Review({ onOpen }) {
-  const [grammar, setGrammar] = useState(() => grammarDue(getGrammarDone(), getGrammarLog(), dayOf(Date.now())).length);
+  const [grammar] = useState(() => grammarDue(getGrammarDone(), getGrammarLog(), dayOf(Date.now())).length);
   const [open, setOpen] = useState(false);
   if (open) {
     return (
       <div className="quiz">
         <h1 className="review-grammar-title">文法の復習</h1>
         <Suspense fallback={<p className="app-loading">読み込んでいます…</p>}>
-          <GrammarReview
-            onDone={() => {
-              setOpen(false);
-              setGrammar(grammarDue(getGrammarDone(), getGrammarLog(), dayOf(Date.now())).length);
-            }}
-          />
+          <GrammarReview onDone={leaveRun} />
         </Suspense>
       </div>
     );
@@ -127,7 +123,14 @@ export default function Review({ onOpen }) {
           <p>
             <b>文法の復習</b> {grammar} 項目
           </p>
-          <button className="btn-secondary" onClick={() => setOpen(true)}>
+          <button
+            className="btn-secondary"
+            onClick={() => {
+              startRun();
+              window.scrollTo(0, 0);
+              setOpen(true);
+            }}
+          >
             始める
             <ArrowIcon size={16} />
           </button>

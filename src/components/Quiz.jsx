@@ -1,4 +1,5 @@
 import { useEffect, useState, lazy, Suspense } from "react";
+import { leaveRun, startRun } from "../utils/history";
 import { getFind } from "../utils/settings";
 import { getResults } from "../utils/storage";
 import { Origins, Recall } from "./Intro";
@@ -58,6 +59,7 @@ export default function Quiz({ onFind, onPath, onReview, onOpen }) {
         onReview={onReview}
         onOpen={onOpen}
         onStart={(reviews, fresh) => {
+          startRun();
           window.scrollTo(0, 0);
           setPlan({ reviews, fresh });
         }}
@@ -67,7 +69,7 @@ export default function Quiz({ onFind, onPath, onReview, onOpen }) {
   return (
     <LoadError>
       <Suspense fallback={<p className="app-loading">問題を用意しています…</p>}>
-        <QuizSession reviews={plan.reviews} fresh={plan.fresh} onBack={() => setPlan(null)} />
+        <QuizSession reviews={plan.reviews} fresh={plan.fresh} onBack={leaveRun} />
       </Suspense>
     </LoadError>
   );

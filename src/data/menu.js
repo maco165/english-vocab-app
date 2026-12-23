@@ -9,13 +9,13 @@ export const MENU = [
   ["guide", "読み物", "guide/"],
 ];
 
-// 「練習」の中の切り替え。[画面, 名前, 行き先]。最初の 1 つが、メニューの「練習」で開く画面
+// 「練習」の中の切り替え。[画面, 名前]。最初の 1 つが、メニューの「練習」で開く画面
 export const PRACTICES = [
-  ["talk", "会話", "?page=talk"],
-  ["read", "読む", "?page=read"],
-  ["sounds", "聞き分け", "?page=sounds"],
-  ["review", "復習", "?page=review"],
-  ["free", "自由練習", "?page=free"],
+  ["talk", "会話"],
+  ["read", "読む"],
+  ["sounds", "聞き分け"],
+  ["review", "復習"],
+  ["free", "自由練習"],
 ];
 
 // 会話・文章・聞き分けの組の数。大きいデータを読まずに、ホームに出すため (menu.test.mjs が実際の数と照らす)

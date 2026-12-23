@@ -13,13 +13,9 @@ import { CheckIcon } from "./icons";
 const byId = new Map(grammar.map((g) => [g.id, g]));
 
 // 会話の練習。文法の地図の順に並ぶ。読む → 聞く → 問題 → AI と役を分けて話す
-export default function Talk({ initialId = null, onGrammar, onOpen }) {
-  const [current, setCurrent] = useState(() => conversations.find((c) => c.grammar === initialId) ?? null);
+export default function Talk({ id, onOpen }) {
+  const current = conversations.find((c) => c.grammar === id);
   const [talked, setTalked] = useState(() => getPractice().talked);
-  const open = (c) => {
-    setCurrent(c);
-    window.scrollTo(0, 0);
-  };
 
   if (current) {
     const g = byId.get(current.grammar);
@@ -27,9 +23,8 @@ export default function Talk({ initialId = null, onGrammar, onOpen }) {
     const { role } = current;
     return (
       <div className="reading">
-        <BackButton onClick={() => open(null)}>会話の一覧へ</BackButton>
+        <BackButton onClick={() => onOpen("talk")}>会話の一覧へ</BackButton>
         <Reader
-          key={current.grammar}
           title={current.title}
           kind={`${current.place}（使う文法: ${shortTitle(g)}）`}
           lines={current.lines.map((l) => ({ ...l, grammar: null }))}
@@ -67,11 +62,11 @@ export default function Talk({ initialId = null, onGrammar, onOpen }) {
                 {talked.includes(current.grammar) ? "話した" : "話してみた"}
               </button>
               <div className="talk-next">
-                <button className="btn-secondary" onClick={() => onGrammar(current.grammar)}>
+                <button className="btn-secondary" onClick={() => onOpen("grammar", { grammar: current.grammar })}>
                   「{shortTitle(g)}」を並べて確かめる
                 </button>
                 {next && (
-                  <button className="btn-primary" onClick={() => open(next)}>
+                  <button className="btn-primary" onClick={() => onOpen("talk", { talk: next.grammar })}>
                     次の会話へ
                   </button>
                 )}
@@ -99,7 +94,7 @@ export default function Talk({ initialId = null, onGrammar, onOpen }) {
                 .filter((c) => byId.get(c.grammar).stage === stage)
                 .map((c) => (
                   <li key={c.grammar}>
-                    <button onClick={() => open(c)}>
+                    <button onClick={() => onOpen("talk", { talk: c.grammar })}>
                       <b>{c.title}</b>
                       <small>{shortTitle(byId.get(c.grammar))}</small>
                       {talked.includes(c.grammar) && (

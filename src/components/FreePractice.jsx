@@ -1,5 +1,6 @@
 import { useState, lazy, Suspense } from "react";
 import words from "../data/wordIndex";
+import { leaveRun, startRun } from "../utils/history";
 import { shuffleArray } from "../utils/shuffle";
 import LoadError from "./LoadError";
 import PracticeSwitch from "./PracticeSwitch";
@@ -15,6 +16,7 @@ export default function FreePractice({ onOpen }) {
   const [run, setRun] = useState(0);
 
   const start = (n) => {
+    startRun();
     window.scrollTo(0, 0);
     setQuestions(shuffleArray(words).slice(0, n).map(({ id }) => ({ id, form: "en-ja" })));
     setRun(run + 1);
@@ -30,7 +32,7 @@ export default function FreePractice({ onOpen }) {
             fresh={[]}
             backLabel="自由練習へ"
             onRetry={() => start(questions.length)}
-            onBack={() => setQuestions(null)}
+            onBack={leaveRun}
           />
         </Suspense>
       </LoadError>
