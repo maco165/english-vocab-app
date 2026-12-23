@@ -1,0 +1,8 @@
+<svg class="art" viewBox="0 0 1200 480" aria-hidden="true">
+<rect width="1200" height="480" fill="var(--ok-soft)"/>
+<path d="M120 150H400V200a42 42 0 1 1 0 80V330H120Z" fill="var(--ok)"/>
+<path d="M430 150H720V200a42 42 0 1 1 0 80V330H430V286a48 48 0 1 0 0-92Z" fill="var(--accent)"/>
+<path d="M750 150H1080V330H750V286a48 48 0 1 0 0-92Z" fill="var(--warn)"/>
+<g class="t" font-size="62" text-anchor="middle" fill="var(--surface)"><text x="250" y="262">trans</text><text x="600" y="262">port</text><text x="940" y="262">ation</text></g>
+<g font-size="28" font-weight="700" text-anchor="middle"><text x="250" y="392" fill="var(--ok-deep)">越えて</text><text x="575" y="392" fill="var(--accent-deep)">運ぶ</text><text x="915" y="392" fill="var(--warn-deep)">こと</text></g>
+</svg>

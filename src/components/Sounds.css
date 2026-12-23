@@ -1,0 +1,112 @@
+.sounds {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sounds h1,
+.sounds p {
+  margin: 0;
+}
+
+.sounds h1 {
+  font-size: 32px;
+}
+
+.sounds > p a {
+  display: block;
+  color: var(--accent-deep);
+  text-underline-offset: 3px;
+}
+
+.sounds-how {
+  margin: 0;
+  padding: 16px 20px 16px 38px;
+  border-radius: 18px;
+  background: var(--warn-soft);
+  color: var(--warn-deep);
+  line-height: 1.8;
+}
+
+.sounds-quiz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 24px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.sounds-count {
+  font-family: var(--font-en);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.sounds-choices {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sounds-choices button {
+  min-height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-en);
+  font-size: 26px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sounds-choices button:not(:disabled):hover {
+  border-color: var(--accent);
+}
+
+.sounds-choices .is-right {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok-deep);
+}
+
+.sounds-choices .is-wrong {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.sounds-after {
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.sounds-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.sounds-score b {
+  font-family: var(--font-en);
+  font-size: 32px;
+  color: var(--accent);
+}
+
+.sounds .sounds-note {
+  font-size: 13px;
+  color: var(--text-muted);
+}

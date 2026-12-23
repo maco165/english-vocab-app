@@ -130,3 +130,54 @@ export function Recall() {
     </section>
   );
 }
+
+// 日本語を話す人向けの 4 つの読み物への入口
+export function ForJapanese() {
+  return (
+    <section className="for-japanese">
+      <h2>学ぶ前に、知っておくと楽なこと。</h2>
+      <div className="for-japanese-cards">
+        <a className="fact-card" href="how-many-words/">
+          <span className="for-japanese-demo">
+            <b>2,400</b> 語で
+          </span>
+          <span className="for-japanese-demo">
+            会話の <b>94%</b>
+          </span>
+          <strong>何語覚えればよいかを見る</strong>
+          <small>会話・ニュース・論文で、要る数は違います。</small>
+        </a>
+        <a className="fact-card" href="japanese-learners/">
+          <span className="for-japanese-demo" lang="ja">
+            私は <i>テニスを</i> <b>する</b>
+          </span>
+          <span className="for-japanese-demo" lang="en">
+            I <b>play</b> <i>tennis</i>
+          </span>
+          <strong>つまずきやすい所を見る</strong>
+          <small>語順・説明の位置・主語などを、6 つの言語で比べます。</small>
+        </a>
+        <a className="fact-card" href="pronunciation/">
+          <span className="for-japanese-demo" lang="en">
+            <b>l</b>ight
+          </span>
+          <span className="for-japanese-demo" lang="en">
+            <b>r</b>ight
+          </span>
+          <strong>発音の進め方を読む</strong>
+          <small>通じるために先に直す音を、論文をもとに並べました。</small>
+        </a>
+        <a className="fact-card" href="imagery/">
+          <span className="for-japanese-demo" lang="en">
+            <b>in</b> the box
+          </span>
+          <span className="for-japanese-demo" lang="en">
+            <b>on</b> the box
+          </span>
+          <strong>イメージの使い方を読む</strong>
+          <small>前置詞の図と、絵や場面で覚えるとよい所をまとめました。</small>
+        </a>
+      </div>
+    </section>
+  );
+}

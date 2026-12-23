@@ -1,0 +1,6 @@
+<svg class="art" viewBox="0 0 1200 480" aria-hidden="true">
+<rect width="1200" height="480" fill="var(--warn-soft)"/>
+<g stroke="var(--warn-border)" stroke-width="5"><path d="M60 130H1140M60 190H1140M60 250H1140M60 310H1140M60 370H1140"/></g>
+<g><ellipse cx="260" cy="160" rx="76" ry="52" fill="var(--ok)"/><path d="M332 160V20" stroke="var(--ok)" stroke-width="12" stroke-linecap="round"/><ellipse cx="600" cy="250" rx="76" ry="52" fill="var(--accent)"/><path d="M672 250V80" stroke="var(--accent)" stroke-width="12" stroke-linecap="round"/><ellipse cx="940" cy="340" rx="76" ry="52" fill="var(--text)"/><path d="M1012 340V170" stroke="var(--text)" stroke-width="12" stroke-linecap="round"/></g>
+<g class="t" font-size="46" text-anchor="middle" fill="var(--surface)"><text x="260" y="176">sing</text><text x="600" y="266">sang</text><text x="940" y="356" fill="var(--bg)">sung</text></g>
+</svg>

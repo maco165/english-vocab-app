@@ -8,6 +8,7 @@ const Quiz = lazy(() => import("./components/Quiz"));
 const Find = lazy(() => import("./components/Find"));
 const Path = lazy(() => import("./components/Path"));
 const Review = lazy(() => import("./components/Review"));
+const Sounds = lazy(() => import("./components/Sounds"));
 const Stats = lazy(() => import("./components/Stats"));
 const WordList = lazy(() => import("./components/WordList"));
 const GrammarList = lazy(() => import("./components/GrammarList"));
@@ -26,7 +27,7 @@ function readUrl() {
   const q = new URLSearchParams(window.location.search);
   if (q.has("word")) return { page: "words", word: q.get("word") };
   if (q.has("grammar")) return { page: "grammar", grammar: Number(q.get("grammar")) };
-  const known = ["find", "path", "settings", ...pages.map((p) => p.key)];
+  const known = ["find", "path", "sounds", "settings", ...pages.map((p) => p.key)];
   return { page: known.includes(q.get("page")) ? q.get("page") : "quiz" };
 }
 
@@ -102,6 +103,7 @@ export default function App() {
             {page === "find" && (
               <Find onHome={() => handleNav("quiz")} onGrammar={(id) => handleNav("grammar", { grammar: id })} />
             )}
+            {page === "sounds" && <Sounds />}
             {page === "review" && <Review key={reviewKey} />}
             {page === "words" && <WordList initialSearch={target.word} />}
             {page === "grammar" && <GrammarList initialId={target.grammar} />}

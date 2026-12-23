@@ -1,0 +1,7 @@
+<svg class="art" viewBox="0 0 1200 480" aria-hidden="true">
+<rect width="1200" height="480" fill="var(--accent-soft)"/>
+<g class="t" font-size="190"><text x="90" y="300" fill="var(--accent-border)">k</text><text x="196" y="300" fill="var(--text)">ni</text><text x="356" y="300" fill="var(--accent-border)">gh</text><text x="588" y="300" fill="var(--text)">t</text></g>
+<path d="M92 340H180M360 366H580" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 18"/>
+<g fill="none" stroke="var(--accent)" stroke-width="14" stroke-linecap="round"><path d="M760 190Q800 240 760 290M810 150Q874 240 810 330M860 110Q948 240 860 370"/></g>
+<g transform="translate(1030 240)"><path d="M-30-120C60-130 110-60 96 10 90 60 50 60 40 100 34 130-4 136-30 112" fill="none" stroke="var(--text)" stroke-width="16" stroke-linecap="round"/><path d="M-4-70C44-70 60-20 36 10 20 30 8 34 6 60" fill="none" stroke="var(--text)" stroke-width="12" stroke-linecap="round"/></g>
+</svg>

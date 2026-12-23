@@ -1,0 +1,7 @@
+<svg class="art" viewBox="0 0 1200 480" aria-hidden="true">
+<rect width="1200" height="480" fill="var(--ok-soft)"/>
+<g class="t" font-size="50" text-anchor="middle"><rect x="120" y="80" width="250" height="110" rx="26" fill="var(--ok)"/><text x="245" y="152" fill="var(--surface)">The dog</text><rect x="420" y="80" width="250" height="110" rx="26" fill="var(--accent)"/><text x="545" y="152" fill="var(--surface)">bit</text><rect x="720" y="80" width="250" height="110" rx="26" fill="var(--warn)"/><text x="845" y="152" fill="var(--surface)">the man</text>
+<rect x="120" y="290" width="250" height="110" rx="26" fill="var(--warn)"/><text x="245" y="362" fill="var(--surface)">The man</text><rect x="420" y="290" width="250" height="110" rx="26" fill="var(--accent)"/><text x="545" y="362" fill="var(--surface)">bit</text><rect x="720" y="290" width="250" height="110" rx="26" fill="var(--ok)"/><text x="845" y="362" fill="var(--surface)">the dog</text></g>
+<path d="M260 206Q520 250 830 276M830 206Q580 250 260 276" fill="none" stroke="var(--text)" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 18"/>
+<g transform="translate(1080 135)" fill="none" stroke="var(--text)" stroke-width="9" stroke-linecap="round"><circle r="46"/><path d="M-18-10v2M18-10v2M-18 22Q0 6 18 22"/></g><g transform="translate(1080 345)" fill="none" stroke="var(--text)" stroke-width="9" stroke-linecap="round"><circle r="46"/><path d="M-18-12v2M18-12v2"/><circle cy="20" r="9"/></g>
+</svg>
