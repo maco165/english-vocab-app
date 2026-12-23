@@ -319,6 +319,25 @@
   gap: 10px;
 }
 
+.reader-speed {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.reader-speed .category-btn {
+  padding: 0 12px;
+}
+
+.reader-speed span {
+  margin-right: 4px;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
 .reader-hidden {
   font-family: var(--font-jp);
   font-size: 14px;

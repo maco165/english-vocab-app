@@ -194,3 +194,8 @@ test("つづりの似た語は、もう覚えていれば選択肢に混ぜ、�
   // 覚えた語が無いときは、今までどおり。毎回必ず出ることはない
   assert.ok(Array.from({ length: 20 }, () => makeChoices(adapt, words)).some((c) => !c.includes(adopt)));
 });
+
+test("読み上げの速さは、選べる値だけを受け付ける", () => {
+  assert.equal(cleanSettings({ speed: 0.6 }).speed, 0.6);
+  for (const speed of [0, 5, "0.6", null, undefined]) assert.equal(cleanSettings({ speed }).speed, 1);
+});
