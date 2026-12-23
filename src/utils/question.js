@@ -27,7 +27,8 @@ export function isAmbiguous(word, other) {
 }
 
 // 誤答は、正解と同じ品詞でレベルの近い語から選ぶ。品詞だけで答えが絞れないようにするため。
-export function makeChoices(word, words) {
+// つづりの似た語をもう覚えていれば (known)、1 つ混ぜる。並べて比べると、違いを覚えやすい
+export function makeChoices(word, words, known = new Set()) {
   const pos = word.senses[0].pos;
   const level = LEVELS.indexOf(word.cefr);
   const distance = (w) =>
@@ -39,7 +40,8 @@ export function makeChoices(word, words) {
       .slice(0, POOL)
   );
   // 誤答どうしも、訳が重ならないように選ぶ
-  const wrong = [];
+  const alike = words.find((w) => known.has(w.id) && (word.links.confusable ?? []).includes(w.id) && !isAmbiguous(word, w));
+  const wrong = alike ? [alike] : [];
   for (const w of near) {
     if (wrong.length === 3) break;
     if (!wrong.some((x) => isAmbiguous(x, w))) wrong.push(w);

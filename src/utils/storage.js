@@ -57,6 +57,9 @@ export function replaceAll({ results, settings, grammarDone, grammarLog, practic
   }
 }
 
+// 1 回でも正解した単語の id。新しい語を、もう覚えた語にだけつなげるために使う
+export const knownIds = () => new Set(getWordResults().filter((r) => r.isCorrect).map((r) => r.wordId));
+
 export function getStats() {
   const results = getWordResults();
   const total = results.length;

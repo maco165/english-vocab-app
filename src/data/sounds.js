@@ -33,35 +33,40 @@ export const SOUND_STEPS = [
   },
 ];
 
-// 聞き分ける音の組。先に出すものほど、取り違えると通じにくい。how は口の形
+// 聞き分ける音の組。先に出すものほど、取り違えると通じにくい。how は口の形、mouths はその図 (mouths.js)
 export const CONTRASTS = [
   {
     key: "l-r",
     label: "L と R",
+    mouths: ["L", "R"],
     how: ["L は、舌の先を上の歯ぐきに付けたまま出す", "R は、舌の先をどこにも付けず、唇を少し丸める"],
     pairs: [["light", "right"], ["glass", "grass"], ["lead", "read"], ["long", "wrong"], ["collect", "correct"], ["fly", "fry"]],
   },
   {
     key: "b-v",
     label: "B と V",
+    mouths: ["B", "V"],
     how: ["B は、唇を閉じてから開く", "V は、上の歯を下の唇に軽く当てて、息を出し続ける"],
     pairs: [["berry", "very"], ["best", "vest"], ["boat", "vote"], ["ban", "van"], ["curb", "curve"]],
   },
   {
     key: "s-th",
     label: "S と TH",
+    mouths: ["S", "TH"],
     how: ["S は、舌を歯に当てずに息を出す", "TH は、舌の先を上の歯に軽く当てて息を出す"],
     pairs: [["sink", "think"], ["sick", "thick"], ["mouse", "mouth"], ["pass", "path"], ["sing", "thing"]],
   },
   {
     key: "h-f",
     label: "H と F",
+    mouths: ["H", "F"],
     how: ["H は、口を開けて息だけを出す", "F は、上の歯を下の唇に当てて息を出す"],
     pairs: [["hat", "fat"], ["hall", "fall"], ["hold", "fold"], ["heel", "feel"], ["honey", "funny"]],
   },
   {
     key: "a-u",
     label: "hat と hut",
+    mouths: ["hat", "hut"],
     how: ["hat の a は、口を横に広げて「ア」と「エ」の間", "hut の u は、口をあまり開けず、短く「ア」"],
     pairs: [["hat", "hut"], ["cap", "cup"], ["bag", "bug"], ["match", "much"], ["ankle", "uncle"]],
   },

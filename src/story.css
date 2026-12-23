@@ -1,3 +1,8 @@
+/* グラフと図の色 (値は tokens.css) */
+.c1 { --c: var(--chart-1); }
+.c2 { --c: var(--chart-2); }
+.c3 { --c: var(--chart-3); }
+
 /* トップ・「英語の歴史」・「調べて分かったこと」で共通の見た目。静的なページには guide.css に続けて入る */
 .cta {
   display: inline-flex;
@@ -118,6 +123,10 @@
   border: 2px solid var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
+}
+
+.fact-card.is-wide {
+  grid-column: 1 / -1;
 }
 
 .fact-card.is-example {

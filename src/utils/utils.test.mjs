@@ -4,7 +4,8 @@ import { buildData } from "../../scripts/build-data.mjs";
 import { cleanSettings, DEFAULT_SETTINGS, exportText, parseBackup } from "./backup.js";
 import { EXAMS, learningOrder } from "./exams.js";
 import { studyPlanIcs } from "./ics.js";
-import { cardStates, dayOf, dueIds, grammarDue, grammarForm, isMastered, planToday, step, studyDaysThisWeek } from "./srs.js";
+import { makeChoices } from "./question.js";
+import { cardStates, dayOf, dueIds, grammarDue, grammarForm, growth, isMastered, planToday, step, studyDaysThisWeek } from "./srs.js";
 
 const at = (day, hour = 12) => new Date(2027, 0, day, hour).getTime();
 const today = (day) => dayOf(at(day));
@@ -151,7 +152,7 @@ test("新しい単語はよく使う語から出て、混ざりやすい語が 1
   let close = 0;
   order.forEach((w, i) => {
     const near = order.slice(Math.max(0, i - 9), i).filter((x) => x.cefr === w.cefr).map((x) => x.id);
-    if ([...(w.links.synonym ?? []), ...(w.links.confusable ?? [])].some((id) => near.includes(id))) close++;
+    if ([...(w.links.synonym ?? []), ...(w.links.antonym ?? []), ...(w.links.confusable ?? [])].some((id) => near.includes(id))) close++;
   });
   assert.ok(close <= 5, `近い組 ${close}`);
 });
@@ -167,4 +168,22 @@ test("文法の復習は、できた項目だけを、単語と同じ間隔で�
   assert.deepEqual(ids(done, [...log, right(4, 9), { grammarId: 1, isCorrect: false, timestamp: at(5) }], today(5)), [1, 3]);
   assert.deepEqual(grammarDue(done, log, today(5)).map((g) => g.stage), [1, 2, 0]);
   assert.deepEqual([0, 1, 2, 3, 4, 5].map(grammarForm), ["choose", "choose", "order", "fix", "say", "order"]);
+});
+
+test("学び始めた語を、答えた日の順に積み上げる", () => {
+  const states = new Map([[1, { firstDay: 100 }], [2, { firstDay: 100 }], [3, { firstDay: 102 }]]);
+  assert.deepEqual(growth(states, 103), [2, 2, 3, 3]);
+});
+
+test("つづりの似た語は、もう覚えていれば選択肢に混ぜ、まだなら混ぜない", () => {
+  const { words } = buildData();
+  const adapt = words.find((w) => w.english === "adapt");
+  const adopt = words.find((w) => w.english === "adopt");
+  for (let i = 0; i < 20; i++) {
+    const choices = makeChoices(adapt, words, new Set([adopt.id]));
+    assert.equal(choices.length, 4);
+    assert.ok(choices.includes(adopt) && choices.includes(adapt));
+  }
+  // 覚えた語が無いときは、今までどおり。毎回必ず出ることはない
+  assert.ok(Array.from({ length: 20 }, () => makeChoices(adapt, words)).some((c) => !c.includes(adopt)));
 });

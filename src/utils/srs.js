@@ -75,6 +75,14 @@ export function formFor(state, aim = "read") {
   return ["en-ja", "en-ja", "ja-en", "cloze", "listen"][stage] ?? "cloze";
 }
 
+// 学び始めた語の数を、最初の日から今日まで 1 日ずつ積み上げる
+export function growth(states, today) {
+  const days = [...states.values()].map((s) => s.firstDay);
+  const from = Math.min(...days);
+  let sum = 0;
+  return Array.from({ length: today - from + 1 }, (_, i) => (sum += days.filter((d) => d === from + i).length));
+}
+
 // 今週 (月曜から) に答えた日の数
 export function studyDaysThisWeek(results, today) {
   // 1970-01-01 は木曜なので、+3 すると月曜が週の先頭になる

@@ -29,7 +29,14 @@
 .new-words-lead {
   margin: 0;
   font-size: 15px;
+  line-height: 1.7;
   color: var(--text-muted);
+}
+
+.new-words-lead a {
+  display: block;
+  color: var(--accent-deep);
+  text-underline-offset: 3px;
 }
 
 .today-body {
@@ -126,8 +133,19 @@
   gap: 12px;
 }
 
-.new-words-next {
-  align-self: flex-end;
+.new-words-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.new-word-hidden {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 @media (max-width: 480px) {
@@ -136,7 +154,7 @@
   }
 
   .today-body .btn-primary,
-  .new-words-next {
+  .new-words-actions button {
     width: 100%;
   }
 }

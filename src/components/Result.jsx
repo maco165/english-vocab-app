@@ -1,4 +1,6 @@
-import { wordPrompt } from "../utils/askAi";
+import { useState } from "react";
+import { practicePrompt, wordPrompt } from "../utils/askAi";
+import { knownIds } from "../utils/storage";
 import AskAi from "./AskAi";
 import Say from "./Say";
 import { ArrowIcon, CircleIcon, XIcon } from "./icons";
@@ -25,7 +27,10 @@ function highlightWord(sentence, word) {
   );
 }
 
-export default function Result({ isCorrect, correctWord, picked, onNext }) {
+// toUse は、もう定着してきた語か。正解なら、自分のことを 1 文言う所まで進めてもらう
+export default function Result({ isCorrect, correctWord, picked, toUse, onNext }) {
+  const [known] = useState(knownIds);
+  const using = isCorrect && toUse;
   return (
     <div className={`result ${isCorrect ? "result-correct" : "result-incorrect"}`}>
       <div className="result-head">
@@ -54,10 +59,19 @@ export default function Result({ isCorrect, correctWord, picked, onNext }) {
       <WordTags word={correctWord} />
       <TechNote word={correctWord} />
       <Tip word={correctWord} />
-      <WordLinks word={correctWord} />
-      <Etymology word={correctWord} />
+      <WordLinks word={correctWord} known={known} />
+      <Etymology word={correctWord} known={known} />
+      {using && (
+        <p className="result-use">
+          <b>使ってみる</b> <span lang="en">{correctWord.english}</span> で、自分のことを 1 文、声に出して言ってみましょう。
+        </p>
+      )}
       <div className="result-actions">
-        <AskAi text={wordPrompt(correctWord, isCorrect ? null : picked)} />
+        {using ? (
+          <AskAi text={practicePrompt(correctWord)} label="AI に直してもらう" />
+        ) : (
+          <AskAi text={wordPrompt(correctWord, isCorrect ? null : picked)} />
+        )}
         <button className="btn-primary next-btn" onClick={onNext}>
           次の問題へ
           <ArrowIcon size={18} />

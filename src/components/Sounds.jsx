@@ -1,11 +1,24 @@
 import { useRef, useState } from "react";
+import { mouth, MOUTH_BOX } from "../data/mouths";
 import { CONTRASTS } from "../data/sounds";
 import { shuffleArray } from "../utils/shuffle";
 import { canSpeak, hasAudio, speak } from "../utils/speak";
 import { ArrowIcon, CircleIcon, SpeakerIcon, XIcon } from "./icons";
+import "../mouth.css";
 import "./Sounds.css";
 
 const LENGTH = 8;
+
+// 横から見た口の図
+function Mouth({ sound }) {
+  return (
+    <svg viewBox={MOUTH_BOX} aria-hidden="true">
+      {mouth(sound).map((p) => (
+        <path key={p.kind + p.d} className={`m-${p.kind}`} d={p.d} transform={`translate(${p.x} ${p.y})`} />
+      ))}
+    </svg>
+  );
+}
 
 // 1 回分の問題。組の中から選び、どちらの語を読むかを混ぜる
 function makeRound(contrast) {
@@ -119,11 +132,20 @@ export default function Sounds() {
           </button>
         ))}
       </div>
-      <ul className="sounds-how">
-        {contrast.how.map((h) => (
-          <li key={h}>{h}</li>
-        ))}
-      </ul>
+      <div className="sounds-how">
+        <div className="mouths">
+          {contrast.how.map((h, i) => (
+            <figure key={h}>
+              <Mouth sound={contrast.mouths[i]} />
+              <figcaption>{h}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="mouth-key">
+          <span>触れる所</span>
+          <span className="is-air">息の通り道・口の開き</span>
+        </p>
+      </div>
       {run > 0 && score === null ? (
         <Listening key={`${key}-${run}`} contrast={contrast} onEnd={setScore} />
       ) : (

@@ -46,36 +46,64 @@
   font-weight: 700;
 }
 
-.etymology-body b {
+/* 部品を組み立てる図。色は接頭辞・語根・接尾辞で分ける */
+.etymology-build {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.etymology-build i {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.etymology-part {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  padding: 6px 14px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.etymology-part.is-prefix {
+  border-color: var(--chart-3);
+}
+
+.etymology-part.is-root {
+  border-color: var(--chart-1);
+}
+
+.etymology-part b {
   font-family: var(--font-en);
+  font-size: 18px;
   font-weight: 800;
+}
+
+.etymology-note {
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .etymology-related {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 2px 12px;
+  gap: 6px;
+  margin-top: 6px;
   color: var(--text-muted);
 }
 
-.etymology-related span,
-.etymology-related button {
+.etymology-related b {
   font-family: var(--font-en);
-  font-size: 15px;
-  font-weight: 700;
   color: var(--text-sub);
-}
-
-.etymology-related button {
-  min-height: 32px;
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--accent-deep);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
 }
 
 .word-links {

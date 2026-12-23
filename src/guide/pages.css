@@ -879,11 +879,6 @@ main.story {
   color: var(--text-muted);
 }
 
-.mouth li {
-  padding: 4px 0;
-  font-size: 15px;
-}
-
 .sound-pairs {
   display: flex;
   flex-wrap: wrap;
@@ -1050,15 +1045,15 @@ main.story {
   flex-direction: column;
 }
 
-.methods li {
+.methods > li {
   padding: 16px 0;
 }
 
-.methods li + li {
+.methods > li + li {
   border-top: 1px solid var(--border);
 }
 
-.methods b {
+.methods > li > b {
   font-size: 17px;
 }
 
@@ -1084,7 +1079,7 @@ main.story {
   color: var(--text-muted);
 }
 
-/* 重なりの図 */
+/* 重なりの図。文字は図と一緒に縮むので、狭い画面では大きめに書く */
 .venn {
   width: 100%;
   max-width: 620px;
@@ -1092,13 +1087,11 @@ main.story {
 }
 
 .venn circle {
-  fill-opacity: 0.22;
+  fill: var(--c);
+  fill-opacity: 0.2;
+  stroke: var(--c);
   stroke-width: 4;
 }
-
-.v-s { fill: var(--ok); stroke: var(--ok); }
-.v-t { fill: var(--accent); stroke: var(--accent); }
-.v-a { fill: var(--warn); stroke: var(--warn); }
 
 .venn text {
   text-anchor: middle;
@@ -1125,68 +1118,215 @@ main.story {
   font-size: 15px;
 }
 
-.real {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+@media (max-width: 560px) {
+  .v-name {
+    font-size: 29px;
+  }
+
+  .v-num {
+    font-size: 32px;
+  }
+
+  .v-big {
+    font-size: 60px;
+  }
+
+  .v-text {
+    font-size: 24px;
+    transform: translateY(9px);
+  }
 }
 
-.real-bar {
-  display: flex;
-  height: 34px;
-  overflow: hidden;
-  border-radius: 10px;
-}
-
-.real-bar i {
-  display: flex;
-  align-items: center;
-  padding-left: 0;
-  font-family: var(--font-en);
-  font-size: 15px;
-  font-style: normal;
-  font-weight: 800;
-  text-indent: 12px;
-}
-
-.story .r-center {
-  background: var(--ok);
-  color: var(--surface);
-}
-
-.story .r-title {
-  background: var(--ok-border);
-  color: var(--text);
-}
-
-.story .r-part {
-  background: var(--warn);
-  color: var(--surface);
-}
-
-.story .r-none {
-  background: var(--accent);
-  color: var(--surface);
-}
-
-.usage li {
+/* 国が違っても同じこと */
+.shared {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 12px;
-  align-items: baseline;
-  padding: 6px 0;
-  border-top: 1px solid var(--border);
+}
+
+.shared li {
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--ok-soft);
+}
+
+.shared b {
+  color: var(--ok-deep);
+}
+
+.shared p {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* 早い・遅いの表 */
+.order-table table {
+  border-collapse: separate;
+  border-spacing: 4px;
+  background: none;
   font-size: 15px;
 }
 
-.usage span {
-  min-width: 76px;
-  font-size: 13px;
-  text-align: right;
+.order-table :is(th, td) {
+  padding: 10px 8px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  text-align: center;
+}
+
+.order-table tbody th {
+  text-align: left;
+}
+
+.order-table .early {
+  background: var(--ok-soft);
+  color: var(--ok-deep);
+  font-weight: 700;
+}
+
+.order-table .middle {
+  background: var(--surface-muted);
+  font-weight: 700;
+}
+
+.order-table .late {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-weight: 700;
+}
+
+/* <wbr> の所だけで折り返す */
+.keep {
+  word-break: keep-all;
+}
+
+/* つなげ方の図 */
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.chain i {
+  font-style: normal;
+  font-size: 18px;
+  font-weight: 700;
   color: var(--text-muted);
 }
 
-/* 2 列だけの表は、スマホでも横に送らずに見せる */
-.coverage.is-narrow {
-  min-width: 0;
+.chain span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 14px;
+  border: 2px solid var(--c);
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.chain b {
+  font-family: var(--font-en);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.way h3,
+.stages h3 {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.way h3 small,
+.stages h3 small {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ok-deep);
+}
+
+.way .fact-note:last-child {
+  margin-top: auto;
+}
+
+.way-picture {
+  width: 200px;
+  height: 90px;
+}
+
+.way-picture .fill {
+  fill: color-mix(in srgb, var(--c) 30%, var(--surface));
+}
+
+.way-picture .line,
+.way-picture .line * {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+}
+
+.net {
+  width: 100%;
+  max-width: 340px;
+}
+
+.net path {
+  stroke: var(--border);
+  stroke-width: 3;
+}
+
+.net circle {
+  fill: var(--c);
+}
+
+.net text {
+  font-size: 14px;
+  fill: var(--text);
+}
+
+.net .core {
+  font-weight: 700;
+  text-anchor: middle;
+  fill: var(--surface);
+}
+
+.fact-two.is-wide {
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+
+/* 日ごとの進め方 */
+.try {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: 12px;
+}
+
+.try li {
+  position: relative;
+  padding: 18px 20px;
+  border: 2px solid var(--border);
+  border-top: 6px solid var(--chart-1);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.try b {
+  color: var(--ok-deep);
+}
+
+.try p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
 }

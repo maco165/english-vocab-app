@@ -1,7 +1,7 @@
 import { useState } from "react";
 import words from "../data/words";
 import { getSettings } from "../utils/settings";
-import { saveResult } from "../utils/storage";
+import { knownIds, saveResult } from "../utils/storage";
 import { canSpeak, speak } from "../utils/speak";
 import { clozeOf, makeChoices } from "../utils/question";
 import Result from "./Result";
@@ -19,7 +19,7 @@ const LABEL = {
 // 1 問。出題・採点・正誤の表示までを受け持つ。次の問題では key を変えて作り直す。
 // form は en-ja (英→日) / ja-en (日→英) / cloze (例文の穴埋め) / listen (音→意味)
 export default function Question({ word, form = "en-ja", note, onAnswer, onNext }) {
-  const [choices] = useState(() => makeChoices(word, words));
+  const [choices] = useState(() => makeChoices(word, words, knownIds()));
   const [selectedId, setSelectedId] = useState(null);
   const answered = selectedId !== null;
 
@@ -106,7 +106,7 @@ export default function Question({ word, form = "en-ja", note, onAnswer, onNext 
         })}
       </div>
 
-      {answered && <Result isCorrect={selectedId === word.id} correctWord={word} picked={choices.find((c) => c.id === selectedId)} onNext={onNext} />}
+      {answered && <Result isCorrect={selectedId === word.id} correctWord={word} picked={choices.find((c) => c.id === selectedId)} toUse={form === "cloze" || form === "listen"} onNext={onNext} />}
     </>
   );
 }

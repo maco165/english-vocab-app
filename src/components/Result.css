@@ -111,6 +111,20 @@
   color: var(--text-muted);
 }
 
+.result-use {
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--ok-soft);
+  color: var(--ok-deep);
+  line-height: 1.8;
+}
+
+.result-use span[lang] {
+  font-family: var(--font-en);
+  font-weight: 800;
+}
+
 .result-actions {
   display: flex;
   flex-wrap: wrap;

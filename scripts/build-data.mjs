@@ -86,7 +86,7 @@ export function grammarMap(rows, needs, parts) {
 }
 
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2", null];
-const APART = 10; // 似た意味・つづりの似た語は、この数だけ離して出す
+const APART = 10; // 似た意味・反対の意味・つづりの似た語は、この数だけ離して出す
 
 // and や of のような語は、いちばん多く出るが、単語カードで覚えるものではない。物や動きの語を先に出す
 const LATER = { preposition: 400, conjunction: 400, adverb: 150 };
@@ -101,7 +101,7 @@ export function studyOrder(words, rank) {
       .sort((a, b) => at(a) - at(b) || a.unit - b.unit || a.position - b.position);
     const recent = [];
     while (waiting.length > 0) {
-      const clash = (w) => [...(w.links.synonym ?? []), ...(w.links.confusable ?? [])].some((id) => recent.includes(id));
+      const clash = (w) => [...(w.links.synonym ?? []), ...(w.links.antonym ?? []), ...(w.links.confusable ?? [])].some((id) => recent.includes(id));
       const next = waiting.slice(0, 60).find((w) => !clash(w)) ?? waiting[0];
       waiting = waiting.filter((w) => w !== next);
       order.set(next.id, order.size);
