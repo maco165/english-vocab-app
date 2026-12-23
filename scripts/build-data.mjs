@@ -182,6 +182,13 @@ const RULES = [
        SELECT 1 FROM group_words a JOIN group_words b ON b.group_id = a.group_id JOIN word_groups g ON g.id = a.group_id
        WHERE a.word_id = l.a_id AND b.word_id = l.b_id AND g.kind <> 'set')`,
   ],
+  [
+    "品詞ごとの発音記号なのに、その品詞の意味が無いか、最初に出す意味と品詞か読みが同じ",
+    `SELECT p.word, p.pos FROM pronunciations p LEFT JOIN pronunciations top ON top.word_id = p.word_id AND top.pos = ''
+     WHERE p.pos <> '' AND (top.ipa IS NULL OR top.ipa = p.ipa
+       OR p.pos = (SELECT pos FROM senses WHERE word_id = p.word_id AND no = 1)
+       OR p.pos NOT IN (SELECT pos FROM senses WHERE word_id = p.word_id))`,
+  ],
   ["やめた id が words.csv に残っている", "SELECT old_id FROM aliases WHERE old_id IN (SELECT id FROM words)"],
   ["単元に入っていない単語 (scripts/assign-units.mjs を走らせる)", "SELECT id, word FROM words WHERE id NOT IN (SELECT word_id FROM units)"],
 ];
@@ -217,7 +224,7 @@ export function buildData(dir = join(ROOT, "data")) {
     for (const p of db.prepare("SELECT * FROM word_parts ORDER BY word_id, no").all()) {
       etymology.get(p.word_id).parts.push(p.part);
     }
-    const ipa = new Map(db.prepare("SELECT * FROM pronunciations").all().map((p) => [p.word_id, p.ipa]));
+    const readings = Map.groupBy(db.prepare("SELECT * FROM pronunciations ORDER BY word_id, pos").all(), (p) => p.word_id);
     const tech = new Map(db.prepare("SELECT * FROM path_words WHERE path = 'tech'").all().map((p) => [p.word_id, p.note]));
     const tips = new Map(db.prepare("SELECT * FROM tips").all().map(({ word_id, kind, text }) => [word_id, { kind, text }]));
     const cores = new Map(db.prepare("SELECT * FROM cores").all().map((c) => [c.word_id, c.core]));
@@ -250,7 +257,7 @@ export function buildData(dir = join(ROOT, "data")) {
         tip: tips.get(id) ?? null,
         unit,
         position,
-        ipa: ipa.get(id) ?? null,
+        ipa: (readings.get(id) ?? []).map((r) => [r.pos, r.ipa]), // 1 つ目は、最初に出す意味の読み。品詞で変わる語は [品詞, 読み] が続く
         etymology: etymology.get(id) ?? null,
       };
     });

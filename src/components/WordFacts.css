@@ -17,6 +17,7 @@
 }
 
 .word-ipa {
+  display: inline-block; /* 読みを途中で折らない */
   font-family: "Noto Sans", "Segoe UI", "Lucida Sans Unicode", sans-serif;
   font-size: 15px;
   color: var(--text-muted);

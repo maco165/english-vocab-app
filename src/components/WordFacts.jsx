@@ -19,8 +19,17 @@ const level = (w) => (w.cefr ? LEVELS.indexOf(w.cefr) : LEVELS.length);
 // 語の綴りに見えている語根の形。見えない語根 (strategy の act) は、仲間を並べても手がかりにならない
 const visibleRoot = (part, word) => parts[part].forms.split(", ").sort((a, b) => b.length - a.length).find((f) => word.english.toLowerCase().includes(f));
 
+// 発音記号。品詞で読みが変わる語は、その品詞の読みも続ける
 export function Ipa({ word }) {
-  return word.ipa && <span className="word-ipa">{word.ipa}</span>;
+  return word.ipa.map(([pos, ipa]) => (
+    <Fragment key={pos}>
+      {" "}
+      <span className="word-ipa">
+        {pos && `${POS_LABEL[pos]}は `}
+        {ipa}
+      </span>
+    </Fragment>
+  ));
 }
 
 // 英語と、最初の意味の札。onPick があれば、押してその単語へ移れる
