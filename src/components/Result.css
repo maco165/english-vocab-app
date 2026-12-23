@@ -76,39 +76,13 @@
 }
 
 .example-box {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
   padding: 16px 20px;
   background: var(--bg);
   border-radius: 16px;
 }
 
-.example-label {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--text-muted);
-}
-
-.example-en {
-  margin: 0;
-  font-family: var(--font-en);
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--text-sub);
-}
-
-.example-en .hl {
+.example-box .hl {
   color: var(--accent);
-}
-
-.example-ja {
-  margin: 0;
-  font-size: 14px;
-  color: var(--text-muted);
 }
 
 .result-use {

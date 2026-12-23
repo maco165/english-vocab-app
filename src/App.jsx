@@ -24,12 +24,13 @@ const pages = [
   { key: "grammar", label: "文法" },
 ];
 
-// ガイドのページなどから開くときの行き先。?page=words / ?word=demand / ?grammar=13
+// ガイドのページなどから開くときの行き先。?page=words / ?page=map / ?word=demand / ?grammar=13
 function readUrl() {
   const q = new URLSearchParams(window.location.search);
   if (q.has("word")) return { page: "words", word: q.get("word") };
   if (q.has("talk")) return { page: "talk", talk: Number(q.get("talk")) };
   if (q.has("grammar")) return { page: "grammar", grammar: Number(q.get("grammar")) };
+  if (q.get("page") === "map") return { page: "words", view: "map" };
   const known = ["find", "path", "sounds", "read", "talk", "settings", ...pages.map((p) => p.key)];
   return { page: known.includes(q.get("page")) ? q.get("page") : "quiz" };
 }
@@ -110,7 +111,7 @@ export default function App() {
             {page === "read" && <Read />}
             {page === "talk" && <Talk initialId={target.talk} onGrammar={(id) => handleNav("grammar", { grammar: id })} />}
             {page === "review" && <Review key={reviewKey} />}
-            {page === "words" && <WordList initialSearch={target.word} />}
+            {page === "words" && <WordList initialSearch={target.word} initialView={target.view} />}
             {page === "grammar" && <GrammarList initialId={target.grammar} onTalk={(id) => handleNav("talk", { talk: id })} />}
             {page === "stats" && <Stats onReview={() => handleNav("review")} />}
             {page === "settings" && <Settings onOpen={handleNav} />}

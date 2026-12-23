@@ -8,7 +8,7 @@ import { isFocus, perHundred } from "../src/data/focus.js";
 import { EFFECTS, GRAMMAR_FIT, NO_VERB, REAL, REGIONS, STUDY_METHODS } from "../src/data/overlap.js";
 import { USAGE } from "../src/data/usage.js";
 import { COMPARE, NOTES, ROLE_LABEL } from "../src/data/compare.js";
-import { AFTER, APP_TRIAL, MIXED, OPPOSITE, STAGES, TRY, WAYS } from "../src/data/connect.js";
+import { AFTER, APP_TRIAL, MIXED, OPPOSITE, PREPOSITIONS, SECOND, SOUND, STAGES, TRY, WAYS } from "../src/data/connect.js";
 import { CHANCE, DISTANCE, HOURS, MEDIA, SCHOOL_WORDS, SHARED, TESTS } from "../src/data/countries.js";
 import { BANDS, COVERAGE, LEVEL_SIZE, LEVELS, NATIVE } from "../src/data/coverage.js";
 import { CORES, IMAGE_USES } from "../src/data/images.js";
@@ -295,7 +295,7 @@ const imageryPage = () => story(IMAGERY.title, "日本語の訳を 1 つずつ�
   `<section class="story-part">
 <h2>前置詞は、1 つの図から広がる。</h2>
 <div class="cores">
-${CORES.map((c) => `<div class="fact-card"><svg viewBox="0 0 100 80" role="img" aria-label="${c.word}: ${c.core}">${c.svg}</svg><b lang="en">${c.word}</b><strong>${c.core}</strong><p lang="en">${c.ex}</p></div>`).join("\n")}
+${CORES.map((c) => `<div class="fact-card"><svg class="core-image" viewBox="0 0 100 80" role="img" aria-label="${c.word}: ${c.core}">${c.svg}</svg><b lang="en">${c.word}</b><strong>${c.core}</strong><p lang="en">${c.ex}</p></div>`).join("\n")}
 </div>
 <p class="fact-sub">図は、よく使われる説明をもとに当サイトが描いたものです。例外もあるので、迷ったら例文ごと覚えてください。</p>
 </section>
@@ -643,7 +643,7 @@ const CONNECT = {
   slug: "connect",
   title: "英単語は、何とつなげると覚えやすい？",
   description: "語の部品、カタカナ語、絵、語呂合わせ、2 語セット、自分のこと。何とつなげると覚えやすく、どうつなげると逆効果になるのかを、研究の数字と図で見せます。",
-  updated: "2026-12-23",
+  updated: "2026-12-23", // 意味どうしのつなげ方を足した
 };
 
 const chain = (items) => `<p class="chain">${items.map((x) => (typeof x === "string" ? `<i>${x}</i>` : `<span class="${x[0]}"><b>${x[1]}</b>${x[2]}</span>`)).join("")}</p>`;
@@ -696,6 +696,36 @@ ${STAGES.map((s) => `<li class="fact-card"><h3>${s.name}<small>${s.when}</small>
 ${WAYS.map((w) => `<div class="fact-card way"><h3>${w.title}<small>${w.mark}</small></h3>${w.picture ? PICTURES[w.picture] : ""}${chain(w.chain)}<p class="fact-text">${w.text}</p>${wayChart(w)}<p class="fact-note"><a href="${w.url}">${w.source}</a></p></div>`).join("\n")}
 </div>
 <p class="fact-sub">どれも別々の研究なので、棒の長さをカードどうしで比べることはできません。</p>
+</section>
+<section class="story-part">
+<h2>意味どうしを、つなぐ。</h2>
+<div class="fact-pair">
+<div class="fact-card">
+<h3>1 つの語の中で</h3>
+${chain([["c1", "on", "面にくっついている"], "→", ["c2", "on the wall", "壁に"], ["c2", "on Monday", "月曜日に"]])}
+<p class="fact-text">いくつもの意味を、中心のイメージから広がるものとして覚えます。前置詞では、6 週間後の点が上がりました。</p>
+${key([["c1", "教える前"], ["c2", "6 週間後"]])}
+${pairs(PREPOSITIONS.map(([name, a, b]) => ({ name, values: [a, b], texts: [`${Math.round(a)} 点`, `${Math.round(b)} 点`] })), 100)}
+<p class="fact-text">動詞では、訳と例文で覚えた人と、差がありませんでした。別の実験では、訳で習った人を上回ったのは、図に「どう広がるか」の説明も付けた人だけでした。</p>
+<p class="fact-note"><a href="https://doi.org/10.20581/arele.23.0_153">長と川瀬 (2012)</a>。日本の大学生 133 人、in・on・at<br><a href="https://doi.org/10.15077/jjet.S45060">古荘 (2021)</a>。日本の大学生 32 人、動詞 22 語<br><a href="https://doi.org/10.24675/helesje.14.0_3">三ツ木と長嶋 (2015)</a>。日本の大学生 119 人、in・on・at。習った直後のテスト</p>
+</div>
+<div class="fact-card">
+<h3>似た語の間で</h3>
+${chain([["c1", "sound", "〜に聞こえる"], "↔", ["c2", "hear", "〜が聞こえる"]])}
+<p class="fact-text">日本語の訳が同じ語は、取り違えます。「〜に聞こえた」と言いたい所で、正しい sound より、hear と書いた人のほうが多くいました。</p>
+${bars(SOUND.map(([name, v], i) => ({ name, value: v, text: `約 ${v}%`, cls: i === 0 ? "c1" : "c2" })), 50)}
+<p class="fact-text">違いを 1 行で読むだけで使い分けられるか、を確かめた研究は見つけられませんでした。読んだあとに、選ぶ練習が要ります。</p>
+<p class="fact-note"><a href="https://koara.lib.keio.ac.jp/xoonips/modules/xoonips/detail.php?koara_id=KO90001001-20144215-0003">佐藤 (2014) の博士論文</a>。日本の大学生 319 人。割合は、当サイトが人数から計算した 3 問の平均</p>
+</div>
+</div>
+<div class="fact-card">
+<p class="fact-lead">2 つ目の意味は、ついでには覚えられません。</p>
+<p class="fact-note">意味を 1 つずつカードで覚えて、1 週間後に書けた割合</p>
+${bars(SECOND.map(([name, v], i) => ({ name, value: v, text: `${v}%`, cls: i === 2 ? "is-weak" : "c1" })), 100)}
+<p class="fact-text">知っている語の別の意味でも、新しい語を 1 つ覚えるのと、同じくらい手間がかかりました。3 つの差は、たまたまでも出るくらいの大きさです。</p>
+<p class="fact-note"><a href="https://doi.org/10.1017/S0272263124000317">González-Fernández と Webb (2024)</a>。スペインの大学生。カードで習った 36 人の値</p>
+</div>
+<p class="fact-so"><b>だから</b> アプリの単語の画面では、中心のイメージ・訳・例文を一緒に見せ、似た語には意味合いの違いを 1 行ずつ書いています。新しい単語では意味を 2 つまでにして、30 日後の復習で、似た語の中から選びます。<a href="../?page=map">意味の地図を開く</a></p>
 </section>
 <section class="story-part">
 <h2>逆効果になりやすい、つなげ方。</h2>
@@ -880,7 +910,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     const guide = loadGuide();
     const files = renderGuide(guide);
-    files.set("guide/guide.css", ["tokens.css", "guide/guide.css", "story.css", "mouth.css", "guide/pages.css", "charts.css"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"));
+    files.set("guide/guide.css", ["tokens.css", "guide/guide.css", "story.css", "mouth.css", "core-image.css", "guide/pages.css", "charts.css"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"));
     rmSync(join(ROOT, "public/guide"), { recursive: true, force: true });
     for (const [path, text] of files) {
       mkdirSync(join(ROOT, "public", path, ".."), { recursive: true });

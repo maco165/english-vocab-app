@@ -1,0 +1,16 @@
+/* 前置詞の中心のイメージの図 (src/data/images.js)。静的なページと、アプリの単語の画面で共通。g は基準になる物、d は動く物 */
+.core-image :is(.g, .d-line) {
+  fill: none;
+  stroke: var(--text-faint);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.core-image .d {
+  fill: var(--accent);
+}
+
+.core-image .d-line {
+  stroke: var(--accent);
+}

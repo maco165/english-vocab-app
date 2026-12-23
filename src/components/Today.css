@@ -130,7 +130,7 @@
 .new-word {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 18px;
 }
 
 .new-words-actions {

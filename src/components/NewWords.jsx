@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { knownIds } from "../utils/storage";
+import { Groups, Senses } from "./Meaning";
 import { Etymology, Ipa, WordLinks, WordTags, TechNote, Tip } from "./WordFacts";
 import Say from "./Say";
 import { ArrowIcon } from "./icons";
@@ -15,14 +16,10 @@ function Card({ word: w, known }) {
         <span className="word-ja">{w.japanese}</span>
       </div>
       <WordTags word={w} />
+      <Senses word={w} brief />
       <TechNote word={w} />
       <Tip word={w} />
-      <div>
-        <p className="word-example">
-          {w.example} <Say text={w.example} label="例文" />
-        </p>
-        <p className="word-example-ja">{w.exampleJa}</p>
-      </div>
+      <Groups word={w} known={known} />
       <WordLinks word={w} known={known} />
       <Etymology word={w} known={known} />
     </li>
