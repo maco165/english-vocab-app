@@ -37,11 +37,14 @@ export function grammarDue(done, log, today) {
   const states = cardStates(log.map((r) => ({ ...r, wordId: r.grammarId })));
   return Object.entries(done)
     .filter(([, nos]) => nos.length >= 3)
-    .map(([id]) => ({ id: Number(id), due: states.get(Number(id))?.due ?? today }))
+    .map(([id]) => ({ id: Number(id), due: states.get(Number(id))?.due ?? today, stage: states.get(Number(id))?.stage ?? 0 }))
     .filter((g) => g.due <= today)
     .sort((a, b) => a.due - b.due || a.id - b.id)
-    .map((g) => g.id);
+    .map(({ id, stage }) => ({ id, stage }));
 }
+
+// 復習が進むほど、自分で作る形にする: 形を選ぶ → 並べる → 間違いを直す → 自分で言う
+export const grammarForm = (stage) => ["choose", "choose", "order", "fix", "say"][stage] ?? "order";
 
 export const isMastered = (state) => state?.stage === MASTERED;
 

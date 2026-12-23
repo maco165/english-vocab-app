@@ -1,3 +1,5 @@
+import { MORE_SEEDS } from "./seeds.js";
+
 // 学ぶ理由ごとの道すじ。サイト全体の枠組み「なぜ → どこで詰まる → 何から → どう練習 → 本物で試す」の、理由で変わる所をまとめる。
 // アプリの道すじの画面 (Path.jsx) と、静的なページ /approach/ (scripts/build-guide.mjs) の両方で使う
 
@@ -21,6 +23,7 @@ export const PATHS = [
   {
     key: "tech",
     aim: "read",
+    short: "技術",
     label: "技術の文書やログを読みたい",
     who: "エンジニアなど",
     exam: "tech",
@@ -54,11 +57,13 @@ export const PATHS = [
       { en: "This option is deprecated and will be removed in a future release.", ja: "この選択肢は非推奨で、今後の版で取り除かれる", point: "will be removed は「取り除かれる予定」。使い続けると動かなくなる、という知らせです。", action: "使っている道具の更新の記録で、removed を 1 つ探す" },
       { en: "You must have permission to access this resource.", ja: "この資源を使うには、許可が要る", point: "must は「必ず要る」、should は「したほうがよい」、may は「してもよい」。文書では、この差が大事です。", action: "読んでいる文書で must を 1 つ見つけ、守らないとどうなるかを考える" },
       { en: "The request was canceled before it could be completed.", ja: "要求は、完了する前に取り消された", point: "was canceled が本当の動詞。before の後ろは、いつの話かの説明です。", action: "公式の文書を 1 段落だけ、翻訳を使わずに読む" },
+      ...MORE_SEEDS.tech,
     ],
   },
   {
     key: "exam",
     aim: "read",
+    short: "試験",
     label: "試験のために、順番に学びたい",
     who: "学生・受験する人",
     exam: null,
@@ -92,11 +97,13 @@ export const PATHS = [
       { en: "This is the city where I was born.", ja: "ここは、私が生まれた街だ", point: "where の後ろは、どんな街かの説明です。", action: "過去問を 1 問、時間を計って解き、迷った理由を 1 行で書く" },
       { en: "He is as tall as his father.", ja: "彼は父親と同じくらい背が高い", point: "as と as の間に、比べるものを入れます。", action: "間違えた問題を 1 つ選び、同じ形の文を文法のページで並べる" },
       { en: "Not knowing what to do, he asked for help.", ja: "何をすべきか分からず、彼は助けを求めた", point: "先頭の Not knowing は、he の様子の説明です。", action: "昨日間違えた問題だけを、もう一度解く" },
+      ...MORE_SEEDS.exam,
     ],
   },
   {
     key: "talk",
     aim: "speak",
+    short: "会話",
     label: "海外の人と話したい",
     who: "旅行・仕事・友だち",
     exam: "junior",
@@ -130,11 +137,13 @@ export const PATHS = [
       { en: "What do you recommend?", ja: "おすすめは何ですか？", point: "店でも仕事でも使えます。答えは I recommend 〜 で始まることが多い形です。", action: "好きな店を 1 つ、I recommend で紹介する" },
       { en: "Let me think for a second.", ja: "少し考えさせてください。", point: "考える時間を作る一言。間が空いても、気まずくなりません。", action: "AI に「英語で簡単な質問を 3 つして」と頼み、声に出して答える" },
       { en: "It was nice talking with you.", ja: "お話しできて楽しかったです。", point: "別れるときの一言。会ったばかりの人にも使えます。", action: "今日あったことを、英語 1 文で言う" },
+      ...MORE_SEEDS.talk,
     ],
   },
   {
     key: "admire",
     aim: "speak",
+    short: "憧れ",
     label: "話せる人に、憧れている",
     who: "理由は、それで十分です",
     exam: "junior",
@@ -168,7 +177,47 @@ export const PATHS = [
       { en: "Let's give it a try.", ja: "試しにやってみよう。", point: "give it a try は「ギヴィラトライ」のようにつながります。", action: "好きな動画の 5 秒だけを、くり返しまねる" },
       { en: "I couldn't agree more.", ja: "まったく同感です。", point: "形は否定でも、「これ以上ないほど賛成」という意味です。", action: "鏡の前で、表情も付けて言う" },
       { en: "I'll figure it out.", ja: "なんとかします。", point: "figure out は「考えて答えを見つける」。it は間に入ります。", action: "昨日の一言を、何も見ずに言う" },
+      ...MORE_SEEDS.admire,
     ],
+  },
+];
+
+// どの方法にも、効く所と足りない所がある (/approach/ に載せる)
+export const METHODS = [
+  {
+    name: "思い出すクイズ",
+    good: "1 週間後に覚えていた単語は、テストを続けた人が約 80%、読み直しだけの人が約 36%。",
+    but: "この実験で見たのは、訳を思い出す力だけ。読む速さや、話す力までは分かりません。",
+    source: "Karpicke と Roediger (2008)",
+    url: "https://doi.org/10.1126/science.1152408",
+  },
+  {
+    name: "音の聞き分け",
+    good: "79 の研究のまとめで、聞き取る力がはっきり伸びました。",
+    but: "自分の話す音に移る分は小さく、練習していない単語では約 4.5% の伸び。",
+    source: "Uchihara ほか (2024)。31 の研究。要旨で確認",
+    url: "https://doi.org/10.1017/s0142716424000195",
+  },
+  {
+    name: "語源や由来",
+    good: "慣用句の意味は、由来を読んだほうが少し多く残りました（63% と 58%）。",
+    but: "形は、絵で覚えたほうが残りました（48% と 58%）。",
+    source: "Vasiljevic (2015)。日本の大学生 36 人",
+    url: "https://e-flt.nus.edu.sg/wp-content/uploads/2020/09/v12n12015/vasiljevic.pdf",
+  },
+  {
+    name: "AI などの会話プログラム",
+    good: "17 の研究のまとめで、中くらいの効果。練習する形をしぼり、やることを決め、直してもらう作りが有効でした。",
+    but: "いまの AI の直し方には、正確でないものがあります。12 の研究を見たまとめで、いちばん多い課題でした。",
+    source: "Bibauw ほか (2022)。課題は Metruk (2026)。どちらも要旨で確認",
+    url: "https://doi.org/10.64152/10125/73488",
+  },
+  {
+    name: "憧れ・やる気",
+    good: "英語を使う自分を思い描ける人ほど、努力する気持ちが強い傾向（相関 0.61）。",
+    but: "成績との結びつきは弱め（0.20）。気持ちだけでは、力になりません。",
+    source: "Al-Hoorie (2018)。要旨で確認",
+    url: "https://doi.org/10.14746/ssllt.2018.8.4.2",
   },
 ];
 

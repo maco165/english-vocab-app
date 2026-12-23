@@ -1,0 +1,1010 @@
+[
+ {
+  "id": "exam-01",
+  "level": 1,
+  "title": "図書室のお知らせ",
+  "kind": "学校のお知らせ",
+  "lines": [
+   {
+    "en": "The school library will be closed next Monday.",
+    "ja": "学校の図書室は、次の月曜日に閉まります。",
+    "grammar": 8,
+    "note": "will be closed は「閉まっている予定」です。"
+   },
+   {
+    "en": "We are going to clean the room and move some books.",
+    "ja": "部屋を掃除して、本をいくらか動かす予定です。",
+    "grammar": 8,
+    "note": "are going to は、もう決めてある予定を表します。"
+   },
+   {
+    "en": "On Monday, you can study in Room 12.",
+    "ja": "月曜日は、12 番教室で勉強できます。",
+    "grammar": 9,
+    "note": "can は「〜してもよい」という許可の意味にもなります。"
+   },
+   {
+    "en": "The library will open again on Tuesday at 9 a.m.",
+    "ja": "図書室は、火曜日の午前 9 時にまた開きます。",
+    "grammar": 27,
+    "note": "曜日には on、時刻には at を使います。"
+   },
+   {
+    "en": "You can borrow five books this week.",
+    "ja": "今週は、本を 5 冊借りられます。",
+    "grammar": 9,
+    "note": "borrow は「借りる」。「貸す」は lend です。"
+   },
+   {
+    "en": "Please return them by December 20.",
+    "ja": "それらを 12 月 20 日までに返してください。",
+    "grammar": 29,
+    "note": "by は「〜までに」。期限を表します。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "月曜日に図書室が閉まるのは、なぜですか？",
+    "choices": [
+     "掃除をして、本を動かすから",
+     "学校が休みだから",
+     "新しい本を買うから"
+    ],
+    "answer": 0,
+    "line": 1,
+    "why": "2 行目の「clean the room and move some books」から分かります。"
+   },
+   {
+    "q": "月曜日は、どこで勉強できますか？",
+    "choices": [
+     "図書室",
+     "9 番教室",
+     "12 番教室"
+    ],
+    "answer": 2,
+    "line": 2,
+    "why": "3 行目の「you can study in Room 12」から分かります。9 は、火曜日に開く時刻です。"
+   },
+   {
+    "q": "今週、本は何冊借りられますか？",
+    "choices": [
+     "12 冊",
+     "5 冊",
+     "20 冊"
+    ],
+    "answer": 1,
+    "line": 4,
+    "why": "5 行目の「You can borrow five books this week」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "exam-02",
+  "level": 1,
+  "title": "誕生日会のさそい",
+  "kind": "友だちへのメール",
+  "lines": [
+   {
+    "en": "Hi Ken, my birthday party is this Saturday.",
+    "ja": "こんにちは、ケン。私の誕生日会は今週の土曜日です。",
+    "grammar": 31,
+    "note": "is は「＝」の働き。this Saturday に on は付けません。"
+   },
+   {
+    "en": "It starts at three o'clock at my house.",
+    "ja": "それは 3 時に、私の家で始まります。",
+    "grammar": 27,
+    "note": "at three o'clock は時刻、at my house は場所です。"
+   },
+   {
+    "en": "My mother is going to make a big cake.",
+    "ja": "母が大きなケーキを作る予定です。",
+    "grammar": 8,
+    "note": "is going to は、もう決めてある予定を表します。"
+   },
+   {
+    "en": "You don't need to bring a present.",
+    "ja": "プレゼントを持ってくる必要はありません。",
+    "grammar": 14,
+    "note": "don't need to は「しなくてよい」。禁止ではありません。"
+   },
+   {
+    "en": "But please bring your guitar because we want to sing.",
+    "ja": "でも、私たちは歌いたいので、ギターを持ってきてください。",
+    "grammar": 26,
+    "note": "because の後ろが理由です。"
+   },
+   {
+    "en": "Can you come with your sister?",
+    "ja": "妹さんといっしょに来られますか？",
+    "grammar": 9,
+    "note": "can を主語の前に出すと、質問になります。"
+   },
+   {
+    "en": "Please call me by Thursday.",
+    "ja": "木曜日までに電話をください。",
+    "grammar": 29,
+    "note": "by は「〜までに」。until (〜までずっと) と違います。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "ケンは、何を持っていけばよいですか？",
+    "choices": [
+     "プレゼント",
+     "ギター",
+     "ケーキ"
+    ],
+    "answer": 1,
+    "line": 4,
+    "why": "5 行目の「please bring your guitar」から分かります。プレゼントは要らないと書いてあります。"
+   },
+   {
+    "q": "ケーキを作るのは、だれですか？",
+    "choices": [
+     "メールを書いた人の母",
+     "メールを書いた人",
+     "ケンの妹"
+    ],
+    "answer": 0,
+    "line": 2,
+    "why": "3 行目の「My mother is going to make a big cake」から分かります。"
+   },
+   {
+    "q": "ケンは、いつまでに電話をしますか？",
+    "choices": [
+     "土曜日",
+     "3 時",
+     "木曜日"
+    ],
+    "answer": 2,
+    "line": 6,
+    "why": "7 行目の「by Thursday」から分かります。土曜日は、会の日です。"
+   }
+  ]
+ },
+ {
+  "id": "exam-03",
+  "level": 1,
+  "title": "駅の黒い犬",
+  "kind": "物語",
+  "lines": [
+   {
+    "en": "Yuki was walking home in the rain.",
+    "ja": "ユキは雨の中を歩いて家に帰るところだった。",
+    "grammar": 4,
+    "note": "was walking は「歩いている途中だった」。walk home に to は要りません。"
+   },
+   {
+    "en": "She saw a small black dog near the station.",
+    "ja": "彼女は駅の近くで、小さな黒い犬を見た。",
+    "grammar": 3,
+    "note": "saw は see の過去形。初めて出る犬なので a が付きます。"
+   },
+   {
+    "en": "It was wet and looked hungry.",
+    "ja": "それはぬれていて、おなかがすいているように見えた。",
+    "grammar": 31,
+    "note": "look の後ろに様子の語が来ると「〜に見える」です。"
+   },
+   {
+    "en": "She gave the dog some bread.",
+    "ja": "彼女はその犬にパンをあげた。",
+    "grammar": 33,
+    "note": "give の後ろは「だれに」「何を」の順番です。"
+   },
+   {
+    "en": "Then an old man came and said, \"That is my dog!\"",
+    "ja": "すると、おじいさんが来て、「それは私の犬だ！」と言った。",
+    "grammar": 3,
+    "note": "came と said の 2 つの過去形を、and がつないでいます。"
+   },
+   {
+    "en": "He was very happy, and he thanked her many times.",
+    "ja": "彼はとても喜び、彼女に何度もお礼を言った。",
+    "grammar": 25,
+    "note": "thank は、後ろにすぐ人を置けます。"
+   },
+   {
+    "en": "The next day, he gave her some flowers.",
+    "ja": "次の日、彼は彼女に花をあげた。",
+    "grammar": 33,
+    "note": "he はおじいさん、her はユキ。だれがあげたかに注意します。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "ユキは、犬に何をあげましたか？",
+    "choices": [
+     "水",
+     "花",
+     "パン"
+    ],
+    "answer": 2,
+    "line": 3,
+    "why": "4 行目の「She gave the dog some bread」から分かります。花は、後でユキがもらった物です。"
+   },
+   {
+    "q": "おじいさんは、どんな人でしたか？",
+    "choices": [
+     "駅で働く人",
+     "犬の飼い主",
+     "花屋の人"
+    ],
+    "answer": 1,
+    "line": 4,
+    "why": "5 行目の「That is my dog!」から分かります。"
+   },
+   {
+    "q": "次の日、何がありましたか？",
+    "choices": [
+     "ユキが花をもらった",
+     "ユキが花をあげた",
+     "ユキが犬をもらった"
+    ],
+    "answer": 0,
+    "line": 6,
+    "why": "7 行目の「he gave her some flowers」から分かります。あげたのは、おじいさんです。"
+   }
+  ]
+ },
+ {
+  "id": "exam-04",
+  "level": 1,
+  "title": "好きな教科の調査",
+  "kind": "グラフの説明",
+  "lines": [
+   {
+    "en": "We asked 40 students about their favorite subjects.",
+    "ja": "私たちは 40 人の生徒に、好きな教科について聞いた。",
+    "grammar": 3,
+    "note": "ask は「人」を先に、about で「何について」を足します。"
+   },
+   {
+    "en": "This graph shows the answers.",
+    "ja": "このグラフは、その答えを示している。",
+    "grammar": 1,
+    "note": "グラフの説明は、This graph shows で始まることが多い形です。"
+   },
+   {
+    "en": "English was the most popular subject with 15 students.",
+    "ja": "英語が 15 人で、いちばん人気のある教科だった。",
+    "grammar": 20,
+    "note": "長い形容詞の最上級は、the most を前に付けます。"
+   },
+   {
+    "en": "Science was second, and 12 students chose it.",
+    "ja": "理科は 2 番目で、12 人の生徒がそれを選んだ。",
+    "grammar": 25,
+    "note": "it は理科。chose は choose の過去形です。"
+   },
+   {
+    "en": "Ten students chose music because they enjoy singing.",
+    "ja": "10 人の生徒は、歌うのが楽しいので音楽を選んだ。",
+    "grammar": 26,
+    "note": "enjoy の後ろは singing。to sing にはしません。"
+   },
+   {
+    "en": "Only three students liked math the best.",
+    "ja": "数学がいちばん好きな生徒は、3 人だけだった。",
+    "grammar": 20,
+    "note": "the best は「いちばん」。Only は「〜だけ」です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "2 番目に人気のある教科は、何ですか？",
+    "choices": [
+     "英語",
+     "理科",
+     "音楽"
+    ],
+    "answer": 1,
+    "line": 3,
+    "why": "4 行目の「Science was second」から分かります。"
+   },
+   {
+    "q": "音楽を選んだ生徒の理由は、何ですか？",
+    "choices": [
+     "先生が好きだから",
+     "楽器をひけるから",
+     "歌うのが楽しいから"
+    ],
+    "answer": 2,
+    "line": 4,
+    "why": "5 行目の「because they enjoy singing」から分かります。"
+   },
+   {
+    "q": "数学を選んだ生徒は、何人ですか？",
+    "choices": [
+     "3 人",
+     "10 人",
+     "12 人"
+    ],
+    "answer": 0,
+    "line": 5,
+    "why": "6 行目の「Only three students liked math the best」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "exam-05",
+  "level": 2,
+  "title": "ホームステイのお礼",
+  "kind": "手紙",
+  "lines": [
+   {
+    "en": "Dear Mr. and Mrs. Brown, thank you for everything you did for me.",
+    "ja": "ブラウンご夫妻へ。私にしてくださったすべてのことに感謝します。",
+    "grammar": 17,
+    "note": "everything の後ろに that が省かれ、you did for me が説明です。"
+   },
+   {
+    "en": "I have been back in Japan for a week.",
+    "ja": "日本に戻って 1 週間になります。",
+    "grammar": 5,
+    "note": "have been は「ずっと〜の状態だ」。for の後ろは長さです。"
+   },
+   {
+    "en": "I miss the pancakes that you made every morning.",
+    "ja": "毎朝作ってくださったパンケーキが恋しいです。",
+    "grammar": 17,
+    "note": "miss は「無くてさびしい」。that の後ろがパンケーキの説明です。"
+   },
+   {
+    "en": "My English is still not perfect, but I am not afraid of speaking now.",
+    "ja": "私の英語はまだ完璧ではありませんが、いまは話すのがこわくありません。",
+    "grammar": 15,
+    "note": "of の後ろなので、speak は speaking の形になります。"
+   },
+   {
+    "en": "My parents were surprised to see my photos of the farm.",
+    "ja": "両親は、農場の私の写真を見て驚きました。",
+    "grammar": 14,
+    "note": "気持ちの語の後ろの to see は「見て」。理由を表します。"
+   },
+   {
+    "en": "They want you to visit us in Japan next spring.",
+    "ja": "両親は、来年の春、お二人に日本の私たちを訪ねてほしいと思っています。",
+    "grammar": 55,
+    "note": "want you to visit は、visit するのが you だという形です。"
+   },
+   {
+    "en": "Please tell me when you can come.",
+    "ja": "いつ来られるか、教えてください。",
+    "grammar": 51,
+    "note": "文の途中の疑問は you can come と、普通の語順です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "この人は、日本に戻ってどのくらいですか？",
+    "choices": [
+     "1 週間",
+     "1 か月",
+     "1 年"
+    ],
+    "answer": 0,
+    "line": 1,
+    "why": "2 行目の「for a week」から分かります。"
+   },
+   {
+    "q": "この人の両親は、何を望んでいますか？",
+    "choices": [
+     "自分たちがブラウン夫妻を訪ねたい",
+     "ブラウン夫妻に日本へ来てほしい",
+     "子どもに、もう一度行ってほしい"
+    ],
+    "answer": 1,
+    "line": 5,
+    "why": "6 行目の「They want you to visit us in Japan」から分かります。訪ねるのは you です。"
+   },
+   {
+    "q": "この人の英語について、正しいのはどれですか？",
+    "choices": [
+     "完璧になり、話すのもこわくない",
+     "完璧ではなく、話すのもまだこわい",
+     "完璧ではないが、話すのはこわくない"
+    ],
+    "answer": 2,
+    "line": 3,
+    "why": "4 行目の「not perfect, but I am not afraid of speaking now」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "exam-06",
+  "level": 2,
+  "title": "ミツバチのダンス",
+  "kind": "説明文",
+  "lines": [
+   {
+    "en": "Bees have an interesting way to share information.",
+    "ja": "ミツバチには、情報を分け合うおもしろい方法がある。",
+    "grammar": 14,
+    "note": "to share は way の説明で「分け合うための方法」です。"
+   },
+   {
+    "en": "When a bee finds good flowers, it flies back to its home.",
+    "ja": "1 匹のハチがよい花を見つけると、それは家に飛んで帰る。",
+    "grammar": 26,
+    "note": "When の部分はカンマまで。本当の動詞は flies です。"
+   },
+   {
+    "en": "Then it dances in front of the other bees.",
+    "ja": "それから、ほかのハチの前で踊る。",
+    "grammar": 1,
+    "note": "it は花を見つけたハチ。in front of は「〜の前で」です。"
+   },
+   {
+    "en": "The dance tells them where the flowers are.",
+    "ja": "その踊りは、花がどこにあるかを彼らに教える。",
+    "grammar": 51,
+    "note": "where の後ろは the flowers are と、普通の語順です。"
+   },
+   {
+    "en": "A longer dance means that the flowers are farther away.",
+    "ja": "踊りが長いほうが、花はより遠くにあるという意味になる。",
+    "grammar": 19,
+    "note": "longer も farther も比較級。farther は far の変化した形です。"
+   },
+   {
+    "en": "After watching the dance, the other bees fly to the flowers.",
+    "ja": "踊りを見た後、ほかのハチは花へ飛んでいく。",
+    "grammar": 15,
+    "note": "After の後ろの watching は「見ること」。見るのはほかのハチです。"
+   },
+   {
+    "en": "Scientists have studied this dance for many years.",
+    "ja": "科学者は、この踊りを何年も研究してきた。",
+    "grammar": 5,
+    "note": "have studied と for で、いままで続いてきたことを表します。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "長い踊りは、何を表しますか？",
+    "choices": [
+     "花がたくさんあること",
+     "花が大きいこと",
+     "花が遠くにあること"
+    ],
+    "answer": 2,
+    "line": 4,
+    "why": "5 行目の「the flowers are farther away」から分かります。"
+   },
+   {
+    "q": "よい花を見つけたハチは、まず何をしますか？",
+    "choices": [
+     "家に飛んで帰る",
+     "その花の上で踊る",
+     "ほかのハチが来るのを待つ"
+    ],
+    "answer": 0,
+    "line": 1,
+    "why": "2 行目の「it flies back to its home」から分かります。踊るのは、その後です。"
+   },
+   {
+    "q": "踊りを見たハチは、その後どうしますか？",
+    "choices": [
+     "いっしょに踊る",
+     "花へ飛んでいく",
+     "家で待つ"
+    ],
+    "answer": 1,
+    "line": 5,
+    "why": "6 行目の「the other bees fly to the flowers」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "exam-07",
+  "level": 2,
+  "title": "川の掃除の日",
+  "kind": "市のお知らせ",
+  "lines": [
+   {
+    "en": "Our city will hold a river cleaning day on Sunday, October 4.",
+    "ja": "私たちの市は、10 月 4 日の日曜日に、川の掃除の日を開きます。",
+    "grammar": 27,
+    "note": "hold は「持つ」ではなく「(行事を) 開く」です。"
+   },
+   {
+    "en": "Anyone who wants to help can join for free.",
+    "ja": "手伝いたい人はだれでも、無料で参加できます。",
+    "grammar": 17,
+    "note": "who wants to help は Anyone の説明。本当の動詞は can join です。"
+   },
+   {
+    "en": "Children under 12 must come with a parent.",
+    "ja": "12 歳未満の子どもは、親といっしょに来なければなりません。",
+    "grammar": 10,
+    "note": "under 12 は「12 歳未満」。12 歳は入りません。"
+   },
+   {
+    "en": "Gloves and bags will be given to everyone.",
+    "ja": "手袋と袋は、全員に渡されます。",
+    "grammar": 13,
+    "note": "will be given は「渡される」。もらう側は to の後ろです。"
+   },
+   {
+    "en": "If it rains, the event will be moved to the next Sunday.",
+    "ja": "雨が降ったら、行事は次の日曜日に移されます。",
+    "grammar": 26,
+    "note": "If の中は、先の話でも will を使わず rains です。"
+   },
+   {
+    "en": "Last year, more than 200 people joined us.",
+    "ja": "去年は、200 人より多くの人が参加しました。",
+    "grammar": 3,
+    "note": "Last year があるので、joined は去年の話です。"
+   },
+   {
+    "en": "To join, send an email to the city office by September 25.",
+    "ja": "参加するには、9 月 25 日までに市役所へメールを送ってください。",
+    "grammar": 14,
+    "note": "文の先頭の To join は「参加するには」。目的を表します。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "雨が降ったら、どうなりますか？",
+    "choices": [
+     "次の日曜日に行う",
+     "中止になる",
+     "雨の中でも行う"
+    ],
+    "answer": 0,
+    "line": 4,
+    "why": "5 行目の「will be moved to the next Sunday」から分かります。"
+   },
+   {
+    "q": "10 歳の子どもは、どうすれば参加できますか？",
+    "choices": [
+     "手袋を持っていく",
+     "子どもだけで行く",
+     "親といっしょに行く"
+    ],
+    "answer": 2,
+    "line": 2,
+    "why": "3 行目の「Children under 12 must come with a parent」から分かります。"
+   },
+   {
+    "q": "参加したい人は、まず何をしますか？",
+    "choices": [
+     "市役所に電話をする",
+     "市役所にメールを送る",
+     "当日、川へ直接行く"
+    ],
+    "answer": 1,
+    "line": 6,
+    "why": "7 行目の「send an email to the city office」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "exam-08",
+  "level": 2,
+  "title": "自転車で通おう",
+  "kind": "意見文",
+  "lines": [
+   {
+    "en": "I think more people should go to work by bike.",
+    "ja": "もっと多くの人が、自転車で仕事に行くべきだと思う。",
+    "grammar": 11,
+    "note": "I think と should で、書き手の意見を最初に出しています。"
+   },
+   {
+    "en": "First, riding a bike is good for your health.",
+    "ja": "第一に、自転車に乗ることは健康によい。",
+    "grammar": 15,
+    "note": "主語は riding a bike の全体で「自転車に乗ること」です。"
+   },
+   {
+    "en": "Second, it is cheaper than using a car or a train.",
+    "ja": "第二に、それは車や電車を使うより安い。",
+    "grammar": 19,
+    "note": "it は自転車に乗ること。than の後ろが比べる相手です。"
+   },
+   {
+    "en": "Some people say that it is dangerous to ride on busy roads.",
+    "ja": "混んだ道で乗るのは危ない、と言う人もいる。",
+    "grammar": 54,
+    "note": "Some people say は、反対の意見を出す合図です。"
+   },
+   {
+    "en": "That is true, but the city can make safer roads for bikes.",
+    "ja": "それは本当だが、市は自転車のために、より安全な道を作れる。",
+    "grammar": 25,
+    "note": "いったん認めて、but の後ろで言い返しています。"
+   },
+   {
+    "en": "If we had more bike roads, our town would be quieter and cleaner.",
+    "ja": "自転車の道がもっとあれば、私たちの町は、もっと静かできれいになるのに。",
+    "grammar": 22,
+    "note": "had は過去形でも、いまの話。実際は道が足りません。"
+   },
+   {
+    "en": "For these reasons, I believe that bikes are the best choice for short trips.",
+    "ja": "これらの理由から、短い移動には自転車がいちばんよいと、私は信じる。",
+    "grammar": 20,
+    "note": "For these reasons は、まとめに入る合図です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "書き手が 2 番目にあげた理由は、何ですか？",
+    "choices": [
+     "車や電車より速い",
+     "車や電車より安い",
+     "健康によい"
+    ],
+    "answer": 1,
+    "line": 2,
+    "why": "3 行目の「it is cheaper than using a car or a train」から分かります。健康は 1 番目の理由です。"
+   },
+   {
+    "q": "書き手は、自転車のどんな問題を認めていますか？",
+    "choices": [
+     "混んだ道では危ないこと",
+     "雨の日に乗れないこと",
+     "遠くまで行くと疲れること"
+    ],
+    "answer": 0,
+    "line": 3,
+    "why": "4 行目の「dangerous to ride on busy roads」から分かります。次の文で That is true と認めています。"
+   },
+   {
+    "q": "書き手の町の、自転車の道について正しいのはどれですか？",
+    "choices": [
+     "もうたくさんある",
+     "来年増えると決まった",
+     "いまは十分に無い"
+    ],
+    "answer": 2,
+    "line": 5,
+    "why": "6 行目の「If we had more bike roads」から分かります。いまの事実と反対のことを言う形です。"
+   }
+  ]
+ },
+ {
+  "id": "exam-09",
+  "level": 3,
+  "title": "忘れた切符と弟",
+  "kind": "物語",
+  "lines": [
+   {
+    "en": "When Mia arrived at the theater, the play had already started.",
+    "ja": "ミアが劇場に着いたとき、劇はもう始まっていた。",
+    "grammar": 7,
+    "note": "had started は、着いた時より前に起きたことを表します。"
+   },
+   {
+    "en": "What was worse, she had left her ticket on the kitchen table.",
+    "ja": "さらに悪いことに、彼女は切符を台所のテーブルに置いてきていた。",
+    "grammar": 7,
+    "note": "What was worse は「さらに悪いことに」。leave は「置き忘れる」です。"
+   },
+   {
+    "en": "If she had checked her bag before leaving, she would have noticed the mistake.",
+    "ja": "出る前にかばんを確かめていたら、彼女はその間違いに気づいただろう。",
+    "grammar": 23,
+    "note": "実際には確かめず、気づかなかったという意味です。"
+   },
+   {
+    "en": "Feeling disappointed, she sat down on a bench outside.",
+    "ja": "がっかりして、彼女は外のベンチに座った。",
+    "grammar": 37,
+    "note": "先頭の Feeling は、she がどんな気持ちだったかの説明です。"
+   },
+   {
+    "en": "Then she saw her brother running toward her with the ticket.",
+    "ja": "そのとき、弟が切符を持って自分のほうへ走ってくるのが見えた。",
+    "grammar": 50,
+    "note": "saw + 人 + running で「人が走っているのを見た」です。"
+   },
+   {
+    "en": "He had come by bike so that she could see the play.",
+    "ja": "彼女が劇を見られるように、彼は自転車で来たのだった。",
+    "grammar": 9,
+    "note": "so that 〜 could は「〜できるように」。目的を表します。"
+   },
+   {
+    "en": "Never had she been so happy to see him.",
+    "ja": "彼に会ってこんなにうれしかったことは、一度も無かった。",
+    "grammar": 45,
+    "note": "Never が前に出て、had she と質問のような語順になります。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "ミアが劇場に着いたとき、劇はどうなっていましたか？",
+    "choices": [
+     "まだ始まっていなかった",
+     "もう終わっていた",
+     "もう始まっていた"
+    ],
+    "answer": 2,
+    "line": 0,
+    "why": "1 行目の「the play had already started」から分かります。"
+   },
+   {
+    "q": "ミアは、家でかばんを確かめましたか？",
+    "choices": [
+     "確かめて、切符が無いと気づいた",
+     "確かめなかった",
+     "確かめたが、気づかなかった"
+    ],
+    "answer": 1,
+    "line": 2,
+    "why": "3 行目の「If she had checked her bag」から分かります。実際とは反対のことを言う形です。"
+   },
+   {
+    "q": "弟が来たのは、何のためですか？",
+    "choices": [
+     "ミアが劇を見られるようにするため",
+     "ミアといっしょに劇を見るため",
+     "ミアを家に連れて帰るため"
+    ],
+    "answer": 0,
+    "line": 5,
+    "why": "6 行目の「so that she could see the play」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "exam-10",
+  "level": 3,
+  "title": "高校生の睡眠",
+  "kind": "グラフの説明",
+  "lines": [
+   {
+    "en": "This graph shows how long high school students sleep on weekdays.",
+    "ja": "このグラフは、高校生が平日にどのくらい長く眠るかを示している。",
+    "grammar": 51,
+    "note": "how long の後ろは students sleep と、普通の語順です。"
+   },
+   {
+    "en": "About half of the students surveyed sleep less than seven hours.",
+    "ja": "調査された生徒の約半分は、眠る時間が 7 時間より少ない。",
+    "grammar": 36,
+    "note": "surveyed は students の説明。本当の動詞は sleep です。"
+   },
+   {
+    "en": "First-year students sleep the longest, while third-year students sleep the least.",
+    "ja": "1 年生がいちばん長く眠り、一方で 3 年生がいちばん少ない。",
+    "grammar": 20,
+    "note": "while は「一方で」。least は little の最上級です。"
+   },
+   {
+    "en": "The main reason given for short sleep was using smartphones late at night.",
+    "ja": "短い睡眠についてあげられた主な理由は、夜遅くにスマートフォンを使うことだった。",
+    "grammar": 36,
+    "note": "given for short sleep は reason の説明。本当の動詞は was です。"
+   },
+   {
+    "en": "Homework was the second most common reason.",
+    "ja": "宿題は、2 番目に多い理由だった。",
+    "grammar": 20,
+    "note": "the second と最上級で「2 番目に〜」になります。"
+   },
+   {
+    "en": "Students who sleep more tend to say that they can concentrate in class.",
+    "ja": "より多く眠る生徒は、授業で集中できると言うことが多い。",
+    "grammar": 17,
+    "note": "who sleep more が説明。tend to は「〜する傾向がある」です。"
+   },
+   {
+    "en": "However, the survey does not prove that sleep is the only cause of this.",
+    "ja": "しかし、この調査は、睡眠がこのことのただ一つの原因だと証明してはいない。",
+    "grammar": null,
+    "note": "However の後ろは、言いすぎを防ぐための大事な注意です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "眠る時間がいちばん少ないのは、だれですか？",
+    "choices": [
+     "1 年生",
+     "3 年生",
+     "2 年生"
+    ],
+    "answer": 1,
+    "line": 2,
+    "why": "3 行目の「third-year students sleep the least」から分かります。1 年生は、いちばん長いほうです。"
+   },
+   {
+    "q": "眠る時間が短い理由で、いちばん多いのは何ですか？",
+    "choices": [
+     "宿題",
+     "朝早い部活動",
+     "夜遅くのスマートフォン"
+    ],
+    "answer": 2,
+    "line": 3,
+    "why": "4 行目の「The main reason」と「using smartphones late at night」から分かります。"
+   },
+   {
+    "q": "この調査について、正しいのはどれですか？",
+    "choices": [
+     "睡眠だけが集中の原因だとは、証明していない",
+     "睡眠だけが集中の原因だと、証明した",
+     "よく眠る生徒は集中できないと、示した"
+    ],
+    "answer": 0,
+    "line": 6,
+    "why": "7 行目の「does not prove that sleep is the only cause」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "exam-11",
+  "level": 3,
+  "title": "屋上の緑",
+  "kind": "説明文",
+  "lines": [
+   {
+    "en": "In large cities, the summer heat is becoming a serious problem.",
+    "ja": "大きな都市では、夏の暑さが深刻な問題になりつつある。",
+    "grammar": 2,
+    "note": "is becoming は「だんだん〜になっている」という変化です。"
+   },
+   {
+    "en": "Covered with concrete, the ground stores heat during the day.",
+    "ja": "コンクリートにおおわれているので、地面は昼の間に熱をためる。",
+    "grammar": 37,
+    "note": "先頭の Covered は ground の説明。stores は動詞で「ためる」です。"
+   },
+   {
+    "en": "What some cities have started to do is grow plants on roofs.",
+    "ja": "いくつかの都市が始めたことは、屋上で植物を育てることだ。",
+    "grammar": 56,
+    "note": "What から do までが主語。本当の動詞は is です。"
+   },
+   {
+    "en": "The plants keep the buildings cool, which reduces the use of electricity.",
+    "ja": "植物は建物を涼しく保ち、それが電気の使用を減らす。",
+    "grammar": 34,
+    "note": "keep + 物 + 様子で「物を〜に保つ」。which は前の内容を受けます。"
+   },
+   {
+    "en": "They also give birds and insects a place to live.",
+    "ja": "それらはまた、鳥や虫に住む場所を与える。",
+    "grammar": 33,
+    "note": "give の後ろは「だれに」「何を」の順番です。"
+   },
+   {
+    "en": "Not only do these gardens help nature, but they also please people.",
+    "ja": "これらの庭は自然を助けるだけでなく、人々も喜ばせる。",
+    "grammar": 45,
+    "note": "Not only が前に出て、do が主語の前に来ています。"
+   },
+   {
+    "en": "However, it costs a lot to build and care for them.",
+    "ja": "しかし、それらを作って手入れをするには、多くのお金がかかる。",
+    "grammar": 14,
+    "note": "it は形だけの主語。care for は「手入れをする」です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "地面が熱をためるのは、なぜですか？",
+    "choices": [
+     "コンクリートにおおわれているから",
+     "車がたくさん通るから",
+     "植物が熱を出すから"
+    ],
+    "answer": 0,
+    "line": 1,
+    "why": "2 行目の「Covered with concrete」から分かります。"
+   },
+   {
+    "q": "電気の使用が減るのは、なぜですか？",
+    "choices": [
+     "屋上で電気を作るから",
+     "植物が建物を涼しく保つから",
+     "人々が外で過ごすから"
+    ],
+    "answer": 1,
+    "line": 3,
+    "why": "4 行目の「keep the buildings cool, which reduces the use of electricity」から分かります。"
+   },
+   {
+    "q": "屋上の庭の問題は、何ですか？",
+    "choices": [
+     "鳥や虫が増えて、人が困る",
+     "建物の中が暗くなる",
+     "作るのと手入れに、お金がかかる"
+    ],
+    "answer": 2,
+    "line": 6,
+    "why": "7 行目の「it costs a lot to build and care for them」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "exam-12",
+  "level": 3,
+  "title": "宿題と AI",
+  "kind": "意見文",
+  "lines": [
+   {
+    "en": "Some people argue that students should not use AI for their homework.",
+    "ja": "生徒は宿題に AI を使うべきではない、と主張する人もいる。",
+    "grammar": 11,
+    "note": "Some people argue は、ほかの人の意見。書き手の意見とは限りません。"
+   },
+   {
+    "en": "They worry that students will stop thinking for themselves.",
+    "ja": "彼らは、生徒が自分で考えるのをやめることを心配している。",
+    "grammar": 16,
+    "note": "stop thinking は「考えるのをやめる」。stop to think と違います。"
+   },
+   {
+    "en": "This is a reasonable concern, although it is not the whole story.",
+    "ja": "これはもっともな心配だ。ただし、それがすべてではない。",
+    "grammar": 26,
+    "note": "although の後ろに、書き手の言いたいことがあります。"
+   },
+   {
+    "en": "Used carefully, AI can explain a difficult point as many times as you need.",
+    "ja": "注意して使えば、AI は難しい点を、必要なだけ何度でも説明できる。",
+    "grammar": 37,
+    "note": "Used は AI の説明で「使われれば」。If it is used と同じです。"
+   },
+   {
+    "en": "What matters is whether students check the answers by themselves.",
+    "ja": "大切なのは、生徒が自分で答えを確かめるかどうかだ。",
+    "grammar": 56,
+    "note": "What matters が主語で「大切なこと」。whether は「〜かどうか」です。"
+   },
+   {
+    "en": "A student who only copies an answer will learn nothing from it.",
+    "ja": "答えを写すだけの生徒は、そこから何も学ばないだろう。",
+    "grammar": 17,
+    "note": "who から answer までが説明。本当の動詞は will learn です。"
+   },
+   {
+    "en": "Schools should teach students how to use AI instead of banning it.",
+    "ja": "学校は AI を禁止するのではなく、使い方を生徒に教えるべきだ。",
+    "grammar": 11,
+    "note": "この should が書き手の意見。instead of の後ろは、しないほうです。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "「考えるのをやめる」という心配を、書き手はどう思っていますか？",
+    "choices": [
+     "まったくの間違いだ",
+     "完全に正しいので、AI を使うべきではない",
+     "もっともだが、それがすべてではない"
+    ],
+    "answer": 2,
+    "line": 2,
+    "why": "3 行目の「a reasonable concern, although it is not the whole story」から分かります。"
+   },
+   {
+    "q": "書き手が大切だと言っているのは、何ですか？",
+    "choices": [
+     "自分で答えを確かめるかどうか",
+     "AI を何回使うか",
+     "宿題を早く終えるかどうか"
+    ],
+    "answer": 0,
+    "line": 4,
+    "why": "5 行目の「whether students check the answers by themselves」から分かります。"
+   },
+   {
+    "q": "書き手は、学校が何をすべきだと言っていますか？",
+    "choices": [
+     "AI を禁止する",
+     "AI の使い方を教える",
+     "宿題を無くす"
+    ],
+    "answer": 1,
+    "line": 6,
+    "why": "7 行目の「teach students how to use AI instead of banning it」から分かります。"
+   }
+  ]
+ }
+]

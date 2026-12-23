@@ -20,7 +20,7 @@ function road(id, found = new Set()) {
 }
 
 // 学ぶ順番の地図。上から下へ進む。trail の最後が、いま開いている文法
-export default function GrammarMap({ done, nextId, role, trail, onTrail, onPractice }) {
+export default function GrammarMap({ done, nextId, role, trail, onTrail, onPractice, onTalk }) {
   const box = useRef(null);
   const [lines, setLines] = useState([]);
   const current = trail.at(-1) ?? null;
@@ -98,7 +98,7 @@ export default function GrammarMap({ done, nextId, role, trail, onTrail, onPract
                 })}
                 {items.some((g) => g.row === row && g.id === current) && (
                   <div className="map-panel">
-                    <Breakdown trail={trail} onTrail={go} onPractice={onPractice} />
+                    <Breakdown trail={trail} onTrail={go} onPractice={onPractice} onTalk={onTalk} />
                   </div>
                 )}
               </div>

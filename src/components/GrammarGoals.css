@@ -282,3 +282,111 @@
   font-family: var(--font-en);
   color: var(--text-muted);
 }
+
+/* 練習の 5 つの工程 */
+.stages {
+  width: 100%;
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stages li {
+  flex: 1 1 0;
+  padding-top: 8px;
+  border-top: 5px solid var(--border);
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.stages [aria-current] {
+  border-color: var(--accent);
+  font-weight: 700;
+  color: var(--accent-deep);
+}
+
+.stage-en {
+  font-family: var(--font-en);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.stage-blank {
+  display: inline-block;
+  min-width: 4em;
+  border-bottom: 3px solid var(--accent);
+  text-align: center;
+  color: var(--ok-deep);
+}
+
+.stage-choices {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stage-choices button,
+.stage-parts button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 18px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.stage-choices[lang] button,
+.stage-parts button {
+  font-family: var(--font-en);
+  font-weight: 700;
+}
+
+.stage-choices button:not(:disabled):hover,
+.stage-parts button:not(:disabled):hover {
+  border-color: var(--accent);
+}
+
+.stage-choices .is-right {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok-deep);
+}
+
+.stage-choices .is-wrong,
+.stage-parts .is-bad {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.stage-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stage-parts .is-wrong {
+  opacity: 0.55;
+}
+
+.stage-answer {
+  font-family: var(--font-en);
+  font-size: 18px;
+}
+
+.stage-why {
+  font-size: 14px;
+  color: var(--text-muted);
+}

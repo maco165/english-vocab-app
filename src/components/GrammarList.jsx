@@ -23,7 +23,7 @@ function splitTitle(title) {
   return m ? [m[1], m[2]] : [title, null];
 }
 
-export default function GrammarList({ initialId = null }) {
+export default function GrammarList({ initialId = null, onTalk }) {
   const [search, setSearch] = useState("");
   const [role, setRole] = useState("all"); // 何をするための文法か (data/grammarRoles.js の番号)
   const [view, setView] = useState(initialId ? "list" : "map");
@@ -110,7 +110,7 @@ export default function GrammarList({ initialId = null }) {
           <p className="grammar-map-lead">
             上から下へ進みます。線は、先に分かっていると楽な文法です。押すと、例文を部品に分けて見せます。
           </p>
-          <GrammarMap done={done} nextId={next?.id} role={role} trail={trail} onTrail={setTrail} onPractice={open} />
+          <GrammarMap done={done} nextId={next?.id} role={role} trail={trail} onTrail={setTrail} onPractice={open} onTalk={onTalk} />
           <p className="grammar-map-note">
             段階は学習指導要領に、線は「この形を使うのに要るか」で当サイトが引いたものです。覚えやすい順は母語でも変わることが分かっていて、日本語を話す人は複数の
             s と冠詞が身につくのが遅めでした（
@@ -214,6 +214,9 @@ export default function GrammarList({ initialId = null }) {
                     </details>
                     <AskAi text={grammarPrompt(g)} />
                   </GrammarCheck>
+                  <button className="btn-secondary grammar-talk" onClick={() => onTalk(g.id)}>
+                    この文法を使う会話へ
+                  </button>
                   <GuideLinks chapters={guidesForGrammar(g.id)} />
                 </div>
               )}

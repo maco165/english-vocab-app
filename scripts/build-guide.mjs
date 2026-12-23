@@ -9,7 +9,7 @@ import { COVERAGE, LEVELS } from "../src/data/coverage.js";
 import { CORES, IMAGE_USES } from "../src/data/images.js";
 import { CONTRASTS, SOUND_STEPS } from "../src/data/sounds.js";
 import { MAP_STAGES, ROLES, shortTitle } from "../src/data/grammarRoles.js";
-import { FRAME, GROUPS, PATHS } from "../src/data/paths.js";
+import { FRAME, GROUPS, METHODS, PATHS } from "../src/data/paths.js";
 import { aiLinks, pagePrompt } from "../src/utils/askAi.js";
 import { buildData } from "./build-data.mjs";
 
@@ -131,6 +131,15 @@ ${p.grammar.length === 0 ? "" : `<p class="fact-note">先にやる文法: ${p.gr
 ${FRAME.map((f) => `<li><b>${f.name}</b><p>${f.text}</p></li>`).join("\n")}
 </ol>
 <p class="fact-sub">この順番は、当サイトが研究の結果を組み合わせて作った考え方です。順番そのものの効果を確かめた研究ではありません。</p>
+</section>
+<section class="story-part">
+<h2 id="no-silver-bullet">どれか 1 つで足りる方法は、ない。</h2>
+<div class="fact-card">
+<ul class="methods">
+${METHODS.map((m) => `<li><b>${m.name}</b><p><strong>効いた所</strong> ${m.good}</p><p><strong>足りない所</strong> ${m.but}</p><a href="${m.url}">${m.source}</a></li>`).join("\n")}
+</ul>
+</div>
+<p class="fact-so"><b>だから</b> 1 つの方法に賭けず、目的に合わせて組み合わせます。合わない方法は、やめて大丈夫です。</p>
 </section>
 ${PATHS.map(path).join("\n")}
 <section class="story-actions"><a class="cta" href="../?page=path">理由を選んで始める${arrow}</a><a class="cta is-sub" href="../research/">ほかの研究の結果を見る${arrow}</a></section>`;

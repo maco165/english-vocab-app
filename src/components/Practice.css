@@ -1,0 +1,57 @@
+.practice {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.practice h2 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.45;
+}
+
+.practice > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 14px;
+}
+
+.practice button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.practice button:hover {
+  border-color: var(--accent);
+}
+
+.practice b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 18px;
+}
+
+.practice span {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-sub);
+}
+
+.practice small {
+  margin-top: auto;
+  font-family: var(--font-en);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ok-deep);
+}

@@ -114,7 +114,19 @@ export default function Path({ onOpen }) {
         </ol>
       </>
     ),
-    real: <Seed key={path.key} path={path} />,
+    real: (
+      <>
+        <Seed key={path.key} path={path} />
+        <div className="path-buttons">
+          <button className="btn-secondary" onClick={() => onOpen("read")}>
+            読む練習
+          </button>
+          <button className="btn-secondary" onClick={() => onOpen("talk")}>
+            会話の練習
+          </button>
+        </div>
+      </>
+    ),
   };
   const ok = { why: true, where: found !== null, what: g.next === null && started === pool.length };
 

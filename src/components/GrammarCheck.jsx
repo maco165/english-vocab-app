@@ -2,10 +2,15 @@ import { useState } from "react";
 import { grammarPrompt } from "../utils/askAi";
 import { isRightOrder, orderTask } from "../utils/grammarGoals";
 import { shuffleArray } from "../utils/shuffle";
+import { STAGES } from "../data/grammarStages";
+import tasks from "../data/grammarTasks.json";
 import AskAi from "./AskAi";
+import GrammarStage from "./GrammarStage";
 import Say from "./Say";
 import { ArrowIcon, CheckIcon } from "./icons";
 import "./GrammarGoals.css";
+
+const byGrammar = new Map(tasks.map((t) => [t.grammar, t]));
 
 // 例文 1 つの並べ替え。別の文に移るときは key を変えて作り直す
 export function OrderQuestion({ item, no, onRight, onJudge, onNext }) {
@@ -83,24 +88,31 @@ export function OrderQuestion({ item, no, onRight, onJudge, onNext }) {
   );
 }
 
-// 文法 1 項目の確かめ。例文を 3 つとも並べられたら「できた」。children (例文など) は、答えが見えないよう並べる間は隠す
+// 1 回の練習で通る問題。気づく → 形を選ぶ → 並べる (まだの文だけ) → 間違いを直す → 自分で言う
+function makeSteps(item, left) {
+  const t = byGrammar.get(item.id);
+  return [
+    { stage: "notice", task: t.notice },
+    ...t.choose.map((task) => ({ stage: "choose", task })),
+    ...left.map((no) => ({ stage: "order", no })),
+    { stage: "fix", task: t.fix },
+    { stage: "say", task: t.say },
+  ];
+}
+
+// 文法 1 項目の練習。例文を 3 つとも並べられたら「できた」。children (例文など) は、答えが見えないよう練習の間は隠す
 export default function GrammarCheck({ item, doneNos, onRight, onFinish, children }) {
-  const [no, setNo] = useState(null); // null は始める前か、終わったあと
-  const [turn, setTurn] = useState(0);
   const all = item.examples.map((_, i) => i);
   const left = all.filter((i) => !doneNos.includes(i));
+  const [steps, setSteps] = useState(null); // null は始める前
+  const [at, setAt] = useState(0);
+  const now = steps?.[at];
   const start = () => {
-    setTurn(turn + 1);
-    setNo(left[0] ?? 0);
-  };
-  const next = () => {
-    setTurn(turn + 1);
-    // できていない文が残っていればそれを、復習で回っているときは次の文を出す
-    const to = left.find((i) => i > no) ?? left[0] ?? (no + 1 < all.length ? no + 1 : null);
-    setNo(to);
+    setSteps(makeSteps(item, left.length > 0 ? left : all));
+    setAt(0);
   };
 
-  if (no === null) {
+  if (!now) {
     return (
       <>
         {left.length === 0 ? (
@@ -121,7 +133,7 @@ export default function GrammarCheck({ item, doneNos, onRight, onFinish, childre
           </div>
         ) : (
           <button className="btn-primary check-start" onClick={start}>
-            並べて確かめる（{left.length} 文）
+            練習する（5 つの工程）
             <ArrowIcon size={18} />
           </button>
         )}
@@ -129,10 +141,22 @@ export default function GrammarCheck({ item, doneNos, onRight, onFinish, childre
       </>
     );
   }
+  const next = () => setAt(at + 1);
   return (
     <div className="check">
-      <OrderQuestion key={turn} item={item} no={no} onRight={onRight} onNext={next} />
-      <button className="check-stop" onClick={() => setNo(null)}>
+      <ol className="stages" aria-label="練習の工程">
+        {STAGES.map(([key, label]) => (
+          <li key={key} aria-current={key === now.stage ? "step" : undefined}>
+            {label}
+          </li>
+        ))}
+      </ol>
+      {now.stage === "order" ? (
+        <OrderQuestion key={at} item={item} no={now.no} onRight={onRight} onNext={next} />
+      ) : (
+        <GrammarStage key={at} stage={now.stage} task={now.task} onJudge={() => {}} onNext={next} />
+      )}
+      <button className="check-stop" onClick={() => setSteps(null)}>
         例文に戻る
       </button>
     </div>

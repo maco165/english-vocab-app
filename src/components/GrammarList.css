@@ -243,3 +243,7 @@
   font-size: 13px;
   color: var(--text-muted);
 }
+
+.grammar-talk {
+  align-self: flex-start;
+}
