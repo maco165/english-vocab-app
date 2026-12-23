@@ -8,7 +8,7 @@ import { isFocus, perHundred } from "../src/data/focus.js";
 import { EFFECTS, GRAMMAR_FIT, NO_VERB, REAL, REGIONS, STUDY_METHODS } from "../src/data/overlap.js";
 import { USAGE } from "../src/data/usage.js";
 import { COMPARE, NOTES, ROLE_LABEL } from "../src/data/compare.js";
-import { AFTER, APP_TRIAL, MIXED, STAGES, TRY, WAYS } from "../src/data/connect.js";
+import { AFTER, APP_TRIAL, MIXED, OPPOSITE, STAGES, TRY, WAYS } from "../src/data/connect.js";
 import { CHANCE, DISTANCE, HOURS, MEDIA, SCHOOL_WORDS, SHARED, TESTS } from "../src/data/countries.js";
 import { BANDS, COVERAGE, LEVEL_SIZE, LEVELS, NATIVE } from "../src/data/coverage.js";
 import { CORES, IMAGE_USES } from "../src/data/images.js";
@@ -576,8 +576,8 @@ ${bars(CHANCE.map((c, i) => ({ name: `${c.name}<small>生徒の ${c.share.toFixe
 <div class="fact-card">
 <p class="fact-lead">英語の力と結び付いていたものは、欧州でも日本でも重なりました。</p>
 <ul class="shared">
-<li><b>教室の外で触れる量</b><p>映画・ゲーム・音楽など。ほとんどの国で、いちばんはっきりした関係でした。</p></li>
-<li><b>授業の中で英語を使う量</b><p>先生も生徒も、英語で話す量が多いほど、力が高い傾向でした。</p></li>
+<li><b>教室の外で触れる量</b><p>映画・ゲーム・音楽など。欧州のほとんどの国で、大きな関係がありました。</p></li>
+<li><b>授業の中で英語を使う量</b><p>欧州の多くの国と日本で、授業で英語を話す量が多いほど、力が高い傾向でした。</p></li>
 <li><b>役に立つと思う気持ち</b><p>欧州ではすべての国で関係がありました。日本でも、弱い関係があります。</p></li>
 </ul>
 <p class="fact-text"><b>早く始めること</b>は、条件しだいです。欧州の調査では、同じ国の中で早く始めた人のほうが高い傾向でした。一方、スイスの研究では、週に数時間だけの授業だと、早く始めた差は残りませんでした。</p>
@@ -586,9 +586,9 @@ ${bars(CHANCE.map((c, i) => ({ name: `${c.name}<small>生徒の ${c.share.toFixe
 <div class="fact-pair">
 <div class="fact-card">
 <p class="fact-lead">よく使う語から覚えるのも、共通です。</p>
-<p class="fact-text">150 を超える母語の人を調べた研究では、どの語が知られやすいかの半分近く（46%）を、よく使うかどうかと、語の長さで説明できました。例外は外来語です。日本の大学生は、まれな語でも、カタカナ語になっていれば知っていました。</p>
+<p class="fact-text">150 を超える母語の人を調べた研究では、どの語が知られやすいかの半分近く（46%）を、よく使うかどうかと、語の長さで説明できました。例外は外来語です。日本の大学生は、カタカナ語になっている語を、よく知っていました。</p>
 ${bars([{ name: "カタカナ語がある語", value: 83.9, text: "83.9%", cls: "c2" }, { name: "ほかの語", value: 49.9, text: "49.9%", cls: "is-weak" }], 100)}
-<p class="fact-note"><a href="https://doi.org/10.1177/0267658320934526">Brysbaert ほか (2021)</a>。棒は <a href="https://doi.org/10.29140/vli.v13n1.1234">Aizawa (2024)</a>。日本の大学生 134 人が、正しく選べた割合</p>
+<p class="fact-note"><a href="https://doi.org/10.1177/0267658320934526">Brysbaert ほか (2021)</a>。棒は <a href="https://doi.org/10.29140/vli.v13n1.1234">Aizawa (2024)</a>。日本の大学生 134 人が、正しく選べた割合です。2 つの組は語の難しさをそろえていないので、差のすべてがカタカナのおかげとは言えません。</p>
 </div>
 <div class="fact-card">
 <p class="fact-lead">文法が身につく順番は、似ているけれど、母語で変わります。</p>
@@ -620,7 +620,7 @@ ${track({
     max: 20000,
   })}
 <p class="fact-text">太い線は、そのテストで測れる上限まで。日本の大学生の約 3,700 は、8,000 の語族までしか聞かないテストの値です。英語を専攻する学生に広いテストをすると、約 8,100 になりました。4 択なので、どれも少し多めに出ます。</p>
-<p class="fact-note"><a href="https://doi.org/10.7820/vli.v03.2.mclean.et.al">McLean ほか (2014)</a>、<a href="https://doi.org/10.18823/asiatefl.2020.17.2.2.335">Nakata ほか (2020)</a>、<a href="https://doi.org/10.7146/aul.348.99">Horslund (2019)</a></p>
+<p class="fact-note"><a href="https://doi.org/10.7820/vli.v03.2.mclean.et.al">McLean ほか (2014)</a>、<a href="https://kansai-u.repo.nii.ac.jp/record/17312/files/KU-0020-20200630-01.pdf">Nakata ほか (2020)</a>、<a href="https://doi.org/10.7146/aul.348.99">Horslund (2019)</a></p>
 </div>
 <div class="fact-card">
 <p class="fact-lead">TOEFL の平均点の「国別ランキング」は、作っている団体が誤用だと書いています。</p>
@@ -705,15 +705,18 @@ ${WAYS.map((w) => `<div class="fact-card way"><h3>${w.title}<small>${w.mark}</sm
 <div><b>別の語と取り違えた</b>${bars(MIXED.wrong.map(([name, v], i) => ({ name, value: v, text: `${v}%`, cls: i === 0 ? "c2" : "is-weak" })), 25)}</div>
 <div><b>正しく言えた</b>${bars(MIXED.right.map(([name, v]) => ({ name, value: v, text: `${v}%`, cls: "is-weak" })), 25)}</div>
 </div>
-<p class="fact-text">正しく言えた割合は、ほぼ同じです。それでも、日本の大学生 543 人への調査では、64% が「意味でまとめると覚えやすい」と思っていました。</p>
+<p class="fact-text">この実験では、正しく言えた割合はほぼ同じでした。ほかの研究では、差が出たものも、出なかったものもあります。それでも、日本の大学生 543 人への調査では、64% が「意味でまとめると覚えやすい」と思っていました。</p>
 <p class="fact-note"><a href="https://doi.org/10.1017/S0272263118000219">Nakata と Suzuki (2019)</a>。日本の大学生 116 人の 1 週間後のテスト。取り違えは、続けて練習した 62 人の値<br><a href="https://doi.org/10.7820/vli.v06.1.Ishii">Ishii (2017)</a>。調査の紹介</p>
 </div>
 <div class="fact-pair">
 <div class="fact-card">
 <h3>気をつける</h3>
 ${chain([["c2", "import", "輸入する"], "＋", ["c2", "export", "輸出する"]])}
-<p class="fact-text">どちらも初めての語なら、同じ日に覚えません。片方を言えるようになってから、もう片方を足します。関連する語を図にたくさん書く方法も、初級者 778 人の実験では、訳をくり返す方法に負けました。</p>
-<p class="fact-note"><a href="https://doi.org/10.1111/j.1540-4781.2006.00394.x">Sagarra と Alba (2006)。要旨で確認</a></p>
+<p class="fact-text">どちらも初めての語なら、同じ日に覚えません。片方を言えるようになってから、もう片方を足します。</p>
+<p class="fact-note">反対の意味の語を習った 1 週間後に、48 語のうち意味を書けた数</p>
+${bars(OPPOSITE.map(([name, v], i) => ({ name, value: v, text: `${v} 語`, cls: i === 0 ? "c2" : "c1" })), 48)}
+<p class="fact-text">関連する語を図にたくさん書く方法も、初級者 778 人の実験では、訳をくり返す方法に負けました。</p>
+<p class="fact-note"><a href="https://lrr.modares.ac.ir/article_6368_en.html">Sotoudehnama と Morsali (2015)</a>。イランの成人 120 人<br><a href="https://doi.org/10.1111/j.1540-4781.2006.00394.x">Sagarra と Alba (2006)。要旨で確認</a></p>
 </div>
 <div class="fact-card">
 <h3>これは大丈夫</h3>
