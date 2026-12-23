@@ -1,9 +1,10 @@
 import { useState } from "react";
+import { groupsOf } from "../data/groups";
 import words from "../data/words";
 import { getSettings } from "../utils/settings";
 import { knownIds, saveResult } from "../utils/storage";
 import { canSpeak, speak } from "../utils/speak";
-import { clozeOf, makeChoices } from "../utils/question";
+import { clozeOf, makeChoices, nuanceOf } from "../utils/question";
 import Result from "./Result";
 import { CircleIcon, SpeakerIcon, XIcon } from "./icons";
 import "./Say.css";
@@ -14,19 +15,22 @@ const LABEL = {
   "ja-en": "この意味の英単語は？",
   cloze: "空所に入る英単語は？",
   listen: "聞こえた英単語の意味は？",
+  nuance: "この意味合いに合う英単語は？",
 };
 
 // 1 問。出題・採点・正誤の表示までを受け持つ。次の問題では key を変えて作り直す。
-// form は en-ja (英→日) / ja-en (日→英) / cloze (例文の穴埋め) / listen (音→意味)
+// form は en-ja (英→日) / ja-en (日→英) / cloze (例文の穴埋め) / listen (音→意味) / nuance (似た語から、意味合いで選ぶ)
 export default function Question({ word, form = "en-ja", note, onAnswer, onNext }) {
-  const [choices] = useState(() => makeChoices(word, words, knownIds()));
+  const [nuance] = useState(() => (form === "nuance" ? nuanceOf(word, groupsOf.get(word.id), knownIds()) : null));
+  const [choices] = useState(() => nuance?.choices ?? makeChoices(word, words, knownIds()));
   const [selectedId, setSelectedId] = useState(null);
   const answered = selectedId !== null;
 
-  const cloze = form === "cloze" ? clozeOf(word) : null;
+  const wanted = form === "nuance" && !nuance ? "cloze" : form; // 似た語が足りなければ、穴埋めにする
+  const cloze = wanted === "cloze" ? clozeOf(word) : null;
   // 音を出せない端末か、いま聞けないときは、文字で出す
   const [mute, setMute] = useState(!canSpeak);
-  const shown = form === "cloze" && !cloze ? "ja-en" : form === "listen" && mute ? "en-ja" : form;
+  const shown = wanted === "cloze" && !cloze ? "ja-en" : wanted === "listen" && mute ? "en-ja" : wanted;
   // 話せるようになりたい人には、選ぶ前に声に出して言ってもらう
   const [sayFirst, setSayFirst] = useState(() => shown === "ja-en" && getSettings().aim === "speak");
 
@@ -57,6 +61,12 @@ export default function Question({ word, form = "en-ja", note, onAnswer, onNext 
           </div>
         )}
         {shown === "ja-en" && <h1 className="quiz-word quiz-word-ja">{word.japanese}</h1>}
+        {shown === "nuance" && (
+          <>
+            <p className="quiz-sentence-ja">「{nuance.title}」の仲間</p>
+            <h1 className="quiz-word quiz-word-ja">{nuance.note}</h1>
+          </>
+        )}
         {shown === "cloze" && (
           <>
             <h1 className="quiz-sentence">
@@ -106,7 +116,7 @@ export default function Question({ word, form = "en-ja", note, onAnswer, onNext 
         })}
       </div>
 
-      {answered && <Result isCorrect={selectedId === word.id} correctWord={word} picked={choices.find((c) => c.id === selectedId)} toUse={form === "cloze" || form === "listen"} onNext={onNext} />}
+      {answered && <Result isCorrect={selectedId === word.id} correctWord={word} picked={choices.find((c) => c.id === selectedId)} toUse={["cloze", "listen", "nuance"].includes(form)} onNext={onNext} />}
     </>
   );
 }

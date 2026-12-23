@@ -10,7 +10,7 @@ const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const cache = new WeakMap();
 function meanings(word) {
   if (!cache.has(word)) {
-    const list = word.japanese.split("、");
+    const list = word.senses.flatMap((s) => s.ja.split("、"));
     const kanji = list.map((g) => g.replace(/（[^）]*）/g, "").replace(/[^一-龠々]/g, "")).filter(Boolean);
     cache.set(word, new Set([...list, ...kanji.map((k) => `漢字:${k}`)]));
   }
@@ -47,6 +47,23 @@ export function makeChoices(word, words, known = new Set()) {
     if (!wrong.some((x) => isAmbiguous(x, w))) wrong.push(w);
   }
   return shuffleArray([word, ...wrong]);
+}
+
+// 似た語の中から、意味合いで選ぶ問題。list は、その語が入っている仲間 (src/data/groups.js の groupsOf)。
+// 選べる語が 3 つより少ないか、違いがほとんど無い語なら null
+export function nuanceOf(word, list = [], known = new Set()) {
+  const own = `(?<![a-z])${word.english}(?![a-z])`;
+  const same = new RegExp(`${own}[^。]*同じ`, "i"); // 「seem と同じ意味」の appear を seem の問題に出すと、正解が 2 つになる
+  for (const { group, member } of list) {
+    if (group.kind === "set" || member.note.startsWith("ほぼ同じ")) continue;
+    const others = shuffleArray(group.words.filter((m) => m !== member && !same.test(m.note)).map((m) => m.word));
+    if (others.length < 2) continue;
+    others.sort((a, b) => known.has(b.id) - known.has(a.id));
+    // 意味合いに「look at の形」のような使い方が書いてあれば、その語を空欄にする。そのまま出すと、答えになってしまう
+    const note = member.note.replace(new RegExp(`(?<![a-z])${word.english}`, "gi"), "＿＿");
+    return { title: group.title, note, choices: shuffleArray([word, ...others.slice(0, 3)]) };
+  }
+  return null;
 }
 
 // 例文の中の、その語と同じ形の所を空ける。変化した形しか無ければ null

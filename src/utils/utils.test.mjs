@@ -4,8 +4,8 @@ import { buildData } from "../../scripts/build-data.mjs";
 import { cleanSettings, DEFAULT_SETTINGS, exportText, parseBackup } from "./backup.js";
 import { EXAMS, learningOrder } from "./exams.js";
 import { studyPlanIcs } from "./ics.js";
-import { makeChoices } from "./question.js";
-import { cardStates, dayOf, dueIds, grammarDue, grammarForm, growth, isMastered, planToday, step, studyDaysThisWeek } from "./srs.js";
+import { makeChoices, nuanceOf } from "./question.js";
+import { cardStates, dayOf, dueIds, formFor, grammarDue, grammarForm, growth, isMastered, planToday, step, studyDaysThisWeek } from "./srs.js";
 
 const at = (day, hour = 12) => new Date(2027, 0, day, hour).getTime();
 const today = (day) => dayOf(at(day));
@@ -152,14 +152,19 @@ test("よく使う基本の語が、代名詞などを除いてそろってい�
 });
 
 test("新しい単語はよく使う語から出て、混ざりやすい語が 10 語の中に並ばない", () => {
-  const order = learningOrder(buildData().words, "all");
+  const data = buildData();
+  const order = learningOrder(data.words, "all");
   const at = (word) => order.findIndex((w) => w.english === word);
   assert.ok(at("child") < 300 && at("world") < 300, `child ${at("child")} world ${at("world")}`);
   assert.ok(at("child") < at("period"));
+  const alike = new Map(); // 単語の id → 似た意味・程度の仲間
+  for (const g of data.groups.filter((x) => x.kind !== "set")) {
+    for (const [id] of g.words) alike.set(id, [...(alike.get(id) ?? []), ...g.words.map((x) => x[0])]);
+  }
   let close = 0;
   order.forEach((w, i) => {
     const near = order.slice(Math.max(0, i - 9), i).filter((x) => x.cefr === w.cefr).map((x) => x.id);
-    if ([...(w.links.synonym ?? []), ...(w.links.antonym ?? []), ...(w.links.confusable ?? [])].some((id) => near.includes(id))) close++;
+    if ([...(alike.get(w.id) ?? []), ...(w.links.synonym ?? []), ...(w.links.antonym ?? []), ...(w.links.confusable ?? [])].some((id) => near.includes(id))) close++;
   });
   assert.ok(close <= 5, `近い組 ${close}`);
 });
@@ -193,6 +198,30 @@ test("つづりの似た語は、もう覚えていれば選択肢に混ぜ、�
   }
   // 覚えた語が無いときは、今までどおり。毎回必ず出ることはない
   assert.ok(Array.from({ length: 20 }, () => makeChoices(adapt, words)).some((c) => !c.includes(adopt)));
+});
+
+test("最後の復習は、似た語の中から意味合いで選ぶ。似た語が足りなければ出さない", () => {
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map((stage) => formFor({ stage })), ["en-ja", "en-ja", "ja-en", "cloze", "listen", "nuance"]);
+  const [see, look, watch, stare, glance] = ["see", "look", "watch", "stare", "glance"].map((english, i) => ({ id: i + 1, english }));
+  const group = (kind, list) => ({ kind, title: "見る", words: list.map((word) => ({ word, note: `意味合い ${word.id}` })) });
+  const inside = (g, word) => [{ group: g, member: g.words.find((m) => m.word === word) }];
+  const big = group("similar", [see, look, watch, stare, glance]);
+  for (let i = 0; i < 20; i++) {
+    const q = nuanceOf(glance, inside(big, glance), new Set([1, 2]));
+    assert.equal(q.note, "意味合い 5");
+    assert.equal(new Set(q.choices).size, 4);
+    assert.ok([see, look, glance].every((w) => q.choices.includes(w))); // もう覚えた語から先に並べる
+  }
+  assert.equal(nuanceOf(see, inside(group("set", [see, look, watch]), see)), null);
+  assert.equal(nuanceOf(see, inside(group("similar", [see, look]), see)), null);
+  big.words[1].note = "目を向ける。look at の形で、Looking のようにも使う";
+  assert.equal(nuanceOf(look, inside(big, look)).note, "目を向ける。＿＿ at の形で、＿＿ing のようにも使う"); // 答えを見せない
+  big.words[4].note = "ほぼ同じ。書き言葉に多い";
+  assert.equal(nuanceOf(glance, inside(big, glance)), null);
+  big.words[3].note = "see と同じ意味で使う、かたい語"; // see の問題に並べると、正解が 2 つになる
+  for (let i = 0; i < 20; i++) assert.ok(!nuanceOf(see, inside(big, see)).choices.includes(stare));
+  assert.ok(nuanceOf(stare, inside(big, stare)).choices.includes(see));
+  assert.equal(nuanceOf(see), null);
 });
 
 test("読み上げの速さは、選べる値だけを受け付ける", () => {

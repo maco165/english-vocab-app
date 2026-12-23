@@ -1,0 +1,115 @@
+import { useState } from "react";
+import { AREAS, FIELDS } from "../data/fields";
+import groups from "../data/groups";
+import { knownIds } from "../utils/storage";
+import { Group } from "./Meaning";
+import { ArrowIcon } from "./icons";
+import "./MeaningMap.css";
+
+const byField = Map.groupBy(groups, (g) => g.field);
+const idsOf = (list) => new Set(list.flatMap((g) => g.words.map((m) => m.word.id)));
+const countIn = (ids, learned) => [...ids].filter((id) => learned.has(id)).length;
+const NEAR = 3; // 「あと少しでそろう仲間」に出す数
+
+// 正解した語が 2 つ以上あり、残りが 2 語までの仲間。知っている語につなげると、新しい語が入りやすい
+function nearlyDone(learned) {
+  return groups
+    .map((g) => ({ group: g, left: g.words.filter((m) => !learned.has(m.word.id)).length }))
+    .filter(({ group, left }) => left > 0 && left <= 2 && group.words.length - left >= 2)
+    .sort((a, b) => a.left - b.left || b.group.words.length - a.group.words.length)
+    .slice(0, NEAR);
+}
+
+function Key() {
+  return (
+    <p className="map-key">
+      <span className="is-learned">正解した語</span>
+      <span>まだの語</span>
+    </p>
+  );
+}
+
+// 意味の地図。全部の語を、意味の近い仲間と分野にまとめて見せる
+export default function MeaningMap({ onPick }) {
+  const [learned] = useState(knownIds);
+  const [near] = useState(() => nearlyDone(learned));
+  const [field, setField] = useState(null);
+
+  const open = (key) => {
+    setField(key);
+    window.scrollTo(0, 0);
+  };
+
+  if (field) {
+    const list = byField.get(field);
+    const ids = idsOf(list);
+    return (
+      <div className="meaning-map">
+        <button className="btn-secondary map-back" onClick={() => open(null)}>
+          <ArrowIcon size={16} className="is-back" />
+          地図へ戻る
+        </button>
+        <div className="page-header">
+          <h2>{FIELDS[field]}</h2>
+          <span className="page-count">
+            正解した {countIn(ids, learned)} / {ids.size} 語
+          </span>
+        </div>
+        <details className="map-index" open={window.innerWidth >= 640}>
+          <summary>{list.length} の仲間から選ぶ</summary>
+          <div>
+            {list.map((g) => (
+              <button key={g.id} onClick={() => document.getElementById(`group-${g.id}`).scrollIntoView({ block: "start" })}>
+                {g.title}
+              </button>
+            ))}
+          </div>
+        </details>
+        <Key />
+        {list.map((g) => (
+          <div key={g.id} id={`group-${g.id}`} className="word-card">
+            <Group group={g} learned={learned} onPick={onPick} />
+          </div>
+        ))}
+      </div>
+    );
+  }
+  return (
+    <div className="meaning-map">
+      <p className="wordlist-note">意味の近い語を、{groups.length} の仲間にまとめました。似た語には、意味合いの違いを 1 行ずつ書いています。</p>
+      {near.length > 0 && (
+        <section className="map-near">
+          <h2>あと少しでそろう仲間</h2>
+          <Key />
+          {near.map(({ group }) => (
+            <div key={group.id} className="word-card">
+              <Group group={group} learned={learned} onPick={onPick} />
+            </div>
+          ))}
+        </section>
+      )}
+      {AREAS.map((area) => (
+        <section key={area.title} className="map-area">
+          <h2>{area.title}</h2>
+          <div className="map-fields">
+            {Object.entries(area.fields).map(([key, label]) => {
+              const ids = idsOf(byField.get(key));
+              const done = countIn(ids, learned);
+              return (
+                <button key={key} onClick={() => open(key)}>
+                  <b>{label}</b>
+                  <span className="map-bar">
+                    <i style={{ width: `${(done / ids.size) * 100}%` }} />
+                  </span>
+                  <span>
+                    正解した {done} / {ids.size} 語
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}

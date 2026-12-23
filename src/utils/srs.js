@@ -67,12 +67,12 @@ export function planToday(states, newIds, dailyNew, today) {
   return { reviews, fresh: newIds.filter((id) => !states.has(id)).slice(0, room) };
 }
 
-// 覚え具合に合わせて出題の形を変える: 英→日 → 日→英 → 例文の穴埋め → 音を聞いて意味を選ぶ
+// 覚え具合に合わせて出題の形を変える: 英→日 → 日→英 → 例文の穴埋め → 音を聞いて意味を選ぶ → 似た語から、意味合いで選ぶ
 // 話せるようになりたい人には、意味を見て英語を思い出す形を続ける
 export function formFor(state, aim = "read") {
   const stage = state?.stage ?? 0;
   if (aim === "speak") return ["en-ja", "en-ja", "ja-en", "listen"][stage] ?? "ja-en";
-  return ["en-ja", "en-ja", "ja-en", "cloze", "listen"][stage] ?? "cloze";
+  return ["en-ja", "en-ja", "ja-en", "cloze", "listen", "nuance"][stage] ?? "cloze";
 }
 
 // 学び始めた語の数を、最初の日から今日まで 1 日ずつ積み上げる

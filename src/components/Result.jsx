@@ -4,7 +4,8 @@ import { knownIds } from "../utils/storage";
 import AskAi from "./AskAi";
 import Say from "./Say";
 import { ArrowIcon, CircleIcon, XIcon } from "./icons";
-import { Etymology, Ipa, MoreSenses, WordLinks, WordTags, TechNote, Tip } from "./WordFacts";
+import { Groups, Senses } from "./Meaning";
+import { Etymology, Ipa, WordLinks, WordTags, TechNote, Tip } from "./WordFacts";
 import "./Result.css";
 
 function escapeRegExp(text) {
@@ -47,18 +48,12 @@ export default function Result({ isCorrect, correctWord, picked, toUse, onNext }
         </div>
       </div>
       <div className="example-box">
-        <p className="example-label">例文</p>
-        <p className="example-en">
-          {highlightWord(correctWord.example, correctWord.english)} <Say text={correctWord.example} label="例文" />
-        </p>
-        {correctWord.exampleJa && (
-          <p className="example-ja">{correctWord.exampleJa}</p>
-        )}
-        <MoreSenses word={correctWord} />
+        <Senses word={correctWord} mark={highlightWord} />
       </div>
       <WordTags word={correctWord} />
       <TechNote word={correctWord} />
       <Tip word={correctWord} />
+      <Groups word={correctWord} known={known} />
       <WordLinks word={correctWord} known={known} />
       <Etymology word={correctWord} known={known} />
       {using && (

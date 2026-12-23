@@ -7,13 +7,16 @@ import AskAi from "./AskAi";
 import Say from "./Say";
 import GuideLinks from "./GuideLinks";
 import { guidesForWord } from "../utils/guides";
-import { Etymology, Ipa, MoreSenses, WordLinks, WordTags, TechNote, Tip } from "./WordFacts";
+import { Groups, Senses } from "./Meaning";
+import MeaningMap from "./MeaningMap";
+import { Etymology, Ipa, WordLinks, WordTags, TechNote, Tip } from "./WordFacts";
 import "./WordList.css";
 
 const sorted = [...words].sort((a, b) => a.english.localeCompare(b.english, "en"));
-const PAGE = 100; // 一度に描く数。全部描くとスマホで開くのが遅くなる
+const PAGE = 50; // 一度に描く数。全部描くとスマホで開くのが遅くなる
 
-export default function WordList({ initialSearch = "" }) {
+export default function WordList({ initialSearch = "", initialView = "list" }) {
+  const [view, setView] = useState(initialView); // "list" (A–Z 順) | "map" (意味の仲間)
   const [search, setSearch] = useState(initialSearch);
   const [exam, setExam] = useState("all");
   const [limit, setLimit] = useState(PAGE);
@@ -22,7 +25,7 @@ export default function WordList({ initialSearch = "" }) {
   const filtered = sorted.filter(
     (w) =>
       (exam === "all" || EXAMS[exam].match(w)) &&
-      (w.english.toLowerCase().includes(text) || w.japanese.includes(text))
+      (w.english.toLowerCase().includes(text) || w.senses.some((s) => s.ja.includes(text)))
   );
   // 打った語そのものを先頭に出す
   if (text) filtered.sort((a, b) => (b.english.toLowerCase() === text) - (a.english.toLowerCase() === text));
@@ -35,6 +38,7 @@ export default function WordList({ initialSearch = "" }) {
 
   const goTo = (word) => {
     show(word.english, "all");
+    setView("list");
     window.scrollTo(0, 0);
   };
 
@@ -42,9 +46,18 @@ export default function WordList({ initialSearch = "" }) {
     <div className="wordlist">
       <div className="page-header wordlist-header">
         <h1>単語一覧</h1>
-        <span className="page-count wordlist-count">{filtered.length} / {words.length} 語</span>
+        <span className="page-count wordlist-count">{view === "map" ? words.length : `${filtered.length} / ${words.length}`} 語</span>
       </div>
 
+      <div className="filter-row" role="group" aria-label="並べ方">
+        {[["list", "A–Z 順"], ["map", "意味の地図"]].map(([key, label]) => (
+          <button key={key} className={`category-btn ${view === key ? "active" : ""}`} aria-pressed={view === key} onClick={() => setView(key)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      {view === "map" ? <MeaningMap onPick={goTo} /> : (
+      <>
       <div className="search-box">
         <SearchIcon size={20} />
         <input
@@ -55,7 +68,6 @@ export default function WordList({ initialSearch = "" }) {
           value={search}
           onChange={(e) => show(e.target.value, exam)}
         />
-        <span className="search-box-note">A–Z 順</span>
       </div>
 
       <div className="filter-row" role="group" aria-label="試験や目的の目安で絞る">
@@ -89,15 +101,10 @@ export default function WordList({ initialSearch = "" }) {
               <span className="word-ja wordlist-japanese">{w.japanese}</span>
             </div>
             <WordTags word={w} />
+            <Senses word={w} />
             <TechNote word={w} />
             <Tip word={w} />
-            <div>
-              <p className="word-example wordlist-example">
-                {w.example} <Say text={w.example} label="例文" />
-              </p>
-              <p className="word-example-ja wordlist-example-ja">{w.exampleJa}</p>
-              <MoreSenses word={w} />
-            </div>
+            <Groups word={w} onPick={goTo} />
             <WordLinks word={w} onPick={goTo} />
             <Etymology word={w} onPick={goTo} />
             <GuideLinks chapters={guidesForWord(w.id)} />
@@ -109,6 +116,8 @@ export default function WordList({ initialSearch = "" }) {
         <button className="btn-secondary wordlist-more" onClick={() => setLimit(limit + PAGE)}>
           続きを見る（残り {filtered.length - limit} 語）
         </button>
+      )}
+      </>
       )}
     </div>
   );

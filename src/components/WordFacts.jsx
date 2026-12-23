@@ -91,8 +91,8 @@ export function WordTags({ word }) {
   );
 }
 
-// 繋がる単語。onPick があれば、押してその単語へ移れる。
-// known があれば、「同じ仲間」のほかは、もう覚えた語だけを出す。まだ知らない似た語どうしを並べると、取り違えやすい (/connect/)
+// 反対の意味・派生語・つづりが似た語。似た意味の語は、違いと一緒に Meaning.jsx が出す。onPick があれば、押してその単語へ移れる。
+// known があれば、派生語のほかは、もう覚えた語だけを出す。まだ知らない似た語どうしを並べると、取り違えやすい (/connect/)
 export function WordLinks({ word, onPick, known }) {
   const idsOf = (type) => (word.links[type] ?? []).filter((id) => type === "family" || !known || known.has(id));
   const groups = Object.keys(LINK_LABEL).filter((type) => idsOf(type).length > 0);
@@ -113,7 +113,6 @@ export function WordLinks({ word, onPick, known }) {
   );
 }
 
-// 2 つ目からの意味 (最初の意味の例文は、呼ぶ側が出している)
 // 日本語を話す人がつまずきやすい点
 export function Tip({ word }) {
   return (
@@ -134,15 +133,4 @@ export function TechNote({ word }) {
       </p>
     )
   );
-}
-
-export function MoreSenses({ word }) {
-  return word.senses.slice(1).map((s) => (
-    <div key={s.ja} className="more-sense">
-      <p className="word-example">
-        <span className="more-sense-ja">{s.ja}</span> {s.example}
-      </p>
-      <p className="word-example-ja">{s.exampleJa}</p>
-    </div>
-  ));
 }

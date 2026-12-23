@@ -1,0 +1,128 @@
+.meaning-map,
+.map-near,
+.map-area {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.meaning-map h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.meaning-map .page-header h2 {
+  font-size: 24px;
+  word-break: keep-all;
+}
+
+.map-back {
+  align-self: flex-start;
+}
+
+.map-back .is-back {
+  transform: rotate(180deg);
+}
+
+/* 題の一覧。押すと、その仲間まで飛ぶ */
+.map-index summary {
+  min-height: 36px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.map-index div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.map-index button {
+  min-height: 36px;
+  padding: 4px 12px;
+  border: none;
+  border-radius: 12px;
+  background: var(--surface-muted);
+  color: var(--text-sub);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.map-index button:hover {
+  background: var(--border);
+}
+
+.meaning-map .word-card {
+  scroll-margin-top: 80px;
+}
+
+.map-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.map-key span::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 7px;
+  border: 2px solid var(--text-faint);
+  border-radius: 50%;
+}
+
+.map-key .is-learned::before {
+  border-color: var(--chart-1);
+  background: var(--chart-1);
+}
+
+.map-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.map-fields button {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.map-fields button:hover {
+  border-color: var(--accent);
+}
+
+.map-fields b {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--text);
+  word-break: keep-all; /* 「・」の後だけで折る */
+}
+
+.map-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--surface-muted);
+}
+
+.map-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--chart-1);
+}

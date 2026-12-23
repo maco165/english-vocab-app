@@ -158,22 +158,6 @@ button.word-link:hover {
   color: var(--text);
 }
 
-.more-sense {
-  margin-top: 8px;
-}
-
-.more-sense p {
-  margin-top: 0;
-}
-
-.more-sense-ja {
-  margin-right: 6px;
-  font-family: var(--font-jp);
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text);
-}
-
 @media (max-width: 480px) {
   .word-links-row {
     grid-template-columns: minmax(0, 1fr);
