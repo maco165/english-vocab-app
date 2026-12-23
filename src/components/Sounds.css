@@ -22,12 +22,13 @@
 }
 
 .sounds-how {
-  margin: 0;
-  padding: 16px 20px 16px 38px;
-  border-radius: 18px;
-  background: var(--warn-soft);
-  color: var(--warn-deep);
-  line-height: 1.8;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-card);
 }
 
 .sounds-quiz {

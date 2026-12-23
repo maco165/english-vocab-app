@@ -22,6 +22,11 @@
   --ok-border: #BFE3D8;
   --accent-border: #F3C9B8;
 
+  /* グラフの色。色の見え方が違っても、3 色を見分けられる組 */
+  --chart-1: #0A8A70;
+  --chart-2: #C9461F;
+  --chart-3: #4A6FC4;
+
   /* Typography */
   --font-jp: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', sans-serif;
   --font-en: Nunito, 'Zen Maru Gothic', sans-serif;
@@ -54,6 +59,9 @@
   --warn-soft: #40331A;
   --warn-deep: #F2CB85;
   --warn-border: #6B5427;
+  --chart-1: #24A58B;
+  --chart-2: #E06B42;
+  --chart-3: #7A8FE0;
   --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.25);
   color-scheme: dark;
 }

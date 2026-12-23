@@ -5,16 +5,18 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
 import { isFocus, perHundred } from "../src/data/focus.js";
-import { GRAMMAR_FIT, REAL, REGIONS, STUDY_METHODS } from "../src/data/overlap.js";
+import { EFFECTS, GRAMMAR_FIT, NO_VERB, REAL, REGIONS, STUDY_METHODS } from "../src/data/overlap.js";
 import { USAGE } from "../src/data/usage.js";
 import { COMPARE, NOTES, ROLE_LABEL } from "../src/data/compare.js";
 import { COVERAGE, LEVELS } from "../src/data/coverage.js";
 import { CORES, IMAGE_USES } from "../src/data/images.js";
+import { mouth, MOUTH_BOX } from "../src/data/mouths.js";
 import { CONTRASTS, SOUND_STEPS } from "../src/data/sounds.js";
 import { MAP_STAGES, ROLES, shortTitle } from "../src/data/grammarRoles.js";
 import { FRAME, GROUPS, METHODS, PATHS } from "../src/data/paths.js";
 import { aiLinks, pagePrompt } from "../src/utils/askAi.js";
 import { buildData } from "./build-data.mjs";
+import { bars, key, lines, pairs, stack, track } from "./charts.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const SITE = "https://maco165.github.io/english-vocab-app/";
@@ -37,6 +39,21 @@ function readFront(file, text, keys) {
 function readChapter(file, text) {
   const meta = readFront(file, text, ["title", "question", "description", "updated", "grammar"]);
   return { ...meta, file, grammar: JSON.parse(meta.grammar), slug: file.replace(/^\d+-|\.md$/g, "") };
+}
+
+// 学年の表 (先頭の列が「文法」) の 1 行を、目盛りの上の図にする。本文には {学年 受け身} と書く
+const GRADES = ["年長", "小1", "小2", "小3", "小4", "小5", "小6", "中1", "中2", "中3"];
+const gradeStep = (g) => (g === "中学" ? 4 : [3, 5, 7, 10].findIndex((end) => GRADES.indexOf(g) < end) + 1);
+function gradeTrack(body, name) {
+  const cells = (first) => body.split("\n").find((l) => l.startsWith(`| ${first} |`))?.split("|").slice(1, -1).map((x) => x.trim());
+  const [countries, grades] = [cells("文法"), cells(name)];
+  const rows = countries.slice(1).map((country, i) => {
+    const grade = grades[i + 1];
+    return grade === "中学"
+      ? { name: country, text: "中学のどこか", from: GRADES.indexOf("中1"), to: GRADES.indexOf("中3") }
+      : { name: country, text: grade, at: GRADES.indexOf(grade) };
+  });
+  return track({ rows: rows.sort((a, b) => (a.at ?? a.to) - (b.at ?? b.to)), min: -0.4, max: GRADES.length - 0.6, ticks: GRADES.map((g, i) => [i, g]) });
 }
 
 // ページをまたいで決まるもの (本文の誤りもここで見つける)
@@ -84,7 +101,8 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
         c.used.add(key);
         return `<a class="cite" href="#source-${key}">[${key}${page ? ` p.${page}` : ""}]</a>`;
       });
-    c.html = marked.parse(md)
+    c.html = marked.parse(md.replace(/^\{学年 (.+)\}$/gm, (_, name) => gradeTrack(c.body, name)))
+      .replace(/<td>(年長|小\d|中\d|中学)<\/td>/g, (_, g) => `<td class="g${gradeStep(g)}">${g}</td>`)
       .replaceAll("<em>", '<em lang="en">')
       .replaceAll("<table>", '<div class="table-wrap" tabindex="0" role="region" aria-label="表"><table>')
       .replaceAll("</table>", "</table></div>");
@@ -104,6 +122,9 @@ const APPROACH = {
   description: "技術の文書やログを読む、試験に受かる、海外の人と話す、話せる人に憧れる。理由ごとに、何から覚えて、どう練習するかを、研究と実際の英文のデータをもとに説明します。",
   updated: "2026-12-23",
 };
+
+// 高いほうを目立たせる。2 本ずつの組で比べる
+const methodChart = ({ name, unit = "", rows, max = 100 }) => `${name ? `<p>${name}</p>` : ""}${bars(rows.map(([label, value], i) => ({ name: label, value, text: value.toFixed(unit ? 0 : 2) + unit, weak: value < rows[i ^ 1][1] })), max)}`;
 
 function approachPage(grammar) {
   const path = (p) => `<section class="story-part">
@@ -139,7 +160,7 @@ ${FRAME.map((f) => `<li><b>${f.name}</b><p>${f.text}</p></li>`).join("\n")}
 <h2 id="no-silver-bullet">どれか 1 つで足りる方法は、ない。</h2>
 <div class="fact-card">
 <ul class="methods">
-${METHODS.map((m) => `<li><b>${m.name}</b><p><strong>効いた所</strong> ${m.good}</p><p><strong>足りない所</strong> ${m.but}</p><a href="${m.url}">${m.source}</a></li>`).join("\n")}
+${METHODS.map((m) => `<li><b>${m.name}</b><p><strong>効いた所</strong> ${m.good}</p><p><strong>足りない所</strong> ${m.but}</p>${m.chart ? methodChart(m.chart) : ""}<a href="${m.url}">${m.source}</a></li>`).join("\n")}
 </ul>
 </div>
 <p class="fact-so"><b>だから</b> 1 つの方法に賭けず、目的に合わせて組み合わせます。合わない方法は、やめて大丈夫です。</p>
@@ -188,6 +209,9 @@ ${all.filter((g) => g.stage === stage).map(item).join("\n")}
 <p class="fact-sub">段階は学習指導要領に、前後の関係は「この形を使うのに要るか」で当サイトが決めたものです。覚えやすい順は母語でも変わることが分かっています（<a href="https://doi.org/10.1111/j.1467-9922.2009.00524.x">Luk と Shirai (2009)</a>。要旨で確認）。</p>
 <section class="story-actions"><a class="cta" href="../?page=grammar">地図で、できた所を塗っていく${arrow}</a></section>`;
 }
+
+const dots = (n, all = 100) =>
+  `<div class="dots" role="img" aria-label="${all} 文のうち約 ${n} 文">${'<i class="on"></i>'.repeat(n)}${"<i></i>".repeat(all - n)}</div>`;
 
 const story = (head, lead, body, actions) => `<section class="story-head">
 <a class="story-back" href="../">トップに戻る</a>
@@ -247,6 +271,8 @@ const SOUNDS = {
   updated: "2026-12-23",
 };
 
+const mouthSvg = (key) =>
+  `<svg viewBox="${MOUTH_BOX}" aria-hidden="true">${mouth(key).map((p) => `<path class="m-${p.kind}" d="${p.d}" transform="translate(${p.x} ${p.y})"/>`).join("")}</svg>`;
 const soundsPage = () => story(SOUNDS.title, "全部の音を直そうとすると、続きません。研究をもとに、効きやすい順に並べました。",
   `<section class="story-part">
 <h2>進め方は、この順番。</h2>
@@ -257,9 +283,11 @@ ${SOUND_STEPS.map((s) => `<li><b>${esc(s.title)}</b><p>${esc(s.text)}</p><a href
 </section>
 <section class="story-part">
 <h2>先に練習する、5 つの音。</h2>
+<p class="mouth-key"><span>触れる所</span><span class="is-air">息の通り道・口の開き</span></p>
 <div class="fact-pair">
-${CONTRASTS.map((c) => `<div class="fact-card"><h3>${esc(c.label)}</h3><ul class="mouth">${c.how.map((h) => `<li>${esc(h)}</li>`).join("")}</ul><p class="sound-pairs" lang="en">${c.pairs.slice(0, 4).map(([a, b]) => `<span>${a} / ${b}</span>`).join("")}</p></div>`).join("\n")}
+${CONTRASTS.map((c) => `<div class="fact-card"><h3>${esc(c.label)}</h3><div class="mouths">${c.how.map((h, i) => `<figure>${mouthSvg(c.mouths[i])}<figcaption>${esc(h)}</figcaption></figure>`).join("")}</div><p class="sound-pairs" lang="en">${c.pairs.slice(0, 4).map(([a, b]) => `<span>${a} / ${b}</span>`).join("")}</p></div>`).join("\n")}
 </div>
+<p class="fact-sub">口を横から見た図です。左が唇、右がのど。形が分かるように、当サイトが簡単に描きました。</p>
 <p class="fact-so"><b>だから</b> アプリで、どちらに聞こえたかを選ぶ練習ができます。声は端末の読み上げで、選べる声の中から変えて出します。</p>
 </section>`,
   `<a class="cta" href="../?page=sounds">聞き分けを練習する${arrow}</a><a class="cta is-sub" href="../japanese-learners/">つまずきやすい所を読む${arrow}</a>`);
@@ -306,6 +334,15 @@ const howManyPage = () => story(HOW_MANY.title, "答えは、何をしたいか�
   `<section class="story-part">
 <h2>覚えた数と、分かる割合。</h2>
 <div class="fact-card">
+<p class="fact-lead">最初の 2,400 語で、会話は 94% まで届きます。そこから先は、伸びがゆるやかになります。</p>
+${lines({
+    label: "覚えた語の数と、分かる割合の折れ線。数値は下の表と同じ",
+    xs: LEVELS.map((l) => [l.words, n(Math.round(l.words / 100) * 100)]),
+    yMin: 60,
+    line: 95,
+    series: ["会話", "ニュース", "論文"].map((name, i) => ({ name, values: COVERAGE.find((c) => c.name === name).known, note: [[1, "94%"], [2, "91%"]][i] })),
+  })}
+<p class="fact-sub">横は覚えた語の数、縦は分かる語の割合。灰色の線は、話を聞いて分かる目安の 95% です。</p>
 <div class="coverage-scroll" tabindex="0" role="region" aria-label="覚えた語の数ごとの、分かる割合の表">
 <table class="coverage">
 <thead><tr><th scope="col">読む・聞くもの</th>${LEVELS.map((l) => `<th scope="col"><b>${n(l.words)}</b> 語<small>${l.label}</small></th>`).join("")}</tr></thead>
@@ -361,9 +398,12 @@ function overlapPage(grammar) {
   const r = REGIONS;
   const label = (x, y, count, text, big) => `<text x="${x}" y="${y}" class="${big ? "v-big" : "v-num"}">${n(count)}</text>${text ? `<text x="${x}" y="${y + (big ? 26 : 20)}" class="v-text">${text}</text>` : ""}`;
   const items = [...grammar.values()];
-  const show = (list) => `<ul class="usage">
-${list.map((g) => `<li><a href="../?grammar=${g.id}">${esc(shortTitle(g))}</a><span>会話 ${perHundred(USAGE[g.id][0])}</span><span>ニュース ${perHundred(USAGE[g.id][2])}</span></li>`).join("\n")}
-</ul>`;
+  const top = Math.max(...Object.values(USAGE).filter(Boolean).flatMap((u) => [u[0], u[2]]));
+  const legend = key([["c1", "会話"], ["c2", "ニュース"]]);
+  const show = (list) => legend + pairs(list.map((g) => {
+    const values = [USAGE[g.id][0], USAGE[g.id][2]];
+    return { name: `<a href="../?grammar=${g.id}">${esc(shortTitle(g))}</a>`, values, texts: values.map((v) => perHundred(v).replace("約 ", "")) };
+  }), top);
   const counted = items.filter((g) => USAGE[g.id]);
   const by = (at) => (a, b) => USAGE[b.id][at] - USAGE[a.id][at];
   const both = counted.filter((g) => isFocus(g.id, "talk") && isFocus(g.id, "read")).sort(by(0));
@@ -374,12 +414,12 @@ ${list.map((g) => `<li><a href="../?grammar=${g.id}">${esc(shortTitle(g))}</a><s
     `<section class="story-part">
 <h2>単語は、ここが重なる。</h2>
 <div class="fact-card">
-<svg class="venn" viewBox="0 0 640 520" role="img" aria-label="学校・TOEIC・TOEFL などの学術語の重なり。3 つとも重なるのは ${n(r.STA)} 語">
-<circle cx="320" cy="190" r="170" class="v-s"/><circle cx="225" cy="330" r="170" class="v-t"/><circle cx="415" cy="330" r="170" class="v-a"/>
-<text x="320" y="48" class="v-name">学校・英検</text><text x="92" y="440" class="v-name">TOEIC</text><text x="548" y="440" class="v-name">学術・TOEFL</text>
-${label(320, 100, r.S, "学校だけ")}${label(125, 350, r.T, "TOEIC だけ")}${label(515, 350, r.A, "学術だけ")}
+<svg class="venn" viewBox="0 -32 640 584" role="img" aria-label="学校・TOEIC・TOEFL などの学術語の重なり。3 つとも重なるのは ${n(r.STA)} 語">
+<circle cx="320" cy="190" r="170" class="c1"/><circle cx="225" cy="330" r="170" class="c2"/><circle cx="415" cy="330" r="170" class="c3"/>
+<text x="320" y="4" class="v-name">学校・英検</text><text x="180" y="540" class="v-name">TOEIC</text><text x="460" y="540" class="v-name">学術・TOEFL</text>
+${label(320, 92, r.S, "学校だけ")}${label(128, 360, r.T, "TOEIC だけ")}${label(512, 360, r.A, "学術だけ")}
 ${label(195, 235, r.ST)}${label(445, 235, r.SA)}${label(320, 430, r.TA)}
-${label(320, 285, r.STA, "3 つとも", true)}
+${label(320, 290, r.STA, "3 つとも", true)}
 </svg>
 <p class="fact-note">学校は <a href="https://github.com/openlanguageprofiles/olp-en-cefrj">CEFR-J Wordlist 1.5</a> の A1〜B1 (学習指導要領の語数の合計に合わせた範囲)。TOEIC と学術は、<a href="https://www.newgeneralservicelist.com">New General Service List</a> の基本語に、TOEIC Service List か New Academic Word List を足したもの。英検は出題する単語を公表していないので、公式の目安 (2級が高校卒業程度) に合わせて、学校と同じ円に入れました。どれも、試験の実施団体が公表した一覧ではありません。</p>
 </div>
@@ -387,10 +427,8 @@ ${label(320, 285, r.STA, "3 つとも", true)}
 <section class="story-part">
 <h2>日常会話は、ほとんど真ん中。</h2>
 <div class="fact-card">
-<ul class="real">
-${REAL.map((x) => `<li><b>${x.name}</b><div class="real-bar" role="img" aria-label="${x.name}: 3 つの重なり ${x.center}%、人名や相づち ${x.title}%、重なっていない所 ${x.part}%、どれにも無い ${x.none}%"><i class="r-center" style="width:${x.center}%">${x.center}%</i><i class="r-title" style="width:${x.title}%"></i><i class="r-part" style="width:${x.part}%"></i><i class="r-none" style="width:${x.none}%"></i></div></li>`).join("\n")}
-</ul>
-<p class="order-key"><span class="r-center">3 つの重なり</span><span class="r-title">人名・地名と、oh などの相づち</span><span class="r-part">重なっていない所</span><span class="r-none">どれにも無い語</span></p>
+${key([["c1", "3 つの重なり"], ["c-none", "人名・地名と、oh などの相づち"], ["c3", "重なっていない所"], ["c2", "どれにも無い語"]])}
+${stack(REAL.map((x) => ({ name: x.name, values: [x.center, x.title, x.part, x.none], text: `${x.center} ・ ${x.title} ・ ${x.part} ・ ${x.none}%` })), ["c1", "c-none", "c3", "c2"])}
 <p class="fact-note"><a href="https://github.com/UniversalDependencies/UD_English-GUM">英文資料 GUM</a> の各 1 万 4 千語前後を、当サイトで数えました。</p>
 </div>
 <p class="fact-so"><b>だから</b> どの試験を受けるにしても、先に真ん中の約 ${n(Math.round(r.STA / 100) * 100)} 語です。試験だけの語は、そのあとで足ります。</p>
@@ -399,11 +437,16 @@ ${REAL.map((x) => `<li><b>${x.name}</b><div class="real-bar" role="img" aria-lab
 <h2>文法は、学校の範囲で足りている？</h2>
 <div class="fact-card">
 <p class="fact-lead">会話の文の 97% は、中学までの文法でできていました。</p>
-<div class="coverage-scroll" tabindex="0" role="region" aria-label="段階ごとに、その文法だけでできている文の割合">
-<table class="coverage is-narrow"><thead><tr><th scope="col"></th><th scope="col">中学まで</th><th scope="col">高校まで</th></tr></thead><tbody>
-${GRAMMAR_FIT.map((x) => `<tr><th scope="row">${x.name}</th><td class="${x.junior >= 95 ? "is-95" : ""}">${x.junior}%</td><td class="is-95">${x.high}%</td></tr>`).join("\n")}
-</tbody></table></div>
-<p class="fact-text"><b>学校であまり扱わない所</b>もあります。会話の文の 32% は、No way. や Just a minute. のような、動詞の無い短い言葉でした。um や yeah のような相づちやつなぎの語も、会話の語の約 7% を占めます。</p>
+${key([["c1", "中学までの文法で足りる"], ["c-soft", "高校の文法が要る"], ["c2", "その先の文法が要る"]])}
+${stack(GRAMMAR_FIT.map((x) => ({ name: x.name, values: [x.junior, x.high - x.junior, 100 - x.high], text: `中学まで ${x.junior}% ・ 高校まで ${x.high}%` })), ["c1", "c-soft", "c2"])}
+</div>
+<div class="fact-card">
+<p class="fact-lead">学校であまり扱わないのは、動詞の無い短い言葉。</p>
+<div class="fact-two">
+<div><b>会話</b>${dots(NO_VERB.talk)}<span>100 文中 約 <strong>${NO_VERB.talk}</strong> 文</span></div>
+<div><b>ニュース</b>${dots(NO_VERB.news)}<span>100 文中 約 <strong>${NO_VERB.news}</strong> 文</span></div>
+</div>
+<p class="fact-text">No way. や Just a minute. のような言葉です。um や yeah のような相づちやつなぎの語も、会話の語の約 7% を占めます。</p>
 <p class="fact-note">機械で見分けた目安です。見分けにくい 6 項目は、数えに入れていません。文に使われた文法を知っていても、すぐ聞き取れる・言えるとは限りません。</p>
 </div>
 <p class="fact-so"><b>だから</b> 会話で足りないのは、新しい文法より、知っている形をすぐ使う練習です。<a href="../?page=talk">会話の練習へ</a></p>
@@ -415,16 +458,22 @@ ${GRAMMAR_FIT.map((x) => `<tr><th scope="row">${x.name}</th><td class="${x.junio
 <div class="fact-card"><h3>どちらでも多い</h3><p class="fact-sub">まず、ここから。</p>${show(both)}</div>
 <div class="fact-card"><h3>会話で多い</h3><p class="fact-sub">話したい人は、次にここ。</p>${show(talk)}</div>
 <div class="fact-card"><h3>ニュースで多い</h3><p class="fact-sub">読みたい人は、次にここ。会話だけでは慣れない所です。</p>${show(read)}</div>
-<div class="fact-card"><h3>めったに出ない</h3><p class="fact-sub">どの英文でも 100 文に 1 文未満。試験に出るなら、最後に。</p><p class="fact-text">${rare.map((g) => `<a href="../?grammar=${g.id}">${esc(shortTitle(g))}</a>`).join("、")}</p></div>
+<div class="fact-card is-wide"><h3>めったに出ない</h3><p class="fact-sub">どの英文でも 100 文に 1 文未満。試験に出るなら、最後に。</p><p class="fact-text">${rare.map((g) => `<a href="../?grammar=${g.id}">${esc(shortTitle(g))}</a>`).join("、")}</p></div>
 </div>
 </section>
 <section class="story-part">
 <h2 id="methods">学び方は、どれがいちばん？</h2>
 <div class="fact-card">
+<p class="fact-lead">10 の学び方を比べると、「間を空ける」と「思い出す」が抜けていました。</p>
+${bars(EFFECTS.map((e, i) => ({ name: e.name, value: e.d, text: e.d.toFixed(2), weak: i > 1 })))}
+<p class="fact-note"><a href="https://doi.org/10.3389/feduc.2021.581216">Donoghue と Hattie (2021)。242 の研究、169,179 人のまとめ</a><br>数字は効果量 (d)。0 なら差が無く、0.5 で中くらいの差です。英語に限らない学習ぜんぱんの結果で、覚えたことをすぐ確かめるテストが中心です。</p>
+</div>
+<div class="fact-card">
+<p class="fact-lead">英語の力ごとに見ると、効く練習は分かれます。</p>
 <ul class="methods">
 ${STUDY_METHODS.map((m) => `<li><b>${m.name}</b><p><strong>${m.kind}</strong> ${esc(m.result)}</p><a href="${m.url}">${m.source}。要旨で確認</a></li>`).join("\n")}
 </ul>
-<p class="fact-note">見た力も相手も違うので、数字の大きさで順位は付けられません。</p>
+<p class="fact-note">見た力も相手も違うので、この 4 つは数字の大きさで比べられません。</p>
 </div>
 <p class="fact-so"><b>だから</b> 土台は、どの目的でも「間を空けて、思い出す」。その上に、読みたい人は読む練習、話したい人は会話と音の練習を足します。<a href="../approach/#no-silver-bullet">どれか 1 つで足りる方法は、ありません。</a></p>
 </section>`,
@@ -440,8 +489,7 @@ export function loadPages(dir = join(ROOT, "pages")) {
       .replace("{europe-map}", map)
       .replaceAll("{root}", "../")
       .replaceAll("{arrow}", arrow)
-      .replace(/\{dots (\d+) (\d+)\}/g, (_, n, all) =>
-        `<div class="dots" role="img" aria-label="${all} 文のうち約 ${n} 文">${'<i class="on"></i>'.repeat(n)}${"<i></i>".repeat(all - n)}</div>`);
+      .replace(/\{dots (\d+) (\d+)\}/g, (_, n, all) => dots(n, all));
     const left = /\{[^}]*\}/.exec(html);
     if (left) throw new Error(`${file}: ${left[0]} という印はありません`);
     return { ...meta, slug: file.replace(".html", ""), html };
@@ -576,7 +624,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     const guide = loadGuide();
     const files = renderGuide(guide);
-    files.set("guide/guide.css", ["tokens.css", "guide/guide.css", "story.css", "guide/pages.css"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"));
+    files.set("guide/guide.css", ["tokens.css", "guide/guide.css", "story.css", "mouth.css", "guide/pages.css", "guide/charts.css"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"));
     rmSync(join(ROOT, "public/guide"), { recursive: true, force: true });
     for (const [path, text] of files) {
       mkdirSync(join(ROOT, "public", path, ".."), { recursive: true });

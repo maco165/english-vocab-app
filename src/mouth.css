@@ -1,0 +1,80 @@
+/* 横から見た口の図。形は src/data/mouths.js。静的なページとアプリの両方で使う */
+.mouths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.mouths figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mouths figcaption {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.mouths svg {
+  width: 100%;
+  max-width: 240px;
+  border-radius: 16px;
+  background: var(--bg);
+}
+
+.mouths path {
+  stroke: var(--text-faint);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.m-skin { fill: var(--surface-muted); }
+.m-lip { fill: var(--accent-border); }
+.m-tooth { fill: #FFFDF8; }
+
+.mouths .m-tongue {
+  fill: color-mix(in srgb, var(--chart-2) 70%, var(--surface));
+  stroke: var(--chart-2);
+}
+
+.mouths :is(.m-air, .m-head, .m-gap) {
+  fill: none;
+  stroke: var(--chart-3);
+  stroke-width: 4;
+}
+
+.mouths .m-touch {
+  fill: none;
+  stroke: var(--chart-1);
+  stroke-width: 4;
+}
+
+.mouth-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.mouth-key span::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 7px;
+  vertical-align: -2px;
+  border: 3px solid var(--chart-1);
+  border-radius: 50%;
+}
+
+.mouth-key .is-air::before {
+  height: 0;
+  border-width: 2px 0;
+  border-color: var(--chart-3);
+  border-radius: 0;
+  vertical-align: 4px;
+}

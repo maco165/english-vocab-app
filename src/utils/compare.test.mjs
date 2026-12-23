@@ -32,3 +32,22 @@ test("重なりと使われ方の数字が、ページの説明と合う", async
   assert.ok(isFocus(13, "read") && !isFocus(13, "talk")); // 受け身は、ニュースで多く会話で少ない
   assert.ok(isFocus(41, "talk") && !isFocus(41, "read")); // 質問は、その逆
 });
+
+test("口の図が、聞き分けのどの音にもある", async () => {
+  const { mouth } = await import("../data/mouths.js");
+  for (const c of CONTRASTS) {
+    assert.equal(c.mouths.length, c.how.length, c.label);
+    // 2 つの音の図が同じだと、違いが伝わらない
+    assert.notDeepEqual(mouth(c.mouths[0]), mouth(c.mouths[1]), c.label);
+  }
+});
+
+test("グラフは、値を文字でも書く", async () => {
+  const { bars, pairs, stack, track } = await import("../../scripts/charts.mjs");
+  assert.match(bars([{ name: "a", value: 1, text: "1 語" }, { name: "b", value: 2, text: "2 語" }]), /--v:0\.5"><i><\/i><span>1 語<\/span>/);
+  assert.match(pairs([{ name: "a", values: [1, 4], texts: ["1", "4"] }], 4), /--v:0\.25.*<span>1<\/span>.*--v:1".*<span>4<\/span>/);
+  assert.match(stack([{ name: "a", values: [90, 10], text: "90%" }], ["c1", "c2"]), /<span>90%<\/span>.*flex-grow:90.*flex-grow:10/);
+  const plot = track({ rows: [{ name: "a", text: "5", at: 5, from: 2, to: 8 }], ticks: [[0, "0"], [10, "10"]], max: 10 });
+  assert.match(plot, /left:20%;right:calc\(100% - 80%\)/);
+  assert.match(plot, /class="dot" style="left:50%"/);
+});
