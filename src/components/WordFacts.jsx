@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import words, { parts } from "../data/words";
 import { eikenGrade, LINK_LABEL, POS_LABEL } from "../utils/exams";
 import "./WordFacts.css";
@@ -11,13 +12,29 @@ const byRoot = Map.groupBy(
   ),
   (x) => x.part
 );
-const MAX_RELATED = 8;
+const MAX_RELATED = 6;
 
 export function Ipa({ word }) {
   return word.ipa && <span className="word-ipa">{word.ipa}</span>;
 }
 
-// 語源: 道筋、部品、もとの意味、同じ語根の語
+// 英語と、最初の意味の札。onPick があれば、押してその単語へ移れる
+function WordChip({ word, onPick }) {
+  const body = (
+    <>
+      <span className="word-link-en">{word.english}</span> {word.japanese.split("、")[0]}
+    </>
+  );
+  return onPick ? (
+    <button className="word-link" onClick={() => onPick(word)}>
+      {body}
+    </button>
+  ) : (
+    <span className="word-link">{body}</span>
+  );
+}
+
+// 語源: 道筋、部品を組み立てる図、もとの意味、同じ語根の語
 export function Etymology({ word, onPick }) {
   const e = word.etymology;
   if (!e) return null;
@@ -28,33 +45,28 @@ export function Etymology({ word, onPick }) {
       <p className="etymology-head">
         <span className="etymology-label">語源</span> {e.path}
       </p>
-      <p className="etymology-body">
-        {e.parts.length > 0 && (
-          <>
-            {e.parts.map((p, i) => (
-              <span key={i}>
-                {i > 0 && " ＋ "}
-                <b lang="en">{parts[p].forms.split(", ")[0]}</b>（{parts[p].meaning}）
-              </span>
-            ))}
-            {" → "}
-          </>
-        )}
-        「{e.note}」
+      <p className="etymology-build">
+        {e.parts.map((p, i) => (
+          <Fragment key={i}>
+            {i > 0 && <i>＋</i>}
+            <span className={`etymology-part is-${parts[p].kind}`}>
+              <b lang="en">{parts[p].forms.split(", ")[0]}</b>
+              {parts[p].meaning}
+            </span>
+          </Fragment>
+        ))}
+        {e.parts.length > 0 && <i>→</i>}
+        <span className="etymology-note">「{e.note}」</span>
       </p>
       {related.length > 0 && (
-        <p className="etymology-related">
-          同じ語根:{" "}
-          {related.slice(0, MAX_RELATED).map((w) =>
-            onPick ? (
-              <button key={w.id} onClick={() => onPick(w)}>
-                {w.english}
-              </button>
-            ) : (
-              <span key={w.id}>{w.english}</span>
-            )
-          )}
-        </p>
+        <div className="etymology-related">
+          <span>
+            <b lang="en">{roots.map((p) => parts[p].forms.split(", ")[0]).join("・")}</b> の仲間
+          </span>
+          {related.slice(0, MAX_RELATED).map((w) => (
+            <WordChip key={w.id} word={w} onPick={onPick} />
+          ))}
+        </div>
       )}
     </div>
   );
@@ -89,23 +101,9 @@ export function WordLinks({ word, onPick }) {
         <div key={type} className="word-links-row">
           <dt>{LINK_LABEL[type]}</dt>
           <dd>
-            {word.links[type].map((id) => {
-              const other = byId.get(id);
-              const body = (
-                <>
-                  <span className="word-link-en">{other.english}</span> {other.japanese}
-                </>
-              );
-              return onPick ? (
-                <button key={id} className="word-link" onClick={() => onPick(other)}>
-                  {body}
-                </button>
-              ) : (
-                <span key={id} className="word-link">
-                  {body}
-                </span>
-              );
-            })}
+            {word.links[type].map((id) => (
+              <WordChip key={id} word={byId.get(id)} onPick={onPick} />
+            ))}
           </dd>
         </div>
       ))}
