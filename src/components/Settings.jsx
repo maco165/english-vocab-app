@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import words from "../data/wordIndex";
-import { exportText, isDate, DAILY_CHOICES, MAX_IMPORT_BYTES, parseBackup } from "../utils/backup";
+import { exportText, isDate, DAILY_CHOICES, MAX_IMPORT_BYTES, parseBackup, SPEED_CHOICES } from "../utils/backup";
+import { canSpeak, setSpeed, speak } from "../utils/speak";
 import { PATHS } from "../data/paths";
 import { EXAMS, STARTS } from "../utils/exams";
 import { studyPlanIcs } from "../utils/ics";
@@ -74,6 +75,8 @@ function Confirm({ label, action, onAction, onClose, children }) {
     </dialog>
   );
 }
+
+const SAMPLE = "Have you been here before?"; // 速さを試す文
 
 function CalendarCard() {
   const [time, setTime] = useState("20:00");
@@ -266,6 +269,25 @@ export default function Settings({ onOpen }) {
       </section>
 
       <CalendarCard />
+
+      {canSpeak && (
+        <section className="settings-card">
+          <h2>読み上げ</h2>
+          <Choices
+            label="速さ"
+            value={settings.speed}
+            options={SPEED_CHOICES}
+            onChange={(speed) => {
+              setSpeed(speed);
+              update({ speed });
+              speak(SAMPLE);
+            }}
+          />
+          <p>
+            選ぶと、<span lang="en">{SAMPLE}</span> と読みます。単語・例文・会話の「聞く」のすべてに効きます。
+          </p>
+        </section>
+      )}
 
       <section className="settings-card">
         <h2>画面の色</h2>
