@@ -1,11 +1,13 @@
 // 英語を鳴らす。前もって作った音声があればそれを、無ければ端末の読み上げを使う。音声はどこにも送らない
 import made from "../data/audio.json";
+import { pickVoice } from "./deviceVoice";
 import { getSettings, saveSettings } from "./settings";
 import { audioKey, VOICES } from "./voice";
 
 const ready = new Set(made);
 const hasSynth = typeof window !== "undefined" && "speechSynthesis" in window;
 export const canSpeak = hasSynth || ready.size > 0;
+if (hasSynth) window.speechSynthesis.getVoices(); // Chrome は 1 回目に空を返し、そのあとで一覧を読み込む
 
 let playing = null; // 鳴らしている音声
 let unsaved = null; // 設定を保存できない端末で選んだ速さ
@@ -35,8 +37,7 @@ export function stopSpeaking() {
 function synthesize(text, rate, voice, onEnd) {
   if (!hasSynth) return;
   const u = new SpeechSynthesisUtterance(text);
-  const voices = window.speechSynthesis.getVoices().filter((v) => v.lang.startsWith("en"));
-  if (voices.length > 0) u.voice = voices[voice % voices.length];
+  u.voice = pickVoice(window.speechSynthesis.getVoices(), voice) ?? null;
   u.lang = u.voice?.lang ?? "en-US";
   u.rate = rate * speedNow();
   if (onEnd) u.onend = onEnd;
