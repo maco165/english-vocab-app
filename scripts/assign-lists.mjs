@@ -59,6 +59,8 @@ const service = [];
 for (const list of ["NGSL", "TSL", "NAWL"]) service.push([list, await ranks(list)]);
 
 const rows = [];
+// リストの見出しと、収録語のつづりが違うもの
+const SPELLING = { advisor: "adviser" };
 for (const [id, word] of words) {
   const key = word.toLowerCase();
   const pos = (posOf.get(id) ?? []).map((s) => s[2]);
@@ -71,7 +73,10 @@ for (const [id, word] of words) {
   };
   const hit = cefr.find(([, map]) => map.has(key));
   if (hit) rows.push([id, word, hit[0], pick(hit[1].get(key))]);
-  for (const [list, map] of service) if (map.has(key)) rows.push([id, word, list, map.get(key)]);
+  for (const [list, map] of service) {
+    const rank = map.get(key) ?? map.get(SPELLING[key]);
+    if (rank) rows.push([id, word, list, rank]);
+  }
 }
 writeFileSync(join(DATA, "lists.csv"), formatCsv(["word_id", "word", "list", "value"], rows));
 console.log(`lists.csv: ${rows.length} 件`);

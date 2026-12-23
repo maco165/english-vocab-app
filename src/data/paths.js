@@ -28,11 +28,11 @@ export const PATHS = [
     who: "エンジニアなど",
     exam: "tech",
     grammar: [52, 13, 36, 26, 14, 17, 11, 10],
-    lead: "技術の英語は、同じ単語と同じ形のくり返しです。よく出る 244 語と、文の型から入ります。",
+    lead: "技術の英語は、同じ単語と同じ形のくり返しです。よく出る 274 語と、文の型から入ります。",
     steps: [
       {
         title: "自分の文章に出る単語から",
-        text: "選んだ 244 語は、ログの単語の約 14%、技術文書の約 9〜12% を占めました。会話では 0.4% です。",
+        text: "選んだ 274 語は、ログの単語の約 16%、技術文書の約 10〜13% を占めました。会話では 0.4% です。",
         source: "Kubernetes・MDN・Git の文書とログの型 1,770 件、会話の資料 GUM を、当サイトで数えた値",
         url: "https://github.com/maco165/english-vocab-app/blob/main/scripts/count-path-words.py",
       },

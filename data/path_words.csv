@@ -243,3 +243,33 @@ tech,2601,unexpected,
 tech,2621,upgrade,
 tech,2628,usage,使い方、使用量
 tech,2636,validate,正しい形か確かめる
+tech,5893,particular,
+tech,5894,project,1 つの開発で使うファイル一式
+tech,5896,data,
+tech,5901,reference,仕様の一覧、ほかの物を指す参照
+tech,5907,user,
+tech,5913,actual,
+tech,5914,route,通信の経路、URL と処理の対応
+tech,5915,quote,引用符で囲む
+tech,5926,label,種類分けのために付ける印
+tech,5930,master,中心になるブランチやサーバー（古い呼び名）
+tech,5945,phase,
+tech,5948,multiple,
+tech,5966,exception,実行中に起きたエラー
+tech,5970,output,処理の結果として出る文字やデータ
+tech,5971,creation,
+tech,5982,peer,通信の相手
+tech,5994,profile,設定のまとまり
+tech,6000,input,プログラムに渡すデータ
+tech,6001,secondary,予備の、2 台目の
+tech,6016,extension,拡張機能、ファイルの拡張子
+tech,6018,mode,
+tech,6022,subsequent,
+tech,6032,edit,
+tech,6035,specify,
+tech,6037,operator,演算子、運用を自動で行うプログラム
+tech,6046,capability,プログラムに与える権限や機能
+tech,6093,implementation,仕様を実際のプログラムにしたもの
+tech,6098,hint,
+tech,6099,hook,決まったときに自動で動かす処理
+tech,6125,module,プログラムの部品

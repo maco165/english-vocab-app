@@ -187,3 +187,10 @@ test("つづりの似た語は、もう覚えていれば選択肢に混ぜ、�
   // 覚えた語が無いときは、今までどおり。毎回必ず出ることはない
   assert.ok(Array.from({ length: 20 }, () => makeChoices(adapt, words)).some((c) => !c.includes(adopt)));
 });
+
+test("よく使う基本の語が、代名詞などを除いてそろっている", () => {
+  const { words } = buildData();
+  const have = new Set(words.map((w) => w.english.toLowerCase()));
+  assert.deepEqual(["data", "energy", "community", "project", "user", "found"].filter((w) => !have.has(w)), []);
+  assert.ok(words.filter((w) => w.basic).length > 2900);
+});
