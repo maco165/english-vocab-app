@@ -3,8 +3,8 @@ import grammar from "../data/grammar";
 import { guidesForGrammar } from "../utils/guides";
 import { grammarPrompt } from "../utils/askAi";
 import { pathOf } from "../data/paths";
-import { GOALS, goalFor, isDone, pathGoal, progress } from "../utils/grammarGoals";
-import { getGrammarDone, getSettings, saveGrammarDone } from "../utils/settings";
+import { GOALS, goalFor, isDone, orderTask, pathGoal, progress } from "../utils/grammarGoals";
+import { addGrammarResult, getGrammarDone, getSettings, saveGrammarDone } from "../utils/settings";
 import { ROLES } from "../data/grammarRoles";
 import AskAi from "./AskAi";
 import Breakdown from "./Breakdown";
@@ -12,6 +12,7 @@ import GrammarCheck from "./GrammarCheck";
 import GrammarGoals from "./GrammarGoals";
 import GrammarMap from "./GrammarMap";
 import GuideLinks from "./GuideLinks";
+import Say from "./Say";
 import { STAGE_LABEL } from "../utils/exams";
 import { ChevronDownIcon, ChevronUpIcon, SearchIcon } from "./icons";
 import "./GrammarList.css";
@@ -49,6 +50,8 @@ export default function GrammarList({ initialId = null }) {
   };
   const addDone = (id, no) => {
     const next = { ...done, [id]: [...new Set([...(done[id] ?? []), no])] };
+    // 3 文そろった日を、1 回目の正解として復習の予定に入れる
+    if (next[id].length === 3 && (done[id]?.length ?? 0) < 3) addGrammarResult(id, true);
     setDone(next);
     saveGrammarDone(next);
   };
@@ -198,7 +201,9 @@ export default function GrammarList({ initialId = null }) {
                       <span className="grammar-examples-label">例文</span>
                       {g.examples.map((ex, i) => (
                         <div key={i} className="grammar-example">
-                          <p className="grammar-example-en">{ex.en}</p>
+                          <p className="grammar-example-en">
+                          {ex.en} <Say text={orderTask(ex).answers[0]} />
+                        </p>
                           <p className="grammar-example-ja">{ex.ja}</p>
                         </div>
                       ))}

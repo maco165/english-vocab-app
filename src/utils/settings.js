@@ -1,10 +1,11 @@
 // 設定の読み書き。単語データに頼らないので、最初の画面を描く前に読める
 import { pathOf } from "../data/paths";
-import { cleanGrammarDone, cleanSettings } from "./backup";
+import { cleanGrammarDone, cleanGrammarLog, cleanSettings } from "./backup";
 
 const SETTINGS_KEY = "vocab-settings";
 const FIND_KEY = "vocab-find";
 const GRAMMAR_KEY = "vocab-grammar";
+const GRAMMAR_LOG_KEY = "vocab-grammar-log";
 
 export function getSettings() {
   try {
@@ -73,4 +74,25 @@ export function saveGrammarDone(done) {
 
 export function clearGrammarDone() {
   localStorage.removeItem(GRAMMAR_KEY);
+  localStorage.removeItem(GRAMMAR_LOG_KEY);
 }
+
+// 文法の復習の記録 ([{ grammarId, isCorrect, timestamp }])
+export function getGrammarLog() {
+  try {
+    return cleanGrammarLog(JSON.parse(localStorage.getItem(GRAMMAR_LOG_KEY)));
+  } catch {
+    return [];
+  }
+}
+
+export function saveGrammarLog(log) {
+  try {
+    localStorage.setItem(GRAMMAR_LOG_KEY, JSON.stringify(log));
+  } catch {
+    // 保存できなくても、練習は続けられるようにする
+  }
+}
+
+export const addGrammarResult = (grammarId, isCorrect) =>
+  saveGrammarLog([...getGrammarLog(), { grammarId, isCorrect, timestamp: Date.now() }]);

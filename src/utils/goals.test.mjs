@@ -41,9 +41,9 @@ test("ゴールは段階を重ねて増え、3 文できた項目だけを数え
 
 test("話せるようになりたい人には、日本語から英語の形を続ける", () => {
   const forms = (aim) => [0, 1, 2, 3, 5].map((stage) => formFor({ stage }, aim));
-  assert.deepEqual(forms("speak"), ["en-ja", "en-ja", "ja-en", "ja-en", "ja-en"]);
+  assert.deepEqual(forms("speak"), ["en-ja", "en-ja", "ja-en", "listen", "ja-en"]);
   assert.deepEqual(forms(""), forms("read"));
-  assert.equal(forms("read").at(-1), "cloze");
+  assert.deepEqual([1, 2, 3, 4, 5].map((stage) => formFor({ stage }, "read")), ["en-ja", "ja-en", "cloze", "listen", "cloze"]);
 });
 
 test("AI に聞くリンクは、文を壊さず、長すぎれば切る", () => {

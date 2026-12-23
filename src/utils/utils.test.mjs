@@ -4,7 +4,7 @@ import { buildData } from "../../scripts/build-data.mjs";
 import { cleanSettings, DEFAULT_SETTINGS, exportText, parseBackup } from "./backup.js";
 import { EXAMS, learningOrder } from "./exams.js";
 import { studyPlanIcs } from "./ics.js";
-import { cardStates, dayOf, dueIds, isMastered, planToday, step, studyDaysThisWeek } from "./srs.js";
+import { cardStates, dayOf, dueIds, grammarDue, isMastered, planToday, step, studyDaysThisWeek } from "./srs.js";
 
 const at = (day, hour = 12) => new Date(2027, 0, day, hour).getTime();
 const today = (day) => dayOf(at(day));
@@ -73,8 +73,8 @@ test("今週は月曜から数える", () => {
 test("書き出した記録は読み込むと元に戻り、壊れたファイルは読まない", () => {
   const results = [answer(1, true, 1), answer(2, false, 2)];
   const settings = { ...DEFAULT_SETTINGS, exam: "toeic", examDate: "2027-03-01" };
-  const text = exportText(results, settings, { 1: [0, 2] }, new Date());
-  assert.deepEqual(parseBackup(text, at(3)), { results, settings, grammarDone: { 1: [0, 2] } });
+  const text = exportText({ results, settings, grammarDone: { 1: [0, 2] }, grammarLog: [{ grammarId: 1, isCorrect: true, timestamp: at(1) }] }, new Date());
+  assert.deepEqual(parseBackup(text, at(3)), { results, settings, grammarDone: { 1: [0, 2] }, grammarLog: [{ grammarId: 1, isCorrect: true, timestamp: at(1) }] });
   const bad = (change) => {
     const data = JSON.parse(text);
     change(data);
@@ -90,6 +90,8 @@ test("書き出した記録は読み込むと元に戻り、壊れたファイ�
   assert.notEqual(bad(() => {}), null);
   // 文法の記録が無い、前の版のファイルも読める
   assert.deepEqual(bad((d) => delete d.grammarDone).grammarDone, {});
+  assert.deepEqual(bad((d) => delete d.grammarLog).grammarLog, []);
+  assert.deepEqual(bad((d) => (d.grammarLog = [{ grammarId: "1" }, null, { grammarId: 2, isCorrect: true, timestamp: at(9) }])).grammarLog, []);
   assert.deepEqual(bad((d) => (d.grammarDone = { x: [1], 2: "a", 3: [1, 1, "b", -1] })).grammarDone, { 3: [1] });
 });
 
@@ -132,8 +134,31 @@ test("最初の画面の軽い一覧は、元のデータと同じ順番と分�
   const { words } = buildData();
   const { indexRow } = await import("../../scripts/build-data.mjs");
   for (const w of words) {
-    const [id, cefr, unit, position, flags] = indexRow(w);
-    assert.deepEqual([id, cefr, unit, position], [w.id, w.cefr, w.unit, w.position]);
+    const [id, cefr, order, flags] = indexRow(w);
+    assert.deepEqual([id, cefr, order], [w.id, w.cefr, w.order]);
     assert.deepEqual([1, 2, 4, 8].map((f) => Boolean(flags & f)), [w.toeic, w.toefl, w.basic, w.tech !== null]);
   }
+});
+
+test("新しい単語はよく使う語から出て、混ざりやすい語が 10 語の中に並ばない", () => {
+  const order = learningOrder(buildData().words, "all");
+  const at = (word) => order.findIndex((w) => w.english === word);
+  assert.ok(at("child") < 300 && at("world") < 300, `child ${at("child")} world ${at("world")}`);
+  assert.ok(at("child") < at("period"));
+  let close = 0;
+  order.forEach((w, i) => {
+    const near = order.slice(Math.max(0, i - 9), i).filter((x) => x.cefr === w.cefr).map((x) => x.id);
+    if ([...(w.links.synonym ?? []), ...(w.links.confusable ?? [])].some((id) => near.includes(id))) close++;
+  });
+  assert.ok(close <= 5, `近い組 ${close}`);
+});
+
+test("文法の復習は、できた項目だけを、単語と同じ間隔で出す", () => {
+  const done = { 1: [0, 1, 2], 2: [0, 1], 3: [0, 1, 2], 4: [0, 1, 2] };
+  const right = (grammarId, day) => ({ grammarId, isCorrect: true, timestamp: at(day) });
+  const log = [right(1, 1), right(3, 1), right(3, 2)];
+  assert.deepEqual(grammarDue(done, log, today(1)), [4]); // 記録の無い 4 は、すぐ復習。2 はまだできていない
+  assert.deepEqual(grammarDue(done, [...log, right(4, 1)], today(2)), [1, 4]);
+  assert.deepEqual(grammarDue(done, [...log, right(4, 9)], today(5)), [1, 3]);
+  assert.deepEqual(grammarDue(done, [...log, right(4, 9), { grammarId: 1, isCorrect: false, timestamp: at(5) }], today(5)), [1, 3]);
 });

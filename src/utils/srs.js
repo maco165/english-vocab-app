@@ -31,6 +31,18 @@ export function cardStates(results) {
   return states;
 }
 
+// 文法の復習。log は [{ grammarId, isCorrect, timestamp }]。done は 3 文とも並べられた項目。
+// 記録を取り始める前に「できた」項目は、今日が復習の日とみなす
+export function grammarDue(done, log, today) {
+  const states = cardStates(log.map((r) => ({ ...r, wordId: r.grammarId })));
+  return Object.entries(done)
+    .filter(([, nos]) => nos.length >= 3)
+    .map(([id]) => ({ id: Number(id), due: states.get(Number(id))?.due ?? today }))
+    .filter((g) => g.due <= today)
+    .sort((a, b) => a.due - b.due || a.id - b.id)
+    .map((g) => g.id);
+}
+
 export const isMastered = (state) => state?.stage === MASTERED;
 
 export function dueIds(states, today) {
@@ -52,12 +64,12 @@ export function planToday(states, newIds, dailyNew, today) {
   return { reviews, fresh: newIds.filter((id) => !states.has(id)).slice(0, room) };
 }
 
-// 覚え具合に合わせて出題の形を変える: 英→日 → 日→英 → 例文の穴埋め
+// 覚え具合に合わせて出題の形を変える: 英→日 → 日→英 → 例文の穴埋め → 音を聞いて意味を選ぶ
 // 話せるようになりたい人には、意味を見て英語を思い出す形を続ける
 export function formFor(state, aim = "read") {
   const stage = state?.stage ?? 0;
-  if (aim === "speak") return stage <= 1 ? "en-ja" : "ja-en";
-  return stage <= 1 ? "en-ja" : stage === 2 ? "ja-en" : "cloze";
+  if (aim === "speak") return ["en-ja", "en-ja", "ja-en", "listen"][stage] ?? "ja-en";
+  return ["en-ja", "en-ja", "ja-en", "cloze", "listen"][stage] ?? "cloze";
 }
 
 // 今週 (月曜から) に答えた日の数

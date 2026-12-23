@@ -1,59 +1,59 @@
 ﻿id,category,role,title,explanation,structure,stage
-1,時制,2,現在形 (Present Simple),習慣的な行動、一般的な事実、変わらない状態を表す。,主語 + 動詞の原形 (三人称単数は -s/-es),junior
-2,時制,2,現在進行形 (Present Continuous),今まさに起こっていること、一時的な状態を表す。,主語 + am/is/are + 動詞-ing,junior
-3,時制,2,過去形 (Past Simple),過去の完了した行動・出来事を表す。,主語 + 動詞の過去形 (ed / 不規則変化),elementary
-4,時制,2,過去進行形 (Past Continuous),過去のある時点で進行中だった動作を表す。,主語 + was/were + 動詞-ing,junior
-5,時制,2,現在完了形 (Present Perfect),過去に始まり現在に影響がある動作・経験・継続を表す。,主語 + have/has + 過去分詞,junior
-6,時制,2,現在完了進行形 (Present Perfect Continuous),過去から現在まで続いている動作の継続・強調を表す。,主語 + have/has been + 動詞-ing,junior
-7,時制,2,過去完了形 (Past Perfect),過去のある時点より前に完了していた動作を表す。,主語 + had + 過去分詞,high
-8,時制,2,未来表現 (Future),未来の予定・意志・予測を表す。will / be going to を使い分ける。,主語 + will + 動詞の原形 / 主語 + am/is/are going to + 動詞の原形,junior
-9,助動詞,3,can / could,能力・可能性・許可を表す。could は can の過去形または丁寧な表現。,主語 + can/could + 動詞の原形,elementary
-10,助動詞,3,must / have to,義務・必要性を表す。must は話者の主観、have to は客観的な義務。,主語 + must / have to + 動詞の原形,junior
-11,助動詞,3,should / ought to,助言・義務（弱い）・推量を表す。,主語 + should / ought to + 動詞の原形,junior
-12,助動詞,3,may / might,許可・推量（可能性）を表す。might は may より可能性が低い。,主語 + may/might + 動詞の原形,junior
-13,受動態,7,受動態 (Passive Voice),動作の受け手を主語にする表現。行為者が不明・重要でない場合に使う。,主語 + be動詞 + 過去分詞 (+ by 行為者),junior
-14,不定詞・動名詞,5,不定詞 (to + 動詞),名詞・形容詞・副詞の役割を果たす。目的・理由・結果を表す。,to + 動詞の原形,elementary
-15,不定詞・動名詞,5,動名詞 (動詞-ing),動詞を名詞化する形。主語・目的語・補語として使う。,動詞-ing,elementary
-16,不定詞・動名詞,5,不定詞 vs 動名詞,動詞によって不定詞・動名詞のどちらを取るかが決まる。意味が変わる動詞もある。,動詞 + to do / 動詞 + doing,junior
-17,関係詞,4,関係代名詞 (who / which / that),先行詞を修飾する節を導く。人には who、物には which、両方に that が使える。,先行詞 + who/which/that + 動詞 ...,junior
-18,関係詞,4,関係副詞 (where / when / why),場所・時・理由を表す先行詞を修飾する節を導く。,先行詞 + where/when/why + 主語 + 動詞 ...,high
-19,比較,7,比較級 (Comparative),2つのものを比べて「より～だ」を表す。,形容詞/副詞 + -er + than / more + 形容詞/副詞 + than,junior
-20,比較,7,最上級 (Superlative),3つ以上の中で「最も～だ」を表す。,the + 形容詞/副詞 + -est / the most + 形容詞/副詞,junior
-21,比較,7,原級比較 (as ... as),2つのものが「同じくらい～だ」を表す。否定で「～ほど…でない」。,as + 形容詞/副詞 + as,junior
-22,仮定法,3,仮定法過去 (Second Conditional),現在の事実に反する仮定を表す。「もし～なら、…するのに」。,"If + 主語 + 過去形, 主語 + would/could + 動詞の原形",junior
-23,仮定法,3,仮定法過去完了 (Third Conditional),過去の事実に反する仮定を表す。「もし～だったなら、…しただろうに」。,"If + 主語 + had + 過去分詞, 主語 + would/could have + 過去分詞",high
-24,仮定法,3,I wish / If only,現在または過去の事実に対する願望・後悔を表す。,I wish + 主語 + 過去形 (現在) / I wish + 主語 + had + 過去分詞 (過去),junior
-25,接続詞,6,"等位接続詞 (and, but, or, so)",文法的に対等な要素を結ぶ。,A + and/but/or/so + B,junior
-26,接続詞,6,"従属接続詞 (because, although, if, when)",従属節と主節を結ぶ。理由・譲歩・条件・時を表す。,"主節 + 従属接続詞 + 従属節 / 従属接続詞 + 従属節, 主節",junior
-27,前置詞,4,"時の前置詞 (at, on, in)",時間を表す前置詞の使い分け。at は時刻、on は日付/曜日、in は月/年/季節。,at + 時刻 / on + 曜日・日付 / in + 月・年・季節,elementary
-28,前置詞,4,"場所の前置詞 (at, on, in)",場所を表す前置詞の使い分け。at は地点、on は面の上、in は空間の中。,at + 地点 / on + 面 / in + 空間,elementary
-29,前置詞,4,その他の重要な前置詞,方向・手段・原因など様々な意味を持つ前置詞。,for / with / about / from / to / by など,junior
-30,文型,1,第1文型 (SV),主語と動詞だけで意味が完結する文型。,主語 (S) + 動詞 (V),elementary
-31,文型,1,第2文型 (SVC),主語の状態・性質を補語で説明する文型。S = C の関係。,主語 (S) + 動詞 (V) + 補語 (C),elementary
-32,文型,1,第3文型 (SVO),主語が目的語に対して動作を行う文型。,主語 (S) + 動詞 (V) + 目的語 (O),elementary
-33,文型,1,第4文型 (SVOO),人に物を与える文型。間接目的語（人）と直接目的語（物）を取る。,主語 (S) + 動詞 (V) + 間接目的語 (O1) + 直接目的語 (O2),junior
-34,文型,1,第5文型 (SVOC),目的語を補語で説明する文型。O = C の関係。,主語 (S) + 動詞 (V) + 目的語 (O) + 補語 (C),junior
-35,分詞,4,現在分詞 (Present Participle),動詞-ing形で形容詞的に使う。能動的な意味を持つ。,動詞-ing + 名詞 / 名詞 + 動詞-ing,junior
-36,分詞,4,過去分詞 (Past Participle),受動的・完了の意味を持つ形容詞的用法。,過去分詞 + 名詞 / 名詞 + 過去分詞,junior
-37,分詞,6,分詞構文 (Participial Construction),分詞を使って副詞節を簡潔に表す。時・理由・付帯状況を表す。,"動詞-ing / 過去分詞, 主節",high
-38,冠詞,4,"冠詞 (a, an, the)",名詞の前に置き、不特定(a/an)か特定(the)かを区別する。,a/an + 単数可算名詞 / the + 特定の名詞,none
-39,名詞・代名詞,4,可算名詞と不可算名詞,数えられる名詞と数えられない名詞の区別。不可算名詞には a/an を付けない。,"可算: a book, two books / 不可算: water, information",none
-40,名詞・代名詞,4,代名詞 (it / one / that),名詞の繰り返しを避けるために使う代名詞の使い分け。,it = 特定のもの / one = 不特定の1つ / that = 前述と同種の別のもの,junior
-41,疑問文,1,疑問文の作り方,Yes/No疑問文と疑問詞疑問文 (Wh-questions) の作り方。,Do/Does/Did + 主語 + 動詞? / 疑問詞 + do/does/did + 主語 + 動詞?,elementary
-42,疑問文,1,付加疑問文 (Tag Questions),文の末尾に短い疑問を付けて確認を求める表現。,肯定文 + 否定の付加疑問 / 否定文 + 肯定の付加疑問,none
-43,間接話法,6,間接話法 (Reported Speech),他人の発言を間接的に伝える。時制の一致が必要。,主語 + said (that) + 時制を1つ過去にずらした文,none
-44,強調・倒置,7,強調構文 (It is ... that),文の特定の要素を強調する構文。,It is/was + 強調部分 + that + 残りの文,none
-45,強調・倒置,7,倒置 (Inversion),通常の語順を逆にして強調・文法的効果を出す。否定副詞が文頭に来ると倒置が起こる。,否定副詞 + 助動詞 + 主語 + 動詞,none
-46,句動詞,5,句動詞 (Phrasal Verbs) - 基本,動詞 + 前置詞/副詞で新しい意味を持つ表現。日常会話で頻出。,"動詞 + 前置詞/副詞 (例: look up, give up, turn on)",elementary
-47,句動詞,5,句動詞 (Phrasal Verbs) - 応用,句動詞は文脈によって意味が変わることがある。よく使われるものを覚えよう。,"動詞 + 前置詞/副詞 (例: put off, come up with, run out of)",high
-48,その他,1,There is / There are 構文,何かが「存在する」ことを表す構文。,There is + 単数名詞 / There are + 複数名詞,junior
-49,その他,5,"使役動詞 (make, let, have)",「～させる」を表す動詞。make は強制、let は許可、have は依頼。,make/let/have + 人 + 動詞の原形,junior
-50,その他,5,"知覚動詞 (see, hear, feel)",感覚で知覚する動作を表す動詞。原形不定詞または現在分詞を取る。,知覚動詞 + 目的語 + 動詞の原形 / 動詞-ing,high
-51,疑問文,1,間接疑問 (Indirect Question),疑問詞で始まる節を、文の目的語として使う。節の中は「主語 + 動詞」の語順になる。,主語 + 動詞 + 疑問詞 + 主語 + 動詞,junior
-52,文の種類,1,命令文 (Imperative),主語を置かず、動詞の原形で始めて指示や依頼を表す。否定は Don't を付ける。,動詞の原形 〜 / Don't + 動詞の原形 〜,elementary
-53,文の種類,1,感嘆文 (Exclamation),驚きや感動を表す。形容詞・副詞だけなら How、名詞があれば What を使う。,How + 形容詞・副詞 (+ 主語 + 動詞)! / What + (a/an) + 形容詞 + 名詞 (+ 主語 + 動詞)!,junior
-54,不定詞・動名詞,5,It is ... (for 人) to 〜,長い主語になる to 不定詞を後ろに回し、文の頭に it を置く。,It + be 動詞 + 形容詞 (+ for 人) + to + 動詞の原形,junior
-55,不定詞・動名詞,5,tell / want + 人 + to 〜,「人に〜するように言う」「人に〜してほしい」を表す。人が、後ろの動作をする側になる。,主語 + tell / want / ask + 人 + to + 動詞の原形,junior
-56,関係詞,4,関係代名詞 what と非制限用法,what は先行詞を含み「〜すること・もの」を表す。コンマの後の関係代名詞は、前の名詞に説明を付け足す。,"what + 主語 + 動詞 / 名詞, who (which) 〜",high
-57,時制,2,過去完了進行形 (Past Perfect Continuous),過去のある時点まで続いていた動作を表す。,主語 + had been + 動詞-ing,high
-58,助動詞,3,助動詞 + have + 過去分詞,過去のことを今から推測したり、しなかったことを悔やんだりする表現。,must / may / should など + have + 過去分詞,high
+1,時制,2,現在形 (Present Simple),ふだんの習慣や、いつも変わらない事実を言う形。主語が he や she なら、動詞に s を付ける。,主語 + 動詞の原形 (三人称単数は -s/-es),junior
+2,時制,2,現在進行形 (Present Continuous),「いま、〜している」と、最中のことを言う形。しばらくの間だけ続くことにも使う。,主語 + am/is/are + 動詞-ing,junior
+3,時制,2,過去形 (Past Simple),もう終わった、昔の話をする形。いまどうなっているかは言っていない。,主語 + 動詞の過去形 (ed / 不規則変化),elementary
+4,時制,2,過去進行形 (Past Continuous),「そのとき、〜していた」と、昔のある時点で最中だったことを言う形。,主語 + was/were + 動詞-ing,junior
+5,時制,2,現在完了形 (Present Perfect),昔のことを、いまとつなげて言う形。「もう終えた」「したことがある」「ずっと〜している」の 3 つに使う。,主語 + have/has + 過去分詞,junior
+6,時制,2,現在完了進行形 (Present Perfect Continuous),前に始めたことが、いまもまだ続いていると言う形。「ずっと〜し続けている」。,主語 + have/has been + 動詞-ing,junior
+7,時制,2,過去完了形 (Past Perfect),昔のある時点より、さらに前に終わっていたことを言う形。「(そのとき) もう〜していた」。,主語 + had + 過去分詞,high
+8,時制,2,未来表現 (Future),先のことを言う形。その場で決めたことや予想は will、前から決めていることや起こりそうなことは be going to。,主語 + will + 動詞の原形 / 主語 + am/is/are going to + 動詞の原形,junior
+9,助動詞,3,can / could,「〜できる」「〜してもよい」を足す。could は「できた」のほか、Could you 〜? でていねいな頼み方になる。,主語 + can/could + 動詞の原形,elementary
+10,助動詞,3,must / have to,「〜しなければならない」を足す。must は話し手の強い気持ち、have to は規則や事情でそうなっているとき。,主語 + must / have to + 動詞の原形,junior
+11,助動詞,3,should / ought to,「〜したほうがよい」とすすめる。「〜のはずだ」という予想にも使う。,主語 + should / ought to + 動詞の原形,junior
+12,助動詞,3,may / might,「〜かもしれない」を足す。might のほうが、少し自信が低い。May I 〜? は「〜してもよいですか」。,主語 + may/might + 動詞の原形,junior
+13,受動態,7,受動態 (Passive Voice),「〜される」と、された側から言う形。だれがしたかを言わなくてよいときに便利。,主語 + be動詞 + 過去分詞 (+ by 行為者),junior
+14,不定詞・動名詞,5,不定詞 (to + 動詞),to の後ろに動詞を置いて、「〜すること」「〜するために」「〜するための」を表す。,to + 動詞の原形,elementary
+15,不定詞・動名詞,5,動名詞 (動詞-ing),動詞に ing を付けて、「〜すること」という名詞にする。主語にも、「何を」にもなる。,動詞-ing,elementary
+16,不定詞・動名詞,5,不定詞 vs 動名詞,to 〜 と 〜ing のどちらを後ろに置くかは、前の動詞で決まる。stop のように、選ぶと意味が変わるものもある。,動詞 + to do / 動詞 + doing,junior
+17,関係詞,4,関係代名詞 (who / which / that),名詞のすぐ後ろに文をつなげて、どんな人・物かを説明する。人には who、物には which、どちらにも that が使える。,先行詞 + who/which/that + 動詞 ...,junior
+18,関係詞,4,関係副詞 (where / when / why),場所には where、時には when、理由には why を使って、名詞のすぐ後ろから説明する。,先行詞 + where/when/why + 主語 + 動詞 ...,high
+19,比較,7,比較級 (Comparative),2 つを比べて「より〜だ」と言う形。短い語は er、長い語は前に more を付ける。,形容詞/副詞 + -er + than / more + 形容詞/副詞 + than,junior
+20,比較,7,最上級 (Superlative),3 つ以上の中で「いちばん〜だ」と言う形。短い語は est、長い語は前に most を付ける。the を忘れない。,the + 形容詞/副詞 + -est / the most + 形容詞/副詞,junior
+21,比較,7,原級比較 (as ... as),「同じくらい〜だ」と言う形。not を付けると「〜ほど…でない」になる。,as + 形容詞/副詞 + as,junior
+22,仮定法,3,仮定法過去 (Second Conditional),いまの事実とは違うことを「もし〜なら、…するのに」と言う形。いまの話なのに、動詞は過去の形にする。,"If + 主語 + 過去形, 主語 + would/could + 動詞の原形",junior
+23,仮定法,3,仮定法過去完了 (Third Conditional),昔の事実とは違うことを「もし〜だったら、…したのに」と言う形。もう変えられないことを表す。,"If + 主語 + had + 過去分詞, 主語 + would/could have + 過去分詞",high
+24,仮定法,3,I wish / If only,「〜ならいいのに」と、実際とは違う願いを言う形。いまの願いは過去の形、昔への後悔は had + 過去分詞。,I wish + 主語 + 過去形 (現在) / I wish + 主語 + had + 過去分詞 (過去),junior
+25,接続詞,6,"等位接続詞 (and, but, or, so)",同じ重さのものを 2 つつなぐ語。and は足す、but は逆、or は選ぶ、so は「だから」。,A + and/but/or/so + B,junior
+26,接続詞,6,"従属接続詞 (because, although, if, when)",文に、理由・条件・時などの文を付け足す語。because は「なぜなら」、if は「もし」、when は「〜するとき」、although は「〜だけれども」。,"主節 + 従属接続詞 + 従属節 / 従属接続詞 + 従属節, 主節",junior
+27,前置詞,4,"時の前置詞 (at, on, in)",時の長さで使い分ける。時刻の 1 点は at、日や曜日は on、月・季節・年は in。,at + 時刻 / on + 曜日・日付 / in + 月・年・季節,elementary
+28,前置詞,4,"場所の前置詞 (at, on, in)",場所のとらえ方で使い分ける。1 点は at、くっついている面は on、囲まれた中は in。,at + 地点 / on + 面 / in + 空間,elementary
+29,前置詞,4,その他の重要な前置詞,for は「〜のために」、with は「〜と一緒に」、by は「〜によって」など。向き・道具・理由を付け足す。,for / with / about / from / to / by など,junior
+30,文型,1,第1文型 (SV),「だれが」「どうする」の 2 つだけで通じる文。英語のいちばん小さな形。,主語 (S) + 動詞 (V),elementary
+31,文型,1,第2文型 (SVC),「A は B だ」と、A と B をイコールでつなぐ文。be のほか、become や look も使う。,主語 (S) + 動詞 (V) + 補語 (C),elementary
+32,文型,1,第3文型 (SVO),「だれが」「どうする」「何を」の順に並べる文。英語でいちばんよく使う形。,主語 (S) + 動詞 (V) + 目的語 (O),elementary
+33,文型,1,第4文型 (SVOO),「だれに」「何を」の順に、2 つ並べる文。give や show のように、渡す・見せる動詞で使う。,主語 (S) + 動詞 (V) + 間接目的語 (O1) + 直接目的語 (O2),junior
+34,文型,1,第5文型 (SVOC),「何を」の後ろに、それがどんな状態か・何と呼ぶかを足す文。「A を B にする」「A を B と呼ぶ」。,主語 (S) + 動詞 (V) + 目的語 (O) + 補語 (C),junior
+35,分詞,4,現在分詞 (Present Participle),〜ing を名詞に付けて、「〜している」と説明する。1 語なら名詞の前、長ければ後ろに置く。,動詞-ing + 名詞 / 名詞 + 動詞-ing,junior
+36,分詞,4,過去分詞 (Past Participle),過去分詞を名詞に付けて、「〜された」と説明する。1 語なら名詞の前、長ければ後ろに置く。,過去分詞 + 名詞 / 名詞 + 過去分詞,junior
+37,分詞,6,分詞構文 (Participial Construction),文の頭に 〜ing や過去分詞を置いて、「〜しながら」「〜なので」「〜すると」を短く言う形。書き言葉に多い。,"動詞-ing / 過去分詞, 主節",high
+38,冠詞,4,"冠詞 (a, an, the)",初めて出るもの・どれでもよい 1 つには a / an、どれのことか相手にも分かるものには the を付ける。,a/an + 単数可算名詞 / the + 特定の名詞,none
+39,名詞・代名詞,4,可算名詞と不可算名詞,英語の名詞は、数えるものと数えないものに分かれる。water や advice は数えないので、a も s も付けない。,"可算: a book, two books / 不可算: water, information",none
+40,名詞・代名詞,4,代名詞 (it / one / that),同じ名詞をくり返さないための語。前に出たそのものは it、同じ種類の別の 1 つは one、「〜の、それ」は that。,it = 特定のもの / one = 不特定の1つ / that = 前述と同種の別のもの,junior
+41,疑問文,1,疑問文の作り方,do / does / did を主語の前に置いて、質問にする。what や where は、さらにその前に置く。,Do/Does/Did + 主語 + 動詞? / 疑問詞 + do/does/did + 主語 + 動詞?,elementary
+42,疑問文,1,付加疑問文 (Tag Questions),文の最後に短い質問を付けて、「〜ですよね？」と確かめる形。前が肯定なら否定、前が否定なら肯定を付ける。,肯定文 + 否定の付加疑問 / 否定文 + 肯定の付加疑問,none
+43,間接話法,6,間接話法 (Reported Speech),人が言ったことを、自分の言葉で伝える形。said に合わせて、中の動詞も 1 つ昔の形にずらす。,主語 + said (that) + 時制を1つ過去にずらした文,none
+44,強調・倒置,7,強調構文 (It is ... that),「〜なのは、…だ」と、1 か所を強く言う形。強めたい語を It is と that の間に置く。,It is/was + 強調部分 + that + 残りの文,none
+45,強調・倒置,7,倒置 (Inversion),強めたい語を文の頭に出し、その後ろを質問と同じ語順にする形。Never や Not only で始まる文に多い。,否定副詞 + 助動詞 + 主語 + 動詞,none
+46,句動詞,5,句動詞 (Phrasal Verbs) - 基本,動詞に up や off などを付けて、1 つの新しい意味にしたもの。会話でとてもよく使う。,"動詞 + 前置詞/副詞 (例: look up, give up, turn on)",elementary
+47,句動詞,5,句動詞 (Phrasal Verbs) - 応用,組み合わせだけでは意味を推しにくいもの。put off は「延期する」、run out of は「使い切る」。まとめて覚える。,"動詞 + 前置詞/副詞 (例: put off, come up with, run out of)",high
+48,その他,1,There is / There are 構文,「〜がある」「〜がいる」と、初めて話に出すものを紹介する形。1 つなら is、2 つ以上なら are。,There is + 単数名詞 / There are + 複数名詞,junior
+49,その他,5,"使役動詞 (make, let, have)",「人に〜させる」と言う形。無理にさせるなら make、してよいと許すなら let、頼んでしてもらうなら have。後ろに to は付けない。,make/let/have + 人 + 動詞の原形,junior
+50,その他,5,"知覚動詞 (see, hear, feel)",「人が〜するのを見る・聞く・感じる」と言う形。始めから終わりまでなら動詞のもとの形、途中なら 〜ing。,知覚動詞 + 目的語 + 動詞の原形 / 動詞-ing,high
+51,疑問文,1,間接疑問 (Indirect Question),質問を、文の中に入れる形。中に入れたら質問の順にせず、「主語 → 動詞」に戻す。,主語 + 動詞 + 疑問詞 + 主語 + 動詞,junior
+52,文の種類,1,命令文 (Imperative),主語を言わず、動詞から始めて「〜して」と言う形。「〜しないで」は、前に Don't を付ける。,動詞の原形 〜 / Don't + 動詞の原形 〜,elementary
+53,文の種類,1,感嘆文 (Exclamation),「なんて〜だろう」と、驚きを言う形。様子だけなら How、物や人の名前があれば What で始める。,How + 形容詞・副詞 (+ 主語 + 動詞)! / What + (a/an) + 形容詞 + 名詞 (+ 主語 + 動詞)!,junior
+54,不定詞・動名詞,5,It is ... (for 人) to 〜,「…することは〜だ」と言う形。長い中身を後ろに回し、頭には形だけの it を置く。,It + be 動詞 + 形容詞 (+ for 人) + to + 動詞の原形,junior
+55,不定詞・動名詞,5,tell / want + 人 + to 〜,「人に〜してと言う」「人に〜してほしい」と言う形。to の後ろの動作をするのは、その人。,主語 + tell / want / ask + 人 + to + 動詞の原形,junior
+56,関係詞,4,関係代名詞 what と非制限用法,what は「〜すること・もの」と、1 語で名詞の役目もする。コンマの後の who や which は、前の名詞に話を付け足す。,"what + 主語 + 動詞 / 名詞, who (which) 〜",high
+57,時制,2,過去完了進行形 (Past Perfect Continuous),昔のある時点まで、ずっと続いていたことを言う形。「(そのときまで) ずっと〜していた」。,主語 + had been + 動詞-ing,high
+58,助動詞,3,助動詞 + have + 過去分詞,昔のことを、いま振り返って言う形。must have は「〜したに違いない」、should have は「〜すべきだったのに」。,must / may / should など + have + 過去分詞,high

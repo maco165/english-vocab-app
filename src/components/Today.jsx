@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import words from "../data/wordIndex";
 import { EXAMS, learningOrder } from "../utils/exams";
-import { cardStates, dayOf, dueIds, formFor, isMastered, planToday, studyDaysThisWeek } from "../utils/srs";
-import { getSettings } from "../utils/settings";
+import { cardStates, dayOf, dueIds, formFor, grammarDue, isMastered, planToday, studyDaysThisWeek } from "../utils/srs";
+import { getGrammarDone, getGrammarLog, getSettings } from "../utils/settings";
 import { getWordResults } from "../utils/storage";
 import { shuffleArray } from "../utils/shuffle";
 import { ArrowIcon, CheckIcon } from "./icons";
@@ -19,6 +19,7 @@ function load() {
     today,
     settings,
     dueLeft: dueIds(states, today).length,
+    grammar: grammarDue(getGrammarDone(), getGrammarLog(), today).length,
     reviews: reviews.map((id) => ({ id, form: formFor(states.get(id), settings.aim) })),
     fresh: fresh.map((id) => ({ id, form: "en-ja" })),
     total: order.length,
@@ -30,7 +31,7 @@ function load() {
 }
 
 // ホームの「今日の分」
-export default function Today({ onStart, titleAs }) {
+export default function Today({ onStart, onReview, titleAs }) {
   const Title = titleAs;
   const [plan, setPlan] = useState(load);
   // 開いたまま日をまたいだら、画面に戻ったときに作り直す
@@ -41,7 +42,7 @@ export default function Today({ onStart, titleAs }) {
     document.addEventListener("visibilitychange", refresh);
     return () => document.removeEventListener("visibilitychange", refresh);
   }, []);
-  const { dueLeft, settings, reviews, fresh, total, started, mastered, weekDays, daysLeft } = plan;
+  const { dueLeft, grammar, settings, reviews, fresh, total, started, mastered, weekDays, daysLeft } = plan;
   const count = reviews.length + fresh.length;
   const goal = EXAMS[settings.exam]?.label;
 
@@ -86,6 +87,13 @@ export default function Today({ onStart, titleAs }) {
               ? "この目標の単語は、全部学び始めています。"
               : "今日の分は終わりです。続きは明日出ます。"}
         </p>
+      )}
+
+      {grammar > 0 && (
+        <button className="today-grammar" onClick={onReview}>
+          文法の復習が {grammar} 項目あります
+          <ArrowIcon size={16} />
+        </button>
       )}
 
       <div className="today-progress">

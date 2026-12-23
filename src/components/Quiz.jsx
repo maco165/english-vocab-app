@@ -15,7 +15,7 @@ const loadSession = () => import("./QuizSession");
 const QuizSession = lazy(loadSession);
 
 // モード選択画面
-function QuizStart({ onStart, onStartToday, onFind, onPath }) {
+function QuizStart({ onStart, onStartToday, onFind, onPath, onReview }) {
   const [customCount, setCustomCount] = useState(50);
   // 初めての人には英語の成り立ちから、学び始めた人には今日の分から見せる
   const [isNew] = useState(() => getResults().length === 0 && getFind() === null);
@@ -24,7 +24,7 @@ function QuizStart({ onStart, onStartToday, onFind, onPath }) {
     <div className="quiz-start">
       {isNew && <Origins onFind={onFind} titleAs="h1" />}
       {isNew && <PathCard onOpen={onPath} />}
-      <Today onStart={onStartToday} titleAs={isNew ? "h2" : "h1"} />
+      <Today onStart={onStartToday} onReview={onReview} titleAs={isNew ? "h2" : "h1"} />
       {!isNew && <PathCard onOpen={onPath} />}
       {!isNew && <Origins onFind={onFind} titleAs="h2" />}
       <Recall />
@@ -91,7 +91,7 @@ function QuizStart({ onStart, onStartToday, onFind, onPath }) {
   );
 }
 
-export default function Quiz({ onFind, onPath }) {
+export default function Quiz({ onFind, onPath, onReview }) {
   const [plan, setPlan] = useState(null); // { reviews, fresh, freeCount }。items は { id, form }
   const [run, setRun] = useState(0);
 
@@ -113,6 +113,7 @@ export default function Quiz({ onFind, onPath }) {
       <QuizStart
         onFind={onFind}
         onPath={onPath}
+        onReview={onReview}
         onStart={startFree}
         onStartToday={(reviews, fresh) => begin({ reviews, fresh, freeCount: null })}
       />

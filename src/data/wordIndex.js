@@ -3,11 +3,10 @@
 import data from "./index.generated.json";
 
 export const aliases = data.aliases;
-export default data.words.map(([id, cefr, unit, position, flags]) => ({
+export default data.words.map(([id, cefr, order, flags]) => ({
   id,
   cefr,
-  unit,
-  position,
+  order,
   toeic: Boolean(flags & 1),
   toefl: Boolean(flags & 2),
   basic: Boolean(flags & 4),
