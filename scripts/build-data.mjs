@@ -5,9 +5,10 @@ import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
 import { parseCsv } from "./csv.mjs";
+import { showNote, splitWord } from "./word-split.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
-const TABLES = ["words", "senses", "cores", "word_groups", "group_words", "aliases", "links", "lists", "units", "grammar", "grammar_examples", "grammar_needs", "grammar_parts", "etymology", "parts", "word_parts", "pronunciations", "path_words", "tips"]; // 参照される表を先に入れる
+const TABLES = ["words", "senses", "cores", "word_groups", "group_words", "aliases", "links", "lists", "units", "grammar", "grammar_examples", "grammar_needs", "grammar_parts", "etymology", "parts", "word_parts", "word_splits", "pronunciations", "path_words", "tips"]; // 参照される表を先に入れる
 
 function readCsv(path, table) {
   try {
@@ -121,6 +122,7 @@ const RULES = [
        SELECT a_id AS id, a_word AS word FROM links UNION ALL SELECT b_id, b_word FROM links
        UNION ALL SELECT word_id, word FROM lists UNION ALL SELECT word_id, word FROM units
        UNION ALL SELECT word_id, word FROM etymology UNION ALL SELECT word_id, word FROM word_parts
+       UNION ALL SELECT word_id, word FROM word_splits
        UNION ALL SELECT word_id, word FROM pronunciations UNION ALL SELECT word_id, word FROM path_words
        UNION ALL SELECT word_id, word FROM tips UNION ALL SELECT word_id, word FROM cores
        UNION ALL SELECT word_id, word FROM group_words
@@ -252,6 +254,14 @@ export function buildData(dir = join(ROOT, "data")) {
         etymology: etymology.get(id) ?? null,
       };
     });
+    const wordById = new Map(words.map((w) => [w.id, w]));
+    const splitSense = new Map(db.prepare("SELECT * FROM word_splits").all().map((s) => [s.word_id, s.sense]));
+    for (const w of words) {
+      if (!w.etymology) continue;
+      const family = new Map((w.links.family ?? []).map((id) => [wordById.get(id).english.toLowerCase(), wordById.get(id)]));
+      w.etymology.split = splitWord({ ...w, note: w.etymology.note }, w.etymology.parts.map((p) => [p, parts[p]]), family, splitSense.get(w.id));
+      w.etymology.note = showNote(w.etymology.note, w.etymology.split);
+    }
     // NGSL (基本語) → TSL → NAWL の順に、リストの中の順位で並べる
     const base = { NGSL: 0, TSL: 1e5, NAWL: 2e5 };
     const rank = new Map();

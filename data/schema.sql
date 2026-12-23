@@ -148,6 +148,13 @@ CREATE TABLE word_parts (
   UNIQUE (word_id, part)
 ) STRICT;
 
+-- 語源の図で分ける所の例外 (決まりは scripts/word-split.mjs)。sense は、中に残る語のどの意味を出すか。0 は、分けない。
+CREATE TABLE word_splits (
+  word_id INTEGER PRIMARY KEY REFERENCES etymology (word_id),
+  word    TEXT NOT NULL,
+  sense   INTEGER NOT NULL CHECK (sense >= 0)
+) STRICT;
+
 -- 発音記号。最初に出す意味の品詞に合うもので、アメリカ発音があればそれ。
 CREATE TABLE pronunciations (
   word_id INTEGER PRIMARY KEY REFERENCES words (id),

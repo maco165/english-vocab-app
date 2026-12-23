@@ -44,6 +44,31 @@ test("中心のイメージから、2 つより多くの意味へ広がる", () 
   assert.equal(run.japanese, run.senses.slice(0, 2).map((s) => s.ja).join("、")); // 問題に出す和訳は 2 つまで
 });
 
+test("語源の図は、分けると分かりやすい語だけを、2 つに分ける", () => {
+  const { words, parts } = buildData();
+  const byId = new Map(words.map((w) => [w.id, w]));
+  const show = (english) => words.find((w) => w.english === english).etymology.split?.map((p) => p.text).join(" ") ?? null;
+  assert.deepEqual(
+    Object.fromEntries(["station", "nice", "stage", "collection", "distraction", "independence", "transport", "reduce", "happily", "activity"].map((w) => [w, show(w)])),
+    {
+      station: null, nice: null, stage: null, // だれでも知っている語と、部品が見えない語
+      collection: "collect -ion", distraction: "distract -ion", independence: "in- dependence", // 知っている語の所で止める
+      transport: "trans- port", reduce: "re- duce",
+      happily: "happy -ly", activity: "active -ity", // 綴りが変わる語
+    }
+  );
+  const disorder = words.find((w) => w.english === "disorder").etymology.split[1];
+  assert.equal(disorder.meaning, byId.get(disorder.word).senses[1].ja); // 「注文する」でなく「順番、順序」
+  const split = words.filter((w) => w.etymology?.split);
+  assert.ok(split.length > 700 && split.length < 1100, `${split.length}`);
+  for (const w of split) {
+    const { split: s } = w.etymology;
+    assert.equal(s.length, 2, w.english);
+    assert.ok(s.every((p) => p.text && p.meaning && (p.word ? byId.has(p.word) : p.part in parts)), w.english);
+    if (!s.some((p) => p.word)) assert.equal(s.map((p) => p.text.replace("-", "")).join(""), w.english.toLowerCase()); // 綴りの全部をおおう
+  }
+});
+
 test("前置詞の中心のイメージは、図のページと同じ言い方にする", () => {
   const core = new Map(buildData().words.map((w) => [w.english, w.core]));
   assert.deepEqual(CORES.map((c) => [c.word, core.get(c.word)]), CORES.map((c) => [c.word, c.core]));
@@ -142,6 +167,8 @@ const broken = [
   ["無い部品", "word_parts", (s) => s + "1,abandon,9,zzz\n", /FOREIGN KEY/],
   ["同じ部品が 2 回", "word_parts", (s) => s + "3,absorb,2,ab-\n", /UNIQUE/],
   ["部品の番号が飛ぶ", "word_parts", (s) => s + "3,absorb,3,ad-\n", /部品の no/],
+  ["語源の無い語を分ける例外", "word_splits", (s) => s + "9999,x,0\n", /FOREIGN KEY/],
+  ["分ける例外の、id と単語の食い違い", "word_splits", (s) => s.replace(/,disorder,/, ",order,"), /食い違い/],
   ["使われない部品", "parts", (s) => s + "zzz,zzz,root,無い\n", /使われていない部品/],
   ["決めていない道筋", "etymology", (s) => s.replace(",古英語,", ",英語,"), /CHECK/],
   ["発音記号を 2 つ並べた", "pronunciations", (s) => s.replace("/əˈbændən/", "\"/əˈbændən/, /x/\""), /CHECK/],
