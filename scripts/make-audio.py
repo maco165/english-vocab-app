@@ -2,7 +2,7 @@
 # 使い方: node scripts/audio-list.mjs | <kokoro-onnx の入った python> scripts/make-audio.py <モデルのフォルダー>
 #   kokoro-onnx 0.6.1 (MIT) と、Kokoro-82M v1.0 の重み (Apache 2.0): https://github.com/thewh1teagle/kokoro-onnx
 #   モデルのフォルダーには kokoro-v1.0.int8.onnx と voices-v1.0.bin を置く。mp3 にするため ffmpeg が要る
-# もうある音声は作らない。使わなくなった音声は消す
+# もうある音声は作らない (読み方や作り方を直したら、その音声を消してから走らせる)。使わなくなった音声は消す
 import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -43,15 +43,14 @@ def phonemes(model, voice, text):
         sounds = sounds.replace(wrong, right)
     return sounds, lang
 
-# このモデルは短い文が苦手で (公式の VOICES.md: 10〜20 記号より短いと弱い)、単語 1 つだと mouth が mouse に、bag が bug に聞こえる。
-# 声の調子は文の長さごとに 1 行ずつあるので、単語 1 つには長い文の行を使う。それでもまぎらわしい語と、聞き取りにくかった短い文は、
-# いくつかの行で作って音声認識に聞かせ、いちばんはっきり聞き分けられた行を audio-takes.json に書いてある
-LONG = 100
+# このモデルは短い文が苦手で (公式の VOICES.md: 10〜20 記号より短いと弱い)、単語 1 つだと mouth が mouse に聞こえることがある。
+# 声の調子は文の長さごとに 1 行ずつあるので、まぎらわしかった組と、聞き取りにくかった短い文だけは、いくつかの行で作って音声認識に聞かせ、
+# はっきり聞き分けられた行を audio-takes.json に書いてある。組の語は同じ行にそろえる (片方だけ変えると、長さで答えが分かってしまう)
 TAKES = json.load(open(f"{ROOT}/scripts/audio-takes.json"))
 
 def style(model, voice, text):
     rows = model.get_voice_style(voice)
-    row = TAKES[voice].get(text, None if " " in text else LONG)
+    row = TAKES[voice].get(text)
     return rows if row is None else rows[[row - 1] * len(rows)]
 
 items = {}

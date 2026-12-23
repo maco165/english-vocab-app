@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { buildData } from "../../scripts/build-data.mjs";
 import { audioList } from "../../scripts/audio-list.mjs";
+import { CONTRASTS } from "../data/sounds.js";
 import { conversationPrompt } from "./askAi.js";
 import { findWords } from "./findWords.js";
 import { audioKey } from "./voice.js";
@@ -57,11 +58,13 @@ test("音声の鍵は重ならず、一覧に載せた音声は全部ある", ()
   }
 });
 
-test("音声の作り方を選んだ表には、いま使う語と文だけがある", () => {
+test("音声の作り方を選んだ表には、いま使う語と文だけがあり、聞き分けの組は同じ作り方にそろえてある", () => {
   const used = new Set(audioList().map(([voice, text]) => `${voice} ${text}`));
-  const takes = JSON.parse(readFileSync(join(import.meta.dirname, "../../scripts/audio-takes.json"), "utf8"));
-  const chosen = Object.entries(takes).flatMap(([voice, rows]) => Object.keys(rows).map((text) => `${voice} ${text}`));
-  assert.deepEqual(chosen.filter((x) => !used.has(x)), []);
+  const takes = Object.entries(JSON.parse(readFileSync(join(import.meta.dirname, "../../scripts/audio-takes.json"), "utf8")));
+  assert.deepEqual(takes.flatMap(([voice, rows]) => Object.keys(rows).map((text) => `${voice} ${text}`)).filter((x) => !used.has(x)), []);
+  // 片方だけ変えると、その語だけ長くなり、音を聞き分けなくても答えが分かる
+  const pairs = CONTRASTS.flatMap((c) => c.pairs);
+  assert.deepEqual(takes.flatMap(([voice, rows]) => pairs.filter(([a, b]) => rows[a] !== rows[b]).map((p) => `${voice} ${p.join("/")}`)), []);
 });
 
 test("変化した形も、もとの収録語に結びつく", () => {
