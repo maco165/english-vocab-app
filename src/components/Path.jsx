@@ -1,7 +1,7 @@
 import { useState } from "react";
 import grammar from "../data/grammar";
 import { FRAME, pathOf } from "../data/paths";
-import words from "../data/words";
+import words from "../data/wordIndex";
 import { WALLS } from "../data/find";
 import { EXAMS, learningOrder } from "../utils/exams";
 import { GOALS, goalFor, pathGoal, progress } from "../utils/grammarGoals";

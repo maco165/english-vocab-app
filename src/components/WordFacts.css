@@ -161,3 +161,18 @@ button.word-link:hover {
   color: var(--warn-deep);
   font-size: 15px;
 }
+
+.word-tip {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.word-tip b {
+  display: block;
+  font-size: 13px;
+}

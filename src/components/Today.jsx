@@ -1,29 +1,26 @@
 import { useEffect, useState } from "react";
-import words from "../data/words";
+import words from "../data/wordIndex";
 import { EXAMS, learningOrder } from "../utils/exams";
 import { cardStates, dayOf, dueIds, formFor, isMastered, planToday, studyDaysThisWeek } from "../utils/srs";
 import { getSettings } from "../utils/settings";
 import { getWordResults } from "../utils/storage";
-import { shuffleArray } from "../utils/question";
-import { Etymology, Ipa, WordLinks, WordTags, TechNote } from "./WordFacts";
+import { shuffleArray } from "../utils/shuffle";
 import { ArrowIcon, CheckIcon } from "./icons";
 import "./Today.css";
-
-const byId = new Map(words.map((w) => [w.id, w]));
 
 function load() {
   const settings = getSettings();
   const results = getWordResults();
   const today = dayOf(Date.now());
   const states = cardStates(results);
-  const order = learningOrder(words, settings.exam);
+  const order = learningOrder(words, settings.exam, settings.start);
   const { reviews, fresh } = planToday(states, order.map((w) => w.id), settings.dailyNew, today);
   return {
     today,
     settings,
     dueLeft: dueIds(states, today).length,
-    reviews: reviews.map((id) => ({ word: byId.get(id), form: formFor(states.get(id), settings.aim) })),
-    fresh: fresh.map((id) => ({ word: byId.get(id), form: "en-ja" })),
+    reviews: reviews.map((id) => ({ id, form: formFor(states.get(id), settings.aim) })),
+    fresh: fresh.map((id) => ({ id, form: "en-ja" })),
     total: order.length,
     started: order.filter((w) => states.has(w.id)).length,
     mastered: order.filter((w) => isMastered(states.get(w.id))).length,
@@ -100,41 +97,5 @@ export default function Today({ onStart, titleAs }) {
         </p>
       </div>
     </section>
-  );
-}
-
-// 新しい単語を、クイズの前に見て覚える画面
-export function NewWords({ words: list, onNext }) {
-  return (
-    <div className="new-words">
-      <div className="page-header">
-        <h1>新しい単語</h1>
-        <span className="page-count">{list.length} 語</span>
-      </div>
-      <p className="new-words-lead">ひととおり見てから、クイズで確かめます。</p>
-      <ol className="new-words-items">
-        {list.map((w) => (
-          <li key={w.id} className="word-card new-word">
-            <div className="word-head">
-              <span className="word-en">{w.english}</span>
-              <Ipa word={w} />
-              <span className="word-ja">{w.japanese}</span>
-            </div>
-            <WordTags word={w} />
-            <TechNote word={w} />
-            <div>
-              <p className="word-example">{w.example}</p>
-              <p className="word-example-ja">{w.exampleJa}</p>
-            </div>
-            <WordLinks word={w} />
-            <Etymology word={w} />
-          </li>
-        ))}
-      </ol>
-      <button className="btn-primary new-words-next" onClick={onNext}>
-        クイズへ
-        <ArrowIcon size={18} />
-      </button>
-    </div>
   );
 }

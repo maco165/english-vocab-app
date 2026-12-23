@@ -1,17 +1,18 @@
-import { useState, lazy, Suspense } from "react";
-import words from "../data/words";
-import { shuffleArray } from "../utils/question";
+import { useEffect, useState, lazy, Suspense } from "react";
+import words from "../data/wordIndex";
+import { shuffleArray } from "../utils/shuffle";
 import { getFind } from "../utils/settings";
 import { getResults } from "../utils/storage";
 import { ForJapanese, Origins, Recall } from "./Intro";
 import PathCard from "./PathCard";
-import Question from "./Question";
-import Today, { NewWords } from "./Today";
+import Today from "./Today";
 import { ArrowIcon } from "./icons";
+import LoadError from "./LoadError";
 import "./Quiz.css";
 
-// 結果画面は Astryx の部品と CSS を使うので、最初の読み込みに含めず、結果を出すときに読む。
-const QuizEnd = lazy(() => import("./QuizEnd"));
+// 出題には和訳や例文の入った大きいデータが要る。最初の画面を描いたあとに読んでおく
+const loadSession = () => import("./QuizSession");
+const QuizSession = lazy(loadSession);
 
 // モード選択画面
 function QuizStart({ onStart, onStartToday, onFind, onPath }) {
@@ -91,80 +92,43 @@ function QuizStart({ onStart, onStartToday, onFind, onPath }) {
 }
 
 export default function Quiz({ onFind, onPath }) {
-  const [phase, setPhase] = useState("start"); // "start" | "study" | "playing" | "end"
-  const [queue, setQueue] = useState([]); // 出題する { word, form } の並び
-  const [studyCount, setStudyCount] = useState(0); // queue の末尾にある新しい単語の数
-  const [freeCount, setFreeCount] = useState(null); // 自由練習の問題数。今日の分なら null
-  const [index, setIndex] = useState(0);
-  const [mistakes, setMistakes] = useState([]);
-  const [correctCount, setCorrectCount] = useState(0);
+  const [plan, setPlan] = useState(null); // { reviews, fresh, freeCount }。items は { id, form }
+  const [run, setRun] = useState(0);
 
-  const begin = (items, fresh, count) => {
-    setQueue([...items, ...fresh]);
-    setStudyCount(fresh.length);
-    setFreeCount(count);
-    setIndex(0);
-    setMistakes([]);
-    setCorrectCount(0);
-    setPhase(fresh.length > 0 ? "study" : "playing");
+  useEffect(() => {
+    const timer = setTimeout(() => loadSession().catch(() => {}), 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const begin = (next) => {
+    window.scrollTo(0, 0);
+    setPlan(next);
+    setRun(run + 1);
   };
-
   const startFree = (count) =>
-    begin(shuffleArray(words).slice(0, count).map((word) => ({ word, form: "en-ja" })), [], count);
+    begin({ reviews: shuffleArray(words).slice(0, count).map(({ id }) => ({ id, form: "en-ja" })), fresh: [], freeCount: count });
 
-  const handleAnswer = (isCorrect) => {
-    if (isCorrect) setCorrectCount((c) => c + 1);
-    else setMistakes((m) => [...m, queue[index].word]);
-  };
-
-  const handleNext = () => {
-    if (index + 1 >= queue.length) setPhase("end");
-    else setIndex(index + 1);
-  };
-
-  if (phase === "start") {
-    return <QuizStart onFind={onFind} onPath={onPath} onStart={startFree} onStartToday={(reviews, fresh) => begin(reviews, fresh, null)} />;
-  }
-
-  if (phase === "study") {
+  if (plan === null) {
     return (
-      <NewWords
-        words={queue.slice(queue.length - studyCount).map((q) => q.word)}
-        onNext={() => {
-          window.scrollTo(0, 0);
-          setPhase("playing");
-        }}
+      <QuizStart
+        onFind={onFind}
+        onPath={onPath}
+        onStart={startFree}
+        onStartToday={(reviews, fresh) => begin({ reviews, fresh, freeCount: null })}
       />
     );
   }
-
-  if (phase === "end") {
-    return (
-      <Suspense fallback={null}>
-        <QuizEnd
-          total={queue.length}
-          correct={correctCount}
-          mistakes={mistakes}
-          onRetry={freeCount === null ? null : () => startFree(freeCount)}
-          onBack={() => setPhase("start")}
+  return (
+    <LoadError>
+      <Suspense fallback={<p className="app-loading">問題を用意しています…</p>}>
+        <QuizSession
+          key={run}
+          reviews={plan.reviews}
+          fresh={plan.fresh}
+          onRetry={plan.freeCount === null ? null : () => startFree(plan.freeCount)}
+          onBack={() => setPlan(null)}
         />
       </Suspense>
-    );
-  }
-
-  const { word, form } = queue[index];
-  return (
-    <div className="quiz">
-      <div className="quiz-progress">
-        <span className="quiz-count">
-          {index + 1} / {queue.length}
-        </span>
-        <div className="quiz-progress-bar">
-          <div className="quiz-progress-fill" style={{ width: `${((index + 1) / queue.length) * 100}%` }} />
-        </div>
-        <span className="quiz-score">正解 {correctCount}</span>
-      </div>
-      <Question key={index} word={word} form={form} onAnswer={handleAnswer} onNext={handleNext} />
-    </div>
+    </LoadError>
   );
 }

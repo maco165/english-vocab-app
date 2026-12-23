@@ -117,3 +117,23 @@ test("どの目標にも単語があり、易しい順に並ぶ", () => {
   assert.deepEqual(order, [...order].sort());
   assert.equal(learningOrder(words, "all").length, words.length);
 });
+
+test("始める段階より易しい語は、なくさずに最後へ回す", () => {
+  const { words } = buildData();
+  const all = learningOrder(words, "all");
+  const from = learningOrder(words, "all", "B1");
+  assert.equal(from[0].cefr, "B1");
+  assert.equal(from.length, all.length);
+  assert.equal(from.at(-1).cefr, "A2");
+  assert.equal(all[0].cefr, "A1");
+});
+
+test("最初の画面の軽い一覧は、元のデータと同じ順番と分類になる", async () => {
+  const { words } = buildData();
+  const { indexRow } = await import("../../scripts/build-data.mjs");
+  for (const w of words) {
+    const [id, cefr, unit, position, flags] = indexRow(w);
+    assert.deepEqual([id, cefr, unit, position], [w.id, w.cefr, w.unit, w.position]);
+    assert.deepEqual([1, 2, 4, 8].map((f) => Boolean(flags & f)), [w.toeic, w.toefl, w.basic, w.tech !== null]);
+  }
+});

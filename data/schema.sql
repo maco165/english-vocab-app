@@ -89,7 +89,8 @@ CREATE TABLE etymology (
     'ラテン語', 'ラテン語 → フランス語', 'ラテン語 → イタリア語', 'ラテン語 → スペイン語',
     'ギリシャ語', 'ギリシャ語 → ラテン語', 'ギリシャ語 → フランス語', 'ギリシャ語 → ラテン語 → フランス語',
     'ゲルマン語 → ラテン語', 'ギリシャ語 → ラテン語 → イタリア語', 'ラテン語 → ドイツ語',
-    'オランダ語', 'ドイツ語', 'イタリア語', 'アラビア語 → フランス語'
+    'オランダ語', 'ドイツ語', 'イタリア語', 'アラビア語 → フランス語',
+    'スペイン語', 'アラビア語', '日本語', '中国語', 'ヒンディー語', 'タミル語', 'トルコ語', 'ハンガリー語', 'ケルト語', 'ロマ語'
   )),
   note    TEXT NOT NULL CHECK (note <> '')
 ) STRICT;
@@ -115,7 +116,7 @@ CREATE TABLE word_parts (
 CREATE TABLE pronunciations (
   word_id INTEGER PRIMARY KEY REFERENCES words (id),
   word    TEXT NOT NULL,
-  ipa     TEXT NOT NULL CHECK (ipa GLOB '/?*/' AND ipa NOT GLOB '*[ ,]*')
+  ipa     TEXT NOT NULL CHECK (ipa GLOB '/?*/' AND ipa NOT GLOB '*,*') -- 2 語以上の見出しは、間に空白が入る
 ) STRICT;
 
 -- 学ぶ理由ごとに先に出す単語。note は、その分野での意味 (ふだんの意味と違うときだけ)。
@@ -145,4 +146,12 @@ CREATE TABLE grammar_parts (
   note       TEXT NOT NULL CHECK (note <> ''),
   PRIMARY KEY (grammar_id, no),
   FOREIGN KEY (grammar_id, example_no) REFERENCES grammar_examples (grammar_id, no)
+) STRICT;
+
+-- 日本語を話す人がつまずきやすい点。1 語に 1 つまで。
+CREATE TABLE tips (
+  word_id INTEGER PRIMARY KEY REFERENCES words (id),
+  word    TEXT NOT NULL,
+  kind    TEXT NOT NULL CHECK (kind IN ('カタカナ', '数え方', 'うしろの形', '似た語', '発音', '使い方')),
+  text    TEXT NOT NULL CHECK (text <> '')
 ) STRICT;

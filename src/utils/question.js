@@ -1,25 +1,28 @@
+import { shuffleArray } from "./shuffle.js";
+
 // 4 択の選択肢を作る。クイズ・復習・結果画面からの復習で共通に使う。
 
 const POOL = 20; // 誤答の候補の数。少なすぎると、同じ語がいつも誤答に並ぶ
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
-export function shuffleArray(array) {
-  const shuffled = [...array];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+// 訳と、訳の漢字だけを取り出したもの。「始める」と「始まる」のように漢字が同じ訳は、同じ意味とみなす。
+// 1 問ごとに全部の語と比べるので、1 度作ったら覚えておく
+const cache = new WeakMap();
+function meanings(word) {
+  if (!cache.has(word)) {
+    const list = word.japanese.split("、");
+    const kanji = list.map((g) => g.replace(/（[^）]*）/g, "").replace(/[^一-龠々]/g, "")).filter(Boolean);
+    cache.set(word, new Set([...list, ...kanji.map((k) => `漢字:${k}`)]));
   }
-  return shuffled;
+  return cache.get(word);
 }
-
-const glosses = (word) => word.japanese.split("、");
 
 // 誤答にすると正解が 2 つになる語か (類義語、または訳が 1 つでも同じ語)
 export function isAmbiguous(word, other) {
   return (
     word.id === other.id ||
     (word.links.synonym ?? []).includes(other.id) ||
-    glosses(word).some((g) => glosses(other).includes(g))
+    !meanings(word).isDisjointFrom(meanings(other))
   );
 }
 

@@ -1,4 +1,4 @@
-import words, { aliases } from "../data/words";
+import words, { aliases } from "../data/wordIndex";
 import { applyAliases } from "./aliases";
 import { saveGrammarDone, saveSettings } from "./settings";
 
