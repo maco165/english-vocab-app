@@ -44,6 +44,14 @@ test("中心のイメージから、2 つより多くの意味へ広がる", () 
   assert.equal(run.japanese, run.senses.slice(0, 2).map((s) => s.ja).join("、")); // 問題に出す和訳は 2 つまで
 });
 
+test("発音記号は、最初に出す意味の読みで、品詞で変わる語には、その品詞の読みも付く", () => {
+  const { words } = buildData();
+  const read = (english) => words.find((w) => w.english === english).ipa.map((r) => r.filter(Boolean).join(" ")).join(" ");
+  assert.equal(read("breakfast"), "/ˈbɹɛkfəst/");
+  assert.equal(read("record"), "/ɹɪˈkɔɹd/ noun /ˈɹɛkɚd/");
+  assert.equal(read("live"), "/lɪv/ adjective /laɪv/");
+});
+
 test("語源の図は、分けると分かりやすい語だけを、2 つに分ける", () => {
   const { words, parts } = buildData();
   const byId = new Map(words.map((w) => [w.id, w]));
@@ -176,6 +184,10 @@ const broken = [
   ["決めていない道筋", "etymology", (s) => s.replace(",古英語,", ",英語,"), /CHECK/],
   ["発音記号を 2 つ並べた", "pronunciations", (s) => s.replace("/əˈbændən/", "\"/əˈbændən/, /x/\""), /CHECK/],
   ["斜線で囲まない発音記号", "pronunciations", (s) => s.replace("/əˈbændən/", "əˈbændən"), /CHECK/],
+  ["使わない発音の記号 (のばす印)", "pronunciations", (s) => s.replace("/əˈbændən/", "/əˈbæːndən/"), /CHECK/],
+  ["その品詞の意味が無い発音記号", "pronunciations", (s) => s + "1,abandon,noun,/ˈæbəndən/\n", /その品詞の意味が無い/],
+  ["最初に出す意味と同じ品詞の、別の発音記号", "pronunciations", (s) => s + "1,abandon,verb,/ˈæbəndən/\n", /品詞か読みが同じ/],
+  ["最初に出す読みと同じ、品詞ごとの発音記号", "pronunciations", (s) => s.replace("record,noun,/ˈɹɛkɚd/", "record,noun,/ɹɪˈkɔɹd/"), /品詞か読みが同じ/],
   ["別の単語の id を書いた道すじの単語", "path_words", (s) => s.replace(/,node,/, ",nodes,"), /食い違い/],
   ["輪になった文法の順番", "grammar_needs", (s) => s + "30,31,逆向き\n", /輪になっています/],
   ["あとの段階を先に求める文法", "grammar_needs", (s) => s + "31,7,逆向き\n", /あとの学校段階/],

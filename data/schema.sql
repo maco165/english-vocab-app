@@ -155,11 +155,13 @@ CREATE TABLE word_splits (
   sense   INTEGER NOT NULL CHECK (sense >= 0)
 ) STRICT;
 
--- 発音記号。最初に出す意味の品詞に合うもので、アメリカ発音があればそれ。
+-- 発音記号 (アメリカ発音)。pos が空の行は、最初に出す意味の読み。品詞で読みが変わる語 (record など) は、その品詞の行を足す。
 CREATE TABLE pronunciations (
-  word_id INTEGER PRIMARY KEY REFERENCES words (id),
+  word_id INTEGER NOT NULL REFERENCES words (id),
   word    TEXT NOT NULL,
-  ipa     TEXT NOT NULL CHECK (ipa GLOB '/?*/' AND ipa NOT GLOB '*,*') -- 2 語以上の見出しは、間に空白が入る
+  pos     TEXT NOT NULL CHECK (pos IN ('', 'noun', 'verb', 'adjective', 'adverb')),
+  ipa     TEXT NOT NULL CHECK (ipa GLOB '/?*/' AND ipa NOT GLOB '*[^/ ˈˌ͡ptkbdɡfvθðszʃʒhmnŋlɹwjaeiouæɑɔəɛɪʊʌɝɚ]*'), -- 使う記号をそろえる
+  PRIMARY KEY (word_id, pos)
 ) STRICT;
 
 -- 学ぶ理由ごとに先に出す単語。note は、その分野での意味 (ふだんの意味と違うときだけ)。
