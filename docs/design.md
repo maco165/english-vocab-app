@@ -49,7 +49,7 @@
 
 ### 今日の分
 - 復習の時期が来た単語と、新しい単語を、1 日の量に収めて出す
-- 新しい単語は、意味・例文・語源を見てからクイズで確かめる。英語を隠して、日本語から言ってみることもできる
+- 新しい単語は、意味の広がり・例文・仲間・語源を見てからクイズで確かめる。英語を隠して、日本語から言ってみることもできる
 - 復習が溜まった日は、新しい単語を自動で減らす
 
 ### 自由練習
@@ -58,7 +58,7 @@
 
 ### 復習モード
 - 間違えたままの単語と、復習の時期が来た単語を出題
-- 正解するたびに次は 1・3・7・14・30 日後と間が空き、出題の形も「英→日」「日→英」「例文の穴埋め」「音を聞いて意味を選ぶ」と変わる
+- 正解するたびに次は 1・3・7・14・30 日後と間が空き、出題の形も「英→日」「日→英」「例文の穴埋め」「音を聞いて意味を選ぶ」「似た語から、意味合いで選ぶ」と変わる
 - 文法も、例文を 3 つ並べられた項目が、同じ間隔で復習に出る（1 度に 5 項目まで）
 
 ### 学ぶ理由と、あなたの道すじ
@@ -87,9 +87,12 @@
 - 単語・文法・解説・静的なページから、質問の文を入れた状態で Claude か ChatGPT を新しいタブで開く。サイトからは何も送らない
 
 ### 単語一覧
-- 意味・品詞・発音記号・例文・語源・日本人がつまずきやすい点・繋がる単語（似た意味、反対の意味、同じ仲間、つづりが似た語）
+- **意味の広がり**: いくつもの意味を、中心のイメージから枝を伸ばす図で見せる（run は「止まらずに動き続ける」から、走る・経営する・流れるへ）。もとが別の語なら、枝でつながずにそう書く
+- **意味の仲間**: 似た語を 1 つの囲みに並べ、その語だけの意味合いを 1 行ずつ書く。程度で並ぶ語は、上から下への順にする。似た語の無い語も、同じ場面や同じ種類の仲間につなぐ
+- **意味の地図**（`?page=map`）: 全部の語を、分野と仲間でまとめて見せる。分野ごとの正解した語の数と、あと 1〜2 語でそろう仲間も出す
+- 品詞・発音記号・例文・語源・日本人がつまずきやすい点・反対の意味・もとが同じ語・つづりが似た語
 - 語源は、部品（接頭辞・語根・接尾辞）を組み立てる図で見せ、同じ語根の語を並べる
-- 英検・TOEIC・TOEFL・学校段階の目安で絞り込み。繋がる単語を押すとその語へ移る
+- 英検・TOEIC・TOEFL・学校段階の目安で絞り込み。仲間の単語を押すとその語へ移る
 
 ### 文法一覧
 - 「小学校」「中学校まで」「高校まで」の 3 つのゴールと、いま何項目できたかを出す。範囲は学習指導要領、英検の級は公式の推奨目安に合わせる
@@ -125,7 +128,7 @@
 
 ## 画面の移り方
 
-ページはナビで切り替えます。ナビは、幅が 840px 以上ではヘッダーの中に、839px 以下では画面の下に固定したタブとして並びます。`App.jsx` の `page` の状態で表示を切り替えます。`?page=words`・`?word=demand`・`?grammar=13`・`?talk=2` のような URL から直接開けますが、ほかの画面へ移ると URL から消します。統計と Q&A は設定の画面から、読む・話す・聞き分ける練習はホームから開きます。図には、ナビ以外のおもな移り方だけを矢印で描いています。復習のページは開くたびに作り直し、最新の記録から出題します（`reviewKey` を 1 つ増やして `key` に渡す）。
+ページはナビで切り替えます。ナビは、幅が 840px 以上ではヘッダーの中に、839px 以下では画面の下に固定したタブとして並びます。`App.jsx` の `page` の状態で表示を切り替えます。`?page=words`・`?page=map`・`?word=demand`・`?grammar=13`・`?talk=2` のような URL から直接開けますが、ほかの画面へ移ると URL から消します。統計と Q&A は設定の画面から、読む・話す・聞き分ける練習はホームから開きます。図には、ナビ以外のおもな移り方だけを矢印で描いています。復習のページは開くたびに作り直し、最新の記録から出題します（`reviewKey` を 1 つ増やして `key` に渡す）。
 
 ```mermaid
 stateDiagram-v2
@@ -209,9 +212,14 @@ flowchart TD
   Review --> Question
   QuizEnd --> Question
   Question --> Result["Result.jsx<br/>正誤と例文"]
-  Result --> Facts["WordFacts.jsx<br/>札・語源・繋がる単語"]
+  Result --> Facts["WordFacts.jsx<br/>札・語源・反対の意味"]
   New --> Facts
   WordList --> Facts
+  Result --> Meaning["Meaning.jsx<br/>意味の広がりと仲間"]
+  New --> Meaning
+  WordList --> Meaning
+  WordList --> Map["MeaningMap.jsx<br/>意味の地図"]
+  Map --> Meaning
   QuizEnd --> Scope["AstryxScope.jsx<br/>テーマ・CSS・幅"]
   QA --> Scope
   Question -.-> storage[["utils/storage.js"]]
@@ -231,6 +239,9 @@ english-vocab-app/
 ├── data/                     # 単語データの正本
 │   ├── words.csv             # 単語
 │   ├── senses.csv            # 意味・例文（1 行に 1 つの意味）
+│   ├── cores.csv             # いくつもの意味を持つ語の、中心のイメージ
+│   ├── word_groups.csv       # 意味の仲間（分野・種類・題）
+│   ├── group_words.csv       # 仲間の語と、その中での意味合い
 │   ├── aliases.csv           # 使うのをやめた id の読み替え
 │   ├── links.csv             # 類義語・反意語・派生語・綴りの似た語
 │   ├── lists.csv             # 公開の語彙リストでのレベルと順位
@@ -279,6 +290,7 @@ english-vocab-app/
     ├── story.css             # トップ・歴史・研究で共通の見た目（地図・2 枚組のカード）
     ├── charts.css            # グラフの見た目（静的なページと統計画面で共通）
     ├── mouth.css             # 横から見た口の図の見た目
+    ├── core-image.css        # 前置詞の中心のイメージの図の見た目
     ├── guide/guide.css       # 静的なページの共通の見た目
     ├── guide/pages.css       # 歴史・研究のページだけの見た目
     ├── data/
@@ -290,12 +302,14 @@ english-vocab-app/
     │   ├── countries.js      # 国の差と共通点の値
     │   ├── connect.js        # つなげ方の研究の値と例
     │   ├── mouths.js         # 横から見た口の図の形
-    │   ├── images.js         # 前置詞のイメージ
+    │   ├── images.js         # 前置詞のイメージ（図は `/imagery/` と単語の画面で共通）
     │   ├── sounds.js         # 発音の進め方と、聞き分けの組
     │   ├── paths.js          # 学ぶ理由・道すじ・学習のタネ
     │   ├── find.js           # 「見つける」の問題・解説
     │   ├── wordIndex.js      # 番号と分類だけの軽い一覧（最初の画面と記録で使う）
     │   ├── words.js          # 英単語データの入口（中身は words.generated.json。Git には入れない）
+    │   ├── groups.js         # 意味の仲間の入口（中身は groups.generated.json）
+    │   ├── fields.js         # 意味の地図の分野
     │   └── grammar.js        # 文法データの入口（中身は grammar.generated.json）
     ├── themes/
     │   └── vocab/            # Astryx のテーマ（neutral の字体を丸ゴシックにしたもの）
@@ -335,7 +349,9 @@ english-vocab-app/
     │   ├── QuizSession.jsx   # 出題から結果まで（大きい単語データを読む）
     │   ├── NewWords.jsx      # 新しい単語を見て、英語を隠して言ってみる画面
     │   ├── Question.jsx      # 1 問の出題と採点（クイズ・復習・結果画面で共通）
-    │   ├── WordFacts.jsx     # 品詞・試験の札、発音記号、語源、繋がる単語、2 つ目からの意味
+    │   ├── Meaning.jsx       # 意味の広がりの図と、意味の仲間（単語の画面で共通）
+    │   ├── MeaningMap.jsx    # 意味の地図
+    │   ├── WordFacts.jsx     # 品詞・試験の札、発音記号、語源、反対の意味・派生語・つづりが似た語
     │   ├── GuideLinks.jsx    # 単語・文法から、触れているガイドの章へのリンク
     │   ├── Settings.jsx      # 設定
     │   ├── QuizEnd.jsx       # クイズ終了画面（結果・セッション復習。Astryx）
@@ -347,7 +363,7 @@ english-vocab-app/
     │   ├── Stats.jsx         # 統計画面
     │   ├── Progress.jsx      # 覚え具合と積み上げのグラフ
     │   ├── Stats.css
-    │   ├── WordList.jsx      # 単語一覧（検索付き）
+    │   ├── WordList.jsx      # 単語一覧（検索付き。意味の地図へ切り替えられる）
     │   ├── WordList.css
     │   ├── GrammarList.jsx   # 文法一覧（カテゴリ・検索付き）
     │   └── GrammarList.css
@@ -369,7 +385,7 @@ english-vocab-app/
         ├── guides.js         # 単語・文法に触れているガイドの章
         ├── theme.js          # 画面の色
         ├── utils.test.mjs    # 上の計算のテスト
-        ├── question.js       # 4 択の選択肢と穴埋めの作り方
+        ├── question.js       # 4 択の選択肢、穴埋め、意味合いで選ぶ問題の作り方
         └── storage.js        # localStorage操作ユーティリティ
 ```
 
@@ -382,6 +398,9 @@ english-vocab-app/
 ```mermaid
 erDiagram
   WORDS ||--|{ SENSES : "word_id で参照"
+  WORDS ||--o| CORES : "word_id で参照"
+  WORDS ||--|{ GROUP_WORDS : "word_id で参照"
+  WORD_GROUPS ||--|{ GROUP_WORDS : "group_id で参照"
   WORDS ||--o{ ALIASES : "word_id で参照"
   WORDS ||--o{ RESULT : "wordId で参照"
   WORDS {
@@ -393,8 +412,28 @@ erDiagram
     number no "1 からの連番"
     string pos "品詞"
     string ja
+    string how "中心のイメージからの広がり方"
     string example "英語の例文"
     string example_ja "例文の日本語訳"
+  }
+  CORES {
+    number word_id
+    string core "中心のイメージ"
+  }
+  WORD_GROUPS {
+    number id
+    string field "意味の地図の分野"
+    string kind "similar / scale / set"
+    string title "仲間がどれも持っている意味"
+    string low "scale の片方の端"
+    string high "scale のもう片方の端"
+  }
+  GROUP_WORDS {
+    number group_id
+    number no "並べる順"
+    number word_id
+    number sense "どの意味で入るか"
+    string note "その語だけの意味合い"
   }
   ALIASES {
     number old_id "使うのをやめた id"
@@ -417,9 +456,11 @@ erDiagram
 
 | 置き場所 | 中身 |
 |---|---|
-| `data/words.csv`・`data/senses.csv` | `WORDS` と `SENSES`。意味は 1 語に 2 つまで |
+| `data/words.csv`・`data/senses.csv` | `WORDS` と `SENSES`。意味は 1 語に 5 つまで。問題と一覧に出す和訳は、はじめの 2 つ |
+| `data/cores.csv` | `CORES`。いくつもの意味を持つ語の、中心のイメージ |
+| `data/word_groups.csv`・`data/group_words.csv` | `WORD_GROUPS` と `GROUP_WORDS`。意味の仲間と、仲間の中での意味合い |
 | `data/aliases.csv` | `ALIASES`。古い id で残る回答の記録を、今の単語の記録として数える |
-| `data/links.csv` | 単語どうしの繋がり。1 組 1 行 |
+| `data/links.csv` | 単語どうしの繋がり（類義語・反意語・派生語・綴りの似た語）。1 組 1 行 |
 | `data/lists.csv` | 公開の語彙リストでのレベル（CEFR）と順位 |
 | `data/units.csv` | 単元。レベルごとに、よく使う語から 10 語までで区切る |
 | `data/etymology.csv`・`data/word_parts.csv`・`data/parts.csv` | 語源と語の部品。出典に説明の無い語には付けない |
@@ -442,19 +483,27 @@ erDiagram
 
 ## 単語データの直し方
 
-1. `data/` の CSV を直す。単語を足すときは、`words.csv` に使っていない id で 1 行、`senses.csv` に意味を 1 行以上足す
+1. `data/` の CSV を直す。単語を足すときは、`words.csv` に使っていない id で 1 行、`senses.csv` に意味を 1 行以上、`group_words.csv` に仲間を 1 つ以上足す
 2. 単語を足したときは `node scripts/assign-lists.mjs` と `node scripts/assign-units.mjs` を走らせ、分類と単元を付ける。決まった割り当ては動かない
 3. `npm run data` で検査する。誤りがあれば、ファイル名と行番号（行をまたぐ誤りは単語の id）を出して止まる
 
-`npm run data` は、メモリの中に作った SQLite の表（`schema.sql`）に CSV を入れて検査し、`src/data/` の `words.generated.json` と `grammar.generated.json` を書き出します。`npm run dev` と `npm run build` の前にも自動で動くので、誤ったデータは公開されません。SQLite はこのときだけ使い、ブラウザでは動きません。
+`npm run data` は、メモリの中に作った SQLite の表（`schema.sql`）に CSV を入れて検査し、`src/data/` の `words.generated.json`・`groups.generated.json`・`grammar.generated.json` を書き出します。`npm run dev` と `npm run build` の前にも自動で動くので、誤ったデータは公開されません。SQLite はこのときだけ使い、ブラウザでは動きません。
 
 分類と単元の決まりは次のとおりです。
 
 - 試験の分類は、実施団体の公表した一覧ではなく、公開の語彙リストから推した目安です（出典は [`data/LICENSE-lists.md`](../data/LICENSE-lists.md)）。英検は CEFR から読み替え、A1 を 3 級、A2 を準 2 級、B1 を 2 級、B2 を準 1 級、C1 と C2 を 1 級とします（[英検協会の対応表](https://www.eiken.or.jp/cse/)で、そのレベルを判定できる一番下の級）
-- 同じ単元に、類義語と綴りの似た語を並べません。新しい単語を出すときは、反対語も含めて 10 語以上離します。一緒に覚えると混ざりやすいためです
-- 新しい単語と答え合わせの画面では、類義語・反対語・綴りの似た語・同じ語根の語は、もう正解したことのある語だけを出します（根拠は `/connect/`）。単語一覧では、すべて出します
+- 同じ単元に、類義語と綴りの似た語を並べません。新しい単語を出すときは、反対語と、似た意味・程度の仲間も含めて 10 語以上離します。一緒に覚えると混ざりやすいためです
+- 新しい単語と答え合わせの画面では、仲間・反対語・綴りの似た語・同じ語根の語は、もう正解したことのある語だけを出します（根拠は `/connect/`）。単語一覧と意味の地図では、すべて出します
 - クイズの誤答は、正解と同じ品詞でレベルの近い語から選び、類義語と訳の重なる語を除きます。綴りの似た語をもう覚えていれば、並べて比べられるように 1 つ混ぜます（`src/utils/question.js`）
 - 文法の学校段階は、学習指導要領の解説（[中学校](https://www.mext.go.jp/content/20210531-mxt_kyoiku01-100002608_010.pdf)・[高等学校](https://www.mext.go.jp/content/1407073_09_1_2.pdf)）で初めて出てくる段階です。書かれていないものは `none` にします
+
+意味のつながりの決まりは次のとおりです。守られていないと `npm run data` が止まります。
+
+- どの語も、1〜5 つの仲間に入れます。`similar` は似た意味、`scale` は程度の順、`set` は同じ場面・同じ種類・全体と部分です
+- `similar` と `scale` には、その語だけの意味合い（`note`）を全員に書きます。和訳のくり返しでなく、仲間と比べて違う所を書きます
+- `links.csv` の類義語は、違いを書いた仲間で一緒にいなければなりません。類義語の行は、クイズで正解が 2 つにならないようにするために使います
+- 意味が 2 つより多い語や、意味が離れて見える語には、中心のイメージ（`cores.csv`）と、そこからの広がり方（`senses.csv` の `how`）を書きます。もとが別の語なら `how` に `別の語` と書きます。品詞が変わるだけの語（vacuum: 掃除機 / 掃除機をかける）には書きません
+- 中心のイメージは、覚えるための説明です。語源の事実は `etymology.csv` に書きます
 
 単語をまとめたり消したりするときは、古い id を `aliases.csv` に足します。CSV は BOM 付きの UTF-8 で、表計算でそのまま開けます。
 
