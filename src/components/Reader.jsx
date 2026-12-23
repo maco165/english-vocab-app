@@ -2,7 +2,9 @@ import { lazy, Suspense, useState } from "react";
 import grammar from "../data/grammar";
 import { shortTitle } from "../data/grammarRoles";
 import { sentencePrompt } from "../utils/askAi";
-import { canSpeak, speak, stopSpeaking } from "../utils/speak";
+import { SPEED_CHOICES } from "../utils/backup";
+import { getSettings } from "../utils/settings";
+import { canSpeak, setSpeed, speak, stopSpeaking } from "../utils/speak";
 import AskAi from "./AskAi";
 import Breakdown from "./Breakdown";
 import Say from "./Say";
@@ -91,6 +93,29 @@ function Quiz({ questions, onEnd }) {
   );
 }
 
+// 読み上げの速さ。選んだ速さは、ほかの画面の「聞く」にも効く
+function Speed() {
+  const [speed, choose] = useState(() => getSettings().speed);
+  return (
+    <div className="reader-speed" role="group" aria-label="読み上げの速さ">
+      <span>速さ</span>
+      {SPEED_CHOICES.map(([value, label]) => (
+        <button
+          key={value}
+          className={`category-btn ${value === speed ? "active" : ""}`}
+          aria-pressed={value === speed}
+          onClick={() => {
+            choose(value);
+            setSpeed(value);
+          }}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 // 文章か会話を読み、問いに答える。1 文ずつ押すと、訳と手がかりが出る
 // voice は、会話でない文章を読む声。translate は「どう訳せる？」の問題
 export default function Reader({ title, kind, lines, questions, translate = [], voice = 0, onEnd, children }) {
@@ -123,6 +148,7 @@ export default function Reader({ title, kind, lines, questions, translate = [], 
           <button className="btn-secondary" aria-pressed={hidden} onClick={() => setHidden(!hidden)}>
             {hidden ? "文字を出す" : "文字を隠して聞く"}
           </button>
+          <Speed />
         </div>
       )}
       <ol className="reader-lines">

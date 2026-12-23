@@ -10,6 +10,9 @@ export const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
 export const DAILY_CHOICES = [5, 10, 20];
 export const AIMS = { read: "読める", speak: "話せる" };
 export const COLOR_MODES = ["light", "dark", "system"];
+// 読み上げの速さ。ふつうを 1 とした倍率
+export const SPEED_CHOICES = [[0.6, "0.6 倍"], [0.8, "0.8 倍"], [1, "ふつう"], [1.2, "1.2 倍"]];
+
 export const DEFAULT_SETTINGS = {
   dailyNew: 10,
   weeklyDays: 0, // 0 は目標なし
@@ -19,6 +22,7 @@ export const DEFAULT_SETTINGS = {
   start: "A1", // 新しい単語を始める段階
   examDate: "", // YYYY-MM-DD
   colorMode: "light",
+  speed: 1, // 読み上げの速さ
 };
 
 export const isDate = (s) => {
@@ -40,6 +44,7 @@ export function cleanSettings(raw) {
     start: pick("start", (v) => typeof v === "string" && Object.hasOwn(STARTS, v)),
     examDate: pick("examDate", (v) => typeof v === "string" && isDate(v)),
     colorMode: pick("colorMode", (v) => COLOR_MODES.includes(v)),
+    speed: pick("speed", (v) => SPEED_CHOICES.some(([n]) => n === v)),
   };
 }
 
