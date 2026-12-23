@@ -60,7 +60,7 @@ test("音声の鍵は重ならず、一覧に載せた音声は全部ある", ()
 test("変化した形も、もとの収録語に結びつく", () => {
   const byText = new Map(words.map((w) => [w.english.toLowerCase(), w]));
   const names = (text) => findWords(text, byText).map((w) => w.english);
-  assert.deepEqual(names("She went out and carried two boxes to the children."), ["go", "carry", "box", "child"]);
+  assert.deepEqual(names("She went out and carried two boxes to the children."), ["go", "out", "carry", "box", "child"]);
   assert.deepEqual(names("Is it the one that he has?"), []);
   let known = 0;
   let lines = 0;
