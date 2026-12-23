@@ -28,8 +28,11 @@ SPOKEN = [
     (r"\bin (1\d)(\d\d)\b", r"in \1 \2"),                               # in 1620 → sixteen twenty
     (r"\b(room|Room|error) (\d)0(\d)\b", r"\1 \2 oh \3"),               # room 305 → three oh five
 ]
-# つづりが同じで読みの違う語。動詞の excuse と use は、終わりが濁る
-SOUNDS = [("skjˈuːs mˌiː", "skjˈuːz mˌiː"), ("jˈuːs dˈæʃ", "jˈuːz dˈæʃ"), ("nˌɑːt pɚfˈɛkt", "nˌɑːt pˈɜːfɛkt")]
+# つづりが同じで読みの違う語。動詞の excuse と use は、終わりが濁る。didn't と wasn't は、dnt・znt のままだと n't が消えて、逆の意味に聞こえる
+SOUNDS = [
+    ("skjˈuːs mˌiː", "skjˈuːz mˌiː"), ("jˈuːs dˈæʃ", "jˈuːz dˈæʃ"), ("nˌɑːt pɚfˈɛkt", "nˌɑːt pˈɜːfɛkt"),
+    ("dˈɪdnt", "dˈɪdənt"), ("wˌɒznt", "wˌɒzənt"),
+]
 
 def phonemes(model, voice, text):
     for pattern, put in SPOKEN:
