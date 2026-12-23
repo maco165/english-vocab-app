@@ -1,0 +1,88 @@
+.free-practice {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.free-practice :is(h1, p) {
+  margin: 0;
+}
+
+.free-practice h1 {
+  font-size: 30px;
+}
+
+.free-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.free-counts button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 20px 4px 16px;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.free-counts button:hover {
+  border-color: var(--accent);
+}
+
+.free-counts b {
+  font-family: var(--font-en);
+  font-size: clamp(22px, 6.6vw, 44px);
+  white-space: nowrap;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.free-counts small {
+  margin-left: 2px;
+  font-size: 13px;
+}
+
+.free-counts span {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.free-practice form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.free-practice label {
+  font-weight: 700;
+}
+
+.free-practice input {
+  width: 76px;
+  height: 44px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-en);
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.free-practice form .btn-primary {
+  margin-left: auto;
+}

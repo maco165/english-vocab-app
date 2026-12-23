@@ -1,11 +1,15 @@
 import { useState, lazy, Suspense } from "react";
 import LoadError from "./components/LoadError";
+import PracticeSwitch from "./components/PracticeSwitch";
 import { CodeIcon, ExternalLinkIcon, SettingsIcon } from "./components/icons";
+import { MENU, PRACTICES, tabOf } from "./data/menu";
+import { follow } from "./utils/follow";
 import "./App.css";
 
 // 単語データは大きいので、どの画面もヘッダーとメニューを描いたあとに読み込む
 const Quiz = lazy(() => import("./components/Quiz"));
 const Find = lazy(() => import("./components/Find"));
+const FreePractice = lazy(() => import("./components/FreePractice"));
 const Path = lazy(() => import("./components/Path"));
 const Read = lazy(() => import("./components/Read"));
 const Review = lazy(() => import("./components/Review"));
@@ -17,13 +21,6 @@ const GrammarList = lazy(() => import("./components/GrammarList"));
 const QA = lazy(() => import("./components/QA"));
 const Settings = lazy(() => import("./components/Settings"));
 
-const pages = [
-  { key: "quiz", label: "クイズ" },
-  { key: "review", label: "復習" },
-  { key: "words", label: "単語" },
-  { key: "grammar", label: "文法" },
-];
-
 // ガイドのページなどから開くときの行き先。?page=words / ?page=map / ?word=demand / ?grammar=13
 function readUrl() {
   const q = new URLSearchParams(window.location.search);
@@ -31,7 +28,7 @@ function readUrl() {
   if (q.has("talk")) return { page: "talk", talk: Number(q.get("talk")) };
   if (q.has("grammar")) return { page: "grammar", grammar: Number(q.get("grammar")) };
   if (q.get("page") === "map") return { page: "words", view: "map" };
-  const known = ["find", "path", "sounds", "read", "talk", "settings", ...pages.map((p) => p.key)];
+  const known = ["find", "path", "words", "grammar", "settings", ...PRACTICES.map(([key]) => key)];
   return { page: known.includes(q.get("page")) ? q.get("page") : "quiz" };
 }
 
@@ -50,37 +47,36 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
+  const tab = tabOf(page);
   return (
     <div className="app">
       <header className="app-header">
-        <div className="brand">
+        <a className="brand" href="./" aria-label="Engle 英単語 ホームへ" onClick={follow(() => handleNav("quiz"))}>
           <span className="brand-mark" aria-hidden="true">E</span>
           <span className="brand-name">
             <span lang="ang">Engle</span> 英単語
           </span>
-        </div>
+        </a>
 
         {/* 839px 以下では画面の下に固定するタブになる (App.css) */}
         <nav className="app-nav" aria-label="メニュー">
-          {pages.map((p) => (
-            <button
-              key={p.key}
-              className={`nav-btn ${page === p.key ? "active" : ""}`}
-              aria-current={page === p.key ? "page" : undefined}
-              onClick={() => handleNav(p.key)}
+          {MENU.map(([key, label, href]) => (
+            <a
+              key={key}
+              className="nav-btn"
+              href={href || "./"}
+              aria-current={tab === key ? "page" : undefined}
+              onClick={key === "guide" ? undefined : follow(() => handleNav(key))}
             >
-              {p.label}
-            </button>
+              {label}
+            </a>
           ))}
-          <a className="nav-btn" href="guide/">
-            ガイド
-          </a>
         </nav>
 
         <button
-          className={`settings-link ${page === "settings" ? "active" : ""}`}
+          className="settings-link"
           aria-label="設定"
-          aria-current={page === "settings" ? "page" : undefined}
+          aria-current={tab === "settings" ? "page" : undefined}
           onClick={() => handleNav("settings")}
         >
           <SettingsIcon size={22} />
@@ -101,16 +97,24 @@ export default function App() {
 
       <main className="app-main">
         <LoadError key={page}>
-          <Suspense fallback={<p className="app-loading">読み込んでいます…</p>}>
+          <Suspense
+            fallback={
+              <>
+                {tab === "talk" && !target.talk && <PracticeSwitch page={page} onOpen={handleNav} />}
+                <p className="app-loading">読み込んでいます…</p>
+              </>
+            }
+          >
             {page === "quiz" && <Quiz onFind={() => handleNav("find")} onPath={() => handleNav("path")} onReview={() => handleNav("review")} onOpen={handleNav} />}
             {page === "path" && <Path onOpen={handleNav} />}
             {page === "find" && (
               <Find onHome={() => handleNav("quiz")} onGrammar={(id) => handleNav("grammar", { grammar: id })} />
             )}
-            {page === "sounds" && <Sounds />}
-            {page === "read" && <Read />}
-            {page === "talk" && <Talk initialId={target.talk} onGrammar={(id) => handleNav("grammar", { grammar: id })} />}
-            {page === "review" && <Review key={reviewKey} />}
+            {page === "sounds" && <Sounds onOpen={handleNav} />}
+            {page === "read" && <Read onOpen={handleNav} />}
+            {page === "talk" && <Talk initialId={target.talk} onOpen={handleNav} onGrammar={(id) => handleNav("grammar", { grammar: id })} />}
+            {page === "review" && <Review key={reviewKey} onOpen={handleNav} />}
+            {page === "free" && <FreePractice onOpen={handleNav} />}
             {page === "words" && <WordList initialSearch={target.word} initialView={target.view} />}
             {page === "grammar" && <GrammarList initialId={target.grammar} onTalk={(id) => handleNav("talk", { talk: id })} />}
             {page === "stats" && <Stats onReview={() => handleNav("review")} />}

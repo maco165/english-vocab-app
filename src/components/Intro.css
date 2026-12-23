@@ -70,11 +70,6 @@
   gap: 12px;
 }
 
-.origins-text .origins-last {
-  font-size: 14px;
-  color: var(--text-muted);
-}
-
 .origins-map {
   padding: 14px;
   background: var(--surface);

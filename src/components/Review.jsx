@@ -3,6 +3,7 @@ import words from "../data/words";
 import { cardStates, dayOf, dueIds, formFor, grammarDue } from "../utils/srs";
 import { getGrammarDone, getGrammarLog, getSettings } from "../utils/settings";
 import { getStats, getWordResults } from "../utils/storage";
+import PracticeSwitch from "./PracticeSwitch";
 import Question from "./Question";
 import { ArrowIcon, CheckIcon, RefreshIcon, XIcon } from "./icons";
 import "./Quiz.css";
@@ -48,7 +49,7 @@ function WordReview() {
         <p>
           間違えた単語と、復習の時期が来た単語がここに出ます。
           <br />
-          新しい単語は、クイズの「今日の分」で学べます。
+          新しい単語は、ホームの「今日の分」で学べます。
         </p>
       </div>
     );
@@ -100,7 +101,7 @@ function WordReview() {
 }
 
 // 復習の画面。文法の復習があれば上に置き、始めたらそれだけを見せる
-export default function Review() {
+export default function Review({ onOpen }) {
   const [grammar, setGrammar] = useState(() => grammarDue(getGrammarDone(), getGrammarLog(), dayOf(Date.now())).length);
   const [open, setOpen] = useState(false);
   if (open) {
@@ -120,6 +121,7 @@ export default function Review() {
   }
   return (
     <>
+      <PracticeSwitch page="review" onOpen={onOpen} />
       {grammar > 0 && (
         <div className="review-grammar">
           <p>

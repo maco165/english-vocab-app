@@ -31,7 +31,7 @@ function load() {
 }
 
 // ホームの「今日の分」
-export default function Today({ onStart, onReview, titleAs }) {
+export default function Today({ onStart, onReview, onStats, titleAs }) {
   const Title = titleAs;
   const [plan, setPlan] = useState(load);
   // 開いたまま日をまたいだら、画面に戻ったときに作り直す
@@ -82,7 +82,7 @@ export default function Today({ onStart, onReview, titleAs }) {
         <p className="today-done">
           <CheckIcon size={20} />
           {dueLeft > 0
-            ? `今日の分は終わりです。もっと解くなら、「復習」にあと ${dueLeft} 語あります。`
+            ? `今日の分は終わりです。もっと解くなら、「練習」の「復習」にあと ${dueLeft} 語あります。`
             : started === total
               ? "この目標の単語は、全部学び始めています。"
               : "今日の分は終わりです。続きは明日出ます。"}
@@ -100,9 +100,10 @@ export default function Today({ onStart, onReview, titleAs }) {
         <div className="quiz-progress-bar">
           <div className="quiz-progress-fill" style={{ width: `${(started / total) * 100}%` }} />
         </div>
-        <p>
+        <button className="today-stats" onClick={onStats} aria-label={`学び始めた ${started} / ${total} 語、覚えた ${mastered} 語。学習統計を見る`}>
           学び始めた {started} / {total} 語 · 覚えた {mastered} 語
-        </p>
+          <ArrowIcon size={14} />
+        </button>
       </div>
     </section>
   );

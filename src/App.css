@@ -21,6 +21,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  text-decoration: none;
 }
 
 .brand-mark {
@@ -61,30 +62,24 @@
 }
 
 .nav-btn {
-  min-height: 44px;
-  padding: 10px 20px;
-  border: none;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--text-sub);
-  font-size: 15px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
-}
-
-a.nav-btn {
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  color: var(--text-sub);
+  font-size: 15px;
+  font-weight: 500;
   text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
 }
 
 .nav-btn:hover {
   color: var(--text);
 }
 
-.nav-btn.active {
+.nav-btn[aria-current] {
   background: var(--surface);
   color: var(--accent);
   font-weight: 700;
@@ -105,7 +100,7 @@ a.nav-btn {
 }
 
 .settings-link:hover,
-.settings-link.active {
+.settings-link[aria-current] {
   background: var(--accent-soft);
   color: var(--accent);
 }
@@ -183,7 +178,7 @@ a.nav-btn {
     white-space: nowrap;
   }
 
-  .nav-btn.active {
+  .nav-btn[aria-current] {
     background: var(--accent-soft);
     box-shadow: none;
   }

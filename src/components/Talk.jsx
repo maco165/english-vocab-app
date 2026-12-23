@@ -5,6 +5,7 @@ import { MAP_STAGES, shortTitle } from "../data/grammarRoles";
 import { conversationPrompt } from "../utils/askAi";
 import { addTalked, getPractice } from "../utils/practice";
 import AskAi from "./AskAi";
+import PracticeSwitch from "./PracticeSwitch";
 import Reader, { BackButton } from "./Reader";
 import Say from "./Say";
 import { CheckIcon } from "./icons";
@@ -12,7 +13,7 @@ import { CheckIcon } from "./icons";
 const byId = new Map(grammar.map((g) => [g.id, g]));
 
 // 会話の練習。文法の地図の順に並ぶ。読む → 聞く → 問題 → AI と役を分けて話す
-export default function Talk({ initialId = null, onGrammar }) {
+export default function Talk({ initialId = null, onGrammar, onOpen }) {
   const [current, setCurrent] = useState(() => conversations.find((c) => c.grammar === initialId) ?? null);
   const [talked, setTalked] = useState(() => getPractice().talked);
   const open = (c) => {
@@ -82,34 +83,37 @@ export default function Talk({ initialId = null, onGrammar }) {
     );
   }
   return (
-    <div className="reading">
-      <h1>会話の練習</h1>
-      <p>文法を 1 つずつ使う、短い会話です。読んで聞いたら、同じ文法を使って AI と話してみましょう。</p>
-      <p className="reading-count">
-        {talked.length} / {conversations.length} 話した
-      </p>
-      {MAP_STAGES.map(([stage, label]) => (
-        <section key={stage}>
-          <h2>{label}</h2>
-          <ol className="reading-list">
-            {conversations
-              .filter((c) => byId.get(c.grammar).stage === stage)
-              .map((c) => (
-                <li key={c.grammar}>
-                  <button onClick={() => open(c)}>
-                    <b>{c.title}</b>
-                    <small>{shortTitle(byId.get(c.grammar))}</small>
-                    {talked.includes(c.grammar) && (
-                      <em>
-                        <CheckIcon size={16} /> 話した
-                      </em>
-                    )}
-                  </button>
-                </li>
-              ))}
-          </ol>
-        </section>
-      ))}
-    </div>
+    <>
+      <PracticeSwitch page="talk" onOpen={onOpen} />
+      <div className="reading">
+        <h1>会話の練習</h1>
+        <p>文法を 1 つずつ使う、短い会話です。読んで聞いたら、同じ文法を使って AI と話してみましょう。</p>
+        <p className="reading-count">
+          {talked.length} / {conversations.length} 話した
+        </p>
+        {MAP_STAGES.map(([stage, label]) => (
+          <section key={stage}>
+            <h2>{label}</h2>
+            <ol className="reading-list">
+              {conversations
+                .filter((c) => byId.get(c.grammar).stage === stage)
+                .map((c) => (
+                  <li key={c.grammar}>
+                    <button onClick={() => open(c)}>
+                      <b>{c.title}</b>
+                      <small>{shortTitle(byId.get(c.grammar))}</small>
+                      {talked.includes(c.grammar) && (
+                        <em>
+                          <CheckIcon size={16} /> 話した
+                        </em>
+                      )}
+                    </button>
+                  </li>
+                ))}
+            </ol>
+          </section>
+        ))}
+      </div>
+    </>
   );
 }
