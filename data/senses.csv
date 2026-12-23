@@ -3888,8 +3888,9 @@
 3289,1,noun,郵便,,I sent the book to you by post.,その本を郵便であなたに送った。
 3289,2,verb,（ネットに）投稿する,別の語,She posts pictures of her cat every day.,彼女は毎日、猫の写真を投稿する。
 3290,1,noun,ジャガイモ,,I cooked a potato and some carrots.,私はジャガイモ 1 個とニンジンを料理した。
-3291,1,verb,練習する,,You must practice the piano every day.,毎日ピアノを練習しなければならない。
-3291,2,noun,練習,,We have soccer practice after school.,放課後にサッカーの練習がある。
+3291,1,verb,練習する,うまくなるまで、くり返しやる,You must practice the piano every day.,毎日ピアノを練習しなければならない。
+3291,2,noun,練習,うまくなるために、くり返しやること,We have soccer practice after school.,放課後にサッカーの練習がある。
+3291,3,noun,実際にやること、実行,頭で考えるだけでなく、体を動かす,Your idea sounds good. Let's put it into practice.,君の考えはよさそうだ。実際にやってみよう。
 3292,1,verb,祈る,,They pray for peace at church.,彼らは教会で平和を祈る。
 3293,1,noun,贈り物、プレゼント,相手の目の前に、差し出す物,This is a birthday present for you.,これはあなたへの誕生日プレゼントだよ。
 3293,2,adjective,出席している、いる,その場の、目の前にいる,Twenty students were present at the meeting.,20 人の学生がその会議に出席していた。

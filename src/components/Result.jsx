@@ -30,7 +30,8 @@ function highlightWord(sentence, word) {
 
 // toUse は、もう定着してきた語か。正解なら、自分のことを 1 文言う所まで進めてもらう
 export default function Result({ isCorrect, correctWord, picked, toUse, onNext }) {
-  const [known] = useState(knownIds);
+  // 間違えて選んだ語は、まだ正解していなくても並べる。違いを見せたいのは、その 2 つなので
+  const [known] = useState(() => (picked ? knownIds().add(picked.id) : knownIds()));
   const using = isCorrect && toUse;
   return (
     <div className={`result ${isCorrect ? "result-correct" : "result-incorrect"}`}>

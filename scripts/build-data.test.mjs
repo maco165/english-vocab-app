@@ -57,8 +57,8 @@ test("語源の図は、分けると分かりやすい語だけを、2 つに分
       happily: "happy -ly", activity: "active -ity", // 綴りが変わる語
     }
   );
-  const disorder = words.find((w) => w.english === "disorder").etymology.split[1];
-  assert.equal(disorder.meaning, byId.get(disorder.word).senses[1].ja); // 「注文する」でなく「順番、順序」
+  const inner = (english) => words.find((w) => w.english === english).etymology.split.find((p) => p.word).meaning;
+  assert.deepEqual(["disorder", "kindness", "conduction"].map(inner), ["順番、順序", "親切な、優しい", "（熱や電気を）伝える"]); // 注文する・種類・行う、ではない
   const split = words.filter((w) => w.etymology?.split);
   assert.ok(split.length > 700 && split.length < 1100, `${split.length}`);
   for (const w of split) {
@@ -74,26 +74,29 @@ test("前置詞の中心のイメージは、図のページと同じ言い方�
   assert.deepEqual(CORES.map((c) => [c.word, core.get(c.word)]), CORES.map((c) => [c.word, c.core]));
 });
 
-test("選択肢は同じ品詞の 4 語で、正解が 2 つにならない", () => {
-  const { words } = buildData();
-  for (const word of words) {
-    const choices = makeChoices(word, words);
-    assert.equal(new Set(choices.map((c) => c.id)).size, 4);
-    for (const c of choices) {
-      for (const d of choices) assert.ok(c === d || !isAmbiguous(c, d), `${word.english}: ${c.english} と ${d.english}`);
+// 全部の語を試すと 1 分ほどかかるので、4 つに分けて、同時に走らせられるようにする
+for (const part of [0, 1, 2, 3]) {
+  test(`選択肢は同じ品詞の 4 語で、正解が 2 つにならない (${part + 1}/4)`, () => {
+    const { words } = buildData();
+    for (const word of words.filter((_, i) => i % 4 === part)) {
+      const choices = makeChoices(word, words);
+      assert.equal(new Set(choices.map((c) => c.id)).size, 4);
+      for (const c of choices) {
+        for (const d of choices) assert.ok(c === d || !isAmbiguous(c, d), `${word.english}: ${c.english} と ${d.english}`);
+      }
+      if (["noun", "verb", "adjective"].includes(word.senses[0].pos)) {
+        assert.ok(choices.every((c) => c.senses[0].pos === word.senses[0].pos), word.english);
+      }
     }
-    if (["noun", "verb", "adjective"].includes(word.senses[0].pos)) {
-      assert.ok(choices.every((c) => c.senses[0].pos === word.senses[0].pos), word.english);
-    }
-  }
-});
+  });
+}
 
 test("誤答はレベルの近い語から選ぶ", () => {
-  const make = (id, cefr) => ({ id, cefr, senses: [{ pos: "noun", ja: `訳${id}` }], links: {} });
+  const make = (id, cefr) => ({ id, cefr, senses: [{ pos: "noun", ja: `ことば${id}` }], links: {} }); // 漢字を入れると、同じ訳とみなされる
   const near = Array.from({ length: 20 }, (_, i) => make(i + 1, "A1"));
   const far = Array.from({ length: 200 }, (_, i) => make(i + 100, "C1"));
   for (let i = 0; i < 50; i++) {
-    assert.ok(makeChoices(make(999, "A1"), [...far, ...near]).every((c) => c.cefr === "A1"));
+    assert.deepEqual(makeChoices(make(999, "A1"), [...far, ...near]).map((c) => c.cefr), ["A1", "A1", "A1", "A1"]);
   }
 });
 

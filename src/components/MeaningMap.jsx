@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AREAS, FIELDS } from "../data/fields";
 import groups from "../data/groups";
 import { knownIds } from "../utils/storage";
@@ -29,15 +29,33 @@ function Key() {
   );
 }
 
-// 意味の地図。全部の語を、意味の近い仲間と分野にまとめて見せる
-export default function MeaningMap({ onPick }) {
+// 意味の地図。全部の語を、意味の近い仲間と分野にまとめて見せる。
+// place は、開いている分野 (field) と、次に見せる要素の id (to)
+export default function MeaningMap({ place, onMove, onPick }) {
   const [learned] = useState(knownIds);
   const [near] = useState(() => nearlyDone(learned));
-  const [field, setField] = useState(null);
+  const { field } = place;
 
-  const open = (key) => {
-    setField(key);
-    window.scrollTo(0, 0);
+  // 押したボタンは画面から消えることがあるので、フォーカスも見せる所へ移す
+  useEffect(() => {
+    const target = place.to && document.getElementById(place.to);
+    if (!target) return;
+    if (place.to === "map-title") window.scrollTo(0, 0);
+    else target.scrollIntoView({ block: "start" });
+    target.focus({ preventScroll: true });
+  }, [place]);
+
+  const card = (group) => {
+    const id = `group-${group.id}`;
+    const pick = (word) => {
+      onMove({ field, to: id });
+      onPick(word);
+    };
+    return (
+      <div key={id} id={id} className="word-card" tabIndex={-1}>
+        <Group group={group} learned={learned} onPick={pick} />
+      </div>
+    );
   };
 
   if (field) {
@@ -45,12 +63,14 @@ export default function MeaningMap({ onPick }) {
     const ids = idsOf(list);
     return (
       <div className="meaning-map">
-        <button className="btn-secondary map-back" onClick={() => open(null)}>
+        <button className="btn-secondary map-back" onClick={() => onMove({ field: null, to: `field-${field}` })}>
           <ArrowIcon size={16} className="is-back" />
           地図へ戻る
         </button>
         <div className="page-header">
-          <h2>{FIELDS[field]}</h2>
+          <h2 id="map-title" tabIndex={-1}>
+            {FIELDS[field]}
+          </h2>
           <span className="page-count">
             正解した {countIn(ids, learned)} / {ids.size} 語
           </span>
@@ -59,18 +79,14 @@ export default function MeaningMap({ onPick }) {
           <summary>{list.length} の仲間から選ぶ</summary>
           <div>
             {list.map((g) => (
-              <button key={g.id} onClick={() => document.getElementById(`group-${g.id}`).scrollIntoView({ block: "start" })}>
+              <button key={g.id} onClick={() => onMove({ field, to: `group-${g.id}` })}>
                 {g.title}
               </button>
             ))}
           </div>
         </details>
         <Key />
-        {list.map((g) => (
-          <div key={g.id} id={`group-${g.id}`} className="word-card">
-            <Group group={g} learned={learned} onPick={onPick} />
-          </div>
-        ))}
+        {list.map(card)}
       </div>
     );
   }
@@ -81,11 +97,7 @@ export default function MeaningMap({ onPick }) {
         <section className="map-near">
           <h2>あと少しでそろう仲間</h2>
           <Key />
-          {near.map(({ group }) => (
-            <div key={group.id} className="word-card">
-              <Group group={group} learned={learned} onPick={onPick} />
-            </div>
-          ))}
+          {near.map(({ group }) => card(group))}
         </section>
       )}
       {AREAS.map((area) => (
@@ -96,7 +108,7 @@ export default function MeaningMap({ onPick }) {
               const ids = idsOf(byField.get(key));
               const done = countIn(ids, learned);
               return (
-                <button key={key} onClick={() => open(key)}>
+                <button key={key} id={`field-${key}`} onClick={() => onMove({ field: key, to: "map-title" })}>
                   <b>{label}</b>
                   <span className="map-bar">
                     <i style={{ width: `${(done / ids.size) * 100}%` }} />

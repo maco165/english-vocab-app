@@ -17,6 +17,7 @@ const PAGE = 50; // 一度に描く数。全部描くとスマホで開くのが
 
 export default function WordList({ initialSearch = "", initialView = "list" }) {
   const [view, setView] = useState(initialView); // "list" (A–Z 順) | "map" (意味の仲間)
+  const [place, setPlace] = useState({ field: null }); // 意味の地図で見ていた所。語を押して一覧へ移っても、戻れば同じ所から続けられる
   const [search, setSearch] = useState(initialSearch);
   const [exam, setExam] = useState("all");
   const [limit, setLimit] = useState(PAGE);
@@ -56,7 +57,7 @@ export default function WordList({ initialSearch = "", initialView = "list" }) {
           </button>
         ))}
       </div>
-      {view === "map" ? <MeaningMap onPick={goTo} /> : (
+      {view === "map" ? <MeaningMap place={place} onMove={setPlace} onPick={goTo} /> : (
       <>
       <div className="search-box">
         <SearchIcon size={20} />

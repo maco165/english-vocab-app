@@ -4,7 +4,7 @@ import { buildData } from "../../scripts/build-data.mjs";
 import { cleanSettings, DEFAULT_SETTINGS, exportText, parseBackup } from "./backup.js";
 import { EXAMS, learningOrder } from "./exams.js";
 import { studyPlanIcs } from "./ics.js";
-import { makeChoices, nuanceOf } from "./question.js";
+import { isAmbiguous, makeChoices, nuanceOf } from "./question.js";
 import { cardStates, dayOf, dueIds, formFor, grammarDue, grammarForm, growth, isMastered, planToday, step, studyDaysThisWeek } from "./srs.js";
 
 const at = (day, hour = 12) => new Date(2027, 0, day, hour).getTime();
@@ -187,6 +187,14 @@ test("学び始めた語を、答えた日の順に積み上げる", () => {
   assert.deepEqual(growth(states, 103), [2, 2, 3, 3]);
 });
 
+test("訳が 1 つでも同じなら、正解が 2 つになるとみなす", () => {
+  const word = (id, ...ja) => ({ id, links: {}, senses: ja.map((ja) => ({ ja })) });
+  assert.ok(isAmbiguous(word(1, "走る", "動く、経営する"), word(2, "経営する"))); // 2 番目からの意味も比べる
+  assert.ok(isAmbiguous(word(1, "始める"), word(2, "始まる"))); // 漢字が同じ
+  assert.ok(isAmbiguous({ ...word(1, "大きい"), links: { synonym: [2] } }, word(2, "広い")));
+  assert.ok(!isAmbiguous(word(1, "走る", "動く"), word(2, "歩く", "進む")));
+});
+
 test("つづりの似た語は、もう覚えていれば選択肢に混ぜ、まだなら混ぜない", () => {
   const { words } = buildData();
   const adapt = words.find((w) => w.english === "adapt");
@@ -214,12 +222,14 @@ test("最後の復習は、似た語の中から意味合いで選ぶ。似た�
   }
   assert.equal(nuanceOf(see, inside(group("set", [see, look, watch]), see)), null);
   assert.equal(nuanceOf(see, inside(group("similar", [see, look]), see)), null);
-  big.words[1].note = "目を向ける。look at の形で、Looking のようにも使う";
-  assert.equal(nuanceOf(look, inside(big, look)).note, "目を向ける。＿＿ at の形で、＿＿ing のようにも使う"); // 答えを見せない
+  big.words[1].note = "目を向ける。look at の形で、Looking のようにも使う。overlook や lookout は別の語";
+  assert.equal(nuanceOf(look, inside(big, look)).note, "目を向ける。＿＿ at の形で、＿＿ing のようにも使う。overlook や lookout は別の語"); // 答えを見せない
   big.words[4].note = "ほぼ同じ。書き言葉に多い";
   assert.equal(nuanceOf(glance, inside(big, glance)), null);
-  big.words[3].note = "see と同じ意味で使う、かたい語"; // see の問題に並べると、正解が 2 つになる
-  for (let i = 0; i < 20; i++) assert.ok(!nuanceOf(see, inside(big, see)).choices.includes(stare));
+  for (const note of ["see と同じ意味で使う", "see のかたい言い方", "See を短くした、くだけた語"]) {
+    big.words[3].note = note; // see の問題に並べると、正解が 2 つになる
+    for (let i = 0; i < 20; i++) assert.ok(!nuanceOf(see, inside(big, see)).choices.includes(stare), note);
+  }
   assert.ok(nuanceOf(stare, inside(big, stare), new Set([see.id])).choices.includes(see)); // 逆向きは、選択肢に残す
   assert.equal(nuanceOf(see), null);
 });

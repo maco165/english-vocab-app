@@ -34,9 +34,11 @@ export function makeChoices(word, words, known = new Set()) {
   const distance = (w) =>
     (w.senses[0].pos === pos ? 0 : 10) +
     (level < 0 || !w.cefr ? 1 : Math.abs(LEVELS.indexOf(w.cefr) - level));
+  const byDistance = Map.groupBy(words.filter((w) => !isAmbiguous(word, w)), distance);
   const near = shuffleArray(
-    shuffleArray(words.filter((w) => !isAmbiguous(word, w)))
-      .sort((a, b) => distance(a) - distance(b))
+    [...byDistance.keys()]
+      .sort((a, b) => a - b)
+      .flatMap((d) => shuffleArray(byDistance.get(d)))
       .slice(0, POOL)
   );
   // 誤答どうしも、訳が重ならないように選ぶ
@@ -52,15 +54,15 @@ export function makeChoices(word, words, known = new Set()) {
 // 似た語の中から、意味合いで選ぶ問題。list は、その語が入っている仲間 (src/data/groups.js の groupsOf)。
 // 選べる語が 3 つより少ないか、違いがほとんど無い語なら null
 export function nuanceOf(word, list = [], known = new Set()) {
-  const own = `(?<![a-z])${word.english}(?![a-z])`;
-  const same = new RegExp(`${own}[^。]*同じ`, "i"); // 「seem と同じ意味」の appear を seem の問題に出すと、正解が 2 つになる
+  const named = new RegExp(`(?<![a-z])${word.english}(?![a-z])`, "i"); // 「baby のかたい言い方」の infant を baby の問題に出すと、正解が 2 つになる
   for (const { group, member } of list) {
     if (group.kind === "set" || member.note.startsWith("ほぼ同じ")) continue;
-    const others = shuffleArray(group.words.filter((m) => m !== member && !same.test(m.note)).map((m) => m.word));
+    const others = shuffleArray(group.words.filter((m) => m !== member && !named.test(m.note)).map((m) => m.word));
     if (others.length < 2) continue;
     others.sort((a, b) => known.has(b.id) - known.has(a.id));
-    // 意味合いに「look at の形」のような使い方が書いてあれば、その語を空欄にする。そのまま出すと、答えになってしまう
-    const note = member.note.replace(new RegExp(`(?<![a-z])${word.english}`, "gi"), "＿＿");
+    // 意味合いに「look at の形」のような使い方が書いてあれば、その語を空欄にする。そのまま出すと、答えになってしまう。
+    // lab の「laboratory を短くした」のような別の語は、そのまま出す。頭だけ隠すと、残りの綴りから答えが見える
+    const note = member.note.replace(new RegExp(`(?<![a-z])${word.english}(?=(s|d|ed|ing)?(?![a-z]))`, "gi"), "＿＿");
     return { title: group.title, note, choices: shuffleArray([word, ...others.slice(0, 3)]) };
   }
   return null;

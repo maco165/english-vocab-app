@@ -53,8 +53,14 @@
   background: var(--border);
 }
 
-.meaning-map .word-card {
+.meaning-map .word-card,
+.map-fields button {
   scroll-margin-top: 80px;
+}
+
+.meaning-map h2:focus,
+.meaning-map .word-card:focus {
+  outline: none; /* 自分で押せる所ではないので、枠は付けない */
 }
 
 .map-key {
