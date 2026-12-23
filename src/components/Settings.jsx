@@ -4,6 +4,7 @@ import { exportText, isDate, DAILY_CHOICES, MAX_IMPORT_BYTES, parseBackup } from
 import { PATHS } from "../data/paths";
 import { EXAMS, STARTS } from "../utils/exams";
 import { studyPlanIcs } from "../utils/ics";
+import { clearPractice, getPractice } from "../utils/practice";
 import { cardStates, isMastered } from "../utils/srs";
 import { choosePath, clearFind, clearGrammarDone, getGrammarDone, getGrammarLog, getSettings, saveSettings } from "../utils/settings";
 import { getResults, getWordResults, replaceAll, resetResults } from "../utils/storage";
@@ -153,6 +154,7 @@ function RecordsCard({ onReplaced }) {
     resetResults();
     clearFind();
     clearGrammarDone();
+    clearPractice();
     setResults([]);
     setMessage({ ok: true, text: "記録を消しました。" });
   };
@@ -168,7 +170,7 @@ function RecordsCard({ onReplaced }) {
           onClick={() => {
             const now = new Date();
             const day = now.toLocaleDateString("sv-SE");
-            download(exportText({ results: getResults(), settings: getSettings(), grammarDone: getGrammarDone(), grammarLog: getGrammarLog() }, now), "application/json", `engle-${day}.json`);
+            download(exportText({ results: getResults(), settings: getSettings(), grammarDone: getGrammarDone(), grammarLog: getGrammarLog(), practice: getPractice() }, now), "application/json", `engle-${day}.json`);
           }}
         >
           記録を書き出す (JSON)

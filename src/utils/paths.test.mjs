@@ -8,22 +8,23 @@ import { pathGoal, progress } from "./grammarGoals.js";
 
 const { grammar, words } = buildData();
 
-test("どの理由にも、目標・根拠・7 つのタネがそろっている", () => {
+test("どの理由にも、目標・根拠・30 のタネがそろっている", () => {
   assert.equal(new Set(PATHS.map((p) => p.key)).size, PATHS.length);
   for (const g of GROUPS) assert.ok(PATHS.some((p) => p.aim === g.aim), g.label);
   for (const p of PATHS) {
     assert.ok(p.exam === null || p.exam in EXAMS, p.key);
     assert.equal(p.steps.length, 3);
     for (const s of p.steps) assert.ok(s.title && s.text && s.source && s.url.startsWith("https://"), s.title);
-    assert.equal(p.seeds.length, 7);
+    assert.equal(p.seeds.length, 30);
+    assert.equal(new Set(p.seeds.map((s) => s.en)).size, 30);
     for (const s of p.seeds) assert.ok(/^[\x20-\x7e]+$/.test(s.en) && s.ja && s.point && s.action, s.en);
   }
 });
 
-test("タネは日ごとに変わり、7 日で一回りする", () => {
-  const week = Array.from({ length: 7 }, (_, i) => seedOf(PATHS[0], 20000 + i));
-  assert.equal(new Set(week).size, 7);
-  assert.equal(seedOf(PATHS[0], 20007), week[0]);
+test("タネは日ごとに変わり、30 日で一回りする", () => {
+  const week = Array.from({ length: 30 }, (_, i) => seedOf(PATHS[0], 20000 + i));
+  assert.equal(new Set(week).size, 30);
+  assert.equal(seedOf(PATHS[0], 20030), week[0]);
 });
 
 test("技術の理由では、本文に書いた数の単語だけを出す", () => {

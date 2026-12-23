@@ -1,0 +1,888 @@
+[
+ {
+  "id": "admire-01",
+  "level": 1,
+  "title": "パン屋のユキの自己紹介",
+  "kind": "自己紹介",
+  "lines": [
+   {
+    "en": "Hi, everyone. My name is Yuki.",
+    "ja": "みなさん、こんにちは。私の名前はユキです。",
+    "grammar": 31,
+    "note": "name と is をつなげて言うと、なめらかに聞こえます。"
+   },
+   {
+    "en": "I live in a small town near the sea.",
+    "ja": "海の近くの、小さな町に住んでいます。",
+    "grammar": 28,
+    "note": "in の後ろは、広がりのある場所。near は「近くの」。"
+   },
+   {
+    "en": "I work at a bakery, and I get up at four.",
+    "ja": "パン屋で働いていて、4 時に起きます。",
+    "grammar": 27,
+    "note": "1 つ目の at は場所、2 つ目の at は時刻に付いています。"
+   },
+   {
+    "en": "It's hard, but I love the smell of fresh bread.",
+    "ja": "大変ですが、焼きたてのパンのにおいが大好きです。",
+    "grammar": 25,
+    "note": "but の後ろに、いちばん言いたいことが来ます。"
+   },
+   {
+    "en": "On weekends, I make short videos about my town.",
+    "ja": "週末には、自分の町についての短い動画を作っています。",
+    "grammar": 27,
+    "note": "on weekends は「週末にはいつも」。習慣を表します。"
+   },
+   {
+    "en": "My dream is to open a shop by the sea.",
+    "ja": "私の夢は、海のそばに店を開くことです。",
+    "grammar": 14,
+    "note": "My dream is to 〜 は「夢は〜すること」。自分の夢に替えて使えます。"
+   },
+   {
+    "en": "Please come and say hello someday.",
+    "ja": "いつか、あいさつしに来てくださいね。",
+    "grammar": 52,
+    "note": "come and 〜 で「〜しに来る」。自己紹介の終わりに使えます。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "ユキは、どんな所に住んでいますか？",
+    "choices": [
+     "海の近くの小さな町",
+     "海の近くの大きな街",
+     "山の近くの小さな町"
+    ],
+    "answer": 0,
+    "line": 1,
+    "why": "2 行目の「a small town near the sea」から分かります。"
+   },
+   {
+    "q": "ユキは、週末に何をしていますか？",
+    "choices": [
+     "パンの作り方を教える",
+     "町の短い動画を作る",
+     "ほかの町へ旅行に行く"
+    ],
+    "answer": 1,
+    "line": 4,
+    "why": "5 行目の「I make short videos about my town」から分かります。"
+   },
+   {
+    "q": "ユキの夢は、何ですか？",
+    "choices": [
+     "海のそばに家を建てること",
+     "動画で有名になること",
+     "海のそばに店を開くこと"
+    ],
+    "answer": 2,
+    "line": 5,
+    "why": "6 行目の「to open a shop by the sea」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "admire-02",
+  "level": 1,
+  "title": "祖父の古いカメラ",
+  "kind": "好きなものの紹介",
+  "lines": [
+   {
+    "en": "Let me show you my favorite thing.",
+    "ja": "私のお気に入りの物を、見せますね。",
+    "grammar": 49,
+    "note": "let me 〜 は「〜させてください」。何かを見せる前の一言です。"
+   },
+   {
+    "en": "This is an old camera from my grandfather.",
+    "ja": "これは、祖父からもらった古いカメラです。",
+    "grammar": 29,
+    "note": "from の後ろが、くれた人です。"
+   },
+   {
+    "en": "He took it everywhere when he was young.",
+    "ja": "祖父は若いころ、これをどこへでも持っていきました。",
+    "grammar": 26,
+    "note": "took は take の過去形。ここでは「持っていった」。"
+   },
+   {
+    "en": "It's heavy, and it has no screen.",
+    "ja": "重くて、画面はありません。",
+    "grammar": 25,
+    "note": "no + 名詞 で「〜が 1 つも無い」。"
+   },
+   {
+    "en": "You can't see your photos right away.",
+    "ja": "撮った写真を、すぐには見られません。",
+    "grammar": 9,
+    "note": "この you は「あなた」ではなく「だれでも」。right away は「すぐに」。"
+   },
+   {
+    "en": "You have to wait, and I love that.",
+    "ja": "待たないといけなくて、私はそこが大好きなんです。",
+    "grammar": 10,
+    "note": "that は「待たないといけないこと」を指します。"
+   },
+   {
+    "en": "Every picture feels like a small present.",
+    "ja": "1 枚 1 枚が、小さな贈り物のように感じられます。",
+    "grammar": null,
+    "note": "feel like + 名詞 で「〜のように感じられる」。every の後ろは単数です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "このカメラは、だれからもらった物ですか？",
+    "choices": [
+     "父親",
+     "祖父",
+     "友だち"
+    ],
+    "answer": 1,
+    "line": 1,
+    "why": "2 行目の「from my grandfather」から分かります。"
+   },
+   {
+    "q": "このカメラでは、何ができませんか？",
+    "choices": [
+     "外に持っていくこと",
+     "人を撮ること",
+     "撮った写真をすぐに見ること"
+    ],
+    "answer": 2,
+    "line": 4,
+    "why": "5 行目の「You can't see your photos right away」から分かります。"
+   },
+   {
+    "q": "待つことを、語り手はどう思っていますか？",
+    "choices": [
+     "大好きだ",
+     "面倒だ",
+     "時間のむだだ"
+    ],
+    "answer": 0,
+    "line": 5,
+    "why": "6 行目の「You have to wait, and I love that」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "admire-03",
+  "level": 1,
+  "title": "料理動画の始まり",
+  "kind": "動画の始まり",
+  "lines": [
+   {
+    "en": "Hello, and welcome back to my channel!",
+    "ja": "こんにちは、私のチャンネルにまたようこそ！",
+    "grammar": null,
+    "note": "welcome back は「おかえりなさい」。動画の始まりの決まった言い方です。"
+   },
+   {
+    "en": "Today, we're going to make a very simple breakfast.",
+    "ja": "今日は、とても簡単な朝食を作ります。",
+    "grammar": 8,
+    "note": "be going to は、もう決めてある予定を言うときの形です。"
+   },
+   {
+    "en": "You need two eggs, some rice, and a little salt.",
+    "ja": "要るのは、卵 2 つとご飯、それに塩を少しです。",
+    "grammar": 39,
+    "note": "egg は数えられるので s が付き、rice と salt には付きません。"
+   },
+   {
+    "en": "It takes only five minutes, so don't worry.",
+    "ja": "たった 5 分なので、心配しないでください。",
+    "grammar": 25,
+    "note": "it takes + 時間 で「(時間が) かかる」。so は「だから」。"
+   },
+   {
+    "en": "I learned this from my mother last summer.",
+    "ja": "これは去年の夏に、母から習いました。",
+    "grammar": 3,
+    "note": "learn 〜 from + 人 で「人から〜を習う」。"
+   },
+   {
+    "en": "Are you ready to cook with me?",
+    "ja": "私と一緒に料理する準備はいいですか？",
+    "grammar": 14,
+    "note": "見ている人への呼びかけ。最後を上げて言います。"
+   },
+   {
+    "en": "Then wash your hands, and let's begin!",
+    "ja": "では手を洗って、始めましょう！",
+    "grammar": 52,
+    "note": "let's 〜 は「〜しましょう」。明るく言い切ります。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "今日は、何を作りますか？",
+    "choices": [
+     "簡単な夕食",
+     "簡単なお菓子",
+     "簡単な朝食"
+    ],
+    "answer": 2,
+    "line": 1,
+    "why": "2 行目の「a very simple breakfast」から分かります。"
+   },
+   {
+    "q": "要る材料は、どれですか？",
+    "choices": [
+     "卵 2 つ、ご飯、塩",
+     "卵 1 つ、ご飯、塩",
+     "卵 2 つ、パン、砂糖"
+    ],
+    "answer": 0,
+    "line": 2,
+    "why": "3 行目の「two eggs, some rice, and a little salt」から分かります。"
+   },
+   {
+    "q": "作り方は、だれから習いましたか？",
+    "choices": [
+     "祖母",
+     "母",
+     "ほかの人の動画"
+    ],
+    "answer": 1,
+    "line": 4,
+    "why": "5 行目の「I learned this from my mother」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "admire-04",
+  "level": 2,
+  "title": "動けない日の君へ",
+  "kind": "励ましの言葉",
+  "lines": [
+   {
+    "en": "If you feel stuck today, this is for you.",
+    "ja": "今日、行きづまったと感じるなら、これはあなたへの言葉です。",
+    "grammar": 26,
+    "note": "feel stuck は「動けない、行きづまった」と感じること。"
+   },
+   {
+    "en": "You don't have to be perfect.",
+    "ja": "完璧でなくていいんです。",
+    "grammar": 10,
+    "note": "don't have to は「〜しなくてよい」。「してはいけない」ではありません。"
+   },
+   {
+    "en": "You just need to take one small step.",
+    "ja": "小さな一歩を、踏み出すだけでいいんです。",
+    "grammar": 14,
+    "note": "one small step は、1 語ずつゆっくり、強く言います。"
+   },
+   {
+    "en": "Two years ago, I was afraid of speaking in public.",
+    "ja": "2 年前、私は人前で話すのが怖かったんです。",
+    "grammar": 15,
+    "note": "of の後ろなので speaking。in public は「人前で」。"
+   },
+   {
+    "en": "My voice shook, and my hands were cold.",
+    "ja": "声は震えて、手は冷たくなっていました。",
+    "grammar": 3,
+    "note": "shook は shake (震える) の過去形です。"
+   },
+   {
+    "en": "But I kept going, one word at a time.",
+    "ja": "でも続けました。一度に一言ずつ。",
+    "grammar": 15,
+    "note": "keep -ing は「〜し続ける」。one 〜 at a time は「1 つずつ」。"
+   },
+   {
+    "en": "Now I'm standing here, talking to all of you.",
+    "ja": "いま私はここに立って、みなさんに話しています。",
+    "grammar": 37,
+    "note": "talking 以下は「話しながら」。立っている様子に付け足しています。"
+   },
+   {
+    "en": "If I can do it, so can you.",
+    "ja": "私にできるなら、あなたにもできます。",
+    "grammar": 45,
+    "note": "so can you は「あなたもできる」。can が you の前に出ています。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "2 年前、語り手は何が怖かったのですか？",
+    "choices": [
+     "人前で話すこと",
+     "1 人で旅をすること",
+     "新しい仕事を始めること"
+    ],
+    "answer": 0,
+    "line": 3,
+    "why": "4 行目の「I was afraid of speaking in public」から分かります。"
+   },
+   {
+    "q": "語り手は、どうやって続けましたか？",
+    "choices": [
+     "完璧な原稿を覚えて",
+     "友だちに助けてもらって",
+     "一言ずつ、少しずつ"
+    ],
+    "answer": 2,
+    "line": 5,
+    "why": "6 行目の「one word at a time」から分かります。"
+   },
+   {
+    "q": "聞き手に必要だと言っているのは、何ですか？",
+    "choices": [
+     "完璧な準備",
+     "小さな一歩",
+     "長い休み"
+    ],
+    "answer": 1,
+    "line": 2,
+    "why": "3 行目の「You just need to take one small step」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "admire-05",
+  "level": 2,
+  "title": "駅裏の小さな喫茶店",
+  "kind": "好きな場所の紹介",
+  "lines": [
+   {
+    "en": "This is the place where I feel most at home.",
+    "ja": "ここは、私がいちばんくつろげる場所です。",
+    "grammar": 18,
+    "note": "where の後ろは、どんな場所かの説明。feel at home は「くつろぐ」。"
+   },
+   {
+    "en": "It's a tiny coffee shop behind the train station.",
+    "ja": "駅の裏にある、とても小さな喫茶店です。",
+    "grammar": 29,
+    "note": "tiny は「とても小さい」。behind は「〜の後ろに」。"
+   },
+   {
+    "en": "The owner has been making coffee here for forty years.",
+    "ja": "店主はここで 40 年間、コーヒーをいれ続けています。",
+    "grammar": 6,
+    "note": "has been making は、昔から今もずっと続いている動作です。"
+   },
+   {
+    "en": "He never asks me why I look tired.",
+    "ja": "彼は、私がなぜ疲れた顔なのかを、決して聞きません。",
+    "grammar": 51,
+    "note": "why の後ろは I look の順。never は「決して〜ない」。"
+   },
+   {
+    "en": "He just gives me a hot cup and smiles.",
+    "ja": "ただ、熱い一杯をくれて、ほほえむだけです。",
+    "grammar": 33,
+    "note": "give + 人 + 物 の順。just は「ただ〜だけ」。"
+   },
+   {
+    "en": "The music is soft, and the chairs are older than me.",
+    "ja": "音楽は静かで、椅子は私より年上です。",
+    "grammar": 19,
+    "note": "older than me を少しゆっくり言うと、冗談が伝わります。"
+   },
+   {
+    "en": "I've written most of my songs at that corner table.",
+    "ja": "私の曲のほとんどは、あの隅の席で書きました。",
+    "grammar": 5,
+    "note": "have written で、これまでに書いてきたことをまとめて言います。"
+   },
+   {
+    "en": "If you're ever in town, come and sit with me.",
+    "ja": "もしこの町に来ることがあれば、一緒に座りに来てください。",
+    "grammar": 26,
+    "note": "if you're ever in town は「町に来ることがあれば」。誘いの定番です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "店主について、正しいものはどれですか？",
+    "choices": [
+     "40 歳のときに、この店を開いた",
+     "40 年間、ここでコーヒーをいれている",
+     "40 年前に、コーヒーをいれるのをやめた"
+    ],
+    "answer": 1,
+    "line": 2,
+    "why": "3 行目の「has been making coffee here for forty years」から分かります。"
+   },
+   {
+    "q": "語り手が疲れた顔のとき、店主はどうしますか？",
+    "choices": [
+     "理由は聞かずに、熱い一杯を出す",
+     "理由を聞いて、話し相手になる",
+     "早く家に帰るようにすすめる"
+    ],
+    "answer": 0,
+    "line": 4,
+    "why": "5 行目の「He just gives me a hot cup and smiles」から分かります。4 行目に、理由は聞かないともあります。"
+   },
+   {
+    "q": "語り手は、隅の席で何をしてきましたか？",
+    "choices": [
+     "本を書いた",
+     "絵を描いた",
+     "曲を書いた"
+    ],
+    "answer": 2,
+    "line": 6,
+    "why": "7 行目の「I've written most of my songs」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "admire-06",
+  "level": 2,
+  "title": "遅くても走る",
+  "kind": "短いスピーチ",
+  "lines": [
+   {
+    "en": "I started running because I couldn't sleep.",
+    "ja": "眠れなかったので、走り始めました。",
+    "grammar": 26,
+    "note": "because の後ろが理由。running は「走ること」です。"
+   },
+   {
+    "en": "At first, I could only run for three minutes.",
+    "ja": "最初は、3 分しか走れませんでした。",
+    "grammar": 9,
+    "note": "at first は「最初のうちは」。あとで変わる、という合図です。"
+   },
+   {
+    "en": "Everyone in the park was faster than me.",
+    "ja": "公園にいるだれもが、私より速かったです。",
+    "grammar": 19,
+    "note": "everyone は意味は「みんな」でも単数なので、was です。"
+   },
+   {
+    "en": "But the morning air made me feel new.",
+    "ja": "でも朝の空気が、私を生まれ変わった気分にしてくれました。",
+    "grammar": 49,
+    "note": "make + 人 + 動詞の原形 で「人を〜させる」。feel に s は付きません。"
+   },
+   {
+    "en": "Little by little, three minutes became thirty.",
+    "ja": "少しずつ、3 分が 30 分になりました。",
+    "grammar": 31,
+    "note": "thirty の後ろに minutes が省かれています。"
+   },
+   {
+    "en": "Last month, I finished my first race in the rain.",
+    "ja": "先月、雨の中で、初めてのレースを走りきりました。",
+    "grammar": 3,
+    "note": "finish a race は「レースを走りきる」。"
+   },
+   {
+    "en": "I came in almost last, and I've never been happier.",
+    "ja": "ほとんど最後の着順でしたが、これほど幸せだったことはありません。",
+    "grammar": 19,
+    "note": "「これより幸せだったことはない」から「いちばん幸せ」という意味です。"
+   },
+   {
+    "en": "Slow is fine, as long as you keep moving.",
+    "ja": "遅くてもいいんです、動き続けてさえいれば。",
+    "grammar": 26,
+    "note": "as long as は「〜でありさえすれば」。長さの比較ではありません。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "語り手が走り始めたのは、なぜですか？",
+    "choices": [
+     "レースに出たかったから",
+     "友だちに誘われたから",
+     "眠れなかったから"
+    ],
+    "answer": 2,
+    "line": 0,
+    "why": "1 行目の「because I couldn't sleep」から分かります。"
+   },
+   {
+    "q": "最初は、どのくらい走れましたか？",
+    "choices": [
+     "13 分",
+     "3 分",
+     "30 分"
+    ],
+    "answer": 1,
+    "line": 1,
+    "why": "2 行目の「I could only run for three minutes」から分かります。"
+   },
+   {
+    "q": "初めてのレースは、どうでしたか？",
+    "choices": [
+     "最後に近かったが、とても幸せだった",
+     "最後に近くて、とても悔しかった",
+     "雨のため、途中でやめた"
+    ],
+    "answer": 0,
+    "line": 6,
+    "why": "7 行目の「I came in almost last, and I've never been happier」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "admire-07",
+  "level": 2,
+  "title": "エマに贈る言葉",
+  "kind": "短いスピーチ",
+  "lines": [
+   {
+    "en": "I want to say a few words about Emma.",
+    "ja": "エマについて、少しだけ話をさせてください。",
+    "grammar": 14,
+    "note": "say a few words は「短いあいさつをする」。スピーチの始まりに使えます。"
+   },
+   {
+    "en": "She is the kindest person I've ever worked with.",
+    "ja": "彼女は、私が一緒に働いた中で、いちばん親切な人です。",
+    "grammar": 20,
+    "note": "the + 最上級 + 名詞 + I've ever 〜 で「今まででいちばん」。"
+   },
+   {
+    "en": "When I made a big mistake, she didn't get angry.",
+    "ja": "私が大きな失敗をしたとき、彼女は怒りませんでした。",
+    "grammar": 26,
+    "note": "get angry は「怒る」。get は「〜になる」です。"
+   },
+   {
+    "en": "She said, \"Let's fix it together,\" and stayed until midnight.",
+    "ja": "「一緒に直そう」と言って、夜中の 12 時まで残ってくれました。",
+    "grammar": 25,
+    "note": "said と stayed の主語は、どちらも She です。"
+   },
+   {
+    "en": "That night taught me what a team really is.",
+    "ja": "あの夜が、チームとは本当は何なのかを教えてくれました。",
+    "grammar": 51,
+    "note": "夜が主語です。what の後ろは a team is の順になります。"
+   },
+   {
+    "en": "Emma, this office won't be the same without you.",
+    "ja": "エマ、あなたがいないと、この職場は同じではなくなります。",
+    "grammar": 29,
+    "note": "別れる人への定番の一言。「さびしくなる」という気持ちです。"
+   },
+   {
+    "en": "Thank you, and good luck in London!",
+    "ja": "ありがとう、そしてロンドンでの幸運を祈っています！",
+    "grammar": 28,
+    "note": "good luck in + 場所 で「〜でがんばって」と送り出せます。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "語り手が失敗したとき、エマはどうしましたか？",
+    "choices": [
+     "夜中まで残って、一緒に直した",
+     "怒ったが、あとで許した",
+     "1 人で全部直してくれた"
+    ],
+    "answer": 0,
+    "line": 3,
+    "why": "4 行目の「She said, \"Let's fix it together,\" and stayed until midnight」から分かります。"
+   },
+   {
+    "q": "語り手が、あの夜に学んだのは何ですか？",
+    "choices": [
+     "失敗の防ぎ方",
+     "チームとは何か",
+     "早く仕事を終える方法"
+    ],
+    "answer": 1,
+    "line": 4,
+    "why": "5 行目の「what a team really is」から分かります。"
+   },
+   {
+    "q": "これは、どんな場面のスピーチですか？",
+    "choices": [
+     "新しく入ったエマを迎える",
+     "エマの誕生日を祝う",
+     "職場を離れるエマを送り出す"
+    ],
+    "answer": 2,
+    "line": 5,
+    "why": "6 行目の「this office won't be the same without you」から分かります。次の行では、ロンドンでの幸運を祈っています。"
+   }
+  ]
+ },
+ {
+  "id": "admire-08",
+  "level": 3,
+  "title": "落ちた試験がくれたもの",
+  "kind": "短いスピーチ",
+  "lines": [
+   {
+    "en": "Ten years ago, I failed the most important exam of my life.",
+    "ja": "10 年前、私は人生でいちばん大事な試験に落ちました。",
+    "grammar": 20,
+    "note": "fail an exam は「試験に落ちる」。前置詞は要りません。"
+   },
+   {
+    "en": "I thought that my future had disappeared overnight.",
+    "ja": "自分の将来が、一晩で消えてしまったと思いました。",
+    "grammar": 7,
+    "note": "had disappeared は、思った時点より前に起きたことを表します。"
+   },
+   {
+    "en": "Not once did I imagine it was a gift.",
+    "ja": "それが贈り物だとは、一度も想像しませんでした。",
+    "grammar": 45,
+    "note": "Not once を前に出すと、did I imagine と質問の順になります。"
+   },
+   {
+    "en": "With nothing to lose, I bought a cheap ticket to Kenya.",
+    "ja": "失うものは何も無くて、ケニア行きの安い切符を買いました。",
+    "grammar": 14,
+    "note": "to lose が nothing を説明して「失うものが何も無い」。"
+   },
+   {
+    "en": "There, I met a teacher who had no books, only stories.",
+    "ja": "そこで、本は 1 冊も無く、物語だけを持つ先生に会いました。",
+    "grammar": 17,
+    "note": "who 以下は、どんな先生かの説明。only の前で少し間を置きます。"
+   },
+   {
+    "en": "I had never seen students listen so closely.",
+    "ja": "生徒があれほど熱心に聞くのを、見たことがありませんでした。",
+    "grammar": 50,
+    "note": "see + 人 + 動詞の原形 で「人が〜するのを見る」。"
+   },
+   {
+    "en": "If I had passed that exam, I would never have met her.",
+    "ja": "もしあの試験に受かっていたら、彼女に会うことは決してなかったでしょう。",
+    "grammar": 23,
+    "note": "実際は「落ちたから会えた」。昔の事実と逆のことを言っています。"
+   },
+   {
+    "en": "So when a door closes, look for the open window.",
+    "ja": "だから、扉が閉まったら、開いている窓を探してください。",
+    "grammar": 52,
+    "note": "look for は「探す」。最後の open window をゆっくり言います。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "試験に落ちたとき、語り手はどう思いましたか？",
+    "choices": [
+     "これは贈り物かもしれない",
+     "将来が消えてしまった",
+     "次の年にまた受けよう"
+    ],
+    "answer": 1,
+    "line": 1,
+    "why": "2 行目の「I thought that my future had disappeared overnight」から分かります。3 行目に、贈り物だとは思わなかったとあります。"
+   },
+   {
+    "q": "ケニアで会った先生は、どんな人でしたか？",
+    "choices": [
+     "たくさんの本を持っていた",
+     "物語の本を書いていた",
+     "本は無いが、物語を持っていた"
+    ],
+    "answer": 2,
+    "line": 4,
+    "why": "5 行目の「a teacher who had no books, only stories」から分かります。"
+   },
+   {
+    "q": "試験に受かっていたら、どうなっていたと言っていますか？",
+    "choices": [
+     "その先生に会わなかった",
+     "もっと早くケニアへ行った",
+     "自分が先生になっていた"
+    ],
+    "answer": 0,
+    "line": 6,
+    "why": "7 行目の「I would never have met her」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "admire-09",
+  "level": 3,
+  "title": "冗談から始まった英語",
+  "kind": "自分の物語",
+  "lines": [
+   {
+    "en": "People often ask me how I learned English.",
+    "ja": "どうやって英語を身に付けたのかと、よく聞かれます。",
+    "grammar": 51,
+    "note": "how の後ろは I learned の順。did は入りません。"
+   },
+   {
+    "en": "The truth is, I learned it by making people laugh.",
+    "ja": "実は、人を笑わせることで身に付けたんです。",
+    "grammar": 15,
+    "note": "by -ing は「〜することによって」。The truth is, の後で間を置きます。"
+   },
+   {
+    "en": "I'd been studying for years, but I was too shy to speak.",
+    "ja": "何年も勉強していましたが、恥ずかしくて話せませんでした。",
+    "grammar": 57,
+    "note": "I'd は I had。too 〜 to ... は「〜すぎて...できない」。"
+   },
+   {
+    "en": "One day, I told a terrible joke to a new coworker.",
+    "ja": "ある日、新しい同僚に、ひどい冗談を言いました。",
+    "grammar": 3,
+    "note": "tell a joke で「冗談を言う」。say ではなく tell を使います。"
+   },
+   {
+    "en": "She laughed so hard that she dropped her coffee.",
+    "ja": "彼女は大笑いして、コーヒーを落としてしまいました。",
+    "grammar": 26,
+    "note": "so 〜 that ... は「とても〜なので...」。that の後ろが結果です。"
+   },
+   {
+    "en": "It was that laugh that changed everything for me.",
+    "ja": "私のすべてを変えたのは、あの笑いでした。",
+    "grammar": 44,
+    "note": "1 つ目の that は「あの」。2 つ目が強調の形の that です。"
+   },
+   {
+    "en": "Suddenly, English wasn't a subject I had to pass.",
+    "ja": "突然、英語は、合格しないといけない科目ではなくなりました。",
+    "grammar": 17,
+    "note": "subject の後ろに that が省略。どんな科目かを説明しています。"
+   },
+   {
+    "en": "It was a bridge, and I wanted to cross it.",
+    "ja": "それは橋で、私はそれを渡りたかったのです。",
+    "grammar": 14,
+    "note": "最初の It は英語のこと。bridge を強めに言います。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "語り手が英語を話せなかったのは、なぜですか？",
+    "choices": [
+     "勉強したことがなかったから",
+     "話す相手がいなかったから",
+     "恥ずかしかったから"
+    ],
+    "answer": 2,
+    "line": 2,
+    "why": "3 行目の「I was too shy to speak」から分かります。"
+   },
+   {
+    "q": "冗談を聞いた同僚は、どうしましたか？",
+    "choices": [
+     "大笑いして、コーヒーを落とした",
+     "意味が分からず、聞き返した",
+     "怒って、部屋を出ていった"
+    ],
+    "answer": 0,
+    "line": 4,
+    "why": "5 行目の「She laughed so hard that she dropped her coffee」から分かります。"
+   },
+   {
+    "q": "あの日のあと、英語は語り手にとって何になりましたか？",
+    "choices": [
+     "合格すべき科目",
+     "渡りたい橋",
+     "冗談を言うのをやめる理由"
+    ],
+    "answer": 1,
+    "line": 7,
+    "why": "8 行目の「It was a bridge, and I wanted to cross it」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "admire-10",
+  "level": 3,
+  "title": "星を見上げる夜に",
+  "kind": "励ましの言葉",
+  "lines": [
+   {
+    "en": "Look up at the sky for a moment.",
+    "ja": "少しの間、空を見上げてください。",
+    "grammar": 52,
+    "note": "for a moment は「少しの間」。静かに、ゆっくり始めます。"
+   },
+   {
+    "en": "Some of that light left its star before you were born.",
+    "ja": "あの光の中には、あなたが生まれる前に星を出たものもあります。",
+    "grammar": 26,
+    "note": "left は leave (出発する) の過去形。「左」ではありません。"
+   },
+   {
+    "en": "It has been traveling all this time, just to reach you.",
+    "ja": "それはこの間ずっと旅をしてきました。ただあなたに届くために。",
+    "grammar": 6,
+    "note": "has been traveling は、ずっと続いてきた動作。コンマで間を置きます。"
+   },
+   {
+    "en": "Compared with that, tonight's problems may seem very small.",
+    "ja": "それと比べると、今夜の悩みは、とても小さく見えるかもしれません。",
+    "grammar": 37,
+    "note": "Compared with 〜 は「〜と比べると」。may は「かもしれない」。"
+   },
+   {
+    "en": "I'm not saying that your worries don't matter.",
+    "ja": "あなたの心配事がどうでもいい、と言っているのではありません。",
+    "grammar": 2,
+    "note": "not が 2 回。matter は動詞で「大事である」という意味です。"
+   },
+   {
+    "en": "I'm saying that you have more time than you think.",
+    "ja": "あなたには、自分で思うより多くの時間がある、と言っているのです。",
+    "grammar": 19,
+    "note": "前の文と形をそろえています。more time を強く言います。"
+   },
+   {
+    "en": "Whatever you lost today, tomorrow is still on its way.",
+    "ja": "今日、何を失ったとしても、明日はちゃんとこちらへ向かっています。",
+    "grammar": null,
+    "note": "Whatever 〜 は「何を〜しても」。on its way は「来る途中」。"
+   },
+   {
+    "en": "So breathe, rest, and let the morning find you.",
+    "ja": "だから息をして、休んで、朝があなたを見つけるのに任せましょう。",
+    "grammar": 49,
+    "note": "let + 物 + 動詞の原形。朝が来るのに任せる、という言い方です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "星の光の一部は、いつ星を出たと言っていますか？",
+    "choices": [
+     "聞き手が生まれる前",
+     "聞き手が生まれた日",
+     "聞き手が空を見上げたとき"
+    ],
+    "answer": 0,
+    "line": 1,
+    "why": "2 行目の「left its star before you were born」から分かります。"
+   },
+   {
+    "q": "聞き手の心配事について、語り手はどう言っていますか？",
+    "choices": [
+     "どうでもいいので、忘れてよい",
+     "だれかに話せば、すぐに消える",
+     "どうでもいいとは言っていない"
+    ],
+    "answer": 2,
+    "line": 4,
+    "why": "5 行目の「I'm not saying that your worries don't matter」から分かります。"
+   },
+   {
+    "q": "語り手が伝えたいのは、どんなことですか？",
+    "choices": [
+     "思っているより、時間は少ない",
+     "思っているより、時間はある",
+     "昔のほうが、時間は多かった"
+    ],
+    "answer": 1,
+    "line": 5,
+    "why": "6 行目の「you have more time than you think」から分かります。"
+   }
+  ]
+ }
+]

@@ -9,7 +9,7 @@ const byId = new Map(grammar.map((g) => [g.id, g]));
 
 // 例文を部品に分け、どこでどの文法が使われているかを見せる。分からない部品を押すと、先に要る文法へ戻る。
 // trail は、たどってきた文法の id。最後がいま見ているもの
-export default function Breakdown({ trail, onTrail, onPractice }) {
+export default function Breakdown({ trail, onTrail, onPractice, onTalk }) {
   const g = byId.get(trail.at(-1));
   const from = trail.length > 1 ? byId.get(trail.at(-2)) : null;
   // 同じ文法へ 2 回戻ったら、そこまでの道を残す
@@ -67,6 +67,11 @@ export default function Breakdown({ trail, onTrail, onPractice }) {
         {onPractice && (
           <button className={from ? "btn-secondary" : "btn-primary"} onClick={() => onPractice(g.id)}>
             並べて確かめる
+          </button>
+        )}
+        {onTalk && (
+          <button className="btn-secondary" onClick={() => onTalk(g.id)}>
+            会話で使う
           </button>
         )}
         {onPractice && <AskAi text={grammarPrompt(g)} />}

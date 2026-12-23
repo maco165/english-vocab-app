@@ -1,6 +1,7 @@
 // 記録と設定の書き出し・読み込み。ファイルは人の手を通るので、読むときに形を全部確かめる。
 
 import { pathOf } from "../data/paths.js";
+import { cleanPractice } from "./practice.js";
 import { EXAMS, STARTS } from "./exams.js";
 
 const APP = "english-vocab-app";
@@ -61,8 +62,8 @@ export function cleanGrammarLog(raw, now = Date.now()) {
     .sort((a, b) => a.timestamp - b.timestamp);
 }
 
-export function exportText({ results, settings, grammarDone, grammarLog }, now) {
-  return JSON.stringify({ app: APP, version: 1, exportedAt: now.toISOString(), settings, results, grammarDone, grammarLog });
+export function exportText({ results, settings, grammarDone, grammarLog, practice }, now) {
+  return JSON.stringify({ app: APP, version: 1, exportedAt: now.toISOString(), settings, results, grammarDone, grammarLog, practice });
 }
 
 // 読めなければ null
@@ -92,5 +93,6 @@ export function parseBackup(text, now = Date.now()) {
     settings: cleanSettings(data.settings),
     grammarDone: cleanGrammarDone(data.grammarDone),
     grammarLog: cleanGrammarLog(data.grammarLog, now),
+    practice: cleanPractice(data.practice),
   };
 }

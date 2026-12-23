@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { buildData } from "../../scripts/build-data.mjs";
 import { aiLinks, grammarPrompt, wordPrompt } from "./askAi.js";
 import { GOALS, goalFor, isRightOrder, orderTask, progress } from "./grammarGoals.js";
@@ -52,4 +54,17 @@ test("AI に聞くリンクは、文を壊さず、長すぎれば切る", () =>
   assert.equal([...new URL(aiLinks("😀".repeat(3000))[0][1]).searchParams.get("q")].length, 1500);
   assert.ok(!wordPrompt(words[0]).includes("間違え"));
   assert.ok(grammarPrompt(grammar[0], { ja: "あ", mine: "x y", right: "y x" }).includes("「x y」"));
+});
+
+test("工程ごとの問題は、文法の全項目にそろい、直した文が元と違う", () => {
+  const tasks = JSON.parse(readFileSync(join(import.meta.dirname, "../data/grammarTasks.json"), "utf8"));
+  assert.deepEqual(tasks.map((t) => t.grammar), grammar.map((g) => g.id));
+  for (const t of tasks) {
+    for (const q of [t.notice, ...t.choose]) assert.ok(new Set(q.choices).size === 3 && q.choices[q.answer] && q.why, q.en);
+    for (const c of t.choose) assert.equal(c.en.split("___").length, 2, c.en);
+    assert.equal(t.choose.length, 2);
+    assert.equal(t.fix.parts.join(" "), t.fix.wrong);
+    assert.notEqual(t.fix.parts[t.fix.bad], t.fix.right);
+    assert.ok(t.say.ja && t.say.en && t.say.hint, t.say.en);
+  }
 });

@@ -1,0 +1,998 @@
+[
+ {
+  "id": "tech-01",
+  "level": 1,
+  "title": "夜のバックアップ",
+  "kind": "作業のログ",
+  "lines": [
+   {
+    "en": "The backup started at 2:00 a.m.",
+    "ja": "バックアップは午前 2 時に始まった。",
+    "grammar": 27,
+    "note": "at の後ろは時刻。a.m. は午前です。"
+   },
+   {
+    "en": "It copied 300 files to backup.example.com.",
+    "ja": "それは 300 個のファイルを backup.example.com に写した。",
+    "grammar": 3,
+    "note": "It は前の文のバックアップ。to の後ろが写した先です。"
+   },
+   {
+    "en": "One file was too large, so it was skipped.",
+    "ja": "1 つのファイルは大きすぎたので、飛ばされた。",
+    "grammar": 25,
+    "note": "so の前が理由、後ろが結果です。"
+   },
+   {
+    "en": "The backup finished at 2:15 a.m.",
+    "ja": "バックアップは午前 2 時 15 分に終わった。",
+    "grammar": 27,
+    "note": ""
+   },
+   {
+    "en": "There were no errors.",
+    "ja": "エラーは無かった。",
+    "grammar": 48,
+    "note": "no は「1 つも無い」。not が無くても否定の意味です。"
+   },
+   {
+    "en": "The next backup will start at 2:00 a.m. tomorrow.",
+    "ja": "次のバックアップは、明日の午前 2 時に始まる。",
+    "grammar": 8,
+    "note": "will があるので、これから先の話です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "1 つのファイルが飛ばされたのは、なぜですか？",
+    "choices": [
+     "大きすぎたから",
+     "壊れていたから",
+     "もう写してあったから"
+    ],
+    "answer": 0,
+    "line": 2,
+    "why": "3 行目の「One file was too large」から分かります。so の前が理由です。"
+   },
+   {
+    "q": "エラーは何件ありましたか？",
+    "choices": [
+     "1 件",
+     "300 件",
+     "0 件"
+    ],
+    "answer": 2,
+    "line": 4,
+    "why": "5 行目の「There were no errors」から分かります。飛ばしたファイルは、エラーに数えていません。"
+   },
+   {
+    "q": "次のバックアップは、いつ始まりますか？",
+    "choices": [
+     "明日の午前 2 時 15 分",
+     "明日の午前 2 時",
+     "明日の午後 2 時"
+    ],
+    "answer": 1,
+    "line": 5,
+    "why": "6 行目の「2:00 a.m. tomorrow」から分かります。2:15 は、今回が終わった時刻です。"
+   }
+  ]
+ },
+ {
+  "id": "tech-02",
+  "level": 1,
+  "title": "ファイルを写す",
+  "kind": "コマンドの説明",
+  "lines": [
+   {
+    "en": "This command copies a file to a new place.",
+    "ja": "このコマンドは、ファイルを新しい場所に写す。",
+    "grammar": 1,
+    "note": "説明の文は現在形。copies は copy に -es が付いた形です。"
+   },
+   {
+    "en": "Type the name of the file first.",
+    "ja": "最初に、ファイルの名前を打つ。",
+    "grammar": 52,
+    "note": "動詞で始まる文は「〜しなさい」という指示です。"
+   },
+   {
+    "en": "Then type the name of the new folder.",
+    "ja": "次に、新しいフォルダーの名前を打つ。",
+    "grammar": 52,
+    "note": "Then は「その次に」。順番を表します。"
+   },
+   {
+    "en": "Use -r to copy a folder and all its files.",
+    "ja": "フォルダーとその中の全ファイルを写すには、-r を使う。",
+    "grammar": 14,
+    "note": "to copy は「写すために」。目的を表します。"
+   },
+   {
+    "en": "The command does not delete the old file.",
+    "ja": "このコマンドは、元のファイルを消さない。",
+    "grammar": 1,
+    "note": "does not の後ろの動詞は、もとの形になります。"
+   },
+   {
+    "en": "Use -h to see the help page.",
+    "ja": "ヘルプのページを見るには、-h を使う。",
+    "grammar": 14,
+    "note": "to see は「見るために」。目的を表します。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "最初に打つのは何ですか？",
+    "choices": [
+     "新しいフォルダーの名前",
+     "ファイルの名前",
+     "-h"
+    ],
+    "answer": 1,
+    "line": 1,
+    "why": "2 行目の「the name of the file first」から分かります。フォルダーの名前は、その次です。"
+   },
+   {
+    "q": "コマンドを使うと、元のファイルはどうなりますか？",
+    "choices": [
+     "そのまま残る",
+     "消える",
+     "名前が変わる"
+    ],
+    "answer": 0,
+    "line": 4,
+    "why": "5 行目の「does not delete the old file」から分かります。"
+   },
+   {
+    "q": "フォルダーを中のファイルごと写すには、何を使いますか？",
+    "choices": [
+     "-h",
+     "何も付けない",
+     "-r"
+    ],
+    "answer": 2,
+    "line": 3,
+    "why": "4 行目の「Use -r to copy a folder and all its files」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "tech-03",
+  "level": 1,
+  "title": "アプリの設定",
+  "kind": "設定の文書",
+  "lines": [
+   {
+    "en": "Open the settings page and choose your language.",
+    "ja": "設定のページを開いて、言語を選ぶ。",
+    "grammar": 52,
+    "note": "Open と choose の 2 つの指示を、and がつないでいます。"
+   },
+   {
+    "en": "The default language is English.",
+    "ja": "初期設定の言語は英語だ。",
+    "grammar": 31,
+    "note": "default は「何も選ばないときの値」。is は「＝」の働きです。"
+   },
+   {
+    "en": "Turn on dark mode if you work at night.",
+    "ja": "夜に作業するなら、ダークモードをオンにする。",
+    "grammar": 46,
+    "note": "turn on で「オンにする」。if の後ろが条件です。"
+   },
+   {
+    "en": "You can change the text size, too.",
+    "ja": "文字の大きさを変えることもできる。",
+    "grammar": 9,
+    "note": "can は「できる」。変えるかどうかは自由です。"
+   },
+   {
+    "en": "Click Save before you close the page.",
+    "ja": "ページを閉じる前に、Save を押す。",
+    "grammar": 52,
+    "note": "先にするのは Click のほう。Save はボタンの名前です。"
+   },
+   {
+    "en": "If you do not save, your changes will be lost.",
+    "ja": "保存しないと、変更は失われる。",
+    "grammar": 26,
+    "note": "will be lost は「失われる」。lost は lose の過去分詞です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "何も選ばないと、言語は何になりますか？",
+    "choices": [
+     "日本語",
+     "スマートフォンと同じ言語",
+     "英語"
+    ],
+    "answer": 2,
+    "line": 1,
+    "why": "2 行目の「The default language is English」から分かります。"
+   },
+   {
+    "q": "ダークモードは、どんな人にすすめていますか？",
+    "choices": [
+     "文字を大きくしたい人",
+     "夜に作業する人",
+     "電池を長く使いたい人"
+    ],
+    "answer": 1,
+    "line": 2,
+    "why": "3 行目の「if you work at night」から分かります。"
+   },
+   {
+    "q": "Save を押さずにページを閉じると、どうなりますか？",
+    "choices": [
+     "変更が失われる",
+     "自動で保存される",
+     "確認の画面が出る"
+    ],
+    "answer": 0,
+    "line": 5,
+    "why": "6 行目の「your changes will be lost」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "tech-04",
+  "level": 1,
+  "title": "バージョン 2.1",
+  "kind": "更新の記録",
+  "lines": [
+   {
+    "en": "Version 2.1 is now ready.",
+    "ja": "バージョン 2.1 の準備ができた。",
+    "grammar": 31,
+    "note": "is の後ろの ready が、主語の様子を表します。"
+   },
+   {
+    "en": "We fixed a bug on the login page.",
+    "ja": "ログインのページのバグを直した。",
+    "grammar": 3,
+    "note": "fixed は「直した」。更新の記録で、よく出る動詞です。"
+   },
+   {
+    "en": "The search page is faster than before.",
+    "ja": "検索のページは、前より速い。",
+    "grammar": 19,
+    "note": "than before は「前と比べて」です。"
+   },
+   {
+    "en": "You can now send files from your phone.",
+    "ja": "電話からファイルを送れるようになった。",
+    "grammar": 9,
+    "note": "can now は「(新しく) できるようになった」という知らせです。"
+   },
+   {
+    "en": "We removed the old print button.",
+    "ja": "古い印刷ボタンを取り除いた。",
+    "grammar": 3,
+    "note": "removed は「取り除いた」。もう使えない、という知らせです。"
+   },
+   {
+    "en": "Please update the app today.",
+    "ja": "今日、アプリを更新してください。",
+    "grammar": 52,
+    "note": "Please を付けた、ていねいな命令文です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "前より速くなったのは、どのページですか？",
+    "choices": [
+     "ログインのページ",
+     "検索のページ",
+     "印刷のページ"
+    ],
+    "answer": 1,
+    "line": 2,
+    "why": "3 行目の「The search page is faster than before」から分かります。"
+   },
+   {
+    "q": "ログインのページは、どうなりましたか？",
+    "choices": [
+     "速くなった",
+     "取り除かれた",
+     "バグが直った"
+    ],
+    "answer": 2,
+    "line": 1,
+    "why": "2 行目の「We fixed a bug on the login page」から分かります。"
+   },
+   {
+    "q": "電話から新しくできるようになったのは、何ですか？",
+    "choices": [
+     "ファイルを送ること",
+     "ファイルを印刷すること",
+     "ファイルを検索すること"
+    ],
+    "answer": 0,
+    "line": 3,
+    "why": "4 行目の「You can now send files from your phone」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "tech-05",
+  "level": 2,
+  "title": "つながらないログ",
+  "kind": "エラーログ",
+  "lines": [
+   {
+    "en": "10:02:11 Connection to db.example.com failed: timeout after 30 seconds.",
+    "ja": "10:02:11 db.example.com への接続に失敗: 30 秒後に時間切れ。",
+    "grammar": 3,
+    "note": "本当の動詞は failed。コロンの後ろが失敗の理由です。"
+   },
+   {
+    "en": "10:02:12 Trying again in 5 seconds.",
+    "ja": "10:02:12 5 秒後にもう一度試す。",
+    "grammar": 2,
+    "note": "We are が省かれた進行形。in 5 seconds は「5 秒後に」です。"
+   },
+   {
+    "en": "10:02:17 Connection refused by 192.0.2.15.",
+    "ja": "10:02:17 接続が 192.0.2.15 に断られた。",
+    "grammar": 13,
+    "note": "was が省かれた受け身。by の後ろが、断った相手です。"
+   },
+   {
+    "en": "10:02:18 Could not reach the database after 2 attempts.",
+    "ja": "10:02:18 2 回試したが、データベースに届かなかった。",
+    "grammar": 9,
+    "note": "主語の We が省かれています。reach は「届く」です。"
+   },
+   {
+    "en": "10:02:18 Using saved data until the database is back.",
+    "ja": "10:02:18 データベースが戻るまで、保存したデータを使用中。",
+    "grammar": 2,
+    "note": "We are が省かれた進行形。saved data は「保存されたデータ」です。"
+   },
+   {
+    "en": "10:05:40 Connected to 192.0.2.16, the second database server.",
+    "ja": "10:05:40 2 台目のデータベースサーバー、192.0.2.16 に接続した。",
+    "grammar": null,
+    "note": "カンマの後ろは、前の 192.0.2.16 が何かの説明です。"
+   },
+   {
+    "en": "10:05:41 All services are running again.",
+    "ja": "10:05:41 すべてのサービスが、また動いている。",
+    "grammar": 2,
+    "note": "are running は「いま動いている」。元に戻った合図です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "1 回目の接続は、なぜ失敗しましたか？",
+    "choices": [
+     "30 秒待っても、つながらなかったから",
+     "相手に接続を断られたから",
+     "パスワードが違ったから"
+    ],
+    "answer": 0,
+    "line": 0,
+    "why": "1 行目の「timeout after 30 seconds」から分かります。断られたのは 2 回目です。"
+   },
+   {
+    "q": "データベースに届かない間、何を使いましたか？",
+    "choices": [
+     "2 台目のサーバー",
+     "保存したデータ",
+     "何も使わずに止まった"
+    ],
+    "answer": 1,
+    "line": 4,
+    "why": "5 行目の「Using saved data until the database is back」から分かります。"
+   },
+   {
+    "q": "10:05:40 に、何が起きましたか？",
+    "choices": [
+     "1 台目のサーバーにつながった",
+     "2 回目の接続が断られた",
+     "2 台目のサーバーにつながった"
+    ],
+    "answer": 2,
+    "line": 5,
+    "why": "6 行目の「Connected to 192.0.2.16, the second database server」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "tech-06",
+  "level": 2,
+  "title": "古いログを消す",
+  "kind": "コマンドの説明",
+  "lines": [
+   {
+    "en": "This command deletes log files that are older than 30 days.",
+    "ja": "このコマンドは、30 日より古いログファイルを消す。",
+    "grammar": 17,
+    "note": "that の後ろは、どんなログファイルかの説明です。"
+   },
+   {
+    "en": "Use --days to change the number of days.",
+    "ja": "日数を変えるには、--days を使う。",
+    "grammar": 14,
+    "note": "to change は「変えるために」。目的を表します。"
+   },
+   {
+    "en": "With --test, it only shows the files and deletes nothing.",
+    "ja": "--test を付けると、ファイルを見せるだけで、何も消さない。",
+    "grammar": 29,
+    "note": "With は「〜を付けると」。deletes nothing は「何も消さない」です。"
+   },
+   {
+    "en": "We recommend using --test before you delete anything.",
+    "ja": "何かを消す前に、--test を使うことをすすめる。",
+    "grammar": 15,
+    "note": "recommend の後ろは using の形。「使うこと」をすすめています。"
+   },
+   {
+    "en": "Deleted files cannot be recovered.",
+    "ja": "消されたファイルは、元に戻せない。",
+    "grammar": 13,
+    "note": "先頭の Deleted は files の説明。動詞は cannot be からです。"
+   },
+   {
+    "en": "You must be an administrator to run this command.",
+    "ja": "このコマンドを動かすには、管理者でなければならない。",
+    "grammar": 10,
+    "note": "must は「必ず要る」。to run は「動かすには」です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "日数を変えずに使うと、何が消えますか？",
+    "choices": [
+     "この 30 日の間のログ",
+     "すべてのログ",
+     "30 日より古いログ"
+    ],
+    "answer": 2,
+    "line": 0,
+    "why": "1 行目の「older than 30 days」から分かります。"
+   },
+   {
+    "q": "--test を付けると、どうなりますか？",
+    "choices": [
+     "ファイルを見せるだけで、消さない",
+     "ファイルを 1 つだけ消す",
+     "消したファイルを元に戻す"
+    ],
+    "answer": 0,
+    "line": 2,
+    "why": "3 行目の「only shows the files and deletes nothing」から分かります。"
+   },
+   {
+    "q": "このコマンドを動かせるのは、だれですか？",
+    "choices": [
+     "だれでも",
+     "管理者",
+     "ログを書いた人"
+    ],
+    "answer": 1,
+    "line": 5,
+    "why": "6 行目の「You must be an administrator」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "tech-07",
+  "level": 2,
+  "title": "サイトが止まった日",
+  "kind": "障害の報告",
+  "lines": [
+   {
+    "en": "On May 12, our website was down for 40 minutes.",
+    "ja": "5 月 12 日、私たちのサイトは 40 分間止まっていた。",
+    "grammar": 27,
+    "note": "down は「止まっている」。for の後ろは、続いた長さです。"
+   },
+   {
+    "en": "The problem was caused by a wrong setting.",
+    "ja": "その問題は、間違った設定によって引き起こされた。",
+    "grammar": 13,
+    "note": "was caused by の後ろが、原因です。"
+   },
+   {
+    "en": "The setting was changed during a regular update.",
+    "ja": "その設定は、定期の更新の間に変えられた。",
+    "grammar": 13,
+    "note": "during は「〜の間に」。だれが変えたかは書かれていません。"
+   },
+   {
+    "en": "We noticed the problem when users could not log in.",
+    "ja": "利用者がログインできなかったとき、私たちは問題に気づいた。",
+    "grammar": 26,
+    "note": "when の後ろが、気づいたきっかけです。"
+   },
+   {
+    "en": "We returned to the old setting, and the site recovered at 3:20 p.m.",
+    "ja": "前の設定に戻すと、サイトは午後 3 時 20 分に回復した。",
+    "grammar": 25,
+    "note": "and の前が、したこと。後ろが、その結果です。"
+   },
+   {
+    "en": "No customer data was lost.",
+    "ja": "客のデータは、何も失われなかった。",
+    "grammar": 13,
+    "note": "主語に No が付くと「〜は 1 つも…ない」になります。"
+   },
+   {
+    "en": "From now on, two people will check every change.",
+    "ja": "これからは、2 人がすべての変更を確認する。",
+    "grammar": 8,
+    "note": "From now on は「これからは」。再発を防ぐ約束です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "サイトが止まった原因は、何ですか？",
+    "choices": [
+     "間違った設定",
+     "多すぎる利用者",
+     "サーバーの故障"
+    ],
+    "answer": 0,
+    "line": 1,
+    "why": "2 行目の「caused by a wrong setting」から分かります。"
+   },
+   {
+    "q": "会社は、どうやって問題に気づきましたか？",
+    "choices": [
+     "定期の更新が失敗した",
+     "客のデータが消えた",
+     "利用者がログインできなかった"
+    ],
+    "answer": 2,
+    "line": 3,
+    "why": "4 行目の「when users could not log in」から分かります。"
+   },
+   {
+    "q": "これからは、何をしますか？",
+    "choices": [
+     "定期の更新をやめる",
+     "2 人ですべての変更を確認する",
+     "2 日ごとに設定を確認する"
+    ],
+    "answer": 1,
+    "line": 6,
+    "why": "7 行目の「two people will check every change」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "tech-08",
+  "level": 2,
+  "title": "天気の API",
+  "kind": "API の説明",
+  "lines": [
+   {
+    "en": "This API returns the weather for a city.",
+    "ja": "この API は、ある都市の天気を返す。",
+    "grammar": 1,
+    "note": "return は「(結果を) 返す」。API の説明の決まった言い方です。"
+   },
+   {
+    "en": "Send the name of the city in your request.",
+    "ja": "リクエストに、都市の名前を入れて送る。",
+    "grammar": 52,
+    "note": "動詞 Send で始まる指示。request はサーバーへの要求です。"
+   },
+   {
+    "en": "Each request must include your API key.",
+    "ja": "どのリクエストにも、あなたの API キーを入れなければならない。",
+    "grammar": 10,
+    "note": "must は「必ず」。入れないとどうなるかは、次の文にあります。"
+   },
+   {
+    "en": "If the key is missing, the server returns error 401.",
+    "ja": "キーが無いと、サーバーはエラー 401 を返す。",
+    "grammar": 26,
+    "note": "missing は「あるはずのものが無い」という意味です。"
+   },
+   {
+    "en": "The response contains the temperature, which is shown in Celsius.",
+    "ja": "返事には気温が入っていて、それは摂氏で示される。",
+    "grammar": 56,
+    "note": "カンマと which は、直前の temperature に説明を足しています。"
+   },
+   {
+    "en": "You can send up to 100 requests per hour.",
+    "ja": "1 時間に 100 回まで、リクエストを送れる。",
+    "grammar": 9,
+    "note": "up to 100 は「100 まで」。per hour は「1 時間につき」です。"
+   },
+   {
+    "en": "When you reach the limit, you have to wait until the next hour.",
+    "ja": "上限に達したら、次の 1 時間が始まるまで待たなければならない。",
+    "grammar": 10,
+    "note": "have to は must と同じく「しなければならない」です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "エラー 401 が返るのは、どんなときですか？",
+    "choices": [
+     "都市の名前が無いとき",
+     "API キーが無いとき",
+     "100 回より多く送ったとき"
+    ],
+    "answer": 1,
+    "line": 3,
+    "why": "4 行目の「If the key is missing」から分かります。"
+   },
+   {
+    "q": "気温は、どう示されますか？",
+    "choices": [
+     "摂氏だけ",
+     "華氏だけ",
+     "摂氏と華氏の両方"
+    ],
+    "answer": 0,
+    "line": 4,
+    "why": "5 行目の「shown in Celsius」から分かります。"
+   },
+   {
+    "q": "上限に達したら、どうしますか？",
+    "choices": [
+     "次の日まで待つ",
+     "新しい API キーを使う",
+     "次の 1 時間が始まるまで待つ"
+    ],
+    "answer": 2,
+    "line": 6,
+    "why": "7 行目の「wait until the next hour」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "tech-09",
+  "level": 3,
+  "title": "レビューのコメント",
+  "kind": "レビューのコメント",
+  "lines": [
+   {
+    "en": "Thanks for the quick fix; the code is much easier to read now.",
+    "ja": "早い修正をありがとう。コードは、いまはずっと読みやすい。",
+    "grammar": 19,
+    "note": "easier は easy の比較級。much は「ずっと」と差を強めます。"
+   },
+   {
+    "en": "However, I think this function should be split into two parts.",
+    "ja": "しかし、この関数は 2 つの部分に分けられるべきだと思う。",
+    "grammar": 11,
+    "note": "should は強い命令ではなく「したほうがよい」という提案です。"
+   },
+   {
+    "en": "It reads the file and sends the email, which makes it hard to test.",
+    "ja": "それはファイルを読み、メールも送るので、テストするのが難しくなっている。",
+    "grammar": 56,
+    "note": "which は直前の email ではなく、前の内容全体を受けます。"
+   },
+   {
+    "en": "Also, what happens if the file is empty?",
+    "ja": "それと、ファイルが空だったら何が起きますか？",
+    "grammar": 26,
+    "note": "what がそのまま主語なので、does は要りません。"
+   },
+   {
+    "en": "If I were you, I would return an error instead of null.",
+    "ja": "私なら、null ではなくエラーを返す。",
+    "grammar": 22,
+    "note": "If I were you は「私なら」。やわらかく提案する形です。"
+   },
+   {
+    "en": "The name 'data' is not clear, so please choose a better one.",
+    "ja": "「data」という名前は分かりにくいので、もっとよい名前を選んでください。",
+    "grammar": 40,
+    "note": "one は name の代わり。同じ語のくり返しを避けています。"
+   },
+   {
+    "en": "Once these points are fixed, I will approve the change.",
+    "ja": "これらの点が直されたら、この変更を承認する。",
+    "grammar": 8,
+    "note": "Once は「いったん〜したら」。その後ろは、先の話でも現在形です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "関数を 2 つに分けたほうがよいのは、なぜですか？",
+    "choices": [
+     "名前が分かりにくいから",
+     "動くのが遅いから",
+     "2 つの仕事をして、テストしにくいから"
+    ],
+    "answer": 2,
+    "line": 2,
+    "why": "3 行目の「reads the file and sends the email, which makes it hard to test」から分かります。"
+   },
+   {
+    "q": "ファイルが空のとき、書き手は何を返すのをすすめていますか？",
+    "choices": [
+     "null",
+     "エラー",
+     "空のファイル"
+    ],
+    "answer": 1,
+    "line": 4,
+    "why": "5 行目の「I would return an error instead of null」から分かります。null は、やめたいほうです。"
+   },
+   {
+    "q": "この変更は、いつ承認されますか？",
+    "choices": [
+     "指摘した点が直された後",
+     "もう承認された",
+     "別の人がテストした後"
+    ],
+    "answer": 0,
+    "line": 6,
+    "why": "7 行目の「Once these points are fixed」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "tech-10",
+  "level": 3,
+  "title": "古い方式の終わり",
+  "kind": "更新の記録",
+  "lines": [
+   {
+    "en": "Starting with version 5.0, the old login method will no longer work.",
+    "ja": "バージョン 5.0 から、古いログインの方式は、もう動かなくなる。",
+    "grammar": 8,
+    "note": "no longer は「もう〜ない」。not が無くても否定の意味です。"
+   },
+   {
+    "en": "It was introduced ten years ago, when most sites did not use encryption.",
+    "ja": "それが導入されたのは 10 年前で、当時はほとんどのサイトが暗号化を使っていなかった。",
+    "grammar": 18,
+    "note": "when の後ろは、ten years ago がどんな時だったかの説明です。"
+   },
+   {
+    "en": "Applications using the old method should be updated before June 30.",
+    "ja": "古い方式を使っているアプリは、6 月 30 日より前に更新したほうがよい。",
+    "grammar": 35,
+    "note": "using から method までが説明。本当の動詞は should be updated です。"
+   },
+   {
+    "en": "If you have already moved to the new method, no action is needed.",
+    "ja": "すでに新しい方式に移っているなら、何もしなくてよい。",
+    "grammar": 5,
+    "note": "have already moved は「もう移り終えている」です。"
+   },
+   {
+    "en": "To find out which method you are using, run the status command.",
+    "ja": "どちらの方式を使っているかを知るには、status コマンドを動かす。",
+    "grammar": 51,
+    "note": "which method の後ろは、you are using と普通の語順です。"
+   },
+   {
+    "en": "The settings file does not have to be changed by hand.",
+    "ja": "設定ファイルは、手で変えなくてもよい。",
+    "grammar": 10,
+    "note": "not have to は「しなくてよい」。must not (禁止) と違います。"
+   },
+   {
+    "en": "The update tool rewrites it and keeps a copy of the original.",
+    "ja": "更新の道具がそれを書き直し、元のファイルの写しを残す。",
+    "grammar": 25,
+    "note": "it は設定ファイル。and が rewrites と keeps をつなぎます。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "何もしなくてよいのは、どんな人ですか？",
+    "choices": [
+     "古い方式を使っている人",
+     "もう新しい方式に移った人",
+     "10 年前から使っている人"
+    ],
+    "answer": 1,
+    "line": 3,
+    "why": "4 行目の「If you have already moved to the new method」から分かります。"
+   },
+   {
+    "q": "設定ファイルについて、正しいのはどれですか？",
+    "choices": [
+     "手で変えてはいけない",
+     "手で変えなければならない",
+     "手で変えなくてもよい"
+    ],
+    "answer": 2,
+    "line": 5,
+    "why": "6 行目の「does not have to be changed by hand」から分かります。禁止ではありません。"
+   },
+   {
+    "q": "どちらの方式を使っているかは、どう調べますか？",
+    "choices": [
+     "status コマンドを動かす",
+     "設定ファイルを開く",
+     "更新の道具を動かす"
+    ],
+    "answer": 0,
+    "line": 4,
+    "why": "5 行目の「run the status command」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "tech-11",
+  "level": 3,
+  "title": "遅くなった原因",
+  "kind": "障害の報告",
+  "lines": [
+   {
+    "en": "At 9:40 a.m., users reported that pages were loading slowly.",
+    "ja": "午前 9 時 40 分、ページの読み込みが遅いと利用者が報告した。",
+    "grammar": 43,
+    "note": "reported が過去なので、that の中も were と過去になります。"
+   },
+   {
+    "en": "At first, we suspected the network, but it was working normally.",
+    "ja": "最初はネットワークを疑ったが、それは正常に動いていた。",
+    "grammar": 25,
+    "note": "At first は「最初は」。後で考えが変わる合図です。"
+   },
+   {
+    "en": "It was a full disk that was slowing down the server.",
+    "ja": "サーバーを遅くしていたのは、いっぱいになったディスクだった。",
+    "grammar": 44,
+    "note": "It was と that の間が、強く言いたい答えです。"
+   },
+   {
+    "en": "Old log files had been growing for months without being noticed.",
+    "ja": "古いログファイルは、気づかれないまま何か月も大きくなり続けていた。",
+    "grammar": 57,
+    "note": "had been growing は、過去のある時まで続いていたことです。"
+   },
+   {
+    "en": "Not knowing this, the engineer on duty restarted the server twice.",
+    "ja": "これを知らずに、当番の技術者はサーバーを 2 回再起動した。",
+    "grammar": 37,
+    "note": "Not knowing は engineer の様子。on duty は「当番の」です。"
+   },
+   {
+    "en": "Restarting did not help because the disk was still full.",
+    "ja": "ディスクがいっぱいのままだったので、再起動は役に立たなかった。",
+    "grammar": 15,
+    "note": "Restarting が主語で「再起動すること」。help は「役に立つ」です。"
+   },
+   {
+    "en": "If we had set an alert, we could have prevented the trouble.",
+    "ja": "警報を設定していたら、この問題を防げただろう。",
+    "grammar": 23,
+    "note": "実際には設定していなかった、という過去の話です。"
+   },
+   {
+    "en": "We now delete old logs every week and watch the disk space.",
+    "ja": "いまは毎週、古いログを消し、ディスクの空きを見張っている。",
+    "grammar": 1,
+    "note": "now と現在形で、いまの習慣を表します。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "サーバーが遅くなった原因は、何でしたか？",
+    "choices": [
+     "ディスクがいっぱいだった",
+     "ネットワークが止まっていた",
+     "再起動を 2 回した"
+    ],
+    "answer": 0,
+    "line": 2,
+    "why": "3 行目の「It was a full disk that was slowing down the server」から分かります。"
+   },
+   {
+    "q": "サーバーを再起動した結果は、どうでしたか？",
+    "choices": [
+     "すぐに直った",
+     "よくならなかった",
+     "ログが消えた"
+    ],
+    "answer": 1,
+    "line": 5,
+    "why": "6 行目の「Restarting did not help」から分かります。"
+   },
+   {
+    "q": "警報について、正しいのはどれですか？",
+    "choices": [
+     "鳴ったが、だれも気づかなかった",
+     "早く鳴ったので、問題を防げた",
+     "設定していなかった"
+    ],
+    "answer": 2,
+    "line": 6,
+    "why": "7 行目の「If we had set an alert」から分かります。実際とは反対のことを言う形です。"
+   }
+  ]
+ },
+ {
+  "id": "tech-12",
+  "level": 3,
+  "title": "API キーの守り方",
+  "kind": "安全の手引き",
+  "lines": [
+   {
+    "en": "An API key is a secret that identifies your application.",
+    "ja": "API キーは、あなたのアプリを見分ける秘密の文字列だ。",
+    "grammar": 17,
+    "note": "that の後ろは、どんな secret かの説明です。"
+   },
+   {
+    "en": "Never share it in public code, even if the project is small.",
+    "ja": "プロジェクトが小さくても、公開のコードの中でそれを見せてはいけない。",
+    "grammar": 52,
+    "note": "Never で始まる強い禁止。even if は「たとえ〜でも」です。"
+   },
+   {
+    "en": "Anyone who finds your key may use it and leave you with the bill.",
+    "ja": "あなたのキーを見つけた人はだれでも、それを使い、請求をあなたに残すかもしれない。",
+    "grammar": 12,
+    "note": "who finds your key は Anyone の説明。本当の動詞は may use です。"
+   },
+   {
+    "en": "Keep it in an environment variable rather than in the source code.",
+    "ja": "ソースコードの中ではなく、環境変数に入れておく。",
+    "grammar": 52,
+    "note": "A rather than B は「B ではなく A」。すすめるのは前のほうです。"
+   },
+   {
+    "en": "If you think your key has been stolen, replace it at once.",
+    "ja": "キーが盗まれたと思ったら、すぐに取り替える。",
+    "grammar": 5,
+    "note": "has been stolen は、完了形と受け身が重なった形です。"
+   },
+   {
+    "en": "The old key stops working as soon as the new one is created.",
+    "ja": "新しいキーが作られるとすぐに、古いキーは使えなくなる。",
+    "grammar": 40,
+    "note": "one は key の代わり。as soon as は「〜するとすぐに」です。"
+   },
+   {
+    "en": "It is safer to use a different key for each application.",
+    "ja": "アプリごとに違うキーを使うほうが安全だ。",
+    "grammar": 54,
+    "note": "It は形だけの主語。中身は to use から後ろです。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "キーは、どこに入れるのがよいですか？",
+    "choices": [
+     "ソースコード",
+     "公開のプロジェクト",
+     "環境変数"
+    ],
+    "answer": 2,
+    "line": 3,
+    "why": "4 行目の「in an environment variable rather than in the source code」から分かります。"
+   },
+   {
+    "q": "新しいキーを作ると、古いキーはどうなりますか？",
+    "choices": [
+     "すぐに使えなくなる",
+     "しばらくは両方使える",
+     "自分で消すまで使える"
+    ],
+    "answer": 0,
+    "line": 5,
+    "why": "6 行目の「The old key stops working as soon as the new one is created」から分かります。"
+   },
+   {
+    "q": "他人にキーを見つけられると、何が起きるかもしれませんか？",
+    "choices": [
+     "アプリの名前を変えられる",
+     "使われて、請求が自分に来る",
+     "キーが自動で新しくなる"
+    ],
+    "answer": 1,
+    "line": 2,
+    "why": "3 行目の「may use it and leave you with the bill」から分かります。"
+   }
+  ]
+ }
+]

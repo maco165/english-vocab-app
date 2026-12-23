@@ -1,0 +1,3547 @@
+[
+ {
+  "grammar": 30,
+  "notice": {
+   "en": "My phone broke last night.",
+   "q": "何が起きた？",
+   "choices": [
+    "電話で長く話した",
+    "私がわざと電話を壊した",
+    "電話が壊れた"
+   ],
+   "answer": 2,
+   "why": "broke の後ろに「何を」がありません。電話そのものが壊れた、という話です。"
+  },
+  "choose": [
+   {
+    "en": "The bus ___ at seven every morning.",
+    "ja": "そのバスは毎朝7時に着く。",
+    "choices": [
+     "arrive",
+     "arrives",
+     "is arrive"
+    ],
+    "answer": 1,
+    "why": "主語は the bus で1台、毎朝の話なので、動詞に s を付けます。"
+   },
+   {
+    "en": "He ___ at me and smiled.",
+    "ja": "彼は私のほうを見てほほえんだ。",
+    "choices": [
+     "looked",
+     "watched",
+     "saw"
+    ],
+    "answer": 0,
+    "why": "空所の後ろの at に注目。at を続けて「〜を見る」と言えるのは look です。"
+   }
+  ],
+  "fix": {
+   "wrong": "I agree your idea.",
+   "ja": "あなたの考えに賛成です。",
+   "parts": [
+    "I",
+    "agree your",
+    "idea."
+   ],
+   "bad": 1,
+   "right": "agree with your",
+   "why": "agree は後ろに物や考えを直接置けません。with をはさみます。"
+  },
+  "say": {
+   "ja": "ゆうべはよく眠れた。",
+   "en": "I slept well last night.",
+   "also": [
+    "I slept really well last night.",
+    "I had a good sleep last night."
+   ],
+   "hint": "I slept 〜 で始める"
+  }
+ },
+ {
+  "grammar": 31,
+  "notice": {
+   "en": "You look tired today.",
+   "q": "何を言っている？",
+   "choices": [
+    "相手が何かを探して疲れた",
+    "相手をじっと見て疲れた",
+    "相手が疲れているように見える"
+   ],
+   "answer": 2,
+   "why": "look のすぐ後ろに様子を表す tired があるので、「〜に見える」です。"
+  },
+  "choose": [
+   {
+    "en": "This cake ___ really good.",
+    "ja": "このケーキは本当においしい。",
+    "choices": [
+     "tastes",
+     "taste",
+     "tastes like"
+    ],
+    "answer": 0,
+    "why": "後ろの good は様子を表す語。like は要らず、主語が1つなので s を付けます。"
+   },
+   {
+    "en": "Your plan sounds ___.",
+    "ja": "あなたの計画はおもしろそうだね。",
+    "choices": [
+     "interestingly",
+     "interesting",
+     "interested"
+    ],
+    "answer": 1,
+    "why": "sound の後ろは様子を表す語。計画は「興味を起こさせる」側なので -ing です。"
+   }
+  ],
+  "fix": {
+   "wrong": "He looks happily today.",
+   "ja": "彼は今日、うれしそうだ。",
+   "parts": [
+    "He",
+    "looks",
+    "happily",
+    "today."
+   ],
+   "bad": 2,
+   "right": "happy",
+   "why": "「〜に見える」の look の後ろは、-ly の付かない形です。He = happy の関係です。"
+  },
+  "say": {
+   "ja": "その歌、いい感じだね。",
+   "en": "That song sounds nice.",
+   "also": [
+    "That song sounds good.",
+    "That song sounds great."
+   ],
+   "hint": "That song sounds 〜 で始める"
+  }
+ },
+ {
+  "grammar": 32,
+  "notice": {
+   "en": "The dog followed my brother home.",
+   "q": "だれが、だれについて行った？",
+   "choices": [
+    "犬が兄弟について行った",
+    "私が犬について行った",
+    "兄弟が犬について行った"
+   ],
+   "answer": 0,
+   "why": "動詞の前の the dog が「する側」、後ろの my brother が「される側」です。"
+  },
+  "choose": [
+   {
+    "en": "Let's ___ the problem tomorrow.",
+    "ja": "その問題は明日話し合おう。",
+    "choices": [
+     "talk",
+     "discuss",
+     "discuss about"
+    ],
+    "answer": 1,
+    "why": "discuss は「〜について話し合う」までを含むので、about は要りません。"
+   },
+   {
+    "en": "She ___ the room quietly.",
+    "ja": "彼女は静かに部屋に入った。",
+    "choices": [
+     "went",
+     "entered to",
+     "entered"
+    ],
+    "answer": 2,
+    "why": "enter はすぐ後ろに場所を置けます。went なら into などが必要です。"
+   }
+  ],
+  "fix": {
+   "wrong": "We reached to the top at noon.",
+   "ja": "私たちは正午に頂上に着いた。",
+   "parts": [
+    "We",
+    "reached to",
+    "the top",
+    "at noon."
+   ],
+   "bad": 1,
+   "right": "reached",
+   "why": "reach は「〜に着く」で、「に」まで含みます。to は付けません。"
+  },
+  "say": {
+   "ja": "私は毎朝コーヒーを飲みます。",
+   "en": "I drink coffee every morning.",
+   "also": [
+    "I have coffee every morning.",
+    "Every morning, I drink coffee."
+   ],
+   "hint": "I の次に「飲む」を置く"
+  }
+ },
+ {
+  "grammar": 27,
+  "notice": {
+   "en": "The shop opens in ten minutes.",
+   "q": "店が開くのはいつ？",
+   "choices": [
+    "10時ちょうど",
+    "今から10分後",
+    "10分前にもう開いた"
+   ],
+   "answer": 1,
+   "why": "in の後ろに時間の長さがくると、「今から〜後に」という意味になります。"
+  },
+  "choose": [
+   {
+    "en": "My birthday is ___ July 10th.",
+    "ja": "私の誕生日は7月10日です。",
+    "choices": [
+     "at",
+     "in",
+     "on"
+    ],
+    "answer": 2,
+    "why": "July だけなら in ですが、10th と日付まであるので on を使います。"
+   },
+   {
+    "en": "I usually study ___ night.",
+    "ja": "私はたいてい夜に勉強する。",
+    "choices": [
+     "at",
+     "on",
+     "in"
+    ],
+    "answer": 0,
+    "why": "morning や evening は in the 〜 ですが、night は the なしで at night です。"
+   }
+  ],
+  "fix": {
+   "wrong": "Let's meet in Sunday morning.",
+   "ja": "日曜日の朝に会いましょう。",
+   "parts": [
+    "Let's",
+    "meet",
+    "in",
+    "Sunday",
+    "morning."
+   ],
+   "bad": 2,
+   "right": "on",
+   "why": "ただの「朝に」は in the morning。曜日が付いた朝には on を使います。"
+  },
+  "say": {
+   "ja": "月曜の朝に会議があります。",
+   "en": "I have a meeting on Monday morning.",
+   "also": [
+    "We have a meeting on Monday morning.",
+    "There is a meeting on Monday morning."
+   ],
+   "hint": "I have 〜 で始める"
+  }
+ },
+ {
+  "grammar": 28,
+  "notice": {
+   "en": "I'm on the bus now.",
+   "q": "この人は今、どこにいる？",
+   "choices": [
+    "バスに乗っている",
+    "バスの屋根の上にいる",
+    "バス停でバスを待っている"
+   ],
+   "answer": 0,
+   "why": "バスや電車など、中で立って歩ける乗り物に「乗っている」ときは on です。"
+  },
+  "choose": [
+   {
+    "en": "There is a nice picture ___ the wall.",
+    "ja": "壁にすてきな絵が掛かっている。",
+    "choices": [
+     "at",
+     "on",
+     "in"
+    ],
+    "answer": 1,
+    "why": "絵は壁の表面にくっついています。面に接しているときは on です。"
+   },
+   {
+    "en": "My keys are ___ my bag.",
+    "ja": "かぎは私のかばんの中にある。",
+    "choices": [
+     "at",
+     "on",
+     "in"
+    ],
+    "answer": 2,
+    "why": "日本語の「中に」に注目。入れ物の内側にあるときは in です。"
+   }
+  ],
+  "fix": {
+   "wrong": "She is waiting in the bus stop.",
+   "ja": "彼女はバス停で待っている。",
+   "parts": [
+    "She",
+    "is waiting",
+    "in",
+    "the bus stop."
+   ],
+   "bad": 2,
+   "right": "at",
+   "why": "バス停は、中に入る場所ではなく地図の1点と考えるので at です。"
+  },
+  "say": {
+   "ja": "牛乳は冷蔵庫の中だよ。",
+   "en": "The milk is in the fridge.",
+   "also": [
+    "The milk is in the refrigerator."
+   ],
+   "hint": "The milk is 〜 で始める"
+  }
+ },
+ {
+  "grammar": 41,
+  "notice": {
+   "en": "How often do you cook at home?",
+   "q": "何を知りたがっている？",
+   "choices": [
+    "どのくらいの回数、料理をするか",
+    "料理に何分かかるか",
+    "どうやって料理を作るか"
+   ],
+   "answer": 0,
+   "why": "How often は回数をたずねる言い方。答えは「週に3回」などになります。"
+  },
+  "choose": [
+   {
+    "en": "What time ___ the movie start?",
+    "ja": "映画は何時に始まりますか？",
+    "choices": [
+     "do",
+     "is",
+     "does"
+    ],
+    "answer": 2,
+    "why": "主語は the movie で1つ、後ろに動詞の start があるので does を使います。"
+   },
+   {
+    "en": "Where did you ___ this bag?",
+    "ja": "このかばん、どこで買ったの？",
+    "choices": [
+     "bought",
+     "buy",
+     "buying"
+    ],
+    "answer": 1,
+    "why": "前の did がもう過去を表しているので、動詞はもとの形に戻します。"
+   }
+  ],
+  "fix": {
+   "wrong": "Does she likes spicy food?",
+   "ja": "彼女は辛い食べ物が好きですか？",
+   "parts": [
+    "Does",
+    "she",
+    "likes",
+    "spicy",
+    "food?"
+   ],
+   "bad": 2,
+   "right": "like",
+   "why": "s の役目は、文の頭の Does がもう果たしています。動詞に s は付けません。"
+  },
+  "say": {
+   "ja": "ふだん何時に起きますか？",
+   "en": "What time do you usually get up?",
+   "also": [
+    "What time do you usually wake up?",
+    "When do you usually get up?"
+   ],
+   "hint": "What time 〜? で始める"
+  }
+ },
+ {
+  "grammar": 52,
+  "notice": {
+   "en": "Have a seat, please.",
+   "q": "この人は、何をしている？",
+   "choices": [
+    "相手にすわるよう勧めている",
+    "席を持っていると話している",
+    "自分がすわってよいか聞いている"
+   ],
+   "answer": 0,
+   "why": "主語がなく、動詞の Have で始まっています。相手に「どうぞ」と勧める言葉です。"
+  },
+  "choose": [
+   {
+    "en": "___ quiet in the library.",
+    "ja": "図書館では静かにしなさい。",
+    "choices": [
+     "Do",
+     "Are",
+     "Be"
+    ],
+    "answer": 2,
+    "why": "quiet は動詞ではなく様子を表す語。命令では be 動詞をもとの形の Be にします。"
+   },
+   {
+    "en": "___ touch that dish. It's hot.",
+    "ja": "その皿に触らないで。熱いよ。",
+    "choices": [
+     "Not",
+     "Don't",
+     "No"
+    ],
+    "answer": 1,
+    "why": "「〜しないで」は、動詞の touch の前に Don't を置いて作ります。"
+   }
+  ],
+  "fix": {
+   "wrong": "Please careful on the stairs.",
+   "ja": "階段では気をつけてください。",
+   "parts": [
+    "Please careful",
+    "on",
+    "the stairs."
+   ],
+   "bad": 0,
+   "right": "Please be careful",
+   "why": "careful は動詞ではないので、このままでは動詞がありません。be を足します。"
+  },
+  "say": {
+   "ja": "塩を取ってください。",
+   "en": "Please pass me the salt.",
+   "also": [
+    "Pass me the salt, please.",
+    "Please pass the salt.",
+    "Could you pass me the salt?"
+   ],
+   "hint": "Please の次に動詞を置く"
+  }
+ },
+ {
+  "grammar": 3,
+  "notice": {
+   "en": "I lived in Osaka for five years.",
+   "q": "この人と大阪の関係は？",
+   "choices": [
+    "前に住んでいたが、今は住んでいない",
+    "これから5年間住む",
+    "5年前から今も住んでいる"
+   ],
+   "answer": 0,
+   "why": "lived は終わった昔の話をする形です。今も続く話には使いません。"
+  },
+  "choose": [
+   {
+    "en": "I ___ my keys on the train yesterday.",
+    "ja": "昨日、電車にかぎを置き忘れた。",
+    "choices": [
+     "leave",
+     "left",
+     "leaved"
+    ],
+    "answer": 1,
+    "why": "yesterday があるので昔の話。leave は ed を付けず、left に変わります。"
+   },
+   {
+    "en": "He ___ to work last Monday.",
+    "ja": "彼は先週の月曜、仕事に行かなかった。",
+    "choices": [
+     "didn't went",
+     "doesn't go",
+     "didn't go"
+    ],
+    "answer": 2,
+    "why": "last Monday は昔の話。didn't の後ろの動詞は、もとの形に戻します。"
+   }
+  ],
+  "fix": {
+   "wrong": "I was go to the dentist yesterday.",
+   "ja": "私は昨日、歯医者に行った。",
+   "parts": [
+    "I",
+    "was go",
+    "to the dentist",
+    "yesterday."
+   ],
+   "bad": 1,
+   "right": "went",
+   "why": "「行った」は go を went に変えるだけ。was は付けません。"
+  },
+  "say": {
+   "ja": "昨日、新しい靴を買ったよ。",
+   "en": "I bought new shoes yesterday.",
+   "also": [
+    "I bought some new shoes yesterday.",
+    "I got new shoes yesterday.",
+    "Yesterday, I bought new shoes."
+   ],
+   "hint": "buy を昔の形にして使う"
+  }
+ },
+ {
+  "grammar": 9,
+  "notice": {
+   "en": "My father could run fast in high school.",
+   "q": "お父さんの、何の話？",
+   "choices": [
+    "昔、速く走れたこと",
+    "速く走ってほしいという願い",
+    "今、速く走れること"
+   ],
+   "answer": 0,
+   "why": "could と in high school に注目。昔その力があった、という話です。"
+  },
+  "choose": [
+   {
+    "en": "She can ___ three languages.",
+    "ja": "彼女は3つの言語を話せる。",
+    "choices": [
+     "speaks",
+     "speak",
+     "speaking"
+    ],
+    "answer": 1,
+    "why": "can の後ろの動詞はもとの形。主語が she でも s は付けません。"
+   },
+   {
+    "en": "I ___ sleep last night because of the noise.",
+    "ja": "ゆうべは音がうるさくて眠れなかった。",
+    "choices": [
+     "didn't can",
+     "can't",
+     "couldn't"
+    ],
+    "answer": 2,
+    "why": "last night があるので昔の話。can't を昔の形の couldn't にします。"
+   }
+  ],
+  "fix": {
+   "wrong": "Can you to help me now?",
+   "ja": "今、手伝ってくれる？",
+   "parts": [
+    "Can",
+    "you",
+    "to help",
+    "me",
+    "now?"
+   ],
+   "bad": 2,
+   "right": "help",
+   "why": "can を使うと、後ろの動詞に to は要りません。もとの形だけを置きます。"
+  },
+  "say": {
+   "ja": "もう少しゆっくり話してもらえますか？",
+   "en": "Could you speak more slowly?",
+   "also": [
+    "Can you speak more slowly?",
+    "Could you speak a little more slowly?",
+    "Could you speak a bit slower?"
+   ],
+   "hint": "Could you 〜? で始める"
+  }
+ },
+ {
+  "grammar": 14,
+  "notice": {
+   "en": "I got up early to catch the first train.",
+   "q": "早起きしたのは、なぜ？",
+   "choices": [
+    "始発の電車に乗り遅れたから",
+    "始発の電車に乗るため",
+    "始発の電車の音で目が覚めたから"
+   ],
+   "answer": 1,
+   "why": "to catch は「つかまえるために」。早起きの目的を表しています。"
+  },
+  "choose": [
+   {
+    "en": "I hope ___ you again soon.",
+    "ja": "また近いうちに会えるといいな。",
+    "choices": [
+     "seeing",
+     "see",
+     "to see"
+    ],
+    "answer": 2,
+    "why": "hope はこれから先への願いなので、後ろの動詞には to を付けます。"
+   },
+   {
+    "en": "I have a lot of homework ___ today.",
+    "ja": "今日やる宿題がたくさんある。",
+    "choices": [
+     "to do",
+     "doing",
+     "do"
+    ],
+    "answer": 0,
+    "why": "「やるべき宿題」と、前の homework に説明を足すときは to do にします。"
+   }
+  ],
+  "fix": {
+   "wrong": "I came here for study English.",
+   "ja": "私は英語を勉強するためにここに来た。",
+   "parts": [
+    "I came",
+    "here",
+    "for study",
+    "English."
+   ],
+   "bad": 2,
+   "right": "to study",
+   "why": "「〜するために」と動詞で目的を言うときは、for ではなく to を使います。"
+  },
+  "say": {
+   "ja": "私は医者になりたいです。",
+   "en": "I want to be a doctor.",
+   "also": [
+    "I want to become a doctor.",
+    "I'd like to be a doctor."
+   ],
+   "hint": "I want to 〜 で始める"
+  }
+ },
+ {
+  "grammar": 15,
+  "notice": {
+   "en": "Cooking with friends is fun.",
+   "q": "楽しいのは何？",
+   "choices": [
+    "友達が作った料理",
+    "友達と料理をすること",
+    "料理が上手な友達"
+   ],
+   "answer": 1,
+   "why": "Cooking with friends までがひとまとまりで、「〜すること」を表しています。"
+  },
+  "choose": [
+   {
+    "en": "She is good at ___ pictures.",
+    "ja": "彼女は絵をかくのが上手だ。",
+    "choices": [
+     "draw",
+     "to draw",
+     "drawing"
+    ],
+    "answer": 2,
+    "why": "at のような前置詞の後ろに動詞を置くときは、-ing の形にします。"
+   },
+   {
+    "en": "___ too much sugar is bad for you.",
+    "ja": "砂糖のとりすぎは体に悪い。",
+    "choices": [
+     "Eating",
+     "Eats",
+     "Eat"
+    ],
+    "answer": 0,
+    "why": "is の前までが主語です。「食べること」とするために -ing を付けます。"
+   }
+  ],
+  "fix": {
+   "wrong": "Thank you for help me.",
+   "ja": "手伝ってくれてありがとう。",
+   "parts": [
+    "Thank you",
+    "for",
+    "help",
+    "me."
+   ],
+   "bad": 2,
+   "right": "helping",
+   "why": "for の後ろに動詞をそのまま置くことはできません。-ing の形にします。"
+  },
+  "say": {
+   "ja": "私は写真を撮るのが好きです。",
+   "en": "I like taking pictures.",
+   "also": [
+    "I like taking photos.",
+    "I like to take pictures.",
+    "I love taking pictures."
+   ],
+   "hint": "I like の次に -ing を置く"
+  }
+ },
+ {
+  "grammar": 46,
+  "notice": {
+   "en": "Can you turn down the music?",
+   "q": "どうしてほしい？",
+   "choices": [
+    "もう一度かけてほしい",
+    "別の曲に変えてほしい",
+    "音を小さくしてほしい"
+   ],
+   "answer": 2,
+   "why": "turn down は「つまみを回して下げる」感じ。音量を下げることです。"
+  },
+  "choose": [
+   {
+    "en": "It's cold. Please put ___ your coat.",
+    "ja": "寒いよ。コートを着て。",
+    "choices": [
+     "in",
+     "on",
+     "to"
+    ],
+    "answer": 1,
+    "why": "体に「くっつける」のが on。put on で「身に着ける」になります。"
+   },
+   {
+    "en": "You dropped your pen. Please ___.",
+    "ja": "ペンを落としたよ。拾って。",
+    "choices": [
+     "pick it up",
+     "pick up it",
+     "pick up"
+    ],
+    "answer": 0,
+    "why": "it のような短い語は、pick と up の間に入れます。it を省くこともできません。"
+   }
+  ],
+  "fix": {
+   "wrong": "I'm looking my phone.",
+   "ja": "私は電話を探しています。",
+   "parts": [
+    "I'm",
+    "looking my",
+    "phone."
+   ],
+   "bad": 1,
+   "right": "looking for my",
+   "why": "look だけでは「目を向ける」。「探す」は for を付けて look for です。"
+  },
+  "say": {
+   "ja": "テレビをつけてください。",
+   "en": "Please turn on the TV.",
+   "also": [
+    "Please turn the TV on.",
+    "Turn on the TV, please.",
+    "Could you turn on the TV?"
+   ],
+   "hint": "turn を使う"
+  }
+ },
+ {
+  "grammar": 33,
+  "notice": {
+   "en": "My uncle made me a chair.",
+   "q": "おじさんは、何をした？",
+   "choices": [
+    "私にいすを作らせた",
+    "私にいすを作ってくれた",
+    "私をいすにすわらせた"
+   ],
+   "answer": 1,
+   "why": "made の後ろに me と a chair が並び、「私に」「いすを」の順になっています。"
+  },
+  "choose": [
+   {
+    "en": "Can you lend ___ your pen?",
+    "ja": "ペンを貸してくれる？",
+    "choices": [
+     "me",
+     "mine",
+     "to me"
+    ],
+    "answer": 0,
+    "why": "lend の後ろは「人に・物を」の順。人がすぐ後ろなら to は要りません。"
+   },
+   {
+    "en": "He bought ___ last week.",
+    "ja": "彼は先週、娘に自転車を買った。",
+    "choices": [
+     "to his daughter a bike",
+     "a bike his daughter",
+     "his daughter a bike"
+    ],
+    "answer": 2,
+    "why": "人を先、物を後に並べます。人が先にくるときは to も for も要りません。"
+   }
+  ],
+  "fix": {
+   "wrong": "I sent a letter my grandmother.",
+   "ja": "私は祖母に手紙を送った。",
+   "parts": [
+    "I",
+    "sent",
+    "a letter my grandmother."
+   ],
+   "bad": 2,
+   "right": "a letter to my grandmother.",
+   "why": "物の a letter が先にきています。この順では、人の前に to が必要です。"
+  },
+  "say": {
+   "ja": "あなたの写真を見せて。",
+   "en": "Show me your photos.",
+   "also": [
+    "Please show me your photos.",
+    "Show me your pictures.",
+    "Can you show me your photos?"
+   ],
+   "hint": "Show me 〜 で始める"
+  }
+ },
+ {
+  "grammar": 34,
+  "notice": {
+   "en": "Please keep the door open.",
+   "q": "ドアをどうしてほしい？",
+   "choices": [
+    "開けたままにしてほしい",
+    "今すぐ閉めてほしい",
+    "開くか確かめてほしい"
+   ],
+   "answer": 0,
+   "why": "keep A open は「Aを開いた状態に保つ」。the door = open の関係です。"
+  },
+  "choose": [
+   {
+    "en": "This song always makes me ___.",
+    "ja": "この歌を聞くと、いつも悲しくなる。",
+    "choices": [
+     "sadly",
+     "sadness",
+     "sad"
+    ],
+    "answer": 2,
+    "why": "me = sad の関係です。人の状態を言うので、-ly や -ness は付けません。"
+   },
+   {
+    "en": "My friends call ___ Ken.",
+    "ja": "友達は彼をケンと呼ぶ。",
+    "choices": [
+     "he",
+     "him",
+     "to him"
+    ],
+    "answer": 1,
+    "why": "call のすぐ後ろは「彼を」の形。to をはさまず him を置きます。"
+   }
+  ],
+  "fix": {
+   "wrong": "We must keep our room cleanly.",
+   "ja": "私たちは部屋をきれいにしておかなければならない。",
+   "parts": [
+    "We",
+    "must",
+    "keep",
+    "our room",
+    "cleanly."
+   ],
+   "bad": 4,
+   "right": "clean.",
+   "why": "our room = clean の関係です。部屋の状態を言うので -ly は付けません。"
+  },
+  "say": {
+   "ja": "私のことはユキと呼んでください。",
+   "en": "Please call me Yuki.",
+   "also": [
+    "Call me Yuki, please.",
+    "You can call me Yuki."
+   ],
+   "hint": "Please call 〜 で始める"
+  }
+ },
+ {
+  "grammar": 48,
+  "notice": {
+   "en": "There is no milk in the fridge.",
+   "q": "牛乳はどうなっている？",
+   "choices": [
+    "冷蔵庫のそばに置いてある",
+    "冷蔵庫に1本もない",
+    "冷蔵庫でまだ冷えていない"
+   ],
+   "answer": 1,
+   "why": "There is は「〜がある」。no milk と続くので「牛乳がない」になります。"
+  },
+  "choose": [
+   {
+    "en": "There ___ a lot of rain last night.",
+    "ja": "ゆうべは雨がたくさん降った。",
+    "choices": [
+     "was",
+     "had",
+     "were"
+    ],
+    "answer": 0,
+    "why": "後ろの rain は数えない語なので1つの扱い。last night なので was です。"
+   },
+   {
+    "en": "___ any good restaurants near here?",
+    "ja": "この近くによいレストランはありますか？",
+    "choices": [
+     "Is there",
+     "Do there",
+     "Are there"
+    ],
+    "answer": 2,
+    "why": "後ろの restaurants が複数なので are。質問では there の前に出します。"
+   }
+  ],
+  "fix": {
+   "wrong": "There have a bank near the station.",
+   "ja": "駅の近くに銀行がある。",
+   "parts": [
+    "There have",
+    "a bank",
+    "near",
+    "the station."
+   ],
+   "bad": 0,
+   "right": "There is",
+   "why": "「〜がある」でも、There の後ろに have は使えません。be 動詞を置きます。"
+  },
+  "say": {
+   "ja": "この部屋には窓が2つあります。",
+   "en": "There are two windows in this room.",
+   "also": [
+    "This room has two windows."
+   ],
+   "hint": "There are 〜 で始める"
+  }
+ },
+ {
+  "grammar": 53,
+  "notice": {
+   "en": "What a cute baby!",
+   "q": "この人の気持ちは？",
+   "choices": [
+    "赤ちゃんのかわいさに心が動いている",
+    "どの赤ちゃんのことか知りたがっている",
+    "赤ちゃんがほしいと願っている"
+   ],
+   "answer": 0,
+   "why": "What a 〜! と「!」で終わる形。質問ではなく「なんて〜だ」という驚きです。"
+  },
+  "choose": [
+   {
+    "en": "___ a beautiful day!",
+    "ja": "なんてよい天気の日なんだろう！",
+    "choices": [
+     "So",
+     "How",
+     "What"
+    ],
+    "answer": 2,
+    "why": "後ろに a と名詞の day があります。名詞まで言うときは What です。"
+   },
+   {
+    "en": "___ tall your son is!",
+    "ja": "息子さんはなんて背が高いんでしょう！",
+    "choices": [
+     "What",
+     "How",
+     "What a"
+    ],
+    "answer": 1,
+    "why": "空所の後ろは tall だけで名詞がありません。様子の語だけなら How です。"
+   }
+  ],
+  "fix": {
+   "wrong": "How a nice song!",
+   "ja": "なんてすてきな歌なんだ！",
+   "parts": [
+    "How",
+    "a",
+    "nice",
+    "song!"
+   ],
+   "bad": 0,
+   "right": "What",
+   "why": "後ろに a と名詞の song があります。名詞まで言うときは How ではなく What です。"
+  },
+  "say": {
+   "ja": "なんておもしろい話なんだ！",
+   "en": "What an interesting story!",
+   "also": [
+    "What an interesting story this is!",
+    "What a funny story!",
+    "How interesting this story is!"
+   ],
+   "hint": "What an 〜! で始める"
+  }
+ },
+ {
+  "grammar": 1,
+  "notice": {
+   "en": "My brother works at a hospital.",
+   "q": "いつの、どんな話？",
+   "choices": [
+    "今この瞬間だけの話",
+    "ふだんの仕事の話",
+    "昨日だけの手伝いの話"
+   ],
+   "answer": 1,
+   "why": "works は、いつものことや変わらない事実を言う形です。"
+  },
+  "choose": [
+   {
+    "en": "Water ___ at 100 degrees.",
+    "ja": "水は100度で沸騰する。",
+    "choices": [
+     "boils",
+     "boil",
+     "boiling"
+    ],
+    "answer": 0,
+    "why": "いつも成り立つ事実です。water は1つの扱いなので s を付けます。"
+   },
+   {
+    "en": "My father ___ eat breakfast.",
+    "ja": "父は朝食を食べない。",
+    "choices": [
+     "isn't",
+     "don't",
+     "doesn't"
+    ],
+    "answer": 2,
+    "why": "後ろに動詞の eat があり、主語は父1人。なので doesn't を使います。"
+   }
+  ],
+  "fix": {
+   "wrong": "She have two brothers.",
+   "ja": "彼女には兄弟が2人いる。",
+   "parts": [
+    "She",
+    "have",
+    "two",
+    "brothers."
+   ],
+   "bad": 1,
+   "right": "has",
+   "why": "主語が she のとき、have は has に変わります。"
+  },
+  "say": {
+   "ja": "私は毎日バスで学校に行きます。",
+   "en": "I go to school by bus every day.",
+   "also": [
+    "I take the bus to school every day.",
+    "Every day, I go to school by bus."
+   ],
+   "hint": "I go 〜 で始める"
+  }
+ },
+ {
+  "grammar": 5,
+  "notice": {
+   "en": "I have lost my wallet.",
+   "q": "財布は今、どうなっている？",
+   "choices": [
+    "なくしたまま、まだ見つからない",
+    "なくしたが、もう見つかった",
+    "なくしそうだが、まだ手元にある"
+   ],
+   "answer": 0,
+   "why": "have lost は、なくした結果が今も続いている、という言い方です。"
+  },
+  "choose": [
+   {
+    "en": "I have never ___ that movie.",
+    "ja": "その映画は一度も見たことがない。",
+    "choices": [
+     "see",
+     "saw",
+     "seen"
+    ],
+    "answer": 2,
+    "why": "前に have があります。have と組むのは see - saw - seen の3つ目です。"
+   },
+   {
+    "en": "We have known each other ___ ten years.",
+    "ja": "私たちは知り合って10年になる。",
+    "choices": [
+     "during",
+     "for",
+     "since"
+    ],
+    "answer": 1,
+    "why": "ten years は期間の長さなので for。since の後ろは始まった時です。"
+   }
+  ],
+  "fix": {
+   "wrong": "I have finished my homework yesterday.",
+   "ja": "私は昨日、宿題を終えた。",
+   "parts": [
+    "I",
+    "have finished",
+    "my homework",
+    "yesterday."
+   ],
+   "bad": 1,
+   "right": "finished",
+   "why": "yesterday のように終わった時をはっきり言う文では、have を使いません。"
+  },
+  "say": {
+   "ja": "京都に行ったことがありますか？",
+   "en": "Have you ever been to Kyoto?",
+   "also": [
+    "Have you been to Kyoto?",
+    "Have you ever visited Kyoto?"
+   ],
+   "hint": "Have you ever 〜? で始める"
+  }
+ },
+ {
+  "grammar": 10,
+  "notice": {
+   "en": "You don't have to pay today.",
+   "q": "今日の支払いは？",
+   "choices": [
+    "しなくてもよい",
+    "必ずしないといけない",
+    "してはいけない"
+   ],
+   "answer": 0,
+   "why": "don't have to は「その必要がない」。禁止の must not とは違います。"
+  },
+  "choose": [
+   {
+    "en": "My sister ___ work on Sundays.",
+    "ja": "姉は日曜日に働かなければならない。",
+    "choices": [
+     "have to",
+     "has to",
+     "musts"
+    ],
+    "answer": 1,
+    "why": "主語が姉1人なので has to です。must には s を付けません。"
+   },
+   {
+    "en": "I ___ leave early yesterday.",
+    "ja": "昨日は早く帰らなければならなかった。",
+    "choices": [
+     "have to",
+     "must",
+     "had to"
+    ],
+    "answer": 2,
+    "why": "yesterday があるので昔の話。must には昔の形がなく、had to を使います。"
+   }
+  ],
+  "fix": {
+   "wrong": "You must to show your ticket here.",
+   "ja": "ここで切符を見せなければなりません。",
+   "parts": [
+    "You",
+    "must to show",
+    "your ticket",
+    "here."
+   ],
+   "bad": 1,
+   "right": "must show",
+   "why": "must の後ろは動詞のもとの形だけ。to が付くのは have to のほうです。"
+  },
+  "say": {
+   "ja": "もう行かなきゃ。",
+   "en": "I have to go now.",
+   "also": [
+    "I must go now.",
+    "I've got to go now.",
+    "I need to go now."
+   ],
+   "hint": "I have to 〜 で始める"
+  }
+ },
+ {
+  "grammar": 11,
+  "notice": {
+   "en": "You should take an umbrella.",
+   "q": "この人は、何をしている？",
+   "choices": [
+    "かさを持って行くのを禁じている",
+    "かさを持って行くよう勧めている",
+    "かさを貸してほしいと頼んでいる"
+   ],
+   "answer": 1,
+   "why": "should は「〜したほうがいいよ」と、相手のためを思って勧める言葉です。"
+  },
+  "choose": [
+   {
+    "en": "You should ___ more water.",
+    "ja": "もっと水を飲んだほうがいいよ。",
+    "choices": [
+     "drinking",
+     "to drink",
+     "drink"
+    ],
+    "answer": 2,
+    "why": "should の後ろは、to も -ing も付けない動詞のもとの形です。"
+   },
+   {
+    "en": "You ought ___ him the truth.",
+    "ja": "彼に本当のことを話すべきだ。",
+    "choices": [
+     "to tell",
+     "tell",
+     "telling"
+    ],
+    "answer": 0,
+    "why": "should と違い、ought は to とセットです。ought to の後ろに動詞を置きます。"
+   }
+  ],
+  "fix": {
+   "wrong": "You don't should eat too fast.",
+   "ja": "あまり速く食べないほうがいいよ。",
+   "parts": [
+    "You",
+    "don't should",
+    "eat",
+    "too fast."
+   ],
+   "bad": 1,
+   "right": "shouldn't",
+   "why": "should の否定に don't は使いません。should に直接 not を付けます。"
+  },
+  "say": {
+   "ja": "少し休んだほうがいいよ。",
+   "en": "You should get some rest.",
+   "also": [
+    "You should take a break.",
+    "You should take a rest.",
+    "You should rest a little."
+   ],
+   "hint": "You should 〜 で始める"
+  }
+ },
+ {
+  "grammar": 12,
+  "notice": {
+   "en": "He might be at home now.",
+   "q": "彼が家にいることについて、どう思っている？",
+   "choices": [
+    "いてほしくない",
+    "いるかもしれないが、自信はない",
+    "まちがいなくいる"
+   ],
+   "answer": 1,
+   "why": "might は「〜かもしれない」。はっきり分からないときに使います。"
+  },
+  "choose": [
+   {
+    "en": "My son ___ know the answer.",
+    "ja": "息子は答えを知っているかもしれない。",
+    "choices": [
+     "may",
+     "mays",
+     "maybe"
+    ],
+    "answer": 0,
+    "why": "動詞 know の前に置くのは may。maybe は「たぶん」で、文の頭によく置きます。"
+   },
+   {
+    "en": "She ___ come to school today.",
+    "ja": "彼女は今日、学校に来ないかもしれない。",
+    "choices": [
+     "not may",
+     "doesn't may",
+     "may not"
+    ],
+    "answer": 2,
+    "why": "否定の not は may の後ろに置きます。doesn't は使いません。"
+   }
+  ],
+  "fix": {
+   "wrong": "He may is sick today.",
+   "ja": "彼は今日、具合が悪いのかもしれない。",
+   "parts": [
+    "He",
+    "may is",
+    "sick",
+    "today."
+   ],
+   "bad": 1,
+   "right": "may be",
+   "why": "may の後ろは動詞のもとの形。is のもとの形は be です。"
+  },
+  "say": {
+   "ja": "写真を撮ってもいいですか？",
+   "en": "May I take a picture?",
+   "also": [
+    "Can I take a picture?",
+    "May I take a photo?",
+    "Could I take a picture?"
+   ],
+   "hint": "May I 〜? で始める"
+  }
+ },
+ {
+  "grammar": 29,
+  "notice": {
+   "en": "I cut the bread with this knife.",
+   "q": "ナイフについて、何と言っている？",
+   "choices": [
+    "パンを切るのに使った",
+    "パンのそばに置いた",
+    "パンと一緒に買った"
+   ],
+   "answer": 0,
+   "why": "with の後ろに道具がくると、「〜を使って」という意味になります。"
+  },
+  "choose": [
+   {
+    "en": "We walked ___ the station to the park.",
+    "ja": "私たちは駅から公園まで歩いた。",
+    "choices": [
+     "of",
+     "from",
+     "since"
+    ],
+    "answer": 1,
+    "why": "後ろの to とセットで「〜から…まで」。since の「から」は時にだけ使います。"
+   },
+   {
+    "en": "Please finish this report ___ Friday.",
+    "ja": "金曜日までにこの報告書を終えてください。",
+    "choices": [
+     "until",
+     "to",
+     "by"
+    ],
+    "answer": 2,
+    "why": "「までに」という締め切りは by。until は「までずっと」続くときに使います。"
+   }
+  ],
+  "fix": {
+   "wrong": "We went to the beach with car.",
+   "ja": "私たちは車で海辺に行った。",
+   "parts": [
+    "We",
+    "went",
+    "to the beach",
+    "with car."
+   ],
+   "bad": 3,
+   "right": "by car.",
+   "why": "「車で」と交通の手段を言うときは by car。by の後ろに a は付けません。"
+  },
+  "say": {
+   "ja": "友達と映画を見に行きました。",
+   "en": "I went to the movies with my friend.",
+   "also": [
+    "I went to the movies with a friend.",
+    "I went to see a movie with my friend."
+   ],
+   "hint": "I went to 〜 で始める"
+  }
+ },
+ {
+  "grammar": 40,
+  "notice": {
+   "en": "My bike is broken, so I need a new one.",
+   "q": "この人に必要なのは？",
+   "choices": [
+    "新しい友達1人",
+    "別の新しい自転車",
+    "今の自転車を直す道具"
+   ],
+   "answer": 1,
+   "why": "one は前に出た bike の代わり。a new one で「新しい自転車」です。"
+  },
+  "choose": [
+   {
+    "en": "This shirt is small. Do you have a bigger ___?",
+    "ja": "このシャツは小さいです。もっと大きいのはありますか？",
+    "choices": [
+     "one",
+     "it",
+     "that"
+    ],
+    "answer": 0,
+    "why": "a bigger の後ろに置けるのは one。it や that の前に a は付きません。"
+   },
+   {
+    "en": "I love this hat. I wear ___ every day.",
+    "ja": "この帽子が大好き。毎日それをかぶっている。",
+    "choices": [
+     "one",
+     "them",
+     "it"
+    ],
+    "answer": 2,
+    "why": "前に出た this hat そのものを指すので it。帽子は1つなので them は合いません。"
+   }
+  ],
+  "fix": {
+   "wrong": "I lost my umbrella, so I bought new one.",
+   "ja": "かさをなくしたので、新しいのを買った。",
+   "parts": [
+    "I lost",
+    "my umbrella,",
+    "so I",
+    "bought new one."
+   ],
+   "bad": 3,
+   "right": "bought a new one.",
+   "why": "one の前に new のような語が付くときは、その前に a が必要です。"
+  },
+  "say": {
+   "ja": "この赤いのをください。",
+   "en": "I'll take this red one.",
+   "also": [
+    "I'd like this red one.",
+    "This red one, please.",
+    "Can I have this red one?"
+   ],
+   "hint": "最後に one を使う"
+  }
+ },
+ {
+  "grammar": 16,
+  "notice": {
+   "en": "I forgot to call my mother.",
+   "q": "お母さんに電話した？",
+   "choices": [
+    "電話したことを忘れていた",
+    "電話したが、出なかった",
+    "電話するのを忘れて、していない"
+   ],
+   "answer": 2,
+   "why": "forget to 〜 は「〜するのを忘れる」。まだ電話していません。"
+  },
+  "choose": [
+   {
+    "en": "We finished ___ the house.",
+    "ja": "私たちは家の掃除を終えた。",
+    "choices": [
+     "to clean",
+     "cleaning",
+     "clean"
+    ],
+    "answer": 1,
+    "why": "finish は、していたことを終える話。後ろの動詞は -ing の形にします。"
+   },
+   {
+    "en": "I decided ___ a new computer.",
+    "ja": "新しいコンピューターを買うことに決めた。",
+    "choices": [
+     "to buy",
+     "buying",
+     "buy"
+    ],
+    "answer": 0,
+    "why": "decide はこれからすることを決める話。後ろの動詞には to を付けます。"
+   }
+  ],
+  "fix": {
+   "wrong": "I enjoyed to talk with you.",
+   "ja": "あなたと話せて楽しかったです。",
+   "parts": [
+    "I",
+    "enjoyed to talk",
+    "with you."
+   ],
+   "bad": 1,
+   "right": "enjoyed talking",
+   "why": "enjoy の後ろに to は使いません。動詞は -ing の形にします。"
+  },
+  "say": {
+   "ja": "雨がやんだよ。",
+   "en": "It stopped raining.",
+   "also": [
+    "The rain stopped.",
+    "The rain has stopped.",
+    "It has stopped raining."
+   ],
+   "hint": "It stopped 〜 で始める"
+  }
+ },
+ {
+  "grammar": 54,
+  "notice": {
+   "en": "It's easy for him to make friends.",
+   "q": "簡単なのは、何？",
+   "choices": [
+    "彼のために友達を探すこと",
+    "彼が友達を作ること",
+    "私が彼と友達になること"
+   ],
+   "answer": 1,
+   "why": "It の中身は to 以下。for him は「彼にとって」で、友達を作るのは彼です。"
+  },
+  "choose": [
+   {
+    "en": "It is dangerous ___ in this river.",
+    "ja": "この川で泳ぐのは危険だ。",
+    "choices": [
+     "to swim",
+     "swam",
+     "swim"
+    ],
+    "answer": 0,
+    "why": "It が指す中身「泳ぐこと」を、to と動詞のもとの形で後ろに置きます。"
+   },
+   {
+    "en": "It was difficult ___ to answer the question.",
+    "ja": "その質問に答えるのは、私には難しかった。",
+    "choices": [
+     "of me",
+     "me",
+     "for me"
+    ],
+    "answer": 2,
+    "why": "「だれにとって」は、to の前に for と人を置いて表します。"
+   }
+  ],
+  "fix": {
+   "wrong": "This is hard to finish the work today.",
+   "ja": "今日その仕事を終えるのは難しい。",
+   "parts": [
+    "This is",
+    "hard",
+    "to finish",
+    "the work",
+    "today."
+   ],
+   "bad": 0,
+   "right": "It is",
+   "why": "後ろの to 以下を先に受ける役は It だけ。This は使えません。"
+  },
+  "say": {
+   "ja": "英語を話すのは楽しい。",
+   "en": "It's fun to speak English.",
+   "also": [
+    "Speaking English is fun.",
+    "It's fun speaking English."
+   ],
+   "hint": "It's fun 〜 で始める"
+  }
+ },
+ {
+  "grammar": 25,
+  "notice": {
+   "en": "Hurry up, or you will miss the bus.",
+   "q": "後ろ半分は、何を伝えている？",
+   "choices": [
+    "急いだらどうなるか",
+    "急がないとどうなるか",
+    "急がなくてよい理由"
+   ],
+   "answer": 1,
+   "why": "命令の後の or は「そうしないと」。急がなければ乗り遅れる、と続きます。"
+  },
+  "choose": [
+   {
+    "en": "I was tired, ___ I went to bed early.",
+    "ja": "疲れていたので、早く寝た。",
+    "choices": [
+     "so",
+     "because",
+     "or"
+    ],
+    "answer": 0,
+    "why": "空所の前が理由、後ろが結果です。because なら後ろに理由がきます。"
+   },
+   {
+    "en": "I went home and ___ a bath.",
+    "ja": "家に帰って、お風呂に入った。",
+    "choices": [
+     "take",
+     "taking",
+     "took"
+    ],
+    "answer": 2,
+    "why": "and は同じ形どうしをつなぎます。前の went に合わせて昔の形にします。"
+   }
+  ],
+  "fix": {
+   "wrong": "Which do you like better, tea and coffee?",
+   "ja": "紅茶とコーヒーでは、どちらが好きですか？",
+   "parts": [
+    "Which",
+    "do you",
+    "like better,",
+    "tea",
+    "and",
+    "coffee?"
+   ],
+   "bad": 4,
+   "right": "or",
+   "why": "Which で「どちらか」を選んでもらう質問なので、and ではなく or です。"
+  },
+  "say": {
+   "ja": "彼に電話したけど、出なかった。",
+   "en": "I called him, but he didn't answer.",
+   "also": [
+    "I called him, but he didn't pick up.",
+    "I called, but he didn't answer."
+   ],
+   "hint": "but で2つの文をつなぐ"
+  }
+ },
+ {
+  "grammar": 13,
+  "notice": {
+   "en": "My bike was stolen last night.",
+   "q": "自転車はどうなった？",
+   "choices": [
+    "だれかに盗まれた",
+    "私がだれかから盗んだ",
+    "私がだれかに貸した"
+   ],
+   "answer": 0,
+   "why": "was stolen は「盗まれた」。自転車は、された側です。"
+  },
+  "choose": [
+   {
+    "en": "This temple was ___ 500 years ago.",
+    "ja": "この寺は500年前に建てられた。",
+    "choices": [
+     "build",
+     "built",
+     "building"
+    ],
+    "answer": 1,
+    "why": "寺は建てられた側です。was の後ろに build の変化した形 built を置きます。"
+   },
+   {
+    "en": "These cars ___ in Japan.",
+    "ja": "これらの車は日本で作られている。",
+    "choices": [
+     "make",
+     "are making",
+     "are made"
+    ],
+    "answer": 2,
+    "why": "車は自分で何かを作りません。「作られる」側なので are made です。"
+   }
+  ],
+  "fix": {
+   "wrong": "The accident was happened this morning.",
+   "ja": "その事故は今朝起きた。",
+   "parts": [
+    "The accident",
+    "was happened",
+    "this",
+    "morning."
+   ],
+   "bad": 1,
+   "right": "happened",
+   "why": "happen は「起きる」で、「〜される」の形にしません。was は不要です。"
+  },
+  "say": {
+   "ja": "この歌は世界中で愛されています。",
+   "en": "This song is loved all over the world.",
+   "also": [
+    "This song is loved around the world.",
+    "People all over the world love this song."
+   ],
+   "hint": "This song is 〜 で始める"
+  }
+ },
+ {
+  "grammar": 19,
+  "notice": {
+   "en": "Today is colder than yesterday.",
+   "q": "どちらの日が寒い？",
+   "choices": [
+    "昨日のほうが寒い",
+    "今日のほうが寒い",
+    "どちらも同じくらい寒い"
+   ],
+   "answer": 1,
+   "why": "than の後ろが比べる相手。「昨日より寒い」ので、寒いのは今日です。"
+  },
+  "choose": [
+   {
+    "en": "This bag is ___ than mine.",
+    "ja": "このかばんは私のより高い。",
+    "choices": [
+     "most expensive",
+     "expensiver",
+     "more expensive"
+    ],
+    "answer": 2,
+    "why": "expensive は長い語なので er を付けず、前に more を置きます。"
+   },
+   {
+    "en": "My room is ___ bigger than yours.",
+    "ja": "私の部屋はあなたの部屋よりずっと大きい。",
+    "choices": [
+     "much",
+     "more",
+     "very"
+    ],
+    "answer": 0,
+    "why": "bigger のような比べる形を「ずっと」と強めるのは much。very は使えません。"
+   }
+  ],
+  "fix": {
+   "wrong": "I like summer more better than winter.",
+   "ja": "私は冬より夏のほうが好きだ。",
+   "parts": [
+    "I like",
+    "summer",
+    "more better",
+    "than",
+    "winter."
+   ],
+   "bad": 2,
+   "right": "better",
+   "why": "better だけで「より」の意味が入っています。more を重ねません。"
+  },
+  "say": {
+   "ja": "もっと安いのはありますか？",
+   "en": "Do you have a cheaper one?",
+   "also": [
+    "Do you have anything cheaper?",
+    "Is there a cheaper one?",
+    "Do you have cheaper ones?"
+   ],
+   "hint": "Do you have 〜? で始める"
+  }
+ },
+ {
+  "grammar": 2,
+  "notice": {
+   "en": "I'm leaving for Osaka tomorrow morning.",
+   "q": "何の話をしている？",
+   "choices": [
+    "今ちょうど大阪を出たこと",
+    "明日大阪へ出発する予定",
+    "毎朝大阪へ通う習慣"
+   ],
+   "answer": 1,
+   "why": "tomorrow morning に注目。もう決まった予定にも I'm 〜ing を使います。"
+  },
+  "choose": [
+   {
+    "en": "Look! The dog ___ in the snow.",
+    "ja": "見て！犬が雪の中を走っているよ。",
+    "choices": [
+     "running",
+     "is run",
+     "is running"
+    ],
+    "answer": 2,
+    "why": "目の前で今していることは、is と -ing の両方がそろって表せます。"
+   },
+   {
+    "en": "___ you waiting for someone?",
+    "ja": "だれかを待っているのですか？",
+    "choices": [
+     "Are",
+     "Do",
+     "Is"
+    ],
+    "answer": 0,
+    "why": "後ろに waiting と -ing があるので Do ではなく be 動詞。you には Are です。"
+   }
+  ],
+  "fix": {
+   "wrong": "I am knowing his phone number.",
+   "ja": "私は彼の電話番号を知っている。",
+   "parts": [
+    "I",
+    "am knowing",
+    "his",
+    "phone",
+    "number."
+   ],
+   "bad": 1,
+   "right": "know",
+   "why": "know は動作ではなく、ずっと続く状態です。-ing の形にはしません。"
+  },
+  "say": {
+   "ja": "今、夕食を作っています。",
+   "en": "I'm making dinner now.",
+   "also": [
+    "I'm cooking dinner now.",
+    "I'm making dinner right now.",
+    "I'm cooking dinner right now."
+   ],
+   "hint": "I'm の次に -ing を置く"
+  }
+ },
+ {
+  "grammar": 8,
+  "notice": {
+   "en": "Hurry up! We are going to miss the bus.",
+   "q": "バスは、いまどうなっている？",
+   "choices": [
+    "まだ乗れるが、間に合わなくなりそう",
+    "もう行ってしまった",
+    "この人はもう乗っている"
+   ],
+   "answer": 0,
+   "why": "are going to miss は「乗り遅れそう」。これから起こりそうなことを言っています。"
+  },
+  "choose": [
+   {
+    "en": "I think it will ___ sunny tomorrow.",
+    "ja": "明日は晴れると思う。",
+    "choices": [
+     "be",
+     "is",
+     "being"
+    ],
+    "answer": 0,
+    "why": "will の後ろは、動詞のもとの形です。is のもとの形は be です。"
+   },
+   {
+    "en": "We are going to ___ a party next Friday.",
+    "ja": "次の金曜日にパーティーをする予定だ。",
+    "choices": [
+     "have",
+     "having",
+     "had"
+    ],
+    "answer": 0,
+    "why": "be going to の後ろは、動詞のもとの形です。"
+   }
+  ],
+  "fix": {
+   "wrong": "She will calls you tonight.",
+   "ja": "彼女は今夜あなたに電話するだろう。",
+   "parts": [
+    "She",
+    "will",
+    "calls",
+    "you",
+    "tonight."
+   ],
+   "bad": 2,
+   "right": "call",
+   "why": "will の後ろは、主語が she でも動詞のもとの形です。s は付けません。"
+  },
+  "say": {
+   "ja": "あとで電話するね。",
+   "en": "I'll call you later.",
+   "also": [
+    "I will call you later.",
+    "I'll give you a call later."
+   ],
+   "hint": "I'll 〜 で始める"
+  }
+ },
+ {
+  "grammar": 36,
+  "notice": {
+   "en": "Someone found my stolen bike.",
+   "q": "自転車に、何があった？",
+   "choices": [
+    "だれかに貸した",
+    "店で直してもらった",
+    "だれかに盗まれた"
+   ],
+   "answer": 2,
+   "why": "stolen は「盗まれた」。bike の前に付いて、どんな自転車かを説明しています。"
+  },
+  "choose": [
+   {
+    "en": "I bought a ___ car last week.",
+    "ja": "先週、中古車を買った。",
+    "choices": [
+     "using",
+     "use",
+     "used"
+    ],
+    "answer": 2,
+    "why": "中古車は「使われた車」。車は使われる側なので used を選びます。"
+   },
+   {
+    "en": "The pictures ___ by my son are on the wall.",
+    "ja": "息子が描いた絵が壁にかかっている。",
+    "choices": [
+     "drawn",
+     "drawing",
+     "drew"
+    ],
+    "answer": 0,
+    "why": "後ろの by my son が目印。絵は「描かれた」側なので drawn です。"
+   }
+  ],
+  "fix": {
+   "wrong": "I was very surprising at the news.",
+   "ja": "私はその知らせにとても驚いた。",
+   "parts": [
+    "I",
+    "was",
+    "very",
+    "surprising",
+    "at",
+    "the news."
+   ],
+   "bad": 3,
+   "right": "surprised",
+   "why": "人が「驚いた」と言うときは surprised。surprising は、驚かせる物や話に使います。"
+  },
+  "say": {
+   "ja": "これは日本で作られたカメラです。",
+   "en": "This is a camera made in Japan.",
+   "also": [
+    "This is a camera that was made in Japan.",
+    "This camera was made in Japan."
+   ],
+   "hint": "a camera の後ろに made を続ける"
+  }
+ },
+ {
+  "grammar": 55,
+  "notice": {
+   "en": "My mom told me to clean my room.",
+   "q": "部屋をそうじするのは、だれ？",
+   "choices": [
+    "お母さん",
+    "私",
+    "お母さんと私の二人"
+   ],
+   "answer": 1,
+   "why": "told me to clean は「私にそうじするように言った」。to の前の人がそれをします。"
+  },
+  "choose": [
+   {
+    "en": "I want you ___ with me.",
+    "ja": "あなたに一緒に来てほしい。",
+    "choices": [
+     "to come",
+     "come",
+     "will come"
+    ],
+    "answer": 0,
+    "why": "want + 人 の後ろは「to + 動詞のもとの形」を続けます。"
+   },
+   {
+    "en": "She asked ___ to take a photo.",
+    "ja": "彼女は私に写真を撮るように頼んだ。",
+    "choices": [
+     "I",
+     "me",
+     "to me"
+    ],
+    "answer": 1,
+    "why": "ask のすぐ後ろに、頼む相手を置きます。to は付けず、形は me です。"
+   }
+  ],
+  "fix": {
+   "wrong": "My teacher told me don't be late.",
+   "ja": "先生は私に、遅刻しないようにと言った。",
+   "parts": [
+    "My teacher",
+    "told",
+    "me",
+    "don't",
+    "be",
+    "late."
+   ],
+   "bad": 3,
+   "right": "not to",
+   "why": "「〜しないように言う」は tell + 人 + not to 〜 の順です。don't は使いません。"
+  },
+  "say": {
+   "ja": "私にここで待っていてほしい？",
+   "en": "Do you want me to wait here?",
+   "also": [
+    "Would you like me to wait here?"
+   ],
+   "hint": "Do you want me 〜? で始める"
+  }
+ },
+ {
+  "grammar": 26,
+  "notice": {
+   "en": "Although he was tired, he kept walking.",
+   "q": "疲れていた彼は、どうした？",
+   "choices": [
+    "歩くのをやめて休んだ",
+    "それでも歩き続けた",
+    "歩かずにバスに乗った"
+   ],
+   "answer": 1,
+   "why": "although は「〜なのに」。後ろには、疲れた人がふつうしないことが来ています。"
+  },
+  "choose": [
+   {
+    "en": "I'll call you when I ___ home.",
+    "ja": "家に着いたら電話するね。",
+    "choices": [
+     "will get",
+     "got",
+     "get"
+    ],
+    "answer": 2,
+    "why": "when 〜 の中では、これからのことでも will を使わず、今の形で言います。"
+   },
+   {
+    "en": "___ the shop was closed, we went home.",
+    "ja": "店が閉まっていたので、私たちは家に帰った。",
+    "choices": [
+     "Because of",
+     "So",
+     "Because"
+    ],
+    "answer": 2,
+    "why": "後ろに the shop was と主語と動詞が続くので because。of の後ろは名詞だけです。"
+   }
+  ],
+  "fix": {
+   "wrong": "If it will rain tomorrow, we will stay home.",
+   "ja": "明日雨が降ったら、私たちは家にいる。",
+   "parts": [
+    "If",
+    "it",
+    "will rain",
+    "tomorrow,",
+    "we",
+    "will stay",
+    "home."
+   ],
+   "bad": 2,
+   "right": "rains",
+   "why": "「もし〜したら」の if の中では、明日のことでも will を使いません。"
+  },
+  "say": {
+   "ja": "子どものころ、犬を飼っていました。",
+   "en": "I had a dog when I was a child.",
+   "also": [
+    "When I was a child, I had a dog.",
+    "I had a dog when I was a kid."
+   ],
+   "hint": "I had a dog の後ろに when を続ける"
+  }
+ },
+ {
+  "grammar": 20,
+  "notice": {
+   "en": "This is the oldest temple in our town.",
+   "q": "この寺について、何と言っている？",
+   "choices": [
+    "町のほかの寺と同じくらい古い",
+    "町のどの寺よりも古い",
+    "町のほかの寺より新しい"
+   ],
+   "answer": 1,
+   "why": "the oldest は「いちばん古い」。in our town が比べる範囲を示します。"
+  },
+  "choose": [
+   {
+    "en": "February is the ___ month of the year.",
+    "ja": "2月は1年でいちばん短い月だ。",
+    "choices": [
+     "shorter",
+     "most short",
+     "shortest"
+    ],
+    "answer": 2,
+    "why": "3つ以上の中の1番は -est。short のような短い語に most は使いません。"
+   },
+   {
+    "en": "Soccer is the ___ sport at our school.",
+    "ja": "サッカーは私たちの学校でいちばん人気のあるスポーツだ。",
+    "choices": [
+     "popularest",
+     "most popular",
+     "more popular"
+    ],
+    "answer": 1,
+    "why": "popular のような長い語は、-est を付けずに前に most を置きます。"
+   }
+  ],
+  "fix": {
+   "wrong": "She is most famous singer in Japan.",
+   "ja": "彼女は日本でいちばん有名な歌手だ。",
+   "parts": [
+    "She",
+    "is most",
+    "famous",
+    "singer",
+    "in Japan."
+   ],
+   "bad": 1,
+   "right": "is the most",
+   "why": "「いちばん〜な人」と1人に決まるので、most の前に the が要ります。"
+  },
+  "say": {
+   "ja": "これがいちばん安いチケットですか？",
+   "en": "Is this the cheapest ticket?",
+   "also": [
+    "Is this the cheapest ticket you have?",
+    "Is this your cheapest ticket?"
+   ],
+   "hint": "Is this the 〜? で始める"
+  }
+ },
+ {
+  "grammar": 21,
+  "notice": {
+   "en": "My room is not as big as yours.",
+   "q": "広いのは、どちらの部屋？",
+   "choices": [
+    "相手の部屋",
+    "この人の部屋",
+    "どちらも同じ広さ"
+   ],
+   "answer": 0,
+   "why": "not as big as yours は「あなたの部屋ほど広くない」。相手の部屋のほうが広いのです。"
+  },
+  "choose": [
+   {
+    "en": "My bag is as ___ as yours.",
+    "ja": "私のかばんはあなたのと同じくらい重い。",
+    "choices": [
+     "heavier",
+     "heaviest",
+     "heavy"
+    ],
+    "answer": 2,
+    "why": "as と as の間には、-er や -est を付けないもとの形を入れます。"
+   },
+   {
+    "en": "I don't get up as early ___ my sister.",
+    "ja": "私は姉ほど早く起きない。",
+    "choices": [
+     "than",
+     "as",
+     "like"
+    ],
+    "answer": 1,
+    "why": "前に as early があるので、比べる相手の前にも as を置きます。than は -er のときです。"
+   }
+  ],
+  "fix": {
+   "wrong": "This song is as better as that one.",
+   "ja": "この曲はあの曲と同じくらいいい。",
+   "parts": [
+    "This",
+    "song",
+    "is",
+    "as",
+    "better",
+    "as",
+    "that one."
+   ],
+   "bad": 4,
+   "right": "good",
+   "why": "as と as の間はもとの形。better は「よりよい」なので、good に戻します。"
+  },
+  "say": {
+   "ja": "昨日ほど寒くないね。",
+   "en": "It's not as cold as yesterday.",
+   "also": [
+    "It isn't as cold as yesterday.",
+    "It's not as cold as it was yesterday."
+   ],
+   "hint": "It's not as 〜 で始める"
+  }
+ },
+ {
+  "grammar": 51,
+  "notice": {
+   "en": "I don't know why she is angry.",
+   "q": "この人が分からないことは？",
+   "choices": [
+    "彼女が怒っているかどうか",
+    "彼女が怒っている相手",
+    "彼女が怒っている理由"
+   ],
+   "answer": 2,
+   "why": "why she is angry は「彼女がなぜ怒っているか」。怒っていることは知っています。"
+  },
+  "choose": [
+   {
+    "en": "Do you know what time ___?",
+    "ja": "いま何時か分かりますか？",
+    "choices": [
+     "is it",
+     "does it",
+     "it is"
+    ],
+    "answer": 2,
+    "why": "文の途中に入れた質問は、it is のように主語が先のふつうの順にします。"
+   },
+   {
+    "en": "I don't know where ___ last night.",
+    "ja": "彼が昨夜どこへ行ったのか知らない。",
+    "choices": [
+     "he went",
+     "did he go",
+     "he go"
+    ],
+    "answer": 0,
+    "why": "文の途中では did を使わず、主語 + 動詞の順。昨夜のことなので went です。"
+   }
+  ],
+  "fix": {
+   "wrong": "Do you know who is that man?",
+   "ja": "あの男の人がだれか知っていますか？",
+   "parts": [
+    "Do",
+    "you",
+    "know",
+    "who",
+    "is that man?"
+   ],
+   "bad": 4,
+   "right": "that man is?",
+   "why": "who の後ろは、主語が先で動詞が後。that man is の順にします。"
+  },
+  "say": {
+   "ja": "トイレがどこか、教えていただけますか？",
+   "en": "Could you tell me where the restroom is?",
+   "also": [
+    "Can you tell me where the restroom is?",
+    "Could you tell me where the bathroom is?"
+   ],
+   "hint": "Could you tell me 〜? で始める"
+  }
+ },
+ {
+  "grammar": 4,
+  "notice": {
+   "en": "When I got home, my dad was cooking dinner.",
+   "q": "この人が家に着いたとき、夕食は？",
+   "choices": [
+    "作っている途中だった",
+    "もうできあがっていた",
+    "まだ作り始めていなかった"
+   ],
+   "answer": 0,
+   "why": "was cooking は「作っているところだった」。着いた時に、まだ続いていた動作です。"
+  },
+  "choose": [
+   {
+    "en": "I ___ a bath when you called.",
+    "ja": "あなたが電話をくれたとき、お風呂に入っていた。",
+    "choices": [
+     "was taking",
+     "am taking",
+     "taking"
+    ],
+    "answer": 0,
+    "why": "when you called と昔の話なので was。その時の途中の動作は -ing を付けます。"
+   },
+   {
+    "en": "What ___ you doing at nine last night?",
+    "ja": "昨夜の9時に何をしていましたか？",
+    "choices": [
+     "did",
+     "was",
+     "were"
+    ],
+    "answer": 2,
+    "why": "後ろが doing なので did は使えません。you に合うのは were です。"
+   }
+  ],
+  "fix": {
+   "wrong": "We were watch a movie at ten last night.",
+   "ja": "私たちは昨夜10時に映画を見ていた。",
+   "parts": [
+    "We",
+    "were",
+    "watch",
+    "a movie",
+    "at ten",
+    "last night."
+   ],
+   "bad": 2,
+   "right": "watching",
+   "why": "「〜していた」は were の後ろの動詞に -ing を付けます。"
+  },
+  "say": {
+   "ja": "そのとき、寝ていたよ。",
+   "en": "I was sleeping then.",
+   "also": [
+    "I was sleeping at that time.",
+    "I was asleep then."
+   ],
+   "hint": "I was 〜 で始める"
+  }
+ },
+ {
+  "grammar": 6,
+  "notice": {
+   "en": "He has been playing the game since noon.",
+   "q": "彼はいま、どうしている？",
+   "choices": [
+    "昼からずっとゲームをしている",
+    "昼にゲームをやめた",
+    "これからゲームを始める"
+   ],
+   "answer": 0,
+   "why": "has been playing は、前に始めたことが今も続いていること。since noon が始まりです。"
+  },
+  "choose": [
+   {
+    "en": "I have been ___ for my keys all morning.",
+    "ja": "午前中ずっと鍵を探している。",
+    "choices": [
+     "looking",
+     "looked",
+     "look"
+    ],
+    "answer": 0,
+    "why": "have been の後ろに -ing を置くと「ずっと〜している」になります。"
+   },
+   {
+    "en": "They have been talking ___ three hours.",
+    "ja": "彼らは3時間ずっと話している。",
+    "choices": [
+     "since",
+     "for",
+     "during"
+    ],
+    "answer": 1,
+    "why": "three hours は時間の長さなので for。since は始まった時の前に置きます。"
+   }
+  ],
+  "fix": {
+   "wrong": "She is working here since April.",
+   "ja": "彼女は4月からずっとここで働いている。",
+   "parts": [
+    "She",
+    "is working",
+    "here",
+    "since",
+    "April."
+   ],
+   "bad": 1,
+   "right": "has been working",
+   "why": "since April と始まりの時があり、今も続いているので has been working です。"
+  },
+  "say": {
+   "ja": "どのくらい待っているの？",
+   "en": "How long have you been waiting?",
+   "also": [
+    "How long have you been waiting here?"
+   ],
+   "hint": "How long have you 〜? で始める"
+  }
+ },
+ {
+  "grammar": 22,
+  "notice": {
+   "en": "If I had a car, I would drive you home.",
+   "q": "この人の、いまの状況は？",
+   "choices": [
+    "車がないので、送れない",
+    "車があるので、送っていく",
+    "車はあるが、送りたくない"
+   ],
+   "answer": 0,
+   "why": "had と would が目印。「もし車があれば送るのに」と、今の事実と違うことを言っています。"
+  },
+  "choose": [
+   {
+    "en": "If I ___ you, I would say sorry.",
+    "ja": "私があなたなら、謝るのに。",
+    "choices": [
+     "am",
+     "will be",
+     "were"
+    ],
+    "answer": 2,
+    "why": "私はあなたにはなれません。事実と違う「もし」なので、am ではなく were です。"
+   },
+   {
+    "en": "If he lived near here, we ___ meet every day.",
+    "ja": "彼が近くに住んでいれば、毎日会えるのに。",
+    "choices": [
+     "can",
+     "will",
+     "could"
+    ],
+    "answer": 2,
+    "why": "前の lived が「実際は違う」のしるし。後ろも can ではなく could にそろえます。"
+   }
+  ],
+  "fix": {
+   "wrong": "If I would have a big house, I would keep a dog.",
+   "ja": "もし大きな家があれば、犬を飼うのに。",
+   "parts": [
+    "If",
+    "I",
+    "would have",
+    "a big house,",
+    "I would",
+    "keep",
+    "a dog."
+   ],
+   "bad": 2,
+   "right": "had",
+   "why": "if の中には would を入れず、had にします。would は後ろの文で使います。"
+  },
+  "say": {
+   "ja": "もっとお金があったら、それを買うのに。",
+   "en": "If I had more money, I would buy it.",
+   "also": [
+    "I would buy it if I had more money.",
+    "If I had more money, I'd buy it."
+   ],
+   "hint": "If I had 〜 で始める"
+  }
+ },
+ {
+  "grammar": 17,
+  "notice": {
+   "en": "I have a friend who speaks three languages.",
+   "q": "3つの言葉を話すのは、だれ？",
+   "choices": [
+    "友だち",
+    "この文を言っている人",
+    "友だちとこの人の両方"
+   ],
+   "answer": 0,
+   "why": "who speaks 〜 は、すぐ前の a friend がどんな人かを説明しています。"
+  },
+  "choose": [
+   {
+    "en": "The bus ___ goes to the airport is late.",
+    "ja": "空港へ行くバスが遅れている。",
+    "choices": [
+     "who",
+     "that",
+     "it"
+    ],
+    "answer": 1,
+    "why": "bus は人ではないので who は使えません。物を説明するときは that です。"
+   },
+   {
+    "en": "The girl ___ won the race is my cousin.",
+    "ja": "レースに勝った女の子は、私のいとこだ。",
+    "choices": [
+     "which",
+     "who",
+     "she"
+    ],
+    "answer": 1,
+    "why": "前の girl は人なので who。she では、後ろの is my cousin につながりません。"
+   }
+  ],
+  "fix": {
+   "wrong": "The cake that you made it was great.",
+   "ja": "あなたが作ったケーキは、とてもおいしかった。",
+   "parts": [
+    "The cake",
+    "that",
+    "you",
+    "made it",
+    "was",
+    "great."
+   ],
+   "bad": 3,
+   "right": "made",
+   "why": "that が the cake の代わりをしているので、made の後ろに it は要りません。"
+  },
+  "say": {
+   "ja": "これは姉がくれたかばんです。",
+   "en": "This is the bag that my sister gave me.",
+   "also": [
+    "This is the bag my sister gave me.",
+    "This is the bag which my sister gave me."
+   ],
+   "hint": "This is the bag の後ろに説明を続ける"
+  }
+ },
+ {
+  "grammar": 35,
+  "notice": {
+   "en": "Look at the dog sleeping under the table.",
+   "q": "見てほしいのは、どんな犬？",
+   "choices": [
+    "これから寝る犬",
+    "起きたばかりの犬",
+    "いま寝ている犬"
+   ],
+   "answer": 2,
+   "why": "sleeping は「寝ている」。すぐ前の the dog がどんな犬かを説明しています。"
+  },
+  "choose": [
+   {
+    "en": "Who is the man ___ to your mother?",
+    "ja": "あなたのお母さんと話している男の人はだれ？",
+    "choices": [
+     "talks",
+     "talking",
+     "talked"
+    ],
+    "answer": 1,
+    "why": "「話している男の人」と前の man を説明するので、talking を後ろに置きます。"
+   },
+   {
+    "en": "There is a ___ baby on the train.",
+    "ja": "電車に泣いている赤ちゃんがいる。",
+    "choices": [
+     "cried",
+     "crying",
+     "cries"
+    ],
+    "answer": 1,
+    "why": "「泣いている」と baby を説明するので、-ing の形を前に置きます。"
+   }
+  ],
+  "fix": {
+   "wrong": "The boy wears a red cap is my son.",
+   "ja": "赤い帽子をかぶっている男の子は、私の息子だ。",
+   "parts": [
+    "The boy wears",
+    "a red cap",
+    "is",
+    "my son."
+   ],
+   "bad": 0,
+   "right": "The boy wearing",
+   "why": "文の動詞は後ろの is です。The boy の説明は wearing の形で続けます。"
+  },
+  "say": {
+   "ja": "あそこで歌っている女の子はだれ？",
+   "en": "Who is the girl singing over there?",
+   "also": [
+    "Who is that girl singing over there?",
+    "Who is the girl who is singing over there?"
+   ],
+   "hint": "Who is the girl 〜? で始める"
+  }
+ },
+ {
+  "grammar": 49,
+  "notice": {
+   "en": "My parents let me go to the party.",
+   "q": "両親は、どうした？",
+   "choices": [
+    "パーティーに無理に行かせた",
+    "パーティーに行くのを止めた",
+    "パーティーに行くのを許した"
+   ],
+   "answer": 2,
+   "why": "let + 人 + 動詞は「したいことをさせてあげる」。無理にさせるときは make です。"
+  },
+  "choose": [
+   {
+    "en": "His joke made me ___.",
+    "ja": "彼の冗談に笑ってしまった。",
+    "choices": [
+     "to laugh",
+     "laughing",
+     "laugh"
+    ],
+    "answer": 2,
+    "why": "make + 人 の後ろは、to も -ing も付けない動詞のもとの形です。"
+   },
+   {
+    "en": "I'll have him ___ you back.",
+    "ja": "彼に折り返し電話させます。",
+    "choices": [
+     "to call",
+     "call",
+     "calls"
+    ],
+    "answer": 1,
+    "why": "have + 人 の後ろは、動詞のもとの形。him の後ろでも s は付けません。"
+   }
+  ],
+  "fix": {
+   "wrong": "Let me to pay for lunch.",
+   "ja": "お昼は私に払わせて。",
+   "parts": [
+    "Let me to pay",
+    "for",
+    "lunch."
+   ],
+   "bad": 0,
+   "right": "Let me pay",
+   "why": "let + 人 の後ろは to を付けず、動詞のもとの形を置きます。"
+  },
+  "say": {
+   "ja": "ちょっと考えさせて。",
+   "en": "Let me think about it.",
+   "also": [
+    "Let me think for a moment.",
+    "Let me think for a minute."
+   ],
+   "hint": "Let me 〜 で始める"
+  }
+ },
+ {
+  "grammar": 24,
+  "notice": {
+   "en": "I wish I had a dog.",
+   "q": "犬について、この人の状況は？",
+   "choices": [
+    "飼っていないが、飼いたい",
+    "飼っていて、うれしい",
+    "飼っているが、手放したい"
+   ],
+   "answer": 0,
+   "why": "I wish の後ろは、今の事実と違う願い。「飼っていたらなあ」と言っています。"
+  },
+  "choose": [
+   {
+    "en": "I wish I ___ speak Spanish.",
+    "ja": "スペイン語が話せたらいいのに。",
+    "choices": [
+     "could",
+     "can",
+     "will"
+    ],
+    "answer": 0,
+    "why": "実際は話せないので、can ではなく could にして、事実と違うことを示します。"
+   },
+   {
+    "en": "I wish I ___ so much money yesterday.",
+    "ja": "昨日あんなにお金を使わなければよかった。",
+    "choices": [
+     "don't spend",
+     "hadn't spent",
+     "haven't spent"
+    ],
+    "answer": 1,
+    "why": "yesterday と昔のことを悔やんでいるので、had + 過去分詞の形にします。"
+   }
+  ],
+  "fix": {
+   "wrong": "I wish I know her name.",
+   "ja": "彼女の名前を知っていたらいいのに。",
+   "parts": [
+    "I",
+    "wish",
+    "I",
+    "know",
+    "her",
+    "name."
+   ],
+   "bad": 3,
+   "right": "knew",
+   "why": "今は知らないので、I wish の後ろは know ではなく knew にします。"
+  },
+  "say": {
+   "ja": "もっと背が高かったらなあ。",
+   "en": "I wish I were taller.",
+   "also": [
+    "I wish I was taller.",
+    "If only I were taller."
+   ],
+   "hint": "I wish 〜 で始める"
+  }
+ },
+ {
+  "grammar": 7,
+  "notice": {
+   "en": "When I got to the station, the train had left.",
+   "q": "この人が駅に着いたとき、電車は？",
+   "choices": [
+    "ちょうど着いたところだった",
+    "もう出たあとだった",
+    "まだ来ていなかった"
+   ],
+   "answer": 1,
+   "why": "had left は、駅に着いた時よりも前に「出てしまっていた」ということです。"
+  },
+  "choose": [
+   {
+    "en": "I was hungry because I ___ eaten breakfast.",
+    "ja": "朝食を食べていなかったので、お腹がすいていた。",
+    "choices": [
+     "haven't",
+     "hadn't",
+     "didn't"
+    ],
+    "answer": 1,
+    "why": "後ろが eaten なので didn't は不可。was hungry より前のことなので hadn't です。"
+   },
+   {
+    "en": "She had already ___ to bed when I called.",
+    "ja": "私が電話したとき、彼女はもう寝ていた。",
+    "choices": [
+     "went",
+     "gone",
+     "go"
+    ],
+    "answer": 1,
+    "why": "had の後ろに置く形は gone です。went は had と一緒に使えません。"
+   }
+  ],
+  "fix": {
+   "wrong": "The movie has already started when we arrived.",
+   "ja": "私たちが着いたとき、映画はもう始まっていた。",
+   "parts": [
+    "The movie",
+    "has",
+    "already",
+    "started",
+    "when",
+    "we",
+    "arrived."
+   ],
+   "bad": 1,
+   "right": "had",
+   "why": "arrived という昔の時よりも前のことなので、has ではなく had です。"
+  },
+  "say": {
+   "ja": "それまで飛行機に乗ったことがなかった。",
+   "en": "I had never been on a plane before.",
+   "also": [
+    "I had never flown before.",
+    "I'd never been on a plane before.",
+    "I had never taken a plane before."
+   ],
+   "hint": "I had never 〜 で始める"
+  }
+ },
+ {
+  "grammar": 58,
+  "notice": {
+   "en": "He must have left his phone at home.",
+   "q": "この人は、何をしている？",
+   "choices": [
+    "彼に電話を置いていけと命令している",
+    "彼が電話を忘れたと推測している",
+    "彼が電話を忘れたことを責めている"
+   ],
+   "answer": 1,
+   "why": "must have left は「忘れたにちがいない」。昔のことを推測しています。"
+  },
+  "choose": [
+   {
+    "en": "The road is wet. It must ___ last night.",
+    "ja": "道がぬれている。昨夜、雨が降ったにちがいない。",
+    "choices": [
+     "rain",
+     "rained",
+     "have rained"
+    ],
+    "answer": 2,
+    "why": "last night のことを推測するので、must の後ろは have + 過去分詞です。"
+   },
+   {
+    "en": "I shouldn't have ___ so much cake.",
+    "ja": "あんなにケーキを食べなければよかった。",
+    "choices": [
+     "ate",
+     "eaten",
+     "eat"
+    ],
+    "answer": 1,
+    "why": "shouldn't have の後ろに置く形は eaten です。ate は have と一緒に使えません。"
+   }
+  ],
+  "fix": {
+   "wrong": "You should have tell me earlier.",
+   "ja": "もっと早く私に言うべきだったのに。",
+   "parts": [
+    "You",
+    "should",
+    "have",
+    "tell",
+    "me",
+    "earlier."
+   ],
+   "bad": 3,
+   "right": "told",
+   "why": "should have の後ろは過去分詞。tell は told にします。"
+  },
+  "say": {
+   "ja": "もっと早く起きればよかった。",
+   "en": "I should have gotten up earlier.",
+   "also": [
+    "I should have got up earlier.",
+    "I should have woken up earlier."
+   ],
+   "hint": "I should have 〜 で始める"
+  }
+ },
+ {
+  "grammar": 18,
+  "notice": {
+   "en": "The cafe where we had lunch was quiet.",
+   "q": "静かだったのは、どんなカフェ？",
+   "choices": [
+    "この人たちがお昼を食べたカフェ",
+    "この人たちが働いているカフェ",
+    "この人たちがお昼に入れなかったカフェ"
+   ],
+   "answer": 0,
+   "why": "where we had lunch が、すぐ前の the cafe はどんな場所かを説明しています。"
+  },
+  "choose": [
+   {
+    "en": "This is the park ___ I play tennis.",
+    "ja": "ここは私がテニスをする公園だ。",
+    "choices": [
+     "which",
+     "when",
+     "where"
+    ],
+    "answer": 2,
+    "why": "「その公園で」テニスをするので where。場所の説明に when は使いません。"
+   },
+   {
+    "en": "Do you remember the day ___ we moved here?",
+    "ja": "私たちがここに引っ越してきた日を覚えている？",
+    "choices": [
+     "when",
+     "which",
+     "where"
+    ],
+    "answer": 0,
+    "why": "前の the day は時を表す語なので、when でつなぎます。"
+   }
+  ],
+  "fix": {
+   "wrong": "Sunday is the day which I clean my room.",
+   "ja": "日曜日は、私が部屋をそうじする日だ。",
+   "parts": [
+    "Sunday",
+    "is",
+    "the day which",
+    "I clean",
+    "my room."
+   ],
+   "bad": 2,
+   "right": "the day when",
+   "why": "「その日に」そうじするので、the day の後ろは which ではなく when です。"
+  },
+  "say": {
+   "ja": "ここは私が働いているお店です。",
+   "en": "This is the shop where I work.",
+   "also": [
+    "This is the store where I work.",
+    "This is the shop I work at."
+   ],
+   "hint": "This is the shop where 〜 の形"
+  }
+ },
+ {
+  "grammar": 56,
+  "notice": {
+   "en": "What I want now is a long vacation.",
+   "q": "この人は、何をしている？",
+   "choices": [
+    "いま欲しいものを伝えている",
+    "いま何が欲しいかを質問している",
+    "休みがどんなに長いかを質問している"
+   ],
+   "answer": 0,
+   "why": "文の終わりに ? がありません。What I want は「私が欲しいもの」という意味です。"
+  },
+  "choose": [
+   {
+    "en": "___ you need is a good rest.",
+    "ja": "あなたに必要なのは、よく休むことだ。",
+    "choices": [
+     "That",
+     "Which",
+     "What"
+    ],
+    "answer": 2,
+    "why": "「必要なもの」と、前に説明される名詞がないので what を使います。"
+   },
+   {
+    "en": "My aunt, ___ is a nurse, works at night.",
+    "ja": "おばは看護師で、夜に働いている。",
+    "choices": [
+     "that",
+     "she",
+     "who"
+    ],
+    "answer": 2,
+    "why": "コンマの後ろで人に説明を足すときは who。that はコンマの後ろに使えません。"
+   }
+  ],
+  "fix": {
+   "wrong": "This is not that I ordered.",
+   "ja": "これは私が注文したものではない。",
+   "parts": [
+    "This",
+    "is",
+    "not that",
+    "I",
+    "ordered."
+   ],
+   "bad": 2,
+   "right": "not what",
+   "why": "「注文したもの」と言うには what。that だけでは「もの」の意味が出ません。"
+  },
+  "say": {
+   "ja": "それは私が言ったことと違うよ。",
+   "en": "That's not what I said.",
+   "also": [
+    "That isn't what I said.",
+    "That is not what I said."
+   ],
+   "hint": "That's not what 〜 で始める"
+  }
+ },
+ {
+  "grammar": 47,
+  "notice": {
+   "en": "My car broke down on the way.",
+   "q": "車に、何があった？",
+   "choices": [
+    "だれかに盗まれた",
+    "道が混んで進まなくなった",
+    "動かなくなった"
+   ],
+   "answer": 2,
+   "why": "break down は、車や機械が「故障して動かなくなる」ことです。"
+  },
+  "choose": [
+   {
+    "en": "I'm really looking forward to ___ you.",
+    "ja": "あなたに会えるのを本当に楽しみにしています。",
+    "choices": [
+     "see",
+     "saw",
+     "seeing"
+    ],
+    "answer": 2,
+    "why": "look forward to の to の後ろは名詞の仲間。動詞は -ing の形にします。"
+   },
+   {
+    "en": "We have to put ___ with the noise.",
+    "ja": "私たちはその騒音をがまんしなければならない。",
+    "choices": [
+     "off",
+     "up",
+     "on"
+    ],
+    "answer": 1,
+    "why": "「がまんする」は put up with の3語でひと組。後ろの with が目印です。"
+   }
+  ],
+  "fix": {
+   "wrong": "I can't keep up to this class.",
+   "ja": "私はこの授業についていけない。",
+   "parts": [
+    "I",
+    "can't",
+    "keep",
+    "up",
+    "to",
+    "this class."
+   ],
+   "bad": 4,
+   "right": "with",
+   "why": "「〜についていく」は keep up with の3語でひと組です。"
+  },
+  "say": {
+   "ja": "砂糖を切らしちゃった。",
+   "en": "We've run out of sugar.",
+   "also": [
+    "We ran out of sugar.",
+    "I've run out of sugar.",
+    "We're out of sugar."
+   ],
+   "hint": "run out of を使う"
+  }
+ },
+ {
+  "grammar": 50,
+  "notice": {
+   "en": "I saw a cat sleeping on your car.",
+   "q": "この人が見たとき、猫は？",
+   "choices": [
+    "寝ている途中だった",
+    "まだ寝ていなかった",
+    "目を覚まして車から降りた"
+   ],
+   "answer": 0,
+   "why": "saw a cat sleeping は「寝ているところを見た」。途中の様子を見ています。"
+  },
+  "choose": [
+   {
+    "en": "I heard him ___ my name.",
+    "ja": "彼が私の名前を呼ぶのが聞こえた。",
+    "choices": [
+     "call",
+     "calls",
+     "to call"
+    ],
+    "answer": 0,
+    "why": "hear + 人 の後ろは、s も to も付けない動詞のもとの形です。"
+   },
+   {
+    "en": "Did you see the boys ___ soccer in the park?",
+    "ja": "男の子たちが公園でサッカーをしているのを見た？",
+    "choices": [
+     "playing",
+     "played",
+     "to play"
+    ],
+    "answer": 0,
+    "why": "「しているところ」を見るので、see + 人 の後ろに -ing の形を置きます。"
+   }
+  ],
+  "fix": {
+   "wrong": "I saw her to get on the bus.",
+   "ja": "私は彼女がバスに乗るのを見た。",
+   "parts": [
+    "I",
+    "saw",
+    "her",
+    "to get",
+    "on",
+    "the bus."
+   ],
+   "bad": 3,
+   "right": "get",
+   "why": "see + 人 の後ろの動詞に to は付けません。もとの形の get です。"
+  },
+  "say": {
+   "ja": "だれかが歌っているのが聞こえる。",
+   "en": "I can hear someone singing.",
+   "also": [
+    "I hear someone singing.",
+    "I can hear somebody singing."
+   ],
+   "hint": "I can hear 〜 で始める"
+  }
+ },
+ {
+  "grammar": 37,
+  "notice": {
+   "en": "Feeling sick, she went home early.",
+   "q": "彼女が早く帰ったのは、なぜ？",
+   "choices": [
+    "家に用事があったから",
+    "具合が悪かったから",
+    "仕事が早く終わったから"
+   ],
+   "answer": 1,
+   "why": "Feeling sick が「具合が悪かったので」と、早く帰った理由を表しています。"
+  },
+  "choose": [
+   {
+    "en": "___ TV, I fell asleep on the sofa.",
+    "ja": "テレビを見ていて、ソファーで寝てしまった。",
+    "choices": [
+     "Watched",
+     "Watch",
+     "Watching"
+    ],
+    "answer": 2,
+    "why": "「見ていて」の主語は後ろの I。自分が見る側なので -ing で始めます。"
+   },
+   {
+    "en": "___ from space, the earth looks blue.",
+    "ja": "宇宙から見ると、地球は青く見える。",
+    "choices": [
+     "Seeing",
+     "Seen",
+     "Saw"
+    ],
+    "answer": 1,
+    "why": "後ろの主語 the earth は「見られる」側なので、Seen で始めます。"
+   }
+  ],
+  "fix": {
+   "wrong": "Not have any money, I walked home.",
+   "ja": "お金がなかったので、私は歩いて帰った。",
+   "parts": [
+    "Not",
+    "have",
+    "any money,",
+    "I",
+    "walked",
+    "home."
+   ],
+   "bad": 1,
+   "right": "having",
+   "why": "主語なしで「〜なので」と始めるときは -ing の形。Not having 〜 とします。"
+  },
+  "say": {
+   "ja": "音楽を聴きながら宿題をした。",
+   "en": "I did my homework listening to music.",
+   "also": [
+    "I did my homework while listening to music.",
+    "Listening to music, I did my homework."
+   ],
+   "hint": "I did my homework の後ろに -ing"
+  }
+ },
+ {
+  "grammar": 57,
+  "notice": {
+   "en": "The ground was wet because it had been raining.",
+   "q": "雨は、いつ降っていた？",
+   "choices": [
+    "地面がぬれていた時よりあと",
+    "地面がぬれていた時より前",
+    "話している、いま"
+   ],
+   "answer": 1,
+   "why": "had been raining は「それまで降っていた」。was wet より前に続いていたことです。"
+  },
+  "choose": [
+   {
+    "en": "I was tired because I ___ running.",
+    "ja": "ずっと走っていたので、疲れていた。",
+    "choices": [
+     "had been",
+     "have been",
+     "had"
+    ],
+    "answer": 0,
+    "why": "was tired より前から続いていたことなので、had been + -ing にします。"
+   },
+   {
+    "en": "She had been ___ here for two years when we met.",
+    "ja": "私たちが出会ったとき、彼女はここに2年間住んでいた。",
+    "choices": [
+     "lived",
+     "living",
+     "live"
+    ],
+    "answer": 1,
+    "why": "had been の後ろに -ing を置くと「それまでずっと〜していた」になります。"
+   }
+  ],
+  "fix": {
+   "wrong": "We had been drive for hours when we saw the sea.",
+   "ja": "海が見えたとき、私たちは何時間も運転し続けていた。",
+   "parts": [
+    "We",
+    "had been",
+    "drive",
+    "for hours",
+    "when",
+    "we",
+    "saw the sea."
+   ],
+   "bad": 2,
+   "right": "driving",
+   "why": "had been の後ろの動詞には -ing を付けます。"
+  },
+  "say": {
+   "ja": "雨が降りだしたとき、もう1時間歩いていた。",
+   "en": "I had been walking for an hour when it started raining.",
+   "also": [
+    "I had been walking for an hour when it started to rain.",
+    "When it started raining, I had been walking for an hour."
+   ],
+   "hint": "I had been 〜 で始める"
+  }
+ },
+ {
+  "grammar": 23,
+  "notice": {
+   "en": "If I had left earlier, I would have caught the bus.",
+   "q": "実際は、どうだった？",
+   "choices": [
+    "バスに乗れなかった",
+    "早く出て、バスに乗れた",
+    "早く出たが、バスが来なかった"
+   ],
+   "answer": 0,
+   "why": "「もっと早く出ていたら乗れたのに」。昔の事実と逆のことを言っています。"
+  },
+  "choose": [
+   {
+    "en": "If you had called me, I would have ___ sooner.",
+    "ja": "電話をくれていたら、もっと早く来たのに。",
+    "choices": [
+     "come",
+     "came",
+     "coming"
+    ],
+    "answer": 0,
+    "why": "would have の後ろに置く形は come です。came は have と一緒に使えません。"
+   },
+   {
+    "en": "If we ___ a taxi, we would have arrived on time.",
+    "ja": "タクシーに乗っていたら、時間どおりに着いたのに。",
+    "choices": [
+     "had taken",
+     "have taken",
+     "would take"
+    ],
+    "answer": 0,
+    "why": "後ろが would have arrived と昔の話なので、if の中は had taken です。"
+   }
+  ],
+  "fix": {
+   "wrong": "If she had take the medicine, she would have felt better.",
+   "ja": "薬を飲んでいたら、彼女は具合がよくなっていたのに。",
+   "parts": [
+    "If",
+    "she",
+    "had take",
+    "the medicine,",
+    "she",
+    "would have",
+    "felt better."
+   ],
+   "bad": 2,
+   "right": "had taken",
+   "why": "had の後ろは過去分詞。take は taken にします。"
+  },
+  "say": {
+   "ja": "知っていたら、行かなかったのに。",
+   "en": "If I had known, I wouldn't have gone.",
+   "also": [
+    "I wouldn't have gone if I had known.",
+    "If I'd known, I wouldn't have gone."
+   ],
+   "hint": "If I had 〜 で始める"
+  }
+ },
+ {
+  "grammar": 42,
+  "notice": {
+   "en": "It's cold today, isn't it?",
+   "q": "この人は、何をしている？",
+   "choices": [
+    "「寒くない」と相手に反対している",
+    "「寒いの？」と相手の体調を心配している",
+    "「寒いよね」と相手に同意を求めている"
+   ],
+   "answer": 2,
+   "why": "最後の isn't it? は「〜ですよね」。寒いと思っていて、相手にも確かめています。"
+  },
+  "choose": [
+   {
+    "en": "You like coffee, ___?",
+    "ja": "コーヒーが好きですよね？",
+    "choices": [
+     "aren't you",
+     "isn't it",
+     "don't you"
+    ],
+    "answer": 2,
+    "why": "前の動詞が like で、主語は you。「ですよね」の部分は don't you になります。"
+   },
+   {
+    "en": "She didn't come, ___ she?",
+    "ja": "彼女は来なかったですよね？",
+    "choices": [
+     "didn't",
+     "did",
+     "was"
+    ],
+    "answer": 1,
+    "why": "前が didn't と打ち消しなので、後ろは打ち消さずに did を使います。"
+   }
+  ],
+  "fix": {
+   "wrong": "You can drive, don't you?",
+   "ja": "あなたは運転できますよね？",
+   "parts": [
+    "You",
+    "can",
+    "drive,",
+    "don't",
+    "you?"
+   ],
+   "bad": 3,
+   "right": "can't",
+   "why": "前の文に can があるので、後ろも can をそろえて can't you? とします。"
+  },
+  "say": {
+   "ja": "このレストラン、いいですよね？",
+   "en": "This restaurant is nice, isn't it?",
+   "also": [
+    "This is a nice restaurant, isn't it?",
+    "This restaurant is good, isn't it?"
+   ],
+   "hint": "文の最後に isn't it? を付ける"
+  }
+ },
+ {
+  "grammar": 39,
+  "notice": {
+   "en": "I ate chicken for lunch.",
+   "q": "この人は、お昼に何を食べた？",
+   "choices": [
+    "にわとりを丸ごと1羽",
+    "にわとりを何羽か",
+    "とり肉"
+   ],
+   "answer": 2,
+   "why": "a も s も付かない chicken は、1羽2羽と数えない「とり肉」のことです。"
+  },
+  "choose": [
+   {
+    "en": "I have a lot of ___ today.",
+    "ja": "今日は宿題がたくさんある。",
+    "choices": [
+     "homeworks",
+     "homework",
+     "a homework"
+    ],
+    "answer": 1,
+    "why": "homework は1つ2つと数えない語。a も s も付けません。"
+   },
+   {
+    "en": "How ___ sugar do you need?",
+    "ja": "砂糖はどのくらい要りますか？",
+    "choices": [
+     "much",
+     "many",
+     "lot"
+    ],
+    "answer": 0,
+    "why": "sugar は1つ2つと数えない語なので、many ではなく much で量を聞きます。"
+   }
+  ],
+  "fix": {
+   "wrong": "Can you give me some informations?",
+   "ja": "情報をいくつかもらえますか？",
+   "parts": [
+    "Can",
+    "you",
+    "give me",
+    "some",
+    "informations?"
+   ],
+   "bad": 4,
+   "right": "information?",
+   "why": "information は数えない語なので、いくつあっても s を付けません。"
+  },
+  "say": {
+   "ja": "お水を1杯もらえますか？",
+   "en": "Can I have a glass of water?",
+   "also": [
+    "Could I have a glass of water?",
+    "May I have a glass of water?"
+   ],
+   "hint": "Can I have a glass 〜? で始める"
+  }
+ },
+ {
+  "grammar": 43,
+  "notice": {
+   "en": "She said she would call me back.",
+   "q": "彼女は、何と言った？",
+   "choices": [
+    "「もうかけ直したよ」",
+    "「あとでかけ直すね」",
+    "「あとでかけ直してね」"
+   ],
+   "answer": 1,
+   "why": "主語の she は本人。彼女が言った I will が、she would に変わっています。"
+  },
+  "choose": [
+   {
+    "en": "Last night, Ken said he ___ hungry.",
+    "ja": "昨夜、ケンはお腹がすいたと言っていた。",
+    "choices": [
+     "is",
+     "was",
+     "has"
+    ],
+    "answer": 1,
+    "why": "said と昔の話なので、伝える中身の is も was に変えます。"
+   },
+   {
+    "en": "She ___ me that she liked my idea.",
+    "ja": "彼女は私に、私の案が気に入ったと言った。",
+    "choices": [
+     "said",
+     "spoke",
+     "told"
+    ],
+    "answer": 2,
+    "why": "すぐ後ろに相手の me があるので told。said は to me と to が要ります。"
+   }
+  ],
+  "fix": {
+   "wrong": "She asked me where did I live.",
+   "ja": "彼女は私に、どこに住んでいるのか尋ねた。",
+   "parts": [
+    "She",
+    "asked",
+    "me",
+    "where",
+    "did I live."
+   ],
+   "bad": 4,
+   "right": "I lived.",
+   "why": "聞いたことを伝えるときは did を使わず、主語 + 動詞の順にします。"
+  },
+  "say": {
+   "ja": "彼は遅れるって言ってたよ。",
+   "en": "He said he would be late.",
+   "also": [
+    "He said that he would be late.",
+    "He told me he would be late.",
+    "He said he'd be late."
+   ],
+   "hint": "He said 〜 で始める"
+  }
+ },
+ {
+  "grammar": 44,
+  "notice": {
+   "en": "It was my brother that ate your cake.",
+   "q": "この人がいちばん伝えたいことは？",
+   "choices": [
+    "食べたのが、ケーキだということ",
+    "食べたのが、兄だということ",
+    "食べたのが、もう昔だということ"
+   ],
+   "answer": 1,
+   "why": "It was と that の間に置いた my brother が、いちばん伝えたい部分です。"
+  },
+  "choose": [
+   {
+    "en": "It was in this park ___ we first met.",
+    "ja": "私たちが初めて会ったのは、この公園だった。",
+    "choices": [
+     "that",
+     "which",
+     "what"
+    ],
+    "answer": 0,
+    "why": "It was の後ろに目立たせたい in this park を置き、残りを that で続けます。"
+   },
+   {
+    "en": "It ___ last Sunday that I lost my key.",
+    "ja": "鍵をなくしたのは、先週の日曜日だった。",
+    "choices": [
+     "were",
+     "did",
+     "was"
+    ],
+    "answer": 2,
+    "why": "主語は It なので was。目立たせたい言葉は It was と that の間に入れます。"
+   }
+  ],
+  "fix": {
+   "wrong": "It was this book what changed my life.",
+   "ja": "私の人生を変えたのは、この本だった。",
+   "parts": [
+    "It",
+    "was",
+    "this book",
+    "what",
+    "changed",
+    "my life."
+   ],
+   "bad": 3,
+   "right": "that",
+   "why": "It was 〜 で目立たせたあとは、what ではなく that でつなぎます。"
+  },
+  "say": {
+   "ja": "私が会いたいのは、あなたです。",
+   "en": "It's you that I want to see.",
+   "also": [
+    "It is you that I want to see.",
+    "It's you who I want to see.",
+    "It's you I want to see."
+   ],
+   "hint": "It's you の後ろに that を続ける"
+  }
+ },
+ {
+  "grammar": 45,
+  "notice": {
+   "en": "Never have I been so happy.",
+   "q": "この人は、いまどんな気持ち？",
+   "choices": [
+    "これまででいちばん幸せ",
+    "一度も幸せになれず、悲しい",
+    "前のほうが幸せだった"
+   ],
+   "answer": 0,
+   "why": "「こんなに幸せだったことは一度もない」。Never を先頭に出して強めています。"
+  },
+  "choose": [
+   {
+    "en": "Never ___ such a strange story.",
+    "ja": "こんなに不思議な話は聞いたことがない。",
+    "choices": [
+     "have I heard",
+     "I have heard",
+     "have heard I"
+    ],
+    "answer": 0,
+    "why": "Never を先頭に出すと、後ろは質問と同じ have + 主語の順になります。"
+   },
+   {
+    "en": "Little ___ I know that she was behind me.",
+    "ja": "彼女が後ろにいるとは、少しも知らなかった。",
+    "choices": [
+     "was",
+     "had",
+     "did"
+    ],
+    "answer": 2,
+    "why": "Little が先頭なので質問と同じ順。後ろが know なので did を使います。"
+   }
+  ],
+  "fix": {
+   "wrong": "Only then I understood his words.",
+   "ja": "そのとき初めて、彼の言葉が分かった。",
+   "parts": [
+    "Only",
+    "then",
+    "I understood",
+    "his",
+    "words."
+   ],
+   "bad": 2,
+   "right": "did I understand",
+   "why": "Only then が先頭に来ると、後ろは質問と同じ did + 主語 + 動詞の順です。"
+  },
+  "say": {
+   "ja": "こんなに笑ったことはない。",
+   "en": "Never have I laughed so much.",
+   "also": [
+    "I have never laughed so much.",
+    "I've never laughed so much."
+   ],
+   "hint": "Never を先頭に置く"
+  }
+ },
+ {
+  "grammar": 38,
+  "notice": {
+   "en": "I bought a bag. The bag is too small.",
+   "q": "小さすぎるのは、どのかばん？",
+   "choices": [
+    "店にあるかばんのどれか",
+    "世の中のかばん全部",
+    "この人が買ったかばん"
+   ],
+   "answer": 2,
+   "why": "the bag は「そのかばん」。前の文に出てきた a bag のことを指しています。"
+  },
+  "choose": [
+   {
+    "en": "It takes ___ hour to get there.",
+    "ja": "そこに行くには1時間かかる。",
+    "choices": [
+     "a",
+     "an",
+     "the"
+    ],
+    "answer": 1,
+    "why": "hour の h は読みません。「アワー」と母音の音で始まるので an です。"
+   },
+   {
+    "en": "This is ___ first train of the day.",
+    "ja": "これが今日の始発電車です。",
+    "choices": [
+     "a",
+     "an",
+     "the"
+    ],
+    "answer": 2,
+    "why": "「1日の最初の電車」は1つに決まるので、first の前は the です。"
+   }
+  ],
+  "fix": {
+   "wrong": "I want to be doctor in the future.",
+   "ja": "私は将来、医者になりたい。",
+   "parts": [
+    "I",
+    "want",
+    "to be doctor",
+    "in the future."
+   ],
+   "bad": 2,
+   "right": "to be a doctor",
+   "why": "doctor は1人2人と数える語。1人なら前に a が要ります。"
+  },
+  "say": {
+   "ja": "駅の近くにホテルはありますか？",
+   "en": "Is there a hotel near the station?",
+   "also": [
+    "Is there a hotel close to the station?",
+    "Is there a hotel by the station?"
+   ],
+   "hint": "Is there a 〜? で始める"
+  }
+ }
+]

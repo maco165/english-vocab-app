@@ -49,3 +49,14 @@
   align-items: center;
   gap: 10px;
 }
+
+.seed-label small {
+  margin-left: auto;
+  font-weight: 500;
+}
+
+.seed-actions button:disabled {
+  background: var(--ok-soft);
+  color: var(--ok-deep);
+  cursor: default;
+}

@@ -1043,3 +1043,43 @@ main.story {
 .pace small {
   color: var(--text-muted);
 }
+
+/* どの方法にも、足りない所がある */
+.methods {
+  display: flex;
+  flex-direction: column;
+}
+
+.methods li {
+  padding: 16px 0;
+}
+
+.methods li + li {
+  border-top: 1px solid var(--border);
+}
+
+.methods b {
+  font-size: 17px;
+}
+
+.methods p {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.methods strong {
+  display: inline-block;
+  min-width: 84px;
+  font-size: 13px;
+  color: var(--ok-deep);
+}
+
+.methods p + p strong {
+  color: var(--accent-deep);
+}
+
+.methods a {
+  font-size: 13px;
+  color: var(--text-muted);
+}

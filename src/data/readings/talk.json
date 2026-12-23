@@ -1,0 +1,912 @@
+[
+ {
+  "id": "talk-01",
+  "level": 1,
+  "title": "駅への道を聞く",
+  "kind": "道案内",
+  "lines": [
+   {
+    "en": "A: Excuse me, how can I get to the station?",
+    "ja": "A: すみません、駅へはどう行けばいいですか？",
+    "grammar": 41,
+    "note": "get to 〜 は「〜に着く」。how can I get to 〜? で道を聞けます。"
+   },
+   {
+    "en": "B: Go straight and turn left at the bank.",
+    "ja": "B: まっすぐ行って、銀行の所で左に曲がってください。",
+    "grammar": 52,
+    "note": "動詞で始まる文。道案内では失礼になりません。"
+   },
+   {
+    "en": "A: Is it far from here?",
+    "ja": "A: ここから遠いですか？",
+    "grammar": 29,
+    "note": "from here は「ここから」。it は駅を指します。"
+   },
+   {
+    "en": "B: No, it takes about five minutes on foot.",
+    "ja": "B: いいえ、歩いて 5 分くらいです。",
+    "grammar": null,
+    "note": "it takes + 時間 で「(時間が) かかる」。on foot は「歩いて」。"
+   },
+   {
+    "en": "A: Is there a convenience store near the station?",
+    "ja": "A: 駅の近くにコンビニはありますか？",
+    "grammar": 48,
+    "note": "There is 〜 の文は、is を前に出すと質問になります。"
+   },
+   {
+    "en": "B: Yes, there is one next to the ticket gate.",
+    "ja": "B: はい、改札の隣に 1 軒あります。",
+    "grammar": 40,
+    "note": "one は a convenience store の代わり。数字の 1 ではありません。"
+   },
+   {
+    "en": "A: Great, thank you for your help.",
+    "ja": "A: よかった、助けてくれてありがとうございます。",
+    "grammar": 29,
+    "note": "thank you for 〜 の for の後ろが、お礼の理由です。"
+   },
+   {
+    "en": "B: You're welcome. Have a nice trip!",
+    "ja": "B: どういたしまして。よい旅を！",
+    "grammar": 52,
+    "note": "Have a nice 〜! は、別れるときの決まった言い方です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "銀行の所で、どうしますか？",
+    "choices": [
+     "左に曲がる",
+     "右に曲がる",
+     "曲がらずに通り過ぎる"
+    ],
+    "answer": 0,
+    "line": 1,
+    "why": "2 行目の「turn left at the bank」から分かります。"
+   },
+   {
+    "q": "駅まで、どのくらいかかりますか？",
+    "choices": [
+     "バスで 5 分くらい",
+     "歩いて 5 分くらい",
+     "歩いて 15 分くらい"
+    ],
+    "answer": 1,
+    "line": 3,
+    "why": "4 行目の「about five minutes on foot」から分かります。"
+   },
+   {
+    "q": "コンビニは、どこにありますか？",
+    "choices": [
+     "銀行の隣",
+     "駅から離れた通り",
+     "改札の隣"
+    ],
+    "answer": 2,
+    "line": 5,
+    "why": "6 行目の「next to the ticket gate」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "talk-02",
+  "level": 1,
+  "title": "カフェで注文する",
+  "kind": "店",
+  "lines": [
+   {
+    "en": "A: Hi, what can I get for you?",
+    "ja": "A: こんにちは、何にしますか？",
+    "grammar": 9,
+    "note": "直訳は「何をお持ちできますか」。注文を聞く決まった言い方です。"
+   },
+   {
+    "en": "B: Can I have a small coffee and a cheese sandwich, please?",
+    "ja": "B: 小さいサイズのコーヒーと、チーズサンドイッチをもらえますか？",
+    "grammar": 9,
+    "note": "Can I have 〜, please? は、どの店でも使える注文の形です。"
+   },
+   {
+    "en": "A: Sure. Do you want your coffee hot or iced?",
+    "ja": "A: はい。コーヒーはホットとアイス、どちらにしますか？",
+    "grammar": 34,
+    "note": "want + 物 + 状態 で「物を〜の状態でほしい」という形です。"
+   },
+   {
+    "en": "B: Hot, please, with a little milk.",
+    "ja": "B: ホットで、ミルクを少し入れてください。",
+    "grammar": 29,
+    "note": "a little は「少し」。a が無いと「ほとんどない」になります。"
+   },
+   {
+    "en": "A: OK. For here or to go?",
+    "ja": "A: 分かりました。店内ですか、お持ち帰りですか？",
+    "grammar": 25,
+    "note": "to go は「持ち帰り」。Is it が省かれています。"
+   },
+   {
+    "en": "B: To go, please, because my bus leaves in ten minutes.",
+    "ja": "B: 持ち帰りでお願いします。バスが 10 分後に出るので。",
+    "grammar": 26,
+    "note": "in ten minutes は「10 分後に」。「10 分以内」ではありません。"
+   },
+   {
+    "en": "A: No problem. It will be ready in three minutes.",
+    "ja": "A: 大丈夫です。3 分後にできあがります。",
+    "grammar": 8,
+    "note": "will は、これからのことを表します。"
+   },
+   {
+    "en": "B: Perfect. I'll wait by the window.",
+    "ja": "B: 助かります。窓のそばで待っています。",
+    "grammar": 8,
+    "note": "I'll は「では、そうします」と、その場で決めた気持ちです。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "B のコーヒーは、どれですか？",
+    "choices": [
+     "アイスで、ミルクを少し",
+     "ホットで、ミルクを少し",
+     "ホットで、ミルクなし"
+    ],
+    "answer": 1,
+    "line": 3,
+    "why": "4 行目の「Hot, please, with a little milk」から分かります。"
+   },
+   {
+    "q": "B が持ち帰りにするのは、なぜですか？",
+    "choices": [
+     "店の席が空いていないから",
+     "外で友だちが待っているから",
+     "もうすぐバスが出るから"
+    ],
+    "answer": 2,
+    "line": 5,
+    "why": "6 行目の「because my bus leaves in ten minutes」から分かります。"
+   },
+   {
+    "q": "B は、どこで待ちますか？",
+    "choices": [
+     "窓のそば",
+     "バス停",
+     "店の入口"
+    ],
+    "answer": 0,
+    "line": 7,
+    "why": "8 行目の「by the window」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "talk-03",
+  "level": 1,
+  "title": "新しいクラスで初対面",
+  "kind": "初対面",
+  "lines": [
+   {
+    "en": "A: Hi, I'm Ken, and this is my first day here.",
+    "ja": "A: やあ、ぼくはケンで、今日がここでの初日なんだ。",
+    "grammar": 31,
+    "note": "this is my first day で「今日が初日」。this は今日のことです。"
+   },
+   {
+    "en": "B: Nice to meet you, Ken. I'm Maria from Brazil.",
+    "ja": "B: 初めまして、ケン。私はブラジルから来たマリアです。",
+    "grammar": 14,
+    "note": "to meet you は「会えて」。初めて会うときだけ使います。"
+   },
+   {
+    "en": "A: How long have you been in Japan?",
+    "ja": "A: 日本に来て、どのくらいになるの？",
+    "grammar": 5,
+    "note": "have been は「ずっといる」。昔から今までの長さを聞いています。"
+   },
+   {
+    "en": "B: I came here three months ago to study music.",
+    "ja": "B: 3 か月前に、音楽を勉強するために来たの。",
+    "grammar": 3,
+    "note": "ago は「今から〜前」。過去形と一緒に使います。"
+   },
+   {
+    "en": "A: Wow, do you play the piano?",
+    "ja": "A: へえ、ピアノを弾くの？",
+    "grammar": 41,
+    "note": "楽器を弾くときは play the + 楽器 の形です。"
+   },
+   {
+    "en": "B: No, I play the guitar, but I'm not very good yet.",
+    "ja": "B: ううん、ギターを弾くけど、まだあまり上手じゃないの。",
+    "grammar": 25,
+    "note": "not very 〜 は「あまり〜ない」。yet は「まだ」。"
+   },
+   {
+    "en": "A: I like singing, so let's play together sometime.",
+    "ja": "A: ぼくは歌うのが好きだから、いつか一緒に演奏しようよ。",
+    "grammar": 15,
+    "note": "like の後ろの singing は「歌うこと」です。"
+   },
+   {
+    "en": "B: I'd love to! Are you free this Friday?",
+    "ja": "B: ぜひ！ 今週の金曜日は空いてる？",
+    "grammar": 14,
+    "note": "to の後ろに play together が省かれています。誘いを喜んで受ける一言。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "マリアが日本に来たのは、いつですか？",
+    "choices": [
+     "3 年前",
+     "今日",
+     "3 か月前"
+    ],
+    "answer": 2,
+    "line": 3,
+    "why": "4 行目の「three months ago」から分かります。"
+   },
+   {
+    "q": "マリアが弾く楽器は、何ですか？",
+    "choices": [
+     "ギター",
+     "ピアノ",
+     "弾かずに、歌うだけ"
+    ],
+    "answer": 0,
+    "line": 5,
+    "why": "6 行目の「I play the guitar」から分かります。"
+   },
+   {
+    "q": "ケンは、マリアを何に誘いましたか？",
+    "choices": [
+     "一緒に日本語を勉強すること",
+     "一緒に演奏すること",
+     "一緒に演奏会を聞きに行くこと"
+    ],
+    "answer": 1,
+    "line": 6,
+    "why": "7 行目の「let's play together sometime」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "talk-04",
+  "level": 2,
+  "title": "シャツの大きいサイズ",
+  "kind": "買い物",
+  "lines": [
+   {
+    "en": "A: Excuse me, do you have this shirt in a larger size?",
+    "ja": "A: すみません、このシャツの、もっと大きいサイズはありますか？",
+    "grammar": 19,
+    "note": "in a 〜 size で「〜のサイズで」。larger は「もっと大きい」。"
+   },
+   {
+    "en": "B: Let me check for you. Which color would you like?",
+    "ja": "B: お調べします。どの色がよろしいですか？",
+    "grammar": 49,
+    "note": "let me + 動詞 は「私に〜させて」。何かをする前の一言です。"
+   },
+   {
+    "en": "A: I'm looking for a blue one for my father.",
+    "ja": "A: 父に、青いのを探しているんです。",
+    "grammar": 2,
+    "note": "look for は「探す」。2 つ目の for は「〜のために」です。"
+   },
+   {
+    "en": "B: I'm sorry, the blue ones are sold out in that size.",
+    "ja": "B: 申し訳ありません、青いのは、そのサイズは売り切れです。",
+    "grammar": 40,
+    "note": "ones は shirts の代わり。sold out は「売り切れ」。"
+   },
+   {
+    "en": "A: That's too bad. Do you have any other colors?",
+    "ja": "A: 残念です。ほかの色はありますか？",
+    "grammar": 41,
+    "note": "質問の any は「何か 1 つでも」。other の後ろは複数の形です。"
+   },
+   {
+    "en": "B: We have white and gray, and the gray one is the most popular.",
+    "ja": "B: 白と灰色があって、灰色のがいちばん人気です。",
+    "grammar": 20,
+    "note": "長い形容詞は the most を前に置いて「いちばん〜」。"
+   },
+   {
+    "en": "A: Then I'll take the gray one if it isn't too expensive.",
+    "ja": "A: では、高すぎなければ、灰色のをください。",
+    "grammar": 26,
+    "note": "I'll take 〜 は、店で「〜を買います」と決めるときの言い方。"
+   },
+   {
+    "en": "B: It's on sale today, so it's only twenty dollars.",
+    "ja": "B: 今日はセールなので、たった 20 ドルです。",
+    "grammar": 25,
+    "note": "on sale は「値引き中」。for sale の「売り物」と区別します。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "A は、だれのためにシャツを探していますか？",
+    "choices": [
+     "父親",
+     "自分",
+     "友だち"
+    ],
+    "answer": 0,
+    "line": 2,
+    "why": "3 行目の「for my father」から分かります。"
+   },
+   {
+    "q": "青いシャツについて、店員は何と言いましたか？",
+    "choices": [
+     "もっと小さいサイズしか作っていない",
+     "別の店から取り寄せられる",
+     "ほしいサイズは売り切れだ"
+    ],
+    "answer": 2,
+    "line": 3,
+    "why": "4 行目の「the blue ones are sold out in that size」から分かります。"
+   },
+   {
+    "q": "A が選んだのは、何色ですか？",
+    "choices": [
+     "白",
+     "灰色",
+     "青"
+    ],
+    "answer": 1,
+    "line": 6,
+    "why": "7 行目の「I'll take the gray one」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "talk-05",
+  "level": 2,
+  "title": "ホテルのシャワーの故障",
+  "kind": "旅行",
+  "lines": [
+   {
+    "en": "A: Hello, this is room 305. The shower isn't working.",
+    "ja": "A: もしもし、305 号室です。シャワーが動かないんです。",
+    "grammar": 2,
+    "note": "機械の work は「働く」ではなく「正しく動く」です。"
+   },
+   {
+    "en": "B: I'm very sorry to hear that. What is wrong with it?",
+    "ja": "B: それは申し訳ありません。どこがおかしいのでしょうか？",
+    "grammar": 14,
+    "note": "sorry to hear 〜 は「〜と聞いて申し訳なく思う」。"
+   },
+   {
+    "en": "A: The water comes out, but it never gets hot.",
+    "ja": "A: 水は出るんですが、まったく熱くならないんです。",
+    "grammar": 31,
+    "note": "get + 形容詞 で「〜になる」。never は「決して〜ない」。"
+   },
+   {
+    "en": "B: I see. I'll send someone to check it right away.",
+    "ja": "B: 分かりました。すぐに、確認する者を行かせます。",
+    "grammar": 14,
+    "note": "to check it は、どんな目的で行かせるかの説明です。"
+   },
+   {
+    "en": "A: Actually, I have to leave for dinner in ten minutes.",
+    "ja": "A: 実は、10 分後に夕食に出かけないといけないんです。",
+    "grammar": 10,
+    "note": "Actually は「実は」。相手の案に合わないことを、やわらかく言えます。"
+   },
+   {
+    "en": "B: Then would you like us to fix it while you're out?",
+    "ja": "B: では、お出かけの間に、私たちが直しましょうか？",
+    "grammar": 55,
+    "note": "would like + 人 + to 〜 で「人に〜してほしい」。直すのは us です。"
+   },
+   {
+    "en": "A: Yes, please. I'll be back around nine.",
+    "ja": "A: はい、お願いします。9 時ごろに戻ります。",
+    "grammar": 8,
+    "note": "be back は「戻っている」。around nine は「9 時ごろ」。"
+   },
+   {
+    "en": "B: It will be fixed by then. Enjoy your dinner!",
+    "ja": "B: それまでに直しておきます。夕食をお楽しみください！",
+    "grammar": 13,
+    "note": "by then は「それまでに」。直した状態になっている、という約束です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "シャワーは、どんな様子ですか？",
+    "choices": [
+     "水がまったく出ない",
+     "水は出るが、お湯にならない",
+     "お湯が止まらない"
+    ],
+    "answer": 1,
+    "line": 2,
+    "why": "3 行目の「The water comes out, but it never gets hot」から分かります。"
+   },
+   {
+    "q": "修理は、いつすることになりましたか？",
+    "choices": [
+     "A が出かけている間",
+     "A が出かける前",
+     "次の日の朝"
+    ],
+    "answer": 0,
+    "line": 5,
+    "why": "6 行目の「while you're out」から分かります。A は次の行で Yes と答えています。"
+   },
+   {
+    "q": "A が部屋に戻るのは、いつごろですか？",
+    "choices": [
+     "10 時ごろ",
+     "10 分後",
+     "9 時ごろ"
+    ],
+    "answer": 2,
+    "line": 6,
+    "why": "7 行目の「I'll be back around nine」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "talk-06",
+  "level": 2,
+  "title": "会議の時間を変える",
+  "kind": "職場",
+  "lines": [
+   {
+    "en": "A: Do you have a minute to talk about tomorrow's meeting?",
+    "ja": "A: 明日の会議について、少し話す時間はありますか？",
+    "grammar": 14,
+    "note": "a minute は「少しの時間」。to 以下が、何の時間かの説明です。"
+   },
+   {
+    "en": "B: Sure. Is there a problem with the time?",
+    "ja": "B: はい。時間に何か問題がありますか？",
+    "grammar": 48,
+    "note": "with の後ろが、問題のある所です。"
+   },
+   {
+    "en": "A: Yes, two people can't come in the morning.",
+    "ja": "A: ええ、午前中は 2 人が来られないんです。",
+    "grammar": 9,
+    "note": "can't come は「来られない」。都合がつかないことを表します。"
+   },
+   {
+    "en": "B: How about moving it to three in the afternoon?",
+    "ja": "B: 午後 3 時に動かすのは、どうですか？",
+    "grammar": 15,
+    "note": "How about + -ing? は「〜するのはどう？」と案を出す形です。"
+   },
+   {
+    "en": "A: That works for me, but is the meeting room free then?",
+    "ja": "A: 私は大丈夫ですが、その時間に会議室は空いていますか？",
+    "grammar": 25,
+    "note": "That works for me は「私の都合に合う」。予定を決めるときの定番です。"
+   },
+   {
+    "en": "B: Let me check. It's booked until three thirty.",
+    "ja": "B: 確認します。3 時半まで予約が入っていますね。",
+    "grammar": 13,
+    "note": "is booked で「予約されている」。この book は動詞で「予約する」です。"
+   },
+   {
+    "en": "A: Then why don't we start at four instead?",
+    "ja": "A: それなら、代わりに 4 時に始めませんか？",
+    "grammar": 27,
+    "note": "Why don't we 〜? は「〜しませんか」。理由を聞く文ではありません。"
+   },
+   {
+    "en": "B: Sounds good. I'll let everyone know.",
+    "ja": "B: いいですね。みんなに知らせておきます。",
+    "grammar": 49,
+    "note": "let + 人 + know で「人に知らせる」。仕事でよく使います。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "会議の時間を変えたいのは、なぜですか？",
+    "choices": [
+     "午前は会議室が使えないから",
+     "B が午前に外出するから",
+     "午前に来られない人がいるから"
+    ],
+    "answer": 2,
+    "line": 2,
+    "why": "3 行目の「two people can't come in the morning」から分かります。"
+   },
+   {
+    "q": "3 時に始めないのは、なぜですか？",
+    "choices": [
+     "A の都合が悪いから",
+     "会議室に 3 時半まで予約があるから",
+     "話す準備が終わらないから"
+    ],
+    "answer": 1,
+    "line": 5,
+    "why": "6 行目の「It's booked until three thirty」から分かります。"
+   },
+   {
+    "q": "会議は、何時に始まることになりましたか？",
+    "choices": [
+     "4 時",
+     "3 時",
+     "3 時半"
+    ],
+    "answer": 0,
+    "line": 6,
+    "why": "7 行目の「start at four」から分かります。B は次の行で Sounds good と答えています。"
+   }
+  ]
+ },
+ {
+  "id": "talk-07",
+  "level": 2,
+  "title": "食べられない物を伝える",
+  "kind": "レストラン",
+  "lines": [
+   {
+    "en": "A: Hello. Are you ready to order?",
+    "ja": "A: こんにちは。ご注文はお決まりですか？",
+    "grammar": 14,
+    "note": "be ready to 〜 で「〜する用意ができている」。"
+   },
+   {
+    "en": "B: Almost. Could you tell me what this dish is?",
+    "ja": "B: もう少しです。この料理が何か、教えてもらえますか？",
+    "grammar": 51,
+    "note": "文の中に入った what の後ろは、this dish is の順になります。"
+   },
+   {
+    "en": "A: It's grilled fish served with rice and vegetables.",
+    "ja": "A: ご飯と野菜を添えて出す、焼き魚です。",
+    "grammar": 36,
+    "note": "served with 〜 は後ろから fish を説明します。「〜を添えて出される」。"
+   },
+   {
+    "en": "B: Does it have any nuts in it? I'm allergic to them.",
+    "ja": "B: ナッツは入っていますか？ アレルギーがあるんです。",
+    "grammar": 41,
+    "note": "I'm allergic to 〜 で「〜のアレルギーがある」。食事の前に使えます。"
+   },
+   {
+    "en": "A: The sauce has some, but we can make it without them.",
+    "ja": "A: ソースに少し入っていますが、入れずに作れますよ。",
+    "grammar": 29,
+    "note": "some は some nuts のこと。without は「〜なしで」。"
+   },
+   {
+    "en": "B: That would be great. What do you have for dessert?",
+    "ja": "B: そうしてもらえると助かります。デザートは何がありますか？",
+    "grammar": 41,
+    "note": "for dessert は「デザートとして」。the は付けません。"
+   },
+   {
+    "en": "A: We have lemon cake, and there are no nuts in it.",
+    "ja": "A: レモンケーキがあって、それにはナッツは入っていません。",
+    "grammar": 48,
+    "note": "there are no 〜 で「〜は 1 つもない」。"
+   },
+   {
+    "en": "B: Then I'll have both, please.",
+    "ja": "B: では、両方お願いします。",
+    "grammar": 8,
+    "note": "both は、話に出た魚の料理とケーキの 2 つです。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "B がたずねた料理は、どんなものですか？",
+    "choices": [
+     "ご飯と野菜を添えた焼き魚",
+     "ご飯と野菜を添えた焼き肉",
+     "パンと野菜を添えた焼き魚"
+    ],
+    "answer": 0,
+    "line": 2,
+    "why": "3 行目の「grilled fish served with rice and vegetables」から分かります。"
+   },
+   {
+    "q": "その料理のナッツについて、正しいものはどれですか？",
+    "choices": [
+     "ソースに入っていて、抜けない",
+     "ソースに入っているが、抜いて作れる",
+     "初めから入っていない"
+    ],
+    "answer": 1,
+    "line": 4,
+    "why": "5 行目の「The sauce has some, but we can make it without them」から分かります。"
+   },
+   {
+    "q": "B が注文したのは、何ですか？",
+    "choices": [
+     "魚の料理だけ",
+     "レモンケーキだけ",
+     "魚の料理とレモンケーキ"
+    ],
+    "answer": 2,
+    "line": 7,
+    "why": "8 行目の「I'll have both」から分かります。both は、魚の料理とケーキの両方です。"
+   }
+  ]
+ },
+ {
+  "id": "talk-08",
+  "level": 3,
+  "title": "乗り継ぎに遅れた空港で",
+  "kind": "旅行",
+  "lines": [
+   {
+    "en": "A: Excuse me, my flight was delayed, and I've missed my connection to Boston.",
+    "ja": "A: すみません、便が遅れて、ボストンへの乗り継ぎを逃してしまいました。",
+    "grammar": 5,
+    "note": "miss は「逃す」。have missed で、いま困っていることが伝わります。"
+   },
+   {
+    "en": "B: I'm sorry to hear that. May I see your passport and ticket?",
+    "ja": "B: それは大変でしたね。パスポートと航空券を見せていただけますか？",
+    "grammar": 12,
+    "note": "May I 〜? は、ていねいに許可を求める形です。"
+   },
+   {
+    "en": "A: Here you are. Do you know when the next flight leaves?",
+    "ja": "A: どうぞ。次の便がいつ出るか、分かりますか？",
+    "grammar": 51,
+    "note": "when の後ろは the next flight leaves の順。does は入りません。"
+   },
+   {
+    "en": "B: There's one tonight, but every seat has already been taken.",
+    "ja": "B: 今夜に 1 便ありますが、席はすべて埋まっています。",
+    "grammar": 13,
+    "note": "has been taken は「取られてしまった」。空きが無いということです。"
+   },
+   {
+    "en": "A: Is there anything you can do to get me there by tomorrow afternoon?",
+    "ja": "A: 明日の午後までに私が着けるように、何かできることはありますか？",
+    "grammar": 17,
+    "note": "anything の後ろに that が省略。by は「〜までに」という期限です。"
+   },
+   {
+    "en": "B: I could put you on the first flight tomorrow, which arrives at ten.",
+    "ja": "B: 明日の最初の便にお乗せできます。10 時に着きます。",
+    "grammar": 56,
+    "note": "コンマの後ろの which は、その便についての付け足しです。"
+   },
+   {
+    "en": "A: That would be wonderful. Will the airline pay for my hotel tonight?",
+    "ja": "A: とても助かります。今夜のホテル代は、航空会社が払ってくれますか？",
+    "grammar": 8,
+    "note": "pay for 〜 は「〜の代金を払う」。for の後ろが買う物です。"
+   },
+   {
+    "en": "B: Yes. Because the delay was our fault, we'll cover your room and dinner.",
+    "ja": "B: はい。遅れは私どもの責任ですので、お部屋と夕食の代金を負担します。",
+    "grammar": 26,
+    "note": "cover は「おおう」から、ここでは「費用を負担する」です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "今夜の便に乗れないのは、なぜですか？",
+    "choices": [
+     "天気が悪くて飛ばないから",
+     "席がすべて埋まっているから",
+     "もう出発してしまったから"
+    ],
+    "answer": 1,
+    "line": 3,
+    "why": "4 行目の「every seat has already been taken」から分かります。"
+   },
+   {
+    "q": "B がすすめた便は、いつ着きますか？",
+    "choices": [
+     "今夜の 10 時",
+     "明日の夕方",
+     "明日の 10 時"
+    ],
+    "answer": 2,
+    "line": 5,
+    "why": "6 行目の「the first flight tomorrow, which arrives at ten」から分かります。"
+   },
+   {
+    "q": "今夜の費用について、正しいものはどれですか？",
+    "choices": [
+     "部屋も夕食も、航空会社が払う",
+     "部屋は航空会社、夕食は A が払う",
+     "部屋も夕食も、A が払う"
+    ],
+    "answer": 0,
+    "line": 7,
+    "why": "8 行目の「we'll cover your room and dinner」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "talk-09",
+  "level": 3,
+  "title": "寝不足の友だちと",
+  "kind": "雑談",
+  "lines": [
+   {
+    "en": "A: You look tired. Did you stay up late again?",
+    "ja": "A: 疲れた顔だね。また夜ふかししたの？",
+    "grammar": 31,
+    "note": "look + 形容詞 で「〜に見える」。stay up late は「夜ふかしする」。"
+   },
+   {
+    "en": "B: Yeah, I was watching a drama until two in the morning.",
+    "ja": "B: うん、夜中の 2 時までドラマを見ていたんだ。",
+    "grammar": 4,
+    "note": "was watching で、そのとき続いていた動作を表します。"
+   },
+   {
+    "en": "A: You should have gone to bed. Don't you have an exam today?",
+    "ja": "A: 寝ておくべきだったのに。今日は試験じゃないの？",
+    "grammar": 58,
+    "note": "should have + 過去分詞 は「〜すべきだったのに、しなかった」。"
+   },
+   {
+    "en": "B: No, it was put off until next Monday because the teacher is sick.",
+    "ja": "B: いや、先生が病気で、次の月曜日に延期されたんだ。",
+    "grammar": 47,
+    "note": "put off は「延期する」。was put off で「延期された」。"
+   },
+   {
+    "en": "A: Lucky you! So, was the drama worth staying up for?",
+    "ja": "A: いいなあ！ それで、夜ふかしするほどのドラマだった？",
+    "grammar": 15,
+    "note": "worth + -ing で「〜する価値がある」。for の後ろは the drama です。"
+   },
+   {
+    "en": "B: Absolutely. It's about a doctor who wakes up two hundred years in the past.",
+    "ja": "B: もちろん。200 年前の世界で目を覚ます医者の話なんだ。",
+    "grammar": 17,
+    "note": "who の後ろは、どんな医者かの説明。in the past は「過去で」。"
+   },
+   {
+    "en": "A: That sounds like something I'd enjoy.",
+    "ja": "A: それは、私が楽しめそうな話だね。",
+    "grammar": 17,
+    "note": "something の後ろに that が省略。sound like + 名詞 で「〜のようだ」。"
+   },
+   {
+    "en": "B: Then start it this weekend, but don't blame me if you can't sleep.",
+    "ja": "B: なら今週末に見始めなよ。でも、眠れなくなっても、ぼくを責めないでね。",
+    "grammar": 52,
+    "note": "start も don't blame も命令文。友だち同士の冗談の調子です。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "B が疲れて見えるのは、なぜですか？",
+    "choices": [
+     "遅くまで試験の勉強をしていたから",
+     "病気で眠れなかったから",
+     "遅くまでドラマを見ていたから"
+    ],
+    "answer": 2,
+    "line": 1,
+    "why": "2 行目の「I was watching a drama until two in the morning」から分かります。"
+   },
+   {
+    "q": "B の試験は、どうなりましたか？",
+    "choices": [
+     "次の月曜日に延びた",
+     "予定どおり今日ある",
+     "なくなった"
+    ],
+    "answer": 0,
+    "line": 3,
+    "why": "4 行目の「it was put off until next Monday」から分かります。"
+   },
+   {
+    "q": "ドラマは、どんな話ですか？",
+    "choices": [
+     "医者が 200 年後の世界で目を覚ます",
+     "医者が 200 年前の世界で目を覚ます",
+     "医者が 200 年も生き続ける"
+    ],
+    "answer": 1,
+    "line": 5,
+    "why": "6 行目の「wakes up two hundred years in the past」から分かります。"
+   }
+  ]
+ },
+ {
+  "id": "talk-10",
+  "level": 3,
+  "title": "発表のあとの相談",
+  "kind": "職場",
+  "lines": [
+   {
+    "en": "A: How did the presentation go yesterday?",
+    "ja": "A: 昨日の発表は、どうだった？",
+    "grammar": 41,
+    "note": "この go は「(物事が) 進む」。How did 〜 go? で結果を聞けます。"
+   },
+   {
+    "en": "B: Better than I expected, although I forgot to show one slide.",
+    "ja": "B: 思ったよりうまくいったよ。スライドを 1 枚見せ忘れたけどね。",
+    "grammar": 19,
+    "note": "It went が省略。forget to 〜 は「〜し忘れる」。"
+   },
+   {
+    "en": "A: Don't worry. The client told me that everything was very clear.",
+    "ja": "A: 心配ないよ。お客さんは、全部とても分かりやすかったと言っていたよ。",
+    "grammar": 43,
+    "note": "told me that の後ろは、時制を過去に合わせて was になります。"
+   },
+   {
+    "en": "B: That's a relief. What worries me is that they want a lower price.",
+    "ja": "B: ほっとした。気になるのは、先方がもっと安い値段を望んでいることなんだ。",
+    "grammar": 56,
+    "note": "What worries me までが主語で「私を心配させること」です。"
+   },
+   {
+    "en": "A: Did they tell you how much they can pay?",
+    "ja": "A: いくら払えるか、教えてくれた？",
+    "grammar": 51,
+    "note": "how much の後ろは they can pay の順になります。"
+   },
+   {
+    "en": "B: They asked for ten percent off, and they need our answer by Friday.",
+    "ja": "B: 10% の値引きを頼まれて、金曜日までに返事が要るんだ。",
+    "grammar": 29,
+    "note": "by Friday は「金曜日までに」。until なら「金曜日までずっと」。"
+   },
+   {
+    "en": "A: If I were you, I'd offer five percent and a longer contract.",
+    "ja": "A: ぼくなら、5% の値引きと、もっと長い契約を提案するな。",
+    "grammar": 22,
+    "note": "If I were you, I'd 〜 は、押しつけずに助言する言い方です。"
+   },
+   {
+    "en": "B: Good idea. Would you mind looking over my email before I send it?",
+    "ja": "B: いい案だね。送る前に、ぼくのメールに目を通してもらえないかな？",
+    "grammar": 15,
+    "note": "mind の後ろは -ing。引き受けるときは No, not at all. と答えます。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "B の発表は、どうでしたか？",
+    "choices": [
+     "思ったよりよかったが、見せ忘れがあった",
+     "準備したとおり、全部見せられた",
+     "思ったより悪く、話が伝わらなかった"
+    ],
+    "answer": 0,
+    "line": 1,
+    "why": "2 行目の「Better than I expected, although I forgot to show one slide」から分かります。"
+   },
+   {
+    "q": "客が頼んできたのは、何ですか？",
+    "choices": [
+     "5% の値引き",
+     "もっと長い契約",
+     "10% の値引き"
+    ],
+    "answer": 2,
+    "line": 5,
+    "why": "6 行目の「They asked for ten percent off」から分かります。5% と長い契約は、A の案です。"
+   },
+   {
+    "q": "B は最後に、A に何を頼みましたか？",
+    "choices": [
+     "代わりにメールを書いてもらうこと",
+     "送る前のメールを見てもらうこと",
+     "客との話し合いに来てもらうこと"
+    ],
+    "answer": 1,
+    "line": 7,
+    "why": "8 行目の「looking over my email before I send it」から分かります。"
+   }
+  ]
+ }
+]

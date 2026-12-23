@@ -1,0 +1,5573 @@
+[
+ {
+  "grammar": 30,
+  "title": "来ないバス",
+  "place": "朝のバス停で、並んでいる2人が話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Excuse me. Does the bus to the station stop here?",
+    "ja": "すみません。駅行きのバスはここに止まりますか。"
+   },
+   {
+    "who": "B",
+    "en": "Yes, it does. But it didn't come at eight.",
+    "ja": "はい、止まりますよ。でも、8時には来なかったんです。"
+   },
+   {
+    "who": "A",
+    "en": "Really? What happened?",
+    "ja": "本当ですか。何があったんでしょう。"
+   },
+   {
+    "who": "B",
+    "en": "It snowed last night. Everyone is driving slowly.",
+    "ja": "昨夜、雪が降りましたからね。みんなゆっくり走っているんです。"
+   },
+   {
+    "who": "A",
+    "en": "I see. My train leaves at nine.",
+    "ja": "そうですか。私の電車は9時に出るんです。"
+   },
+   {
+    "who": "B",
+    "en": "Don't worry. Look! The bus is coming.",
+    "ja": "大丈夫ですよ。ほら、バスが来ます。"
+   },
+   {
+    "who": "A",
+    "en": "Oh, good. We waited, and it came!",
+    "ja": "ああ、よかった。待っていたら来ましたね。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "バスが遅れたのは、なぜだと考えられますか？",
+    "choices": [
+     "道で事故があったから",
+     "昨夜、雪が降ったから",
+     "運転手が休んだから"
+    ],
+    "answer": 1,
+    "why": "It snowed last night. と言い、みんなゆっくり走っていると続けています。"
+   },
+   {
+    "q": "My train leaves at nine. の文の骨組み (主語 + 動詞) はどれですか？",
+    "choices": [
+     "train + nine",
+     "My + train",
+     "My train + leaves"
+    ],
+    "answer": 2,
+    "why": "主語は My train、動詞は leaves で、at nine は時を表す飾りです。"
+   }
+  ],
+  "role": {
+   "ai": "駅の係員",
+   "you": "電車を待つ客",
+   "goal": "電車が来ない理由と、次の電車が何時に出て何時に着くかを聞く",
+   "starter": "Excuse me. My train didn't come."
+  },
+  "translate": [
+   {
+    "line": 4,
+    "choices": [
+     "そうですか。私の電車は9時に出たんです。",
+     "そうですか。私の電車は9時に着くんです。",
+     "そうですか。私の電車は9時に出るんです。"
+    ],
+    "answer": 2,
+    "why": "leaves は現在形で、決まっている発車の予定を表します。「着く」なら arrives です。"
+   },
+   {
+    "line": 2,
+    "choices": [
+     "本当ですか。何があったんでしょう。",
+     "本当ですか。だれがしたんでしょう。",
+     "本当ですか。何が起きるんでしょう。"
+    ],
+    "answer": 0,
+    "why": "happened は「起きた」という過去形。What が主語なので「何が起きたか」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 31,
+  "title": "元気がない友だち",
+  "place": "昼休みの教室で、友だちの様子を気にしている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "You look tired. Are you OK?",
+    "ja": "疲れているみたいだね。大丈夫？"
+   },
+   {
+    "who": "B",
+    "en": "I'm fine. I'm just sleepy.",
+    "ja": "大丈夫。ただ眠いだけ。"
+   },
+   {
+    "who": "A",
+    "en": "Your face is red. Do you have a fever?",
+    "ja": "顔が赤いよ。熱があるんじゃない？"
+   },
+   {
+    "who": "B",
+    "en": "Maybe. I feel cold, too.",
+    "ja": "そうかも。寒気もするんだ。"
+   },
+   {
+    "who": "A",
+    "en": "That sounds bad. The school nurse is very kind. Let's go.",
+    "ja": "それはよくないね。保健の先生はとても優しいよ。行こう。"
+   },
+   {
+    "who": "B",
+    "en": "But the math test is today.",
+    "ja": "でも、今日は数学のテストだよ。"
+   },
+   {
+    "who": "A",
+    "en": "Your health is more important. Come on.",
+    "ja": "体のほうが大事だよ。ほら、行こう。"
+   },
+   {
+    "who": "B",
+    "en": "Thanks. You're a good friend.",
+    "ja": "ありがとう。いい友だちだね。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "2人はこれからどこへ行きますか？",
+    "choices": [
+     "保健の先生のところ",
+     "数学のテストの教室",
+     "駅の近くの病院"
+    ],
+    "answer": 0,
+    "why": "A が保健の先生は優しいと言って Let's go. と誘い、B が Thanks. と答えています。"
+   },
+   {
+    "q": "You look tired. の look の意味はどれですか？",
+    "choices": [
+     "～を見る",
+     "～をさがす",
+     "～に見える"
+    ],
+    "answer": 2,
+    "why": "look + 形容詞で「～に見える」。You = tired の関係です。"
+   }
+  ],
+  "role": {
+   "ai": "心配している同僚",
+   "you": "具合の悪い会社員",
+   "goal": "今の体調や気分を be / feel / look で伝え、早く帰りたいと話す",
+   "starter": "I feel sick today."
+  },
+  "translate": [
+   {
+    "line": 4,
+    "choices": [
+     "それはよくないね。保健の先生はとても優しいよ。行こう。",
+     "それはよくないね。保健の先生はとても優しかったよ。帰ろう。",
+     "それは変な音だね。保健の先生はとても優しいよ。行こう。"
+    ],
+    "answer": 0,
+    "why": "sound + 形容詞は「～に聞こえる」、つまり話を聞いた感想です。is は今のことです。"
+   },
+   {
+    "line": 6,
+    "choices": [
+     "体のほうが大事だよ。ほら、行こう。",
+     "体も同じくらい大事だよ。ほら、行こう。",
+     "体のほうが大事だよ。あとで来てね。"
+    ],
+    "answer": 0,
+    "why": "more important は比べて「もっと大事」。Come on. は相手をうながす言葉です。"
+   }
+  ]
+ },
+ {
+  "grammar": 32,
+  "title": "放課後の楽しみ",
+  "place": "学校の帰り道で、放課後にすることを話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Do you play any sports?",
+    "ja": "何かスポーツはする？"
+   },
+   {
+    "who": "B",
+    "en": "No, but I play the guitar.",
+    "ja": "しないけど、ギターを弾くよ。"
+   },
+   {
+    "who": "A",
+    "en": "Cool! I love music. Do you write songs?",
+    "ja": "かっこいい！ 音楽は大好き。曲は書くの？"
+   },
+   {
+    "who": "B",
+    "en": "Yes. I wrote a new song last week.",
+    "ja": "うん。先週、新しい曲を書いたよ。"
+   },
+   {
+    "who": "A",
+    "en": "I want to hear it. Do you have a band?",
+    "ja": "聞きたいな。バンドは組んでるの？"
+   },
+   {
+    "who": "B",
+    "en": "No, I don't. I need a singer.",
+    "ja": "組んでないよ。歌う人が必要なんだ。"
+   },
+   {
+    "who": "A",
+    "en": "Really? I sing every day!",
+    "ja": "本当？ 私、毎日歌ってるよ！"
+   },
+   {
+    "who": "B",
+    "en": "Great! Let's start a band.",
+    "ja": "いいね！ バンドを作ろう。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "B がバンドに必要だと言っているのは、どんな人ですか？",
+    "choices": [
+     "ギターを弾く人",
+     "歌う人",
+     "曲を書く人"
+    ],
+    "answer": 1,
+    "why": "I need a singer. と言っています。"
+   },
+   {
+    "q": "I play the guitar. の中で、「何を」にあたる部分 (目的語) はどれですか？",
+    "choices": [
+     "the guitar",
+     "play",
+     "I"
+    ],
+    "answer": 0,
+    "why": "I が主語、play が動詞、the guitar が「何を」にあたる目的語です。"
+   }
+  ],
+  "role": {
+   "ai": "新しいクラスメート",
+   "you": "趣味を話す生徒",
+   "goal": "好きなこと・持っている物・よくすることを伝え、一緒にする約束をする",
+   "starter": "I like music. Do you play an instrument?"
+  },
+  "translate": [
+   {
+    "line": 5,
+    "choices": [
+     "組んでないよ。歌う人が必要なんだ。",
+     "組んでないよ。歌手になりたいんだ。",
+     "組んでないよ。歌う人は必要ないんだ。"
+    ],
+    "answer": 0,
+    "why": "need の目的語が a singer。前の No, I don't. はバンドの話だけを打ち消しています。"
+   },
+   {
+    "line": 4,
+    "choices": [
+     "聞きたいな。バンドを組みたいの？",
+     "聞きたいな。バンドは組んでるの？",
+     "聞いてほしいな。バンドは組んでるの？"
+    ],
+    "answer": 1,
+    "why": "聞くのは I。have a band は「バンドを持つ」、つまり「組んでいる」ことです。"
+   }
+  ]
+ },
+ {
+  "grammar": 27,
+  "title": "歯医者の予約",
+  "place": "歯医者に電話をかけて、予約を取っている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Hello. I'd like to see the dentist this week.",
+    "ja": "もしもし。今週、歯医者さんに診てもらいたいのですが。"
+   },
+   {
+    "who": "B",
+    "en": "Sure. Can you come on Thursday?",
+    "ja": "かしこまりました。木曜日に来られますか。"
+   },
+   {
+    "who": "A",
+    "en": "Yes, but I work in the morning.",
+    "ja": "はい。でも、午前中は仕事なんです。"
+   },
+   {
+    "who": "B",
+    "en": "How about at four in the afternoon?",
+    "ja": "午後4時はいかがですか。"
+   },
+   {
+    "who": "A",
+    "en": "At four? That's perfect.",
+    "ja": "4時ですか。ちょうどいいです。"
+   },
+   {
+    "who": "B",
+    "en": "Good. When was your last visit?",
+    "ja": "よかったです。前回いらしたのはいつですか。"
+   },
+   {
+    "who": "A",
+    "en": "It was in April.",
+    "ja": "4月でした。"
+   },
+   {
+    "who": "B",
+    "en": "Thank you. See you on Thursday at four.",
+    "ja": "ありがとうございます。では、木曜日の4時に。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "予約はいつになりましたか？",
+    "choices": [
+     "木曜日の午前",
+     "4月の木曜日",
+     "木曜日の午後4時"
+    ],
+    "answer": 2,
+    "why": "午後4時の提案に That's perfect. と答え、最後に木曜日の4時と確かめています。"
+   },
+   {
+    "q": "It was in April. で in を使うのはなぜですか？",
+    "choices": [
+     "「月」を言うときだから",
+     "「曜日」を言うときだから",
+     "「時刻」を言うときだから"
+    ],
+    "answer": 0,
+    "why": "月・年・季節には in、曜日には on、時刻には at を使います。"
+   }
+  ],
+  "role": {
+   "ai": "美容院の受付",
+   "you": "予約したい客",
+   "goal": "曜日と時刻を言って予約を取り、前に来た月も伝える",
+   "starter": "Hello. Can I come on Saturday?"
+  },
+  "translate": [
+   {
+    "line": 7,
+    "choices": [
+     "ありがとうございます。では、木曜日に4回来てください。",
+     "ありがとうございます。では、木曜日の4時に。",
+     "ありがとうございます。木曜日の4時にお会いしましたね。"
+    ],
+    "answer": 1,
+    "why": "at four は時刻の「4時に」。See you ～ は、これから会うときの別れのあいさつです。"
+   },
+   {
+    "line": 0,
+    "choices": [
+     "もしもし。今週、歯医者さんを見学したいのですが。",
+     "もしもし。今週、歯医者さんに診てもらいたいのですが。",
+     "もしもし。今週、歯医者さんに診てもらったのですが。"
+    ],
+    "answer": 1,
+    "why": "I'd like to は「～したい」。see the dentist は「歯医者に診てもらう」ことです。"
+   }
+  ]
+ },
+ {
+  "grammar": 28,
+  "title": "鍵はどこ？",
+  "place": "出かける前の家の中で、鍵をさがしている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Where are my keys? They're not on the table.",
+    "ja": "私の鍵はどこ？ テーブルの上にないの。"
+   },
+   {
+    "who": "B",
+    "en": "Did you look in your bag?",
+    "ja": "かばんの中は見た？"
+   },
+   {
+    "who": "A",
+    "en": "Yes. They're not in my bag.",
+    "ja": "うん。かばんの中にもないよ。"
+   },
+   {
+    "who": "B",
+    "en": "You were at the front door this morning.",
+    "ja": "今朝、玄関のところにいたよね。"
+   },
+   {
+    "who": "A",
+    "en": "Yes, I was. Oh! My coat was on the chair there.",
+    "ja": "うん、いた。あっ！ コートがそこの椅子の上にあった。"
+   },
+   {
+    "who": "B",
+    "en": "Look in the pocket.",
+    "ja": "ポケットの中を見てみて。"
+   },
+   {
+    "who": "A",
+    "en": "Here they are! They were in my coat.",
+    "ja": "あった！ コートの中だったよ。"
+   },
+   {
+    "who": "B",
+    "en": "Great. Let's meet Mom at the station.",
+    "ja": "よかった。駅でお母さんと合流しよう。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "鍵はどこにありましたか？",
+    "choices": [
+     "テーブルの上",
+     "コートのポケットの中",
+     "かばんの中"
+    ],
+    "answer": 1,
+    "why": "ポケットを見るように言われ、They were in my coat. と答えています。"
+   },
+   {
+    "q": "They're not on the table. の on はどんな位置を表しますか？",
+    "choices": [
+     "テーブルの中",
+     "テーブルの近く",
+     "テーブルの上の面"
+    ],
+    "answer": 2,
+    "why": "on は面にくっついていることを表します。中なら in を使います。"
+   }
+  ],
+  "role": {
+   "ai": "家にいる家族",
+   "you": "外出中の人",
+   "goal": "家に忘れた財布の場所を、部屋や家具を言いながら電話で見つけてもらう",
+   "starter": "Hi. Is my wallet on my desk?"
+  },
+  "translate": [
+   {
+    "line": 4,
+    "choices": [
+     "うん、いた。あっ！ コートがそこの椅子の上にあった。",
+     "うん、いた。あっ！ コートを着てそこの椅子に座ってた。",
+     "うん、いた。あっ！ コートがそこの椅子の下にあった。"
+    ],
+    "answer": 0,
+    "why": "主語は My coat。on the chair は、椅子の面にのっていることを表します。"
+   },
+   {
+    "line": 6,
+    "choices": [
+     "あった！ コートの中だったよ。",
+     "あった！ コートの上だったよ。",
+     "来た！ みんなコートを着てたよ。"
+    ],
+    "answer": 0,
+    "why": "they は鍵 (keys) のこと。Here they are! は、さがし物を見つけたときの言い方です。"
+   }
+  ]
+ },
+ {
+  "grammar": 41,
+  "title": "オンラインで初対面",
+  "place": "オンラインの英会話で、初めて会った2人が話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Hi! Nice to meet you. Where do you live?",
+    "ja": "こんにちは。はじめまして。どこに住んでいるんですか。"
+   },
+   {
+    "who": "B",
+    "en": "I live in Canada. Do you like snow?",
+    "ja": "カナダです。雪は好きですか。"
+   },
+   {
+    "who": "A",
+    "en": "Yes, I do! What do you do in winter?",
+    "ja": "はい、好きです。冬は何をするんですか。"
+   },
+   {
+    "who": "B",
+    "en": "I ski every weekend. Did you ski last winter?",
+    "ja": "毎週末スキーをします。去年の冬はスキーをしましたか。"
+   },
+   {
+    "who": "A",
+    "en": "No, I didn't. How did you learn?",
+    "ja": "いいえ、しませんでした。どうやって覚えたんですか。"
+   },
+   {
+    "who": "B",
+    "en": "My father taught me. When did you start English?",
+    "ja": "父が教えてくれました。英語はいつ始めたんですか。"
+   },
+   {
+    "who": "A",
+    "en": "I started two years ago.",
+    "ja": "2年前に始めました。"
+   },
+   {
+    "who": "B",
+    "en": "Wow, your English is very good.",
+    "ja": "へえ、とても上手ですね。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "B は、だれにスキーを教わりましたか？",
+    "choices": [
+     "父親",
+     "学校の先生",
+     "カナダの友だち"
+    ],
+    "answer": 0,
+    "why": "My father taught me. と答えています。"
+   },
+   {
+    "q": "Did you ski last winter? への答えとして正しい形はどれですか？",
+    "choices": [
+     "No, I don't.",
+     "No, I didn't.",
+     "No, I'm not."
+    ],
+    "answer": 1,
+    "why": "Did で聞かれたら did / didn't で答えます。会話でも No, I didn't. と答えています。"
+   }
+  ],
+  "role": {
+   "ai": "海外から来た留学生",
+   "you": "話しかける学生",
+   "goal": "出身・好きな物・日本に来た時期など、疑問詞を使って3つ以上質問する",
+   "starter": "Hi! Where do you come from?"
+  },
+  "translate": [
+   {
+    "line": 4,
+    "choices": [
+     "いいえ、しませんでした。どうして覚えたんですか。",
+     "いいえ、しません。どうやって覚えるんですか。",
+     "いいえ、しませんでした。どうやって覚えたんですか。"
+    ],
+    "answer": 2,
+    "why": "did があるので過去の話。How は「どうやって」と方法を聞く言葉です。"
+   },
+   {
+    "line": 0,
+    "choices": [
+     "こんにちは。はじめまして。どこに住んでいるんですか。",
+     "こんにちは。お久しぶりです。どこに住んでいるんですか。",
+     "こんにちは。はじめまして。どこへ行くんですか。"
+    ],
+    "answer": 0,
+    "why": "Nice to meet you. は初対面のあいさつ。live は「住んでいる」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 52,
+  "title": "博物館への道",
+  "place": "街角で、旅行者が道をたずねている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Excuse me. How do I get to the museum?",
+    "ja": "すみません。博物館へはどう行けばいいですか。"
+   },
+   {
+    "who": "B",
+    "en": "Go straight and turn left at the bank.",
+    "ja": "まっすぐ行って、銀行の角を左に曲がってください。"
+   },
+   {
+    "who": "A",
+    "en": "Turn left at the bank. OK.",
+    "ja": "銀行の角を左ですね。わかりました。"
+   },
+   {
+    "who": "B",
+    "en": "Then cross the bridge. Don't take the first street.",
+    "ja": "それから橋を渡ってください。最初の道には入らないでくださいね。"
+   },
+   {
+    "who": "A",
+    "en": "Is it far from here?",
+    "ja": "ここから遠いですか。"
+   },
+   {
+    "who": "B",
+    "en": "No, but be careful. The bridge is icy today.",
+    "ja": "いいえ。でも気をつけて。今日は橋が凍っているので。"
+   },
+   {
+    "who": "A",
+    "en": "Thank you. You're very kind.",
+    "ja": "ありがとうございます。ご親切に。"
+   },
+   {
+    "who": "B",
+    "en": "No problem. Have a nice day!",
+    "ja": "いいんですよ。よい一日を！"
+   }
+  ],
+  "questions": [
+   {
+    "q": "旅行者は、銀行のところでどうしますか？",
+    "choices": [
+     "右に曲がる",
+     "橋を渡る",
+     "左に曲がる"
+    ],
+    "answer": 2,
+    "why": "turn left at the bank と言われています。"
+   },
+   {
+    "q": "Don't take the first street. はどんな意味ですか？",
+    "choices": [
+     "最初の道に入らないで",
+     "最初の道に入ってもいい",
+     "最初の道に入ろう"
+    ],
+    "answer": 0,
+    "why": "Don't + 動詞の原形で「～しないで」と伝えます。"
+   }
+  ],
+  "role": {
+   "ai": "初めて家に来る友だち",
+   "you": "家で待つ人",
+   "goal": "駅から家までの道順を、曲がる所としてはいけないことを入れて電話で伝える",
+   "starter": "Go out of the station and turn right."
+  },
+  "translate": [
+   {
+    "line": 1,
+    "choices": [
+     "まっすぐ行って、銀行の角を左に曲がってください。",
+     "銀行を出て左に曲がり、まっすぐ行ってください。",
+     "まっすぐ行くと、左に銀行が見えてきます。"
+    ],
+    "answer": 0,
+    "why": "Go と turn の 2 つの命令文。at the bank は、左に曲がる場所を表します。"
+   },
+   {
+    "line": 7,
+    "choices": [
+     "いいんですよ。よい一日を！",
+     "問題はありませんか。よい一日を！",
+     "いいんですよ。よい一日でしたね！"
+    ],
+    "answer": 0,
+    "why": "No problem. はお礼への返事。Have a nice day! は、これからの一日を願う言葉です。"
+   }
+  ]
+ },
+ {
+  "grammar": 3,
+  "title": "週末どうだった？",
+  "place": "月曜の朝の職場で、週末のことを話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Good morning. How was your weekend?",
+    "ja": "おはよう。週末はどうだった？"
+   },
+   {
+    "who": "B",
+    "en": "It was great. I went to the beach with my family.",
+    "ja": "すごくよかったよ。家族と海に行ったんだ。"
+   },
+   {
+    "who": "A",
+    "en": "Nice! Did you swim?",
+    "ja": "いいね！ 泳いだの？"
+   },
+   {
+    "who": "B",
+    "en": "No, the water was too cold. We played volleyball.",
+    "ja": "ううん、水が冷たすぎて。バレーボールをしたよ。"
+   },
+   {
+    "who": "A",
+    "en": "That sounds fun.",
+    "ja": "楽しそうだね。"
+   },
+   {
+    "who": "B",
+    "en": "It was. What did you do?",
+    "ja": "楽しかったよ。君は何をしたの？"
+   },
+   {
+    "who": "A",
+    "en": "I stayed home and cleaned my room.",
+    "ja": "家にいて、部屋を掃除したよ。"
+   },
+   {
+    "who": "B",
+    "en": "Good for you. I didn't clean anything!",
+    "ja": "えらいね。ぼくは何も掃除しなかったよ！"
+   }
+  ],
+  "questions": [
+   {
+    "q": "B は海で何をしましたか？",
+    "choices": [
+     "泳いだ",
+     "バレーボールをした",
+     "ごみを拾った"
+    ],
+    "answer": 1,
+    "why": "水が冷たすぎて泳がず、We played volleyball. と言っています。"
+   },
+   {
+    "q": "I went to the beach の went は、どの動詞の過去形ですか？",
+    "choices": [
+     "want",
+     "wait",
+     "go"
+    ],
+    "answer": 2,
+    "why": "go は不規則に変わる動詞で、過去形は went です。"
+   }
+  ],
+  "role": {
+   "ai": "ホームステイ先の人",
+   "you": "留学中の学生",
+   "goal": "昨日行った所・したこと・食べた物を順に話し、相手の昨日も聞く",
+   "starter": "I went downtown yesterday."
+  },
+  "translate": [
+   {
+    "line": 3,
+    "choices": [
+     "ううん、水が冷たすぎて。バレーボールをしたよ。",
+     "ううん、水も冷たかったよ。バレーボールをしたよ。",
+     "ううん、水が冷たすぎて。バレーボールを見たよ。"
+    ],
+    "answer": 0,
+    "why": "too + 形容詞は「～すぎる」。played は play の過去形で「(競技を) した」です。"
+   },
+   {
+    "line": 7,
+    "choices": [
+     "体にいいね。ぼくは何も掃除しなかったよ！",
+     "えらいね。ぼくは何も掃除しなかったよ！",
+     "えらいね。ぼくは何も掃除しないつもりだよ！"
+    ],
+    "answer": 1,
+    "why": "Good for you. は相手をほめる決まり文句。didn't なので過去のことです。"
+   }
+  ]
+ },
+ {
+  "grammar": 9,
+  "title": "ホテルの受付で",
+  "place": "旅行中の A (ケイト) と C が、ホテルの受付の人 (B) と話す",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Hi. We have a reservation. Can we check in now?",
+    "ja": "こんにちは。予約しているのですが、今チェックインできますか。"
+   },
+   {
+    "who": "B",
+    "en": "I'm sorry. You can check in from three.",
+    "ja": "申し訳ありません。チェックインは3時からできます。"
+   },
+   {
+    "who": "C",
+    "en": "It's only noon, Kate. What can we do until then?",
+    "ja": "まだ正午だよ、ケイト。それまで何ができるかな。"
+   },
+   {
+    "who": "A",
+    "en": "Let's go to the lake. Excuse me, could you keep our bags until three?",
+    "ja": "湖に行こうよ。すみません、3時まで荷物を預かっていただけますか。"
+   },
+   {
+    "who": "B",
+    "en": "Of course. You can leave them here.",
+    "ja": "もちろんです。こちらに置いていってください。"
+   },
+   {
+    "who": "C",
+    "en": "Thank you. Can we walk to the lake from here?",
+    "ja": "ありがとうございます。ここから湖まで歩いて行けますか。"
+   },
+   {
+    "who": "B",
+    "en": "Yes, you can. It takes ten minutes.",
+    "ja": "はい、行けますよ。10分です。"
+   },
+   {
+    "who": "A",
+    "en": "Great. Could we have a map, please?",
+    "ja": "よかった。地図をいただけますか。"
+   },
+   {
+    "who": "B",
+    "en": "Sure. Here you are.",
+    "ja": "もちろんです。どうぞ。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "客が受付に預けたものは何ですか？",
+    "choices": [
+     "荷物",
+     "地図",
+     "予約の紙"
+    ],
+    "answer": 0,
+    "why": "could you keep our bags until three? と頼み、置いていってよいと言われています。"
+   },
+   {
+    "q": "could you keep our bags until three? の could you はどんな働きですか？",
+    "choices": [
+     "昔できたことをたずねる",
+     "していいと許可する",
+     "ていねいにお願いする"
+    ],
+    "answer": 2,
+    "why": "Could you ～? は「～していただけますか」とていねいに頼む言い方です。"
+   }
+  ],
+  "role": {
+   "ai": "レストランの店員",
+   "you": "食事に来た客",
+   "goal": "席を窓側にしてもらい、写真を撮ってもよいか聞き、水をもう1杯頼む",
+   "starter": "Hi. Could we sit by the window?"
+  },
+  "translate": [
+   {
+    "line": 5,
+    "choices": [
+     "ありがとうございます。ここから湖まで一緒に歩きませんか。",
+     "ありがとうございます。ここから湖まで歩いて行けますか。",
+     "ありがとうございます。ここから湖まで歩いて行けましたか。"
+    ],
+    "answer": 1,
+    "why": "Can we ～? はここでは「～できますか」と、歩ける距離かを受付の人に聞いています。"
+   },
+   {
+    "line": 8,
+    "choices": [
+     "もちろんです。ここに来てください。",
+     "もちろんです。今いるのはここです。",
+     "もちろんです。どうぞ。"
+    ],
+    "answer": 2,
+    "why": "Here you are. は物を手渡すときの「どうぞ」。頼まれた地図を渡す場面です。"
+   }
+  ]
+ },
+ {
+  "grammar": 14,
+  "title": "留学する理由",
+  "place": "学校の進路相談の部屋で、先生と生徒が話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "What do you want to do after high school?",
+    "ja": "高校を出たら何をしたいですか。"
+   },
+   {
+    "who": "B",
+    "en": "I want to study in Australia.",
+    "ja": "オーストラリアで勉強したいです。"
+   },
+   {
+    "who": "A",
+    "en": "Why Australia?",
+    "ja": "なぜオーストラリアなんですか。"
+   },
+   {
+    "who": "B",
+    "en": "I'd like to learn about sea animals there.",
+    "ja": "海の生き物について、そこで学びたいんです。"
+   },
+   {
+    "who": "A",
+    "en": "That's a great plan. Do you study English every day?",
+    "ja": "すてきな計画ですね。英語は毎日勉強していますか。"
+   },
+   {
+    "who": "B",
+    "en": "Yes. I get up early to practice speaking.",
+    "ja": "はい。話す練習をするために早起きしています。"
+   },
+   {
+    "who": "A",
+    "en": "Good. Let's find a good school to go to.",
+    "ja": "いいですね。では、進学するのにいい学校をさがしましょう。"
+   },
+   {
+    "who": "B",
+    "en": "Thank you! I'm excited to start.",
+    "ja": "ありがとうございます！ 始めるのが楽しみです。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "生徒はオーストラリアで何を学びたいですか？",
+    "choices": [
+     "英語の教え方",
+     "海の生き物",
+     "料理"
+    ],
+    "answer": 1,
+    "why": "I'd like to learn about sea animals there. と言っています。"
+   },
+   {
+    "q": "I get up early to practice speaking. の to practice はどんな意味ですか？",
+    "choices": [
+     "練習するために",
+     "練習したあとで",
+     "練習したので"
+    ],
+    "answer": 0,
+    "why": "to + 動詞の原形が、早起きの目的「～するために」を表しています。"
+   }
+  ],
+  "role": {
+   "ai": "アルバイト先の店長",
+   "you": "面接を受ける学生",
+   "goal": "この店で働きたい理由と、お金をためて何をしたいかを伝える",
+   "starter": "Hello. I want to work here."
+  },
+  "translate": [
+   {
+    "line": 3,
+    "choices": [
+     "海の生き物について、そこで学びたいんです。",
+     "海の生き物について、そこで学んだんです。",
+     "海の生き物について、そこで教えたいんです。"
+    ],
+    "answer": 0,
+    "why": "I'd like to 〜 は「〜したい」。learn は「学ぶ」で、教えるなら teach です。"
+   },
+   {
+    "line": 6,
+    "choices": [
+     "いいですね。では、いい学校が見つかったので行きましょう。",
+     "いいですね。では、進学するのにいい学校をさがしましょう。",
+     "いいですね。では、学校に行っていい本をさがしましょう。"
+    ],
+    "answer": 1,
+    "why": "to go to が前の a good school を説明して「行くのによい学校」になります。"
+   }
+  ]
+ },
+ {
+  "grammar": 15,
+  "title": "公園で走る人",
+  "place": "朝の公園で、よく会うランナーどうしが話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Good morning! You're here every day.",
+    "ja": "おはようございます。毎日いらっしゃいますね。"
+   },
+   {
+    "who": "B",
+    "en": "Yes. I enjoy running in the morning.",
+    "ja": "はい。朝に走るのが楽しくて。"
+   },
+   {
+    "who": "A",
+    "en": "Me too. Running helps me sleep well.",
+    "ja": "私もです。走るとよく眠れるんです。"
+   },
+   {
+    "who": "B",
+    "en": "That's true. When did you start running?",
+    "ja": "そうですよね。いつ走り始めたんですか。"
+   },
+   {
+    "who": "A",
+    "en": "Last year. I stopped driving to work, too.",
+    "ja": "去年です。車で通勤するのもやめました。"
+   },
+   {
+    "who": "B",
+    "en": "Wow. How about running together on Sunday?",
+    "ja": "すごいですね。日曜日に一緒に走りませんか。"
+   },
+   {
+    "who": "A",
+    "en": "I'd love to. Thanks for asking me.",
+    "ja": "ぜひ。誘ってくれてありがとうございます。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "A は去年、走り始めたほかに何をしましたか？",
+    "choices": [
+     "朝早く寝るようにした",
+     "日曜日に働くのをやめた",
+     "車での通勤をやめた"
+    ],
+    "answer": 2,
+    "why": "I stopped driving to work, too. と言っています。"
+   },
+   {
+    "q": "I enjoy running in the morning. の running はどんな意味ですか？",
+    "choices": [
+     "走ること",
+     "走っている人",
+     "走るために"
+    ],
+    "answer": 0,
+    "why": "動詞-ing が「～すること」という名詞の働きをして、enjoy の目的語になっています。"
+   }
+  ],
+  "role": {
+   "ai": "趣味の会の仲間",
+   "you": "会に初めて来た人",
+   "goal": "好きなこと、得意なこと、最近やめたことを話し、一緒にしようと誘う",
+   "starter": "I love taking pictures. How about you?"
+  },
+  "translate": [
+   {
+    "line": 4,
+    "choices": [
+     "去年です。車で通勤するのもやめました。",
+     "去年です。仕事に行く途中で車を止めました。",
+     "去年です。車を運転する仕事もやめました。"
+    ],
+    "answer": 0,
+    "why": "stop + -ing は「～するのをやめる」。driving to work は「車で仕事に行くこと」です。"
+   },
+   {
+    "line": 6,
+    "choices": [
+     "ぜひ。今度は私から誘いますね。",
+     "ぜひ。誘ってくれてありがとうございます。",
+     "走るのは大好きです。質問してくれてありがとうございます。"
+    ],
+    "answer": 1,
+    "why": "I'd love to. は誘いに「ぜひ」と答える言葉。asking me は「私を誘うこと」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 46,
+  "title": "あわただしい朝",
+  "place": "平日の朝の家で、親が子どもを起こしている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Wake up! It's already seven thirty.",
+    "ja": "起きて！ もう7時半よ。"
+   },
+   {
+    "who": "B",
+    "en": "Oh no! Did you turn off my alarm?",
+    "ja": "うそ！ ぼくの目覚まし、止めた？"
+   },
+   {
+    "who": "A",
+    "en": "No, I didn't. Get up and put on your uniform.",
+    "ja": "止めてないよ。起きて制服を着なさい。"
+   },
+   {
+    "who": "B",
+    "en": "OK. Where are my socks?",
+    "ja": "わかった。靴下はどこ？"
+   },
+   {
+    "who": "A",
+    "en": "On the floor. Pick up your towel, too.",
+    "ja": "床の上よ。タオルも拾ってね。"
+   },
+   {
+    "who": "B",
+    "en": "All right. Can you turn on the light?",
+    "ja": "はーい。電気をつけてくれる？"
+   },
+   {
+    "who": "A",
+    "en": "Sure. Hurry! The bus won't wait.",
+    "ja": "いいよ。急いで！ バスは待ってくれないよ。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "子どもは、今朝どんな様子ですか？",
+    "choices": [
+     "制服をなくした",
+     "寝坊をした",
+     "バスの中で寝た"
+    ],
+    "answer": 1,
+    "why": "もう7時半だと起こされ、Oh no! とあわてています。"
+   },
+   {
+    "q": "put on your uniform の put on の意味はどれですか？",
+    "choices": [
+     "～を洗う",
+     "～を片づける",
+     "～を着る"
+    ],
+    "answer": 2,
+    "why": "put on は「身につける」という動作を表す句動詞です。"
+   }
+  ],
+  "role": {
+   "ai": "同じ部屋の友だち",
+   "you": "先に出かける人",
+   "goal": "エアコンを消す、上着を着る、ごみを拾うなど、出かける前のことを頼む",
+   "starter": "Can you turn off the TV?"
+  },
+  "translate": [
+   {
+    "line": 5,
+    "choices": [
+     "はーい。電気をつけてくれる？",
+     "はーい。電気を消してくれる？",
+     "はーい。電気をつけておいたよ。"
+    ],
+    "answer": 0,
+    "why": "turn on は「(電気などを) つける」。消すなら turn off です。Can you ～? は頼む言い方です。"
+   },
+   {
+    "line": 6,
+    "choices": [
+     "いいよ。急いで！ バスはまだ来ないよ。",
+     "いいよ。急いで！ バスを待たなくていいよ。",
+     "いいよ。急いで！ バスは待ってくれないよ。"
+    ],
+    "answer": 2,
+    "why": "主語は The bus で、待たないのはバス。won't は「～しようとしない」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 33,
+  "title": "母への贈り物",
+  "place": "デパートで、姉 (A) と弟 (B) が店員 (C) に品物を見せてもらう",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Mom's birthday is tomorrow. What should we give her?",
+    "ja": "明日はお母さんの誕生日だね。何をあげようか。"
+   },
+   {
+    "who": "B",
+    "en": "Last year, I gave her a scarf. Let's buy her a cup this time.",
+    "ja": "去年はスカーフをあげたよ。今回はカップを買ってあげよう。"
+   },
+   {
+    "who": "A",
+    "en": "Good idea. Excuse me, can you show us that blue cup?",
+    "ja": "いいね。すみません、あの青いカップを見せてもらえますか。"
+   },
+   {
+    "who": "C",
+    "en": "Of course. Here you are. It's very popular.",
+    "ja": "もちろんです。どうぞ。とても人気がありますよ。"
+   },
+   {
+    "who": "B",
+    "en": "Look, Amy. It's beautiful! Mom loves blue.",
+    "ja": "見て、エイミー。きれいだよ！ お母さん、青が大好きだもんね。"
+   },
+   {
+    "who": "A",
+    "en": "Then we'll take it. I'll make her a cake, too.",
+    "ja": "じゃあ、これにします。お母さんにケーキも作ってあげるね。"
+   },
+   {
+    "who": "B",
+    "en": "And I'll write her a card.",
+    "ja": "じゃあ、ぼくはカードを書くよ。"
+   },
+   {
+    "who": "C",
+    "en": "How nice! I'll give you a pretty box for the cup.",
+    "ja": "すてきですね！ カップ用に、かわいい箱をお付けします。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "2人が今年の贈り物に選んだ物は何ですか？",
+    "choices": [
+     "カップ",
+     "スカーフ",
+     "青い服"
+    ],
+    "answer": 0,
+    "why": "Let's buy her a cup に賛成し、青いカップを見て we'll take it と言っています。"
+   },
+   {
+    "q": "I gave her a scarf. で「だれに」を表す語はどれですか？",
+    "choices": [
+     "I",
+     "a scarf",
+     "her"
+    ],
+    "answer": 2,
+    "why": "give + 人 + 物の順なので、her が「だれに」、a scarf が「何を」です。"
+   }
+  ],
+  "role": {
+   "ai": "雑貨店の店員",
+   "you": "贈り物をさがす客",
+   "goal": "だれに何をあげたいかを伝え、品物を2つ見せてもらって1つ選ぶ",
+   "starter": "I want to give my friend a present."
+  },
+  "translate": [
+   {
+    "line": 1,
+    "choices": [
+     "去年はスカーフをあげたよ。今回はカップを買ってあげよう。",
+     "去年はお母さんのスカーフを人にあげたよ。今回はカップを買おう。",
+     "去年はスカーフをもらったよ。今回はカップを買ってもらおう。"
+    ],
+    "answer": 0,
+    "why": "gave her a scarf は「彼女にスカーフをあげた」。her は「だれに」を表します。"
+   },
+   {
+    "line": 5,
+    "choices": [
+     "じゃあ、それを取ってください。お母さんのケーキも作るんです。",
+     "じゃあ、これにします。お母さんがケーキも作ってくれるよ。",
+     "じゃあ、これにします。お母さんにケーキも作ってあげるね。"
+    ],
+    "answer": 2,
+    "why": "店での we'll take it. は「これを買います」。ケーキを作るのは I、もらうのが her です。"
+   }
+  ]
+ },
+ {
+  "grammar": 34,
+  "title": "子猫の名前",
+  "place": "友だちの家で、新しく来た子猫を見ている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Is this your new cat? It's so small!",
+    "ja": "これが新しい猫？ とっても小さいね！"
+   },
+   {
+    "who": "B",
+    "en": "Yes. We call her Momo.",
+    "ja": "うん。モモって呼んでるんだ。"
+   },
+   {
+    "who": "A",
+    "en": "That's a cute name. Why Momo?",
+    "ja": "かわいい名前。どうしてモモなの？"
+   },
+   {
+    "who": "B",
+    "en": "Her nose is pink. My sister named her Momo.",
+    "ja": "鼻がピンクだから。妹がモモって名づけたんだ。"
+   },
+   {
+    "who": "A",
+    "en": "Her little voice makes me happy.",
+    "ja": "この小さな声を聞くと、うれしくなるね。"
+   },
+   {
+    "who": "B",
+    "en": "Me too. But she makes my room dirty!",
+    "ja": "ぼくも。でも、ぼくの部屋を汚すんだよ！"
+   },
+   {
+    "who": "A",
+    "en": "You should keep the door closed, then.",
+    "ja": "それならドアを閉めておかないとね。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "子猫の名前をつけたのはだれですか？",
+    "choices": [
+     "A",
+     "B の妹",
+     "B の母"
+    ],
+    "answer": 1,
+    "why": "My sister named her Momo. と言っています。"
+   },
+   {
+    "q": "she makes my room dirty の意味はどれですか？",
+    "choices": [
+     "部屋を汚い状態にする",
+     "汚い部屋を作る",
+     "汚い部屋をきらう"
+    ],
+    "answer": 0,
+    "why": "make + 目的語 + 形容詞で「～を…の状態にする」。my room = dirty の関係です。"
+   }
+  ],
+  "role": {
+   "ai": "新しいチームの仲間",
+   "you": "今日入った新人",
+   "goal": "自分を何と呼んでほしいかと、何が自分を楽しい気持ちにするかを伝える",
+   "starter": "Hi! Please call me Ken."
+  },
+  "translate": [
+   {
+    "line": 3,
+    "choices": [
+     "鼻がピンクだから。妹もモモっていう名前なんだ。",
+     "鼻がピンクだから。妹のモモが名づけたんだ。",
+     "鼻がピンクだから。妹がモモって名づけたんだ。"
+    ],
+    "answer": 2,
+    "why": "name + 目的語 + 名前で「～を…と名づける」。her は猫のことです。"
+   },
+   {
+    "line": 4,
+    "choices": [
+     "この子は小さな声だけど、うれしそうだね。",
+     "この小さな声を聞くと、うれしくなるね。",
+     "この子は、うれしいと小さな声を出すんだね。"
+    ],
+    "answer": 1,
+    "why": "声が me を happy にする文。うれしいのは猫ではなく「私」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 48,
+  "title": "駅の観光案内所",
+  "place": "駅の観光案内所で、旅行者が係の人に聞いている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Hello. Is there a good place for lunch near here?",
+    "ja": "こんにちは。この近くに、お昼にいい所はありますか。"
+   },
+   {
+    "who": "B",
+    "en": "Yes. There are three noodle shops on this street.",
+    "ja": "はい。この通りに麺のお店が3軒ありますよ。"
+   },
+   {
+    "who": "A",
+    "en": "Great. Are there any parks nearby?",
+    "ja": "いいですね。近くに公園はありますか。"
+   },
+   {
+    "who": "B",
+    "en": "There is a big one behind the station.",
+    "ja": "駅の裏に大きいのが1つあります。"
+   },
+   {
+    "who": "A",
+    "en": "Is there a bus to the castle, too?",
+    "ja": "お城へ行くバスもありますか。"
+   },
+   {
+    "who": "B",
+    "en": "Yes, there is. It leaves every twenty minutes.",
+    "ja": "はい、あります。20分おきに出ていますよ。"
+   },
+   {
+    "who": "A",
+    "en": "Thank you. That's very helpful.",
+    "ja": "ありがとうございます。とても助かります。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "公園はどこにありますか？",
+    "choices": [
+     "お城のとなり",
+     "麺の店の前",
+     "駅の裏"
+    ],
+    "answer": 2,
+    "why": "There is a big one behind the station. と言っています。"
+   },
+   {
+    "q": "There are three noodle shops で are を使うのはなぜですか？",
+    "choices": [
+     "店が今開いているから",
+     "店が3軒で複数だから",
+     "店が遠くにあるから"
+    ],
+    "answer": 1,
+    "why": "There のあとの be 動詞は、うしろの名詞が複数なら are になります。"
+   }
+  ],
+  "role": {
+   "ai": "部屋を貸す会社の人",
+   "you": "部屋をさがす人",
+   "goal": "部屋に何があるか、近くに店や駅があるかを聞いて、見に行く日を決める",
+   "starter": "Is there a supermarket near the apartment?"
+  },
+  "translate": [
+   {
+    "line": 3,
+    "choices": [
+     "駅の裏に大きいのが1つあります。",
+     "その裏に大きい駅が1つあります。",
+     "駅の前に大きいのが1つあります。"
+    ],
+    "answer": 0,
+    "why": "There is のあとの a big one が「ある物」。behind the station は「駅の裏に」です。"
+   },
+   {
+    "line": 5,
+    "choices": [
+     "はい、あります。20分前に出ましたよ。",
+     "はい、あります。20分おきに出ていますよ。",
+     "はい、あります。20分で着きますよ。"
+    ],
+    "answer": 1,
+    "why": "every twenty minutes は「20分ごとに」と、くり返しを表します。"
+   }
+  ]
+ },
+ {
+  "grammar": 53,
+  "title": "山の上の景色",
+  "place": "山の頂上に着いた A と B (ケン) に、少し遅れて C (エミ) が追いつく",
+  "lines": [
+   {
+    "who": "A",
+    "en": "We're at the top! What a beautiful view!",
+    "ja": "頂上だ！ なんてきれいな景色なんだろう！"
+   },
+   {
+    "who": "B",
+    "en": "Wow! How small the houses look!",
+    "ja": "わあ！ 家がなんて小さく見えるんだろう！"
+   },
+   {
+    "who": "C",
+    "en": "Wait for me, you two! How fast you walk!",
+    "ja": "待ってよ、2人とも！ なんて歩くのが速いの！"
+   },
+   {
+    "who": "A",
+    "en": "Come here, Emi. Can you see the lake over there?",
+    "ja": "こっちにおいで、エミ。向こうの湖が見える？"
+   },
+   {
+    "who": "C",
+    "en": "Yes. How blue it is!",
+    "ja": "うん。なんて青いんだろう！"
+   },
+   {
+    "who": "B",
+    "en": "Let's take a picture. And I have rice balls for us.",
+    "ja": "写真を撮ろう。それに、みんなのおにぎりもあるよ。"
+   },
+   {
+    "who": "C",
+    "en": "What a nice surprise, Ken! I'm so hungry.",
+    "ja": "うれしいサプライズだね、ケン！ おなかぺこぺこだよ。"
+   },
+   {
+    "who": "A",
+    "en": "Me too. Let's eat here.",
+    "ja": "ぼくも。ここで食べよう。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "エミ (C) が What a nice surprise, Ken! と言ったのは、なぜですか？",
+    "choices": [
+     "おにぎりがあると聞いたから",
+     "湖が見えたから",
+     "写真がよく撮れたから"
+    ],
+    "answer": 0,
+    "why": "B が And I have rice balls for us. と言った直後の言葉です。"
+   },
+   {
+    "q": "How blue it is! はどんな気持ちを表しますか？",
+    "choices": [
+     "どのくらい青いか知りたい",
+     "とても青くて感動している",
+     "青くないと思っている"
+    ],
+    "answer": 1,
+    "why": "How + 形容詞 + 主語 + 動詞! は「なんて～なんだろう」という感動を表します。"
+   }
+  ],
+  "role": {
+   "ai": "友だち",
+   "you": "新居に招かれた人",
+   "goal": "部屋・窓からの景色・出された料理を見て、感動を込めてほめる",
+   "starter": "Wow! What a nice room!"
+  },
+  "translate": [
+   {
+    "line": 2,
+    "choices": [
+     "待ってよ、2人とも！ なんて歩くのが速いの！",
+     "待ってたよ、2人とも！ なんて歩くのが速いの！",
+     "待ってよ、2人とも！ どのくらいの速さで歩いてるの？"
+    ],
+    "answer": 0,
+    "why": "How + 副詞 + 主語 + 動詞! は感動や驚きの文。Wait for me は「私を待って」です。"
+   },
+   {
+    "line": 6,
+    "choices": [
+     "何に驚いてるの、ケン？ おなかぺこぺこだよ。",
+     "びっくりさせないでよ、ケン！ おなかぺこぺこなのに。",
+     "うれしいサプライズだね、ケン！ おなかぺこぺこだよ。"
+    ],
+    "answer": 2,
+    "why": "What a ～! は「なんて～なんだろう」。nice が付くので、喜んでいます。"
+   }
+  ]
+ },
+ {
+  "grammar": 1,
+  "title": "となりの人の仕事",
+  "place": "マンションのエレベーターの前で、となりの人と話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Good evening. Do you always come home this late?",
+    "ja": "こんばんは。いつもこんなに遅いお帰りですか。"
+   },
+   {
+    "who": "B",
+    "en": "Yes. I work at a hospital. How about you?",
+    "ja": "はい。病院で働いているんです。あなたは？"
+   },
+   {
+    "who": "A",
+    "en": "I teach science at a high school.",
+    "ja": "高校で理科を教えています。"
+   },
+   {
+    "who": "B",
+    "en": "My son loves science! He goes to Minami High School.",
+    "ja": "息子が理科が大好きで！ 南高校に通っているんですよ。"
+   },
+   {
+    "who": "A",
+    "en": "Really? I teach there! What's his name?",
+    "ja": "本当ですか。私、そこで教えているんです。お名前は？"
+   },
+   {
+    "who": "B",
+    "en": "Ken Mori. He plays soccer after school.",
+    "ja": "森ケンです。放課後はサッカーをしています。"
+   },
+   {
+    "who": "A",
+    "en": "Oh, I know Ken! He asks good questions.",
+    "ja": "ああ、ケンくんなら知っています！ いい質問をするんですよ。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "A の仕事は何ですか？",
+    "choices": [
+     "病院の医者",
+     "サッカーの選手",
+     "高校の理科の先生"
+    ],
+    "answer": 2,
+    "why": "I teach science at a high school. と言っています。"
+   },
+   {
+    "q": "He plays soccer after school. は、いつのことを表しますか？",
+    "choices": [
+     "ふだんしていること",
+     "今ちょうどしていること",
+     "昨日したこと"
+    ],
+    "answer": 0,
+    "why": "現在形は、ふだんの習慣を表します。He が主語なので plays と s が付きます。"
+   }
+  ],
+  "role": {
+   "ai": "新しい同僚",
+   "you": "自己紹介する人",
+   "goal": "自分のふだんの一日と、家族がふだんしていることを紹介する",
+   "starter": "Hi. I live near the station. How about you?"
+  },
+  "translate": [
+   {
+    "line": 3,
+    "choices": [
+     "息子が理科が大好きで！ 南高校に通っていたんですよ。",
+     "息子が理科が大好きで！ 南高校に通っているんですよ。",
+     "息子が理科が大好きで！ 今、南高校に向かっているんですよ。"
+    ],
+    "answer": 1,
+    "why": "goes to + 学校の現在形は、ふだん「通っている」ことを表します。"
+   },
+   {
+    "line": 0,
+    "choices": [
+     "こんばんは。いつもこんなに遅くお出かけですか。",
+     "こんばんは。いつもこんなに遅いお帰りですか。",
+     "こんばんは。今日はどうしてこんなに遅いんですか。"
+    ],
+    "answer": 1,
+    "why": "come home は「帰宅する」。this late の this は「こんなに」という意味です。"
+   }
+  ]
+ },
+ {
+  "grammar": 5,
+  "title": "タイ料理は初めて？",
+  "place": "昼休みの会社で、A (ジュディ)、B (マーク)、C が昼食の店を相談している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Have you ever eaten Thai food, Mark?",
+    "ja": "マーク、タイ料理を食べたことある？"
+   },
+   {
+    "who": "B",
+    "en": "No, I haven't. Is it good?",
+    "ja": "ううん、ない。おいしいの？"
+   },
+   {
+    "who": "A",
+    "en": "Yes! I've been to the new Thai place three times.",
+    "ja": "うん！ 新しいタイ料理の店には3回行ったことがあるよ。"
+   },
+   {
+    "who": "C",
+    "en": "Three times? It opened last week, Judy!",
+    "ja": "3回？ 先週開いたばかりだよ、ジュディ！"
+   },
+   {
+    "who": "A",
+    "en": "I know. I really like it. Have you two had lunch yet?",
+    "ja": "そうなんだけど、本当に好きで。2人とも、お昼はもう食べた？"
+   },
+   {
+    "who": "B",
+    "en": "Not yet. I've just finished my report.",
+    "ja": "まだだよ。ちょうど報告書を書き終えたところ。"
+   },
+   {
+    "who": "C",
+    "en": "Me neither. I'm so hungry!",
+    "ja": "私もまだ。おなかぺこぺこ！"
+   },
+   {
+    "who": "A",
+    "en": "Then let's all go now.",
+    "ja": "じゃあ、今からみんなで行こう。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "ジュディ (A) は新しいタイ料理の店に何回行きましたか？",
+    "choices": [
+     "1回",
+     "3回",
+     "まだ行っていない"
+    ],
+    "answer": 1,
+    "why": "I've been to the new Thai place three times. と言っています。"
+   },
+   {
+    "q": "Have you ever eaten Thai food, Mark? は何をたずねていますか？",
+    "choices": [
+     "今タイ料理を食べているか",
+     "明日タイ料理を食べるか",
+     "今までに食べた経験があるか"
+    ],
+    "answer": 2,
+    "why": "have + 過去分詞に ever を付けると「今までに～したことがあるか」と経験を聞けます。"
+   }
+  ],
+  "role": {
+   "ai": "旅行好きの知り合い",
+   "you": "旅行の計画中の人",
+   "goal": "行ったことのある所とない所を互いに聞き合い、次に行く所を決める",
+   "starter": "Have you ever been to Hokkaido?"
+  },
+  "translate": [
+   {
+    "line": 4,
+    "choices": [
+     "そうなんだけど、本当に好きで。2人とも、お昼はもう食べた？",
+     "そうなんだけど、本当に好きで。2人とも、お昼はいつも食べる？",
+     "知ってるよ、本当に好きだよね。2人とも、お昼はもう食べた？"
+    ],
+    "answer": 0,
+    "why": "疑問文の Have you ... yet? は「もう～しましたか」。店を好きなのは I です。"
+   },
+   {
+    "line": 6,
+    "choices": [
+     "私もまだ。そんなにすいてないけど！",
+     "私はもう食べたよ。おなかいっぱい！",
+     "私もまだ。おなかぺこぺこ！"
+    ],
+    "answer": 2,
+    "why": "Me neither. は、前の否定に「私も～ない」と合わせる言い方です。"
+   }
+  ]
+ },
+ {
+  "grammar": 10,
+  "title": "美術館の決まり",
+  "place": "美術館の入口で、係の人が客に決まりを話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Excuse me. You must not bring drinks inside.",
+    "ja": "すみません。中に飲み物を持ち込んではいけません。"
+   },
+   {
+    "who": "B",
+    "en": "Oh, sorry. Do I have to throw this away?",
+    "ja": "あ、すみません。これは捨てないといけませんか。"
+   },
+   {
+    "who": "A",
+    "en": "No, you don't have to. You can use a locker.",
+    "ja": "いいえ、その必要はありません。ロッカーを使えますよ。"
+   },
+   {
+    "who": "B",
+    "en": "Thank you. Can I take pictures?",
+    "ja": "ありがとうございます。写真は撮れますか。"
+   },
+   {
+    "who": "A",
+    "en": "Yes, but you must turn off the flash.",
+    "ja": "はい。ただ、フラッシュは必ず切ってください。"
+   },
+   {
+    "who": "B",
+    "en": "I see. Do I have to pay for the locker?",
+    "ja": "わかりました。ロッカーは有料ですか。"
+   },
+   {
+    "who": "A",
+    "en": "No, it's free. Enjoy the museum.",
+    "ja": "いいえ、無料です。どうぞお楽しみください。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "客は飲み物をどうすると考えられますか？",
+    "choices": [
+     "ロッカーに入れる",
+     "入口で捨てる",
+     "中に持って入る"
+    ],
+    "answer": 0,
+    "why": "捨てる必要はなく、ロッカーを使えると言われています。"
+   },
+   {
+    "q": "you don't have to の意味はどれですか？",
+    "choices": [
+     "～してはいけない",
+     "～しなくてもよい",
+     "～できない"
+    ],
+    "answer": 1,
+    "why": "don't have to は「～する必要がない」。禁止の must not とは意味が違います。"
+   }
+  ],
+  "role": {
+   "ai": "図書館の係員",
+   "you": "初めて来た利用者",
+   "goal": "本を返す日やカードの要否など、しなければならないことを聞く",
+   "starter": "Do I have to make a card?"
+  },
+  "translate": [
+   {
+    "line": 4,
+    "choices": [
+     "はい。ただ、フラッシュは切れているはずです。",
+     "はい。ただ、フラッシュは必ず切ってください。",
+     "はい。ただ、フラッシュは切らなくてもいいです。"
+    ],
+    "answer": 1,
+    "why": "you must ～ はここでは「必ず～してください」という決まりを伝えています。"
+   },
+   {
+    "line": 6,
+    "choices": [
+     "いいえ、空いています。どうぞお楽しみください。",
+     "いいえ、無料です。楽しんでいただけましたね。",
+     "いいえ、無料です。どうぞお楽しみください。"
+    ],
+    "answer": 2,
+    "why": "料金を聞かれた答えなので free は「無料」。Enjoy ～ はこれから楽しんでという文です。"
+   }
+  ]
+ },
+ {
+  "grammar": 11,
+  "title": "薬局で相談",
+  "place": "薬局で、せきが出る客が薬剤師に相談している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Hello. I have a bad cough. What should I do?",
+    "ja": "こんにちは。せきがひどいんです。どうしたらいいでしょう。"
+   },
+   {
+    "who": "B",
+    "en": "You should take this medicine after meals.",
+    "ja": "食後にこの薬を飲むといいですよ。"
+   },
+   {
+    "who": "A",
+    "en": "OK. Should I stay home from work?",
+    "ja": "わかりました。仕事は休んだほうがいいですか。"
+   },
+   {
+    "who": "B",
+    "en": "Do you have a fever?",
+    "ja": "熱はありますか。"
+   },
+   {
+    "who": "A",
+    "en": "Yes, a little.",
+    "ja": "はい、少し。"
+   },
+   {
+    "who": "B",
+    "en": "Then you ought to rest today. You shouldn't go out.",
+    "ja": "では、今日は休むべきです。外出はしないほうがいいですよ。"
+   },
+   {
+    "who": "A",
+    "en": "All right. I'll call my boss.",
+    "ja": "わかりました。上司に電話します。"
+   },
+   {
+    "who": "B",
+    "en": "Good. And you should drink a lot of water.",
+    "ja": "そうしてください。それと、水をたくさん飲むといいですよ。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "客はこのあと、だれに電話しますか？",
+    "choices": [
+     "家族",
+     "病院",
+     "上司"
+    ],
+    "answer": 2,
+    "why": "I'll call my boss. と言っています。"
+   },
+   {
+    "q": "You shouldn't go out. はどんなことを伝えていますか？",
+    "choices": [
+     "外出しないほうがいい",
+     "外出しなくても平気だ",
+     "外出できるはずがない"
+    ],
+    "answer": 0,
+    "why": "shouldn't は「～しないほうがいい」と助言する言い方です。"
+   }
+  ],
+  "role": {
+   "ai": "日本に来たばかりの人",
+   "you": "相談に乗る友だち",
+   "goal": "電車のマナーや町で気をつけることを、したほうがいい・悪いに分けて助言する",
+   "starter": "You should be quiet on the train."
+  },
+  "translate": [
+   {
+    "line": 1,
+    "choices": [
+     "食後にこの薬を飲んだはずですよ。",
+     "食前にこの薬を飲むといいですよ。",
+     "食後にこの薬を飲むといいですよ。"
+    ],
+    "answer": 2,
+    "why": "should は助言。take medicine は「薬を飲む」、after meals は「食後に」です。"
+   },
+   {
+    "line": 2,
+    "choices": [
+     "わかりました。家で仕事をしたほうがいいですか。",
+     "わかりました。仕事は休んだほうがいいですか。",
+     "わかりました。仕事のあとは家にいたほうがいいですか。"
+    ],
+    "answer": 1,
+    "why": "stay home from work は「仕事に行かずに家にいる」、つまり「休む」ことです。"
+   }
+  ]
+ },
+ {
+  "grammar": 12,
+  "title": "キャンプの天気",
+  "place": "キャンプに行く前の夜、電話で持ち物を相談している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Are you ready for camping tomorrow?",
+    "ja": "明日のキャンプの準備はできた？"
+   },
+   {
+    "who": "B",
+    "en": "Almost. But it might rain in the afternoon.",
+    "ja": "だいたいね。でも、午後は雨が降るかもしれないよ。"
+   },
+   {
+    "who": "A",
+    "en": "Really? Then I'll bring my big umbrella.",
+    "ja": "本当？ じゃあ、大きい傘を持っていくね。"
+   },
+   {
+    "who": "B",
+    "en": "Good. It may be cold at night, too.",
+    "ja": "いいね。夜は寒いかもしれないよ。"
+   },
+   {
+    "who": "A",
+    "en": "OK. Is Yuki coming with us?",
+    "ja": "わかった。ユキは一緒に来るの？"
+   },
+   {
+    "who": "B",
+    "en": "She might not come. She has a cold.",
+    "ja": "来ないかもしれない。風邪をひいてるんだ。"
+   },
+   {
+    "who": "A",
+    "en": "Oh, that's too bad. I'll call her later.",
+    "ja": "ああ、それは残念。あとで電話してみるよ。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "ユキが来ないかもしれないのは、なぜですか？",
+    "choices": [
+     "雨がきらいだから",
+     "風邪をひいているから",
+     "傘を持っていないから"
+    ],
+    "answer": 1,
+    "why": "She has a cold. と言っています。"
+   },
+   {
+    "q": "it might rain in the afternoon の意味はどれですか？",
+    "choices": [
+     "午後は必ず雨が降る",
+     "午後は雨が降ってほしい",
+     "午後は雨が降るかもしれない"
+    ],
+    "answer": 2,
+    "why": "might は「～かもしれない」と、はっきりしない見込みを表します。"
+   }
+  ],
+  "role": {
+   "ai": "旅行に行く友だち",
+   "you": "一緒に行く人",
+   "goal": "混雑・天気・電車の遅れなど、起こるかもしれないことを話して準備を決める",
+   "starter": "The train may be crowded tomorrow."
+  },
+  "translate": [
+   {
+    "line": 5,
+    "choices": [
+     "来ないかもしれない。風邪をひいてるんだ。",
+     "来ないかもしれない。寒がりなんだ。",
+     "来ないほうがいいよ。風邪をひいてるんだ。"
+    ],
+    "answer": 0,
+    "why": "might not は「～ないかもしれない」。have a cold は「風邪をひいている」です。"
+   },
+   {
+    "line": 6,
+    "choices": [
+     "ああ、それは残念。あとで電話してみるよ。",
+     "ああ、それは残念。あとで電話してもらうよ。",
+     "ああ、それはユキが悪いね。あとで電話してみるよ。"
+    ],
+    "answer": 0,
+    "why": "That's too bad. は気の毒に思うときの言葉。電話するのは I です。"
+   }
+  ]
+ },
+ {
+  "grammar": 29,
+  "title": "小包を送る",
+  "place": "郵便局の窓口で、外国に小包を送ろうとしている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Hi. I'd like to send this box to France.",
+    "ja": "こんにちは。この箱をフランスに送りたいのですが。"
+   },
+   {
+    "who": "B",
+    "en": "Sure. What's in it?",
+    "ja": "かしこまりました。中身は何ですか。"
+   },
+   {
+    "who": "A",
+    "en": "It's a book about Japan. It's for my friend.",
+    "ja": "日本についての本です。友だちへの贈り物です。"
+   },
+   {
+    "who": "B",
+    "en": "Nice. Do you want to send it by air?",
+    "ja": "いいですね。航空便で送りますか。"
+   },
+   {
+    "who": "A",
+    "en": "How long does it take from here?",
+    "ja": "ここからどのくらいかかりますか。"
+   },
+   {
+    "who": "B",
+    "en": "About a week by air, or two months by ship.",
+    "ja": "航空便で約1週間、船便で2か月です。"
+   },
+   {
+    "who": "A",
+    "en": "By air, please. Can I pay with this card?",
+    "ja": "航空便でお願いします。このカードで払えますか。"
+   },
+   {
+    "who": "B",
+    "en": "Of course.",
+    "ja": "もちろんです。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "箱の中には何が入っていますか？",
+    "choices": [
+     "日本についての本",
+     "フランスの地図",
+     "友だちの写真"
+    ],
+    "answer": 0,
+    "why": "It's a book about Japan. と言っています。"
+   },
+   {
+    "q": "by air の by は何を表しますか？",
+    "choices": [
+     "場所のそば",
+     "手段・方法",
+     "時間の終わり"
+    ],
+    "answer": 1,
+    "why": "by air / by ship の by は「～で」と、送る手段を表します。"
+   }
+  ],
+  "role": {
+   "ai": "花屋の店員",
+   "you": "花を届けたい客",
+   "goal": "だれへの花か、カードに書く言葉、払い方や届け方を伝えて注文する",
+   "starter": "Hello. I need some flowers for my mother."
+  },
+  "translate": [
+   {
+    "line": 6,
+    "choices": [
+     "航空便でお願いします。このカードも一緒に送れますか。",
+     "空港でお願いします。このカードで払えますか。",
+     "航空便でお願いします。このカードで払えますか。"
+    ],
+    "answer": 2,
+    "why": "by air は「航空便で」。pay with ～ の with は、使う道具や手段を表します。"
+   },
+   {
+    "line": 5,
+    "choices": [
+     "航空便で約1週間、船便で2か月です。",
+     "航空便は週に1回、船便は2か月に1回です。",
+     "航空便は1週間後、船便は2か月後に出ます。"
+    ],
+    "answer": 0,
+    "why": "How long ～? への答えなので、かかる期間です。It takes が省かれています。"
+   }
+  ]
+ },
+ {
+  "grammar": 40,
+  "title": "シャツを選ぶ",
+  "place": "服の店で、客が店員にシャツのことを聞いている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Excuse me. I like this shirt, but it's too big.",
+    "ja": "すみません。このシャツが気に入ったんですが、大きすぎるんです。"
+   },
+   {
+    "who": "B",
+    "en": "We have a smaller one in blue. Here you are.",
+    "ja": "青でしたら、小さいのがございますよ。どうぞ。"
+   },
+   {
+    "who": "A",
+    "en": "Thanks. Do you have a white one, too?",
+    "ja": "ありがとうございます。白いのもありますか。"
+   },
+   {
+    "who": "B",
+    "en": "Yes, but the white one is more expensive.",
+    "ja": "はい。ただ、白いほうがお値段は高いです。"
+   },
+   {
+    "who": "A",
+    "en": "How much is it?",
+    "ja": "いくらですか。"
+   },
+   {
+    "who": "B",
+    "en": "It's thirty dollars. The blue one is twenty.",
+    "ja": "30ドルです。青いほうは20ドルです。"
+   },
+   {
+    "who": "A",
+    "en": "I'll take the blue one. I love it.",
+    "ja": "青いほうにします。とても気に入りました。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "客はどのシャツを買いますか？",
+    "choices": [
+     "30ドルの白いシャツ",
+     "大きすぎたシャツ",
+     "20ドルの青いシャツ"
+    ],
+    "answer": 2,
+    "why": "I'll take the blue one. と言い、青いほうは20ドルです。"
+   },
+   {
+    "q": "Do you have a white one, too? の one は何を指しますか？",
+    "choices": [
+     "shirt (シャツ)",
+     "price (値段)",
+     "1という数"
+    ],
+    "answer": 0,
+    "why": "one は前に出た名詞をくり返さずに「同じ種類の1つ」を指します。"
+   }
+  ],
+  "role": {
+   "ai": "かばん屋の店員",
+   "you": "かばんを買う客",
+   "goal": "見せてもらったかばんの不満を伝え、別の色や大きさのものを頼んで選ぶ",
+   "starter": "This bag is nice, but it is heavy."
+  },
+  "translate": [
+   {
+    "line": 1,
+    "choices": [
+     "小さい青いのは、残り1つだけですよ。どうぞ。",
+     "青でしたら、もっと小さいのがございますよ。どうぞ。",
+     "青のほうが、着ると小さく見えますよ。どうぞ。"
+    ],
+    "answer": 1,
+    "why": "one は数ではなく shirt の代わり。in blue は「青い色の」です。"
+   },
+   {
+    "line": 6,
+    "choices": [
+     "青いほうにします。とても気に入りました。",
+     "青いほうを着てみます。とても気に入りました。",
+     "青いほうを持っています。とても気に入っています。"
+    ],
+    "answer": 0,
+    "why": "買い物での I'll take ～ は「～を買います」と決めるときの言い方です。"
+   }
+  ]
+ },
+ {
+  "grammar": 16,
+  "title": "忘れないでね",
+  "place": "夕方のスーパーで、夫婦が買い物をしている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Did you remember to bring the shopping list?",
+    "ja": "買い物リスト、忘れずに持ってきた？"
+   },
+   {
+    "who": "B",
+    "en": "Oh, no. I forgot to bring it.",
+    "ja": "あっ。持ってくるのを忘れた。"
+   },
+   {
+    "who": "A",
+    "en": "But I remember putting it in your pocket!",
+    "ja": "でも、あなたのポケットに入れた覚えがあるよ！"
+   },
+   {
+    "who": "B",
+    "en": "Really? Oh, here it is. Sorry.",
+    "ja": "本当？ あ、あった。ごめん。"
+   },
+   {
+    "who": "A",
+    "en": "That's OK. We need milk, eggs, and coffee.",
+    "ja": "いいよ。牛乳と卵とコーヒーが必要だね。"
+   },
+   {
+    "who": "B",
+    "en": "Coffee? I stopped drinking coffee last week.",
+    "ja": "コーヒー？ 先週、コーヒーを飲むのをやめたんだ。"
+   },
+   {
+    "who": "A",
+    "en": "But I didn't! Don't forget to get some for me.",
+    "ja": "私はやめてないよ！ 私の分を忘れずに取ってきてね。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "買い物リストはどこにありましたか？",
+    "choices": [
+     "家の台所",
+     "B のポケットの中",
+     "買い物かごの中"
+    ],
+    "answer": 1,
+    "why": "A がポケットに入れた覚えがあると言い、B が here it is と見つけています。"
+   },
+   {
+    "q": "I remember putting it in your pocket! の意味はどれですか？",
+    "choices": [
+     "忘れずに入れてね",
+     "これから入れるつもりだ",
+     "入れたことを覚えている"
+    ],
+    "answer": 2,
+    "why": "remember + -ing は「～したことを覚えている」。remember to ～ なら「忘れずに～する」です。"
+   }
+  ],
+  "role": {
+   "ai": "一緒に住む友だち",
+   "you": "旅行に出る人",
+   "goal": "留守中に忘れずにしてほしいことを頼み、窓を閉めた覚えがあるかも話す",
+   "starter": "Please remember to water the plants."
+  },
+  "translate": [
+   {
+    "line": 1,
+    "choices": [
+     "あっ。持ってきたのを忘れてた。",
+     "あっ。持ってくるのを忘れた。",
+     "あっ。持って帰るのを忘れた。"
+    ],
+    "answer": 1,
+    "why": "forget to ～ は「～するのを忘れる」。まだ持ってきていないという意味です。"
+   },
+   {
+    "line": 6,
+    "choices": [
+     "私はやめてないよ！ 私の分を忘れずに取ってきてね。",
+     "私はやめてないよ！ 私の分を取ってきたのを忘れないでね。",
+     "私は飲んでないよ！ 私の分を忘れずに取ってきてね。"
+    ],
+    "answer": 0,
+    "why": "I didn't のあとに stop が省かれています。forget to は「これからするのを忘れる」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 54,
+  "title": "初めての書道",
+  "place": "文化センターの書道教室で、初めての人が筆を持っている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Is it difficult to write with a brush?",
+    "ja": "筆で書くのは難しいですか。"
+   },
+   {
+    "who": "B",
+    "en": "It's hard for beginners to write small letters. Start big.",
+    "ja": "初心者が小さい字を書くのは難しいですね。大きく始めましょう。"
+   },
+   {
+    "who": "A",
+    "en": "OK. Is this right?",
+    "ja": "はい。これで合っていますか。"
+   },
+   {
+    "who": "B",
+    "en": "Good! It's important to hold the brush straight.",
+    "ja": "いいですね！ 筆をまっすぐ持つことが大切ですよ。"
+   },
+   {
+    "who": "A",
+    "en": "Oh, I made a mistake. Can I fix it?",
+    "ja": "あ、間違えました。直してもいいですか。"
+   },
+   {
+    "who": "B",
+    "en": "No, but don't worry. It's OK to make mistakes.",
+    "ja": "直しません。でも大丈夫。間違えてもいいんですよ。"
+   },
+   {
+    "who": "A",
+    "en": "Thank you. It's fun to try new things!",
+    "ja": "ありがとうございます。新しいことに挑戦するのは楽しいですね！"
+   }
+  ],
+  "questions": [
+   {
+    "q": "先生は、初めての人にどう始めるように言いましたか？",
+    "choices": [
+     "大きい字を書く",
+     "小さい字を書く",
+     "間違いを直す"
+    ],
+    "answer": 0,
+    "why": "小さい字は難しいので Start big. と言っています。"
+   },
+   {
+    "q": "It's important to hold the brush straight. で、大切なのは何ですか？",
+    "choices": [
+     "筆がまっすぐな形であること",
+     "新しい筆を買うこと",
+     "筆をまっすぐ持つこと"
+    ],
+    "answer": 2,
+    "why": "It は形だけの主語で、本当の主語は to hold the brush straight です。"
+   }
+  ],
+  "role": {
+   "ai": "漢字を学ぶ外国の人",
+   "you": "日本語を教える人",
+   "goal": "漢字の勉強で難しいこと、大切なこと、楽しいことを伝えて励ます",
+   "starter": "It is hard to remember kanji."
+  },
+  "translate": [
+   {
+    "line": 1,
+    "choices": [
+     "初心者のために小さい字を書くのは難しいですね。大きく始めましょう。",
+     "初心者には小さい字のほうがいいですね。大きい字は難しいですよ。",
+     "初心者が小さい字を書くのは難しいですね。大きく始めましょう。"
+    ],
+    "answer": 2,
+    "why": "for beginners は to write をする人を表し、「初心者が書くのは」となります。"
+   },
+   {
+    "line": 5,
+    "choices": [
+     "直しません。でも大丈夫。間違えていませんよ。",
+     "直しましょう。心配しないで。間違えてもいいんですよ。",
+     "直しません。でも大丈夫。間違えてもいいんですよ。"
+    ],
+    "answer": 2,
+    "why": "No は「直していいか」への答え。It's OK to ～ は「～してもかまわない」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 25,
+  "title": "カフェで注文",
+  "place": "カフェのレジで、同僚の B と C (ケン) が店員 (A) に注文する",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Hello. What would you like?",
+    "ja": "こんにちは。何になさいますか。"
+   },
+   {
+    "who": "B",
+    "en": "Can I have an egg sandwich and a coffee, please?",
+    "ja": "卵のサンドイッチとコーヒーをください。"
+   },
+   {
+    "who": "A",
+    "en": "Sure. And for you, sir?",
+    "ja": "かしこまりました。そちらのお客様は？"
+   },
+   {
+    "who": "C",
+    "en": "I like chicken, but I had it yesterday. Egg and tea, please.",
+    "ja": "チキンは好きですが、昨日食べたので。卵と紅茶をお願いします。"
+   },
+   {
+    "who": "A",
+    "en": "All right. Is that for here or to go?",
+    "ja": "かしこまりました。店内ですか、お持ち帰りですか。"
+   },
+   {
+    "who": "B",
+    "en": "Ken, do you want to eat here or go back to the office?",
+    "ja": "ケン、ここで食べる？ それとも会社に戻る？"
+   },
+   {
+    "who": "C",
+    "en": "I have a meeting at one, so I can't stay.",
+    "ja": "1時に会議があるから、ゆっくりできないんだ。"
+   },
+   {
+    "who": "B",
+    "en": "OK. To go, please.",
+    "ja": "わかった。持ち帰りでお願いします。"
+   },
+   {
+    "who": "A",
+    "en": "Thank you. That's nineteen dollars.",
+    "ja": "ありがとうございます。19ドルです。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "ケン (C) がサンドイッチを卵にしたのは、なぜですか？",
+    "choices": [
+     "チキンがきらいだから",
+     "チキンは昨日食べたから",
+     "チキンが高いから"
+    ],
+    "answer": 1,
+    "why": "I like chicken, but I had it yesterday. と言っています。"
+   },
+   {
+    "q": "I have a meeting at one, so I can't stay. の so はどんな働きをしますか？",
+    "choices": [
+     "前のことの結果をつなぐ",
+     "反対のことをつなぐ",
+     "2つから選ばせる"
+    ],
+    "answer": 0,
+    "why": "so は「だから」。会議があることの結果として、店にいられないと続けています。"
+   }
+  ],
+  "role": {
+   "ai": "食堂の店員",
+   "you": "昼食を注文する客",
+   "goal": "料理と飲み物を選び、苦手な物と理由も but や so でつないで言う",
+   "starter": "I want the curry, but I can't eat onions."
+  },
+  "translate": [
+   {
+    "line": 3,
+    "choices": [
+     "チキンは好きですが、昨日持ってきました。卵と紅茶をお願いします。",
+     "チキンは好きですが、昨日食べたので。卵と紅茶をお願いします。",
+     "チキンが好きなので、昨日も食べました。卵と紅茶をお願いします。"
+    ],
+    "answer": 1,
+    "why": "but は前と逆のことをつなぐ語。had it はここでは「それを食べた」です。"
+   },
+   {
+    "line": 4,
+    "choices": [
+     "かしこまりました。今すぐですか、あとにしますか。",
+     "かしこまりました。店内ですか、お持ち帰りですか。",
+     "かしこまりました。この席でいいですか、移りますか。"
+    ],
+    "answer": 1,
+    "why": "for here or to go は、店で食べるか持ち帰るかを聞く決まり文句です。"
+   }
+  ]
+ },
+ {
+  "grammar": 13,
+  "title": "古いお寺の案内",
+  "place": "旅行先の古いお寺で、案内の人の話を聞いている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Welcome. This temple was built in 1620.",
+    "ja": "ようこそ。このお寺は1620年に建てられました。"
+   },
+   {
+    "who": "B",
+    "en": "Wow, it's old. Is it made of wood?",
+    "ja": "へえ、古いですね。木でできているんですか。"
+   },
+   {
+    "who": "A",
+    "en": "Yes. No nails were used.",
+    "ja": "はい。くぎは使われていません。"
+   },
+   {
+    "who": "B",
+    "en": "Amazing! Who painted that picture on the wall?",
+    "ja": "すごい！ 壁のあの絵は、だれが描いたんですか。"
+   },
+   {
+    "who": "A",
+    "en": "It was painted by a famous monk.",
+    "ja": "有名なお坊さんによって描かれました。"
+   },
+   {
+    "who": "B",
+    "en": "It's beautiful. Is the temple cleaned every day?",
+    "ja": "きれいですね。お寺は毎日掃除されているんですか。"
+   },
+   {
+    "who": "A",
+    "en": "Yes, it's cleaned by local students.",
+    "ja": "はい、地元の学生たちが掃除しています。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "壁の絵を描いたのはだれですか？",
+    "choices": [
+     "地元の学生",
+     "案内の人",
+     "有名なお坊さん"
+    ],
+    "answer": 2,
+    "why": "It was painted by a famous monk. と言っています。"
+   },
+   {
+    "q": "This temple was built in 1620. の was built の意味はどれですか？",
+    "choices": [
+     "建てた",
+     "建てられた",
+     "建てている"
+    ],
+    "answer": 1,
+    "why": "be 動詞 + 過去分詞で「～された」。お寺は建てられる側です。"
+   }
+  ],
+  "role": {
+   "ai": "外国からの観光客",
+   "you": "町を案内する人",
+   "goal": "町の有名な建物や食べ物が、いつ・だれに・何で作られたかを紹介する",
+   "starter": "This castle was built 400 years ago."
+  },
+  "translate": [
+   {
+    "line": 6,
+    "choices": [
+     "はい、地元の学生たちが掃除しています。",
+     "はい、地元の学生たちが昔、掃除していました。",
+     "はい、地元の学生たちのために掃除しています。"
+    ],
+    "answer": 0,
+    "why": "is cleaned は今の受け身。by のあとが、掃除をする人です。"
+   },
+   {
+    "line": 2,
+    "choices": [
+     "はい。くぎはもう使えません。",
+     "はい。くぎは使われていません。",
+     "はい。くぎも少し使われています。"
+    ],
+    "answer": 1,
+    "why": "No nails が主語で「1本のくぎも～ない」。were used は「使われた」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 19,
+  "title": "パソコンを比べる",
+  "place": "電器店で、客が2台のパソコンを比べている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "I need a new computer. Which is better for travel?",
+    "ja": "新しいパソコンが必要なんです。旅行に持っていくなら、どちらがいいですか。"
+   },
+   {
+    "who": "B",
+    "en": "This black one. It's lighter than the silver one.",
+    "ja": "この黒いほうですね。銀色のものより軽いですよ。"
+   },
+   {
+    "who": "A",
+    "en": "Is it more expensive, too?",
+    "ja": "値段も高いですか。"
+   },
+   {
+    "who": "B",
+    "en": "Yes, but it's faster than the silver one.",
+    "ja": "はい。でも、銀色のものより速いですよ。"
+   },
+   {
+    "who": "A",
+    "en": "Hmm. The silver one has a bigger screen.",
+    "ja": "うーん。銀色のほうが画面が大きいですね。"
+   },
+   {
+    "who": "B",
+    "en": "That's true. Do you travel a lot?",
+    "ja": "そうですね。よく旅行をされるんですか。"
+   },
+   {
+    "who": "A",
+    "en": "Yes, every month. I'll take the lighter one.",
+    "ja": "はい、毎月。軽いほうにします。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "客はどちらのパソコンを買いますか？",
+    "choices": [
+     "黒いほう",
+     "銀色のほう",
+     "どちらも買わない"
+    ],
+    "answer": 0,
+    "why": "I'll take the lighter one. と言い、軽いのは黒いほうです。"
+   },
+   {
+    "q": "It's lighter than the silver one. から分かることはどれですか？",
+    "choices": [
+     "2台は同じ重さだ",
+     "銀色のほうが軽い",
+     "銀色のほうが重い"
+    ],
+    "answer": 2,
+    "why": "lighter than ～ は「～より軽い」なので、比べられた銀色のほうが重いと分かります。"
+   }
+  ],
+  "role": {
+   "ai": "旅行会社の人",
+   "you": "旅行先を選ぶ客",
+   "goal": "2つの旅行先を値段・近さ・楽しさで比べてもらい、理由を言って1つ選ぶ",
+   "starter": "Which is cheaper, Okinawa or Hokkaido?"
+  },
+  "translate": [
+   {
+    "line": 3,
+    "choices": [
+     "はい。でも、銀色のもののほうが速いですよ。",
+     "はい。でも、銀色のものと同じくらい速いですよ。",
+     "はい。でも、銀色のものより速いですよ。"
+    ],
+    "answer": 2,
+    "why": "it は黒いほう。faster than ～ は「～より速い」です。"
+   },
+   {
+    "line": 6,
+    "choices": [
+     "はい、1か月ずっと。軽いほうにします。",
+     "はい、毎月。軽いほうにします。",
+     "はい、毎月。もっと軽いのをさがします。"
+    ],
+    "answer": 1,
+    "why": "every month は「毎月」。I'll take ～ は、買う物を決めたときの言い方です。"
+   }
+  ]
+ },
+ {
+  "grammar": 2,
+  "title": "会議が始まる前に",
+  "place": "オンライン会議で、A とエマ (B) が話していると、トム (C) が入ってくる",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Hi, Emma. Can you hear me?",
+    "ja": "こんにちは、エマ。聞こえますか。"
+   },
+   {
+    "who": "B",
+    "en": "Yes, but a dog is barking. Are you working at home?",
+    "ja": "はい、でも犬がほえていますね。家で仕事をしているんですか。"
+   },
+   {
+    "who": "A",
+    "en": "Yes, I am. Sorry about the noise. Where's Tom?",
+    "ja": "はい、そうです。うるさくてすみません。トムはどこですか。"
+   },
+   {
+    "who": "B",
+    "en": "He's talking to a customer on the phone. Oh, he's joining us now.",
+    "ja": "お客さんと電話で話しています。あ、今入ってきました。"
+   },
+   {
+    "who": "C",
+    "en": "Hi, everyone. Sorry I'm late. What are you drinking, Emma?",
+    "ja": "こんにちは、みなさん。遅れてすみません。エマ、何を飲んでいるんですか。"
+   },
+   {
+    "who": "B",
+    "en": "I'm drinking hot chocolate. It's snowing here!",
+    "ja": "ホットチョコレートです。こちらは雪が降っているんですよ！"
+   },
+   {
+    "who": "C",
+    "en": "How nice! It's raining here.",
+    "ja": "いいですね！ こちらは雨が降っています。"
+   },
+   {
+    "who": "A",
+    "en": "OK, Emma and Tom. Let's start the meeting.",
+    "ja": "では、エマ、トム。会議を始めましょう。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "トムは会議に入る前、何をしていましたか？",
+    "choices": [
+     "ホットチョコレートを飲んでいた",
+     "お客さんと電話で話していた",
+     "犬の散歩をしていた"
+    ],
+    "answer": 1,
+    "why": "He's talking to a customer on the phone. と言っています。"
+   },
+   {
+    "q": "I'm drinking hot chocolate. は、いつのことを表しますか？",
+    "choices": [
+     "毎朝の習慣",
+     "昨日したこと",
+     "今ちょうどしていること"
+    ],
+    "answer": 2,
+    "why": "be 動詞 + 動詞-ing は、話している今、進んでいる動作を表します。"
+   }
+  ],
+  "role": {
+   "ai": "電話をかけてきた家族",
+   "you": "旅行先にいる人",
+   "goal": "今いる所で自分や周りの人が何をしているかを、電話で生き生きと伝える",
+   "starter": "Hi! I am walking on the beach now."
+  },
+  "translate": [
+   {
+    "line": 3,
+    "choices": [
+     "お客さんと電話で話しています。あ、今出ていきました。",
+     "いつもお客さんと電話で話すんです。あ、今入ってきました。",
+     "お客さんと電話で話しています。あ、今入ってきました。"
+    ],
+    "answer": 2,
+    "why": "is talking は今していること。join us は「私たちに加わる」です。"
+   },
+   {
+    "line": 2,
+    "choices": [
+     "はい、そうです。音が小さくてすみません。トムはどこですか。",
+     "はい、そうです。うるさくて困りますね。トムはどこですか。",
+     "はい、そうです。うるさくてすみません。トムはどこですか。"
+    ],
+    "answer": 2,
+    "why": "Sorry about ～ は「～のことでごめんなさい」。noise は犬の鳴き声です。"
+   }
+  ]
+ },
+ {
+  "grammar": 8,
+  "title": "週末は祖母の家へ",
+  "place": "金曜日の夕食で、息子 (B) が母 (A) と父 (C) に週末の話をする",
+  "lines": [
+   {
+    "who": "A",
+    "en": "What are you going to do this weekend, Ken?",
+    "ja": "ケン、今週末は何をする予定？"
+   },
+   {
+    "who": "B",
+    "en": "I'm going to visit Grandma in the country, Mom.",
+    "ja": "いなかのおばあちゃんの家に行くんだよ、お母さん。"
+   },
+   {
+    "who": "A",
+    "en": "That sounds nice. How are you going to get there?",
+    "ja": "いいわね。どうやって行くの？"
+   },
+   {
+    "who": "B",
+    "en": "By train. But my bag is really heavy.",
+    "ja": "電車で。でも、かばんがすごく重いんだ。"
+   },
+   {
+    "who": "C",
+    "en": "Then I'll drive you to the station, Ken.",
+    "ja": "じゃあ、駅まで車で送るよ、ケン。"
+   },
+   {
+    "who": "B",
+    "en": "Thanks, Dad! What are you two going to do?",
+    "ja": "ありがとう、お父さん！ 2 人は何をする予定なの？"
+   },
+   {
+    "who": "C",
+    "en": "We're going to paint the kitchen.",
+    "ja": "台所にペンキを塗るんだ。"
+   },
+   {
+    "who": "A",
+    "en": "Say hello to Grandma for us.",
+    "ja": "おばあちゃんによろしくね。"
+   },
+   {
+    "who": "B",
+    "en": "OK. I'll bring you some of her apples!",
+    "ja": "わかった。おばあちゃんのりんごを持って帰るね！"
+   }
+  ],
+  "questions": [
+   {
+    "q": "ケン (B) は週末にどこへ行きますか？",
+    "choices": [
+     "りんごの農園",
+     "おばあちゃんの家",
+     "ペンキの店"
+    ],
+    "answer": 1,
+    "why": "B が「I'm going to visit Grandma」と言っているから。"
+   },
+   {
+    "q": "「Then I'll drive you to the station, Ken.」の I'll は、どんな気持ちを表しますか？",
+    "choices": [
+     "前から決めていた予定",
+     "昨日したことの報告",
+     "話を聞いて、その場で決めたこと"
+    ],
+    "answer": 2,
+    "why": "かばんが重いと聞いて、その場で「車で送るよ」と申し出ているから。"
+   }
+  ],
+  "role": {
+   "ai": "同じクラスの友達",
+   "you": "夏休み前の学生",
+   "goal": "夏休みの予定を 2 つ話し、相手の手伝いを 1 つ申し出る",
+   "starter": "I'm going to go to the beach this summer."
+  },
+  "translate": [
+   {
+    "line": 6,
+    "choices": [
+     "台所にペンキを塗ったんだ。",
+     "台所にペンキを塗るんだ。",
+     "台所で絵を描くんだ。"
+    ],
+    "answer": 1,
+    "why": "be going to は前から決めていた予定。paint the kitchen は「台所にペンキを塗る」です。"
+   },
+   {
+    "line": 7,
+    "choices": [
+     "おばあちゃんによろしくね。",
+     "おばあちゃんに来てもらってね。",
+     "おばあちゃんがよろしくって。"
+    ],
+    "answer": 0,
+    "why": "Say hello to ～ for us は「私たちの代わりに～にあいさつして」、つまり「よろしく」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 36,
+  "title": "出てこないかばん",
+  "place": "空港で、旅行者が荷物の窓口の人に相談している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Excuse me. My bag didn't come out.",
+    "ja": "すみません。私のかばんが出てこなかったんです。"
+   },
+   {
+    "who": "B",
+    "en": "I'm sorry. What does it look like?",
+    "ja": "申し訳ありません。どんなかばんですか？"
+   },
+   {
+    "who": "A",
+    "en": "It's a black bag made in Italy.",
+    "ja": "イタリア製の黒いかばんです。"
+   },
+   {
+    "who": "B",
+    "en": "Is there a name on it?",
+    "ja": "お名前は付いていますか？"
+   },
+   {
+    "who": "A",
+    "en": "Yes. It has a card written in Japanese.",
+    "ja": "はい。日本語で書かれたカードが付いています。"
+   },
+   {
+    "who": "B",
+    "en": "Is this it? It has a broken wheel.",
+    "ja": "こちらですか？ 車輪が壊れていますが。"
+   },
+   {
+    "who": "A",
+    "en": "Yes, that's mine! Don't worry about the wheel. It's old.",
+    "ja": "はい、私のです！ 車輪は気にしないでください。古いので。"
+   },
+   {
+    "who": "B",
+    "en": "I'm glad we found it. Have a nice trip!",
+    "ja": "見つかってよかったです。よいご旅行を！"
+   }
+  ],
+  "questions": [
+   {
+    "q": "A のかばんに付いていたものは何ですか？",
+    "choices": [
+     "日本語のカード",
+     "赤いひも",
+     "イタリアの地図"
+    ],
+    "answer": 0,
+    "why": "A が「It has a card written in Japanese」と言っているから。"
+   },
+   {
+    "q": "「a black bag made in Italy」の made in Italy は、どんな働きをしていますか？",
+    "choices": [
+     "かばんを作っている人を表す",
+     "「イタリアで作られた」とかばんを説明する",
+     "これからイタリアで作ることを表す"
+    ],
+    "answer": 1,
+    "why": "過去分詞の made が後ろから a black bag を「作られた」と説明しているから。"
+   }
+  ],
+  "role": {
+   "ai": "店の店員",
+   "you": "おみやげを探す客",
+   "goal": "ほしい品を「〜で作られた」「〜語で書かれた」と説明して選ぶ",
+   "starter": "I'm looking for a cup made in Japan."
+  },
+  "translate": [
+   {
+    "line": 4,
+    "choices": [
+     "はい。カードに日本語で書いてあげます。",
+     "はい。日本語で書かれたカードが付いています。",
+     "はい。日本で書かれたカードが付いています。"
+    ],
+    "answer": 1,
+    "why": "written in Japanese が前の a card を「日本語で書かれた」と説明しています。"
+   },
+   {
+    "line": 1,
+    "choices": [
+     "申し訳ありません。どのかばんを見ているんですか？",
+     "申し訳ありません。どんなかばんですか？",
+     "申し訳ありません。どんなかばんがお好きですか？"
+    ],
+    "answer": 1,
+    "why": "What does it look like? は、見た目の特徴を聞く決まった言い方です。"
+   }
+  ]
+ },
+ {
+  "grammar": 55,
+  "title": "留守中の電話",
+  "place": "昼休みのあとの職場で、同僚どうしが電話の伝言を話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Did anyone call while I was out?",
+    "ja": "外に出ている間に、だれかから電話はあった？"
+   },
+   {
+    "who": "B",
+    "en": "Yes. Ms. Hill wants you to call her back.",
+    "ja": "うん。ヒルさんが、折り返し電話してほしいって。"
+   },
+   {
+    "who": "A",
+    "en": "OK. Is it about her order?",
+    "ja": "わかった。注文のことかな？"
+   },
+   {
+    "who": "B",
+    "en": "Yes. She wants us to send it tomorrow.",
+    "ja": "そう。明日送ってほしいんだって。"
+   },
+   {
+    "who": "A",
+    "en": "Tomorrow? Then I'll ask Tom to help me.",
+    "ja": "明日？ じゃあ、トムに手伝ってくれるよう頼むよ。"
+   },
+   {
+    "who": "B",
+    "en": "He's in a meeting. I'll tell him to come to your desk.",
+    "ja": "今は会議中だよ。あなたの机に行くように言っておくね。"
+   },
+   {
+    "who": "A",
+    "en": "Thanks. I'll call her now.",
+    "ja": "ありがとう。今、彼女に電話するよ。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "ヒルさんの用件は何ですか？",
+    "choices": [
+     "昼食の約束をしたい",
+     "トムと話したい",
+     "注文の品を明日送ってほしい"
+    ],
+    "answer": 2,
+    "why": "B が「She wants us to send it tomorrow」と伝えているから。"
+   },
+   {
+    "q": "「Ms. Hill wants you to call her back.」で、電話をかけ直すのはだれですか？",
+    "choices": [
+     "A (you)",
+     "ヒルさん",
+     "トム"
+    ],
+    "answer": 0,
+    "why": "want + 人 + to 〜 は「人に〜してほしい」で、する人は you だから。"
+   }
+  ],
+  "role": {
+   "ai": "同じ職場の人",
+   "you": "会議を準備する人",
+   "goal": "相手に頼みたいことと、ほかの人への伝言を 1 つずつ伝える",
+   "starter": "Can I ask you to check this list?"
+  },
+  "translate": [
+   {
+    "line": 5,
+    "choices": [
+     "今は会議中だよ。あなたの机に行くように言われたよ。",
+     "今は会議中だよ。あなたの机に行くように言っておくね。",
+     "今は会議中だよ。あなたが机に行くって言っておくね。"
+    ],
+    "answer": 1,
+    "why": "tell + 人 + to 〜 は「人に〜するように言う」。机に行くのは him、つまりトムです。"
+   },
+   {
+    "line": 0,
+    "choices": [
+     "外に出ている間に、だれかに電話した？",
+     "いつ外に出たか、だれか電話で聞いてきた？",
+     "外に出ている間に、だれかから電話はあった？"
+    ],
+    "answer": 2,
+    "why": "anyone が call の主語なので、電話をかけてきた人です。while は「〜の間に」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 26,
+  "title": "明日の山登り",
+  "place": "夜、友達どうしが電話で明日の山登りの相談をしている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Are we still going hiking tomorrow?",
+    "ja": "明日の山登り、行くよね？"
+   },
+   {
+    "who": "B",
+    "en": "Yes, if it doesn't rain.",
+    "ja": "うん、雨が降らなければね。"
+   },
+   {
+    "who": "A",
+    "en": "It'll be sunny, but the afternoon will be windy.",
+    "ja": "晴れるけど、午後は風が強くなるみたい。"
+   },
+   {
+    "who": "B",
+    "en": "Then let's start early because the top gets cold.",
+    "ja": "じゃあ早く出よう、頂上は寒くなるから。"
+   },
+   {
+    "who": "A",
+    "en": "OK. Although I hate mornings, I'll get up at five.",
+    "ja": "わかった。朝は苦手だけど、5 時に起きるよ。"
+   },
+   {
+    "who": "B",
+    "en": "Great! Call me when you leave home.",
+    "ja": "えらい！ 家を出るときに電話してね。"
+   },
+   {
+    "who": "A",
+    "en": "I will. Good night!",
+    "ja": "そうする。おやすみ！"
+   }
+  ],
+  "questions": [
+   {
+    "q": "2 人が早く出発するのはなぜですか？",
+    "choices": [
+     "朝のほうが電車がすいているから",
+     "頂上が寒くなるから",
+     "午後に雨が降るから"
+    ],
+    "answer": 1,
+    "why": "B が「because the top gets cold」と理由を言っているから。"
+   },
+   {
+    "q": "「Although I hate mornings, I'll get up at five.」の意味に合うものはどれですか？",
+    "choices": [
+     "朝が好きなので、5 時に起きる",
+     "朝が苦手なら、5 時に起きなくてよい",
+     "朝は苦手だが、それでも 5 時に起きる"
+    ],
+    "answer": 2,
+    "why": "although は「〜だけれども」と、逆の内容をつなぐから。"
+   }
+  ],
+  "role": {
+   "ai": "遊びにさそう友達",
+   "you": "さそわれた人",
+   "goal": "行ける条件と、行きたい場所の理由を伝えて約束を決める",
+   "starter": "I can go if I finish my homework."
+  },
+  "translate": [
+   {
+    "line": 1,
+    "choices": [
+     "うん、雨が降ってもね。",
+     "うん、雨が降らなければね。",
+     "うん、雨は降らないからね。"
+    ],
+    "answer": 1,
+    "why": "if は「もし〜なら」という条件。理由なら because、「〜ても」なら even if です。"
+   },
+   {
+    "line": 0,
+    "choices": [
+     "明日も、まだ山を登っているかな？",
+     "明日の山登り、予定どおり行くよね？",
+     "明日の山登り、まだ行きたくないの？"
+    ],
+    "answer": 1,
+    "why": "この still は「予定が変わらず今も」。be going で決まった予定を確かめています。"
+   }
+  ]
+ },
+ {
+  "grammar": 20,
+  "title": "いちばん軽いパソコン",
+  "place": "電器店で、客が店員にパソコンの相談をしている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Which is the lightest computer in this store?",
+    "ja": "この店でいちばん軽いパソコンはどれですか？"
+   },
+   {
+    "who": "B",
+    "en": "This one is. It's also the most popular.",
+    "ja": "こちらです。いちばん人気もあります。"
+   },
+   {
+    "who": "A",
+    "en": "How much is it?",
+    "ja": "いくらですか？"
+   },
+   {
+    "who": "B",
+    "en": "It's fifteen hundred dollars.",
+    "ja": "1500 ドルです。"
+   },
+   {
+    "who": "A",
+    "en": "Oh, that's too much for me. What's the cheapest one?",
+    "ja": "うわ、私には高すぎます。いちばん安いのはどれですか？"
+   },
+   {
+    "who": "B",
+    "en": "This blue one. But it's the heaviest of all.",
+    "ja": "この青いのです。でも、全部の中でいちばん重いですよ。"
+   },
+   {
+    "who": "A",
+    "en": "That's OK. I'll only use it at home.",
+    "ja": "大丈夫です。家でしか使わないので。"
+   },
+   {
+    "who": "B",
+    "en": "Then it's the best one for you.",
+    "ja": "それなら、お客様にはこれがいちばんですね。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "A が青いパソコンの重さを気にしないのはなぜですか？",
+    "choices": [
+     "家でしか使わないから",
+     "力が強いから",
+     "車で運ぶから"
+    ],
+    "answer": 0,
+    "why": "A が「I'll only use it at home」と言っているから。"
+   },
+   {
+    "q": "「It's the heaviest of all.」の意味に合うものはどれですか？",
+    "choices": [
+     "ほかの 1 台と同じ重さだ",
+     "とても重いが、もっと重いものもある",
+     "全部の中でいちばん重い"
+    ],
+    "answer": 2,
+    "why": "the + -est は「いちばん〜」、of all は「全部の中で」を表すから。"
+   }
+  ],
+  "role": {
+   "ai": "レストランの店員",
+   "you": "初めて来た客",
+   "goal": "いちばん人気の料理と、いちばん安い料理を聞いて注文する",
+   "starter": "What is the most popular dish here?"
+  },
+  "translate": [
+   {
+    "line": 0,
+    "choices": [
+     "この店に、もっと軽いパソコンはありますか？",
+     "この店でいちばん明るいパソコンはどれですか？",
+     "この店でいちばん軽いパソコンはどれですか？"
+    ],
+    "answer": 2,
+    "why": "the lightest は最上級で「いちばん」。B があとで重さの話をしています。"
+   },
+   {
+    "line": 4,
+    "choices": [
+     "うわ、私には重すぎます。いちばん安いのはどれですか？",
+     "うわ、私には高すぎます。もっと安くなりますか？",
+     "うわ、私には高すぎます。いちばん安いのはどれですか？"
+    ],
+    "answer": 2,
+    "why": "値段を聞いたあとの too much は「高すぎる」。the cheapest は「いちばん安い」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 21,
+  "title": "2 つ目のアパート",
+  "place": "アパートの部屋で、不動産屋の人が客を案内している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "This apartment is as big as the first one.",
+    "ja": "こちらの部屋は、1 つ目と同じ広さです。"
+   },
+   {
+    "who": "B",
+    "en": "Good. Is it as expensive as the first one?",
+    "ja": "いいですね。家賃も 1 つ目と同じくらい高いですか？"
+   },
+   {
+    "who": "A",
+    "en": "No, it's cheaper. The building is a little old.",
+    "ja": "いいえ、もっと安いです。建物が少し古いので。"
+   },
+   {
+    "who": "B",
+    "en": "How far is it from the station?",
+    "ja": "駅からはどのくらいですか？"
+   },
+   {
+    "who": "A",
+    "en": "Ten minutes on foot. The first one was five.",
+    "ja": "歩いて 10 分です。1 つ目は 5 分でした。"
+   },
+   {
+    "who": "B",
+    "en": "So it isn't as close as the first one.",
+    "ja": "では、1 つ目ほど近くはないんですね。"
+   },
+   {
+    "who": "A",
+    "en": "That's right. But this area is very quiet.",
+    "ja": "そうです。でも、このあたりはとても静かですよ。"
+   },
+   {
+    "who": "B",
+    "en": "I like quiet places. I'll take this one.",
+    "ja": "静かな所が好きです。こちらに決めます。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "B がこの部屋に決めたとき、気に入ったと言ったことは何ですか？",
+    "choices": [
+     "駅にいちばん近いこと",
+     "静かなこと",
+     "建物が新しいこと"
+    ],
+    "answer": 1,
+    "why": "B が「I like quiet places」と言って決めているから。"
+   },
+   {
+    "q": "「It isn't as close as the first one.」の意味に合うものはどれですか？",
+    "choices": [
+     "1 つ目の部屋ほど駅に近くない",
+     "1 つ目の部屋と同じくらい駅に近い",
+     "1 つ目の部屋より駅に近い"
+    ],
+    "answer": 0,
+    "why": "not as ... as は「〜ほど…ではない」という意味だから。"
+   }
+  ],
+  "role": {
+   "ai": "自転車屋の店員",
+   "you": "自転車を買う客",
+   "goal": "2 台の大きさや値段が同じくらいかを聞いて、1 台を選ぶ",
+   "starter": "Is this bike as big as the red one?"
+  },
+  "translate": [
+   {
+    "line": 0,
+    "choices": [
+     "こちらの部屋は、1 つ目と同じ広さです。",
+     "こちらの部屋は、1 つ目ほど広くないです。",
+     "こちらの部屋は、1 つ目より広いです。"
+    ],
+    "answer": 0,
+    "why": "as + 形容詞 + as は「同じくらい〜」。not が付くと「〜ほど…ない」です。"
+   },
+   {
+    "line": 7,
+    "choices": [
+     "静かな所みたいですね。こちらに決めます。",
+     "静かな所が好きです。こちらに決めます。",
+     "静かな所が好きです。ここの写真をとります。"
+    ],
+    "answer": 1,
+    "why": "I が主語の like は「好き」。take this one は「これに決める」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 51,
+  "title": "郵便局はどこ",
+  "place": "駅の出口で、旅行者が通りかかった人に道を聞いている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Excuse me. Do you know where the post office is?",
+    "ja": "すみません。郵便局がどこにあるか分かりますか？"
+   },
+   {
+    "who": "B",
+    "en": "Yes. It's behind that tall building.",
+    "ja": "はい。あの高い建物の裏です。"
+   },
+   {
+    "who": "A",
+    "en": "Thank you. Do you know what time it closes?",
+    "ja": "ありがとうございます。何時に閉まるか分かりますか？"
+   },
+   {
+    "who": "B",
+    "en": "I think it closes at five.",
+    "ja": "5 時に閉まると思います。"
+   },
+   {
+    "who": "A",
+    "en": "Can you tell me how long it takes to walk there?",
+    "ja": "そこまで歩いてどのくらいかかるか教えてもらえますか？"
+   },
+   {
+    "who": "B",
+    "en": "About ten minutes. You still have time.",
+    "ja": "10 分くらいです。まだ間に合いますよ。"
+   },
+   {
+    "who": "A",
+    "en": "Great. Thanks so much for your help.",
+    "ja": "よかった。本当にありがとうございます。"
+   },
+   {
+    "who": "B",
+    "en": "You're welcome. Have a good day!",
+    "ja": "どういたしまして。よい一日を！"
+   }
+  ],
+  "questions": [
+   {
+    "q": "郵便局はどこにありますか？",
+    "choices": [
+     "駅の中",
+     "駅から歩いて 1 時間の所",
+     "高い建物の裏"
+    ],
+    "answer": 2,
+    "why": "B が「It's behind that tall building」と答えているから。"
+   },
+   {
+    "q": "「Do you know where the post office is?」で is が最後にあるのはなぜですか？",
+    "choices": [
+     "昔のことを聞いているから",
+     "文の途中に入る疑問文は「主語 + 動詞」の順になるから",
+     "郵便局を強めているから"
+    ],
+    "answer": 1,
+    "why": "間接疑問では where のあとが the post office is と、ふつうの文の順になるから。"
+   }
+  ],
+  "role": {
+   "ai": "駅の案内係",
+   "you": "初めて来た旅行者",
+   "goal": "バス停の場所と、次のバスの時間を丁寧に聞き出す",
+   "starter": "Do you know where the bus stop is?"
+  },
+  "translate": [
+   {
+    "line": 2,
+    "choices": [
+     "ありがとうございます。今何時か分かりますか？",
+     "ありがとうございます。何時に閉まったか分かりますか？",
+     "ありがとうございます。何時に閉まるか分かりますか？"
+    ],
+    "answer": 2,
+    "why": "what time it closes が「何時に閉まるか」。closes は現在形です。"
+   },
+   {
+    "line": 5,
+    "choices": [
+     "10 分くらいです。まだ間に合いますよ。",
+     "10 分くらいです。まだ開いていませんよ。",
+     "10 分くらい前です。まだ間に合いますよ。"
+    ],
+    "answer": 0,
+    "why": "have time は「時間がある」。閉まるまでに着ける、という意味です。"
+   }
+  ]
+ },
+ {
+  "grammar": 4,
+  "title": "停電の夜",
+  "place": "朝の台所で、姉妹が昨日の夜の停電の話をしている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "What were you doing when the lights went out last night?",
+    "ja": "昨日の夜、電気が消えたとき何をしてた？"
+   },
+   {
+    "who": "B",
+    "en": "I was taking a bath! It was so dark.",
+    "ja": "お風呂に入ってた！ 真っ暗だったよ。"
+   },
+   {
+    "who": "A",
+    "en": "Oh, no! I was watching a movie.",
+    "ja": "うわあ！ 私は映画を見てた。"
+   },
+   {
+    "who": "B",
+    "en": "What about Dad? Was he home?",
+    "ja": "お父さんは？ 家にいた？"
+   },
+   {
+    "who": "A",
+    "en": "Yes. He was sleeping on the sofa.",
+    "ja": "うん。ソファーで寝てたよ。"
+   },
+   {
+    "who": "B",
+    "en": "Did he wake up?",
+    "ja": "起きた？"
+   },
+   {
+    "who": "A",
+    "en": "No. He heard about it this morning!",
+    "ja": "ううん。今朝になって聞いたんだよ！"
+   },
+   {
+    "who": "B",
+    "en": "That's just like Dad!",
+    "ja": "お父さんらしいね！"
+   }
+  ],
+  "questions": [
+   {
+    "q": "電気が消えたとき、お父さんは何をしていましたか？",
+    "choices": [
+     "ソファーで寝ていた",
+     "お風呂に入っていた",
+     "映画を見ていた"
+    ],
+    "answer": 0,
+    "why": "A が「He was sleeping on the sofa」と言っているから。"
+   },
+   {
+    "q": "「I was taking a bath!」は、どんなことを表していますか？",
+    "choices": [
+     "毎晩お風呂に入る習慣",
+     "そのとき、お風呂に入っている途中だったこと",
+     "これからお風呂に入る予定"
+    ],
+    "answer": 1,
+    "why": "was + -ing は、過去のある時点でしている途中だったことを表すから。"
+   }
+  ],
+  "role": {
+   "ai": "昨日電話した友達",
+   "you": "電話に出なかった人",
+   "goal": "昨日の夜、電話が鳴ったときに何をしていたかを説明する",
+   "starter": "Sorry, I was cooking when you called."
+  },
+  "translate": [
+   {
+    "line": 4,
+    "choices": [
+     "うん。ソファーで寝てたよ。",
+     "うん。ソファーで寝てるよ。",
+     "うん。ソファーで寝ようとしてたよ。"
+    ],
+    "answer": 0,
+    "why": "was sleeping は、そのとき「寝ている途中だった」ことを表します。"
+   },
+   {
+    "line": 7,
+    "choices": [
+     "お父さんらしいね！",
+     "お父さんのまねだね！",
+     "お父さんも好きだよね！"
+    ],
+    "answer": 0,
+    "why": "この like は「〜のような」。just like 〜 で「いかにも〜らしい」となります。"
+   }
+  ]
+ },
+ {
+  "grammar": 6,
+  "title": "1 週間続くせき",
+  "place": "病院で、患者が医者に体の具合を話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Hello. What seems to be the problem?",
+    "ja": "こんにちは。どうされましたか？"
+   },
+   {
+    "who": "B",
+    "en": "I've been coughing for a week.",
+    "ja": "1 週間ずっと、せきが出ているんです。"
+   },
+   {
+    "who": "A",
+    "en": "Do you have a fever?",
+    "ja": "熱はありますか？"
+   },
+   {
+    "who": "B",
+    "en": "No, but I haven't been sleeping well.",
+    "ja": "いいえ。でも、よく眠れていません。"
+   },
+   {
+    "who": "A",
+    "en": "Have you been taking any medicine?",
+    "ja": "何か薬は飲んでいますか？"
+   },
+   {
+    "who": "B",
+    "en": "Yes. I've been taking this since Monday.",
+    "ja": "はい。月曜日からこれを飲んでいます。"
+   },
+   {
+    "who": "A",
+    "en": "I see. I'll give you a stronger one.",
+    "ja": "わかりました。もっと強い薬を出しますね。"
+   },
+   {
+    "who": "B",
+    "en": "Thank you, doctor.",
+    "ja": "ありがとうございます、先生。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "B の具合について、正しいものはどれですか？",
+    "choices": [
+     "高い熱がある",
+     "頭がずっと痛い",
+     "よく眠れていない"
+    ],
+    "answer": 2,
+    "why": "B が「I haven't been sleeping well」と言っているから。"
+   },
+   {
+    "q": "「I've been coughing for a week.」の意味に合うものはどれですか？",
+    "choices": [
+     "1 週間前から今までずっと、せきが続いている",
+     "1 週間前に一度だけ、せきが出た",
+     "あと 1 週間は、せきが出るだろう"
+    ],
+    "answer": 0,
+    "why": "have been + -ing は、過去から今まで続いている動作を表すから。"
+   }
+  ],
+  "role": {
+   "ai": "語学学校の先生",
+   "you": "新しい生徒",
+   "goal": "英語などの習い事を、いつからどう続けているかを伝える",
+   "starter": "I've been studying English for three years."
+  },
+  "translate": [
+   {
+    "line": 3,
+    "choices": [
+     "いいえ。でも、このところよく眠れていません。",
+     "いいえ。でも、今はあまり眠くありません。",
+     "いいえ。でも、昨日は一度も寝ていません。"
+    ],
+    "answer": 0,
+    "why": "haven't been sleeping は、前から今まで続いていることを表します。"
+   },
+   {
+    "line": 0,
+    "choices": [
+     "こんにちは。何が見えていますか？",
+     "こんにちは。その問題は解決しましたか？",
+     "こんにちは。どうされましたか？"
+    ],
+    "answer": 2,
+    "why": "医者が患者に具合を聞く決まり文句。problem は体の悪いところです。"
+   }
+  ]
+ },
+ {
+  "grammar": 22,
+  "title": "もし大金が当たったら",
+  "place": "昼休みのカフェで、同僚の A、B (ベン)、C (リサ) が宝くじの話をしている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "What would you do if you won a million dollars, Ben?",
+    "ja": "ベン、もし 100 万ドル当たったら、どうする？"
+   },
+   {
+    "who": "B",
+    "en": "If I won that much, I would travel around the world.",
+    "ja": "そんなに当たったら、世界一周の旅をするな。"
+   },
+   {
+    "who": "A",
+    "en": "Would you leave your job?",
+    "ja": "仕事はやめる？"
+   },
+   {
+    "who": "B",
+    "en": "No. I'd get bored if I didn't work. How about you, Lisa?",
+    "ja": "ううん。働かなかったら退屈しちゃうよ。リサはどう？"
+   },
+   {
+    "who": "C",
+    "en": "If I had that money, I'd buy a house by the sea.",
+    "ja": "私にそのお金があったら、海のそばに家を買うな。"
+   },
+   {
+    "who": "A",
+    "en": "Then we'd visit you every summer! Right, Ben?",
+    "ja": "そしたら、毎年夏に遊びに行くよ！ ね、ベン？"
+   },
+   {
+    "who": "B",
+    "en": "Of course! But first, we have to buy a ticket.",
+    "ja": "もちろん！ でもまず、くじを買わないとね。"
+   },
+   {
+    "who": "C",
+    "en": "That's true! Let's buy one after work.",
+    "ja": "本当だね！ 仕事のあとに買おうよ。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "リサ (C) がお金を手に入れたらしたいことは何ですか？",
+    "choices": [
+     "世界一周の旅をする",
+     "海のそばに家を買う",
+     "自分のカフェを開く"
+    ],
+    "answer": 1,
+    "why": "C が「I'd buy a house by the sea」と言っているから。"
+   },
+   {
+    "q": "「If I had that money, ...」と言っているリサ (C) は、今そのお金を持っていますか？",
+    "choices": [
+     "持っていない",
+     "持っている",
+     "昔は持っていたが、使ってしまった"
+    ],
+    "answer": 0,
+    "why": "今の事実と違うことを想像するとき、if のあとを過去形の had にするから。"
+   }
+  ],
+  "role": {
+   "ai": "想像の話が好きな友達",
+   "you": "話し相手",
+   "goal": "もし 1 か月の休みがあったら何をするかを、2 つ話す",
+   "starter": "If I had a month off, I would go to Spain."
+  },
+  "translate": [
+   {
+    "line": 3,
+    "choices": [
+     "ううん。働いていないから退屈なんだ。リサはどう？",
+     "ううん。働かなかったら退屈しちゃうよ。リサはどう？",
+     "ううん。退屈したら働かないよ。リサはどう？"
+    ],
+    "answer": 1,
+    "why": "if I didn't work は「もし働かなかったら」という想像。今は働いています。"
+   },
+   {
+    "line": 6,
+    "choices": [
+     "もちろん！ でも、くじはもう買ってあるよ。",
+     "もちろん！ でも、くじは最初の人が買ってね。",
+     "もちろん！ でもまず、くじを買わないとね。"
+    ],
+    "answer": 2,
+    "why": "first は「まず」。have to は「〜しないといけない」で、まだ買っていません。"
+   }
+  ]
+ },
+ {
+  "grammar": 17,
+  "title": "料理の本を探して",
+  "place": "図書館で、利用者が係の人に本の相談をしている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Hi. I'm looking for a book that teaches easy cooking.",
+    "ja": "こんにちは。簡単な料理を教えてくれる本を探しています。"
+   },
+   {
+    "who": "B",
+    "en": "Sure. Is it for you?",
+    "ja": "はい。ご自分用ですか？"
+   },
+   {
+    "who": "A",
+    "en": "No. It's for a friend who lives alone.",
+    "ja": "いいえ。一人暮らしの友達のためです。"
+   },
+   {
+    "who": "B",
+    "en": "Then try this one. The writer cooks at a school.",
+    "ja": "では、こちらはどうでしょう。書いた人は学校の調理師です。"
+   },
+   {
+    "who": "A",
+    "en": "Does it have many pictures?",
+    "ja": "写真はたくさんありますか？"
+   },
+   {
+    "who": "B",
+    "en": "Yes. It has photos that show every step.",
+    "ja": "はい。手順を全部見せてくれる写真が載っています。"
+   },
+   {
+    "who": "A",
+    "en": "Perfect! I'll borrow it.",
+    "ja": "ぴったりです！ これを借ります。"
+   },
+   {
+    "who": "B",
+    "en": "Great. Can I see your library card?",
+    "ja": "よかったです。図書館カードを見せていただけますか？"
+   }
+  ],
+  "questions": [
+   {
+    "q": "A はだれのために本を探していますか？",
+    "choices": [
+     "料理を習い始めた自分の子ども",
+     "学校で働く先生",
+     "一人暮らしの友達"
+    ],
+    "answer": 2,
+    "why": "A が「It's for a friend who lives alone」と言っているから。"
+   },
+   {
+    "q": "「photos that show every step」の意味に合うものはどれですか？",
+    "choices": [
+     "すべての手順を見せてくれる写真",
+     "写真をとるときの手順",
+     "手順を見せてくれる人"
+    ],
+    "answer": 0,
+    "why": "that show every step が、前の photos を説明しているから。"
+   }
+  ],
+  "role": {
+   "ai": "近所に住む友達",
+   "you": "引っ越してきた人",
+   "goal": "「英語が話せる医者」など、条件に合う人や店を聞く",
+   "starter": "Do you know a doctor who speaks English?"
+  },
+  "translate": [
+   {
+    "line": 2,
+    "choices": [
+     "いいえ。一人暮らしの友達が書いた本です。",
+     "いいえ。一人暮らしをしたい友達のためです。",
+     "いいえ。一人暮らしの友達のためです。"
+    ],
+    "answer": 2,
+    "why": "who lives alone が a friend を説明しています。for は「〜のため」です。"
+   },
+   {
+    "line": 3,
+    "choices": [
+     "では、これを作ってみてください。書いた人は学校の調理師です。",
+     "では、こちらはどうでしょう。書いた人は料理学校の生徒です。",
+     "では、こちらはどうでしょう。書いた人は学校の調理師です。"
+    ],
+    "answer": 2,
+    "why": "try this one は「この本を試して」。cooks は動詞で「料理をする」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 35,
+  "title": "結婚式で会う家族",
+  "place": "結婚式で、B (エミ) が友達 (A) を、いとこ (C) に紹介する",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Who's the woman talking to Ken?",
+    "ja": "ケンと話している女の人はだれ？"
+   },
+   {
+    "who": "B",
+    "en": "That's my aunt. She lives in Canada.",
+    "ja": "私のおば。カナダに住んでるの。"
+   },
+   {
+    "who": "A",
+    "en": "And the man holding a baby?",
+    "ja": "じゃあ、赤ちゃんを抱いている男の人は？"
+   },
+   {
+    "who": "B",
+    "en": "He's my cousin. Come on. Mike, this is my friend Sara.",
+    "ja": "私のいとこ。おいでよ。マイク、こちらは友達のサラ。"
+   },
+   {
+    "who": "C",
+    "en": "Hi, Sara. Nice to meet you. This is my son, Leo.",
+    "ja": "やあ、サラ。はじめまして。この子は息子のレオだよ。"
+   },
+   {
+    "who": "A",
+    "en": "He's so cute! Is the girl sleeping over there your daughter?",
+    "ja": "かわいい！ 向こうで寝ている女の子は娘さんですか？"
+   },
+   {
+    "who": "C",
+    "en": "No, she's Emi's little sister. She ate too much cake.",
+    "ja": "いや、エミの妹だよ。ケーキを食べすぎたんだ。"
+   },
+   {
+    "who": "A",
+    "en": "Ha ha! You have a fun family, Emi.",
+    "ja": "あはは！ 楽しい家族だね、エミ。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "ケンと話しているのはだれですか？",
+    "choices": [
+     "B のいとこ",
+     "B のおば",
+     "B の姉"
+    ],
+    "answer": 1,
+    "why": "A の質問に、B が「That's my aunt」と答えているから。"
+   },
+   {
+    "q": "「the man holding a baby」の holding a baby は、何をしていますか？",
+    "choices": [
+     "男の人がこれからすることを言っている",
+     "赤ちゃんがしていることを言っている",
+     "どの男の人かを説明している"
+    ],
+    "answer": 2,
+    "why": "holding a baby が、後ろから the man を「赤ちゃんを抱いている」と説明しているから。"
+   }
+  ],
+  "role": {
+   "ai": "転校してきた生徒",
+   "you": "クラスの案内役",
+   "goal": "教室や校庭にいる人を「〜している人」と説明して紹介する",
+   "starter": "The girl reading a book is Yuki."
+  },
+  "translate": [
+   {
+    "line": 0,
+    "choices": [
+     "ケンが話したがっている女の人はだれ？",
+     "女の人はケンとだれの話をしているの？",
+     "ケンと話している女の人はだれ？"
+    ],
+    "answer": 2,
+    "why": "talking to Ken が後ろから the woman を「ケンと話している」と説明しています。"
+   },
+   {
+    "line": 2,
+    "choices": [
+     "じゃあ、赤ちゃんを抱いている男の人は？",
+     "じゃあ、男の人が抱いているのは赤ちゃん？",
+     "じゃあ、あの男の人が赤ちゃんを抱くの？"
+    ],
+    "answer": 0,
+    "why": "前の質問の Who's が省かれています。holding a baby は the man の説明です。"
+   }
+  ]
+ },
+ {
+  "grammar": 49,
+  "title": "宿題が終わってから",
+  "place": "日曜日の家で、娘 (A) が母 (B) と兄のトム (C) に話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Mom, can I go to Mika's house?",
+    "ja": "お母さん、ミカの家に行っていい？"
+   },
+   {
+    "who": "B",
+    "en": "Not yet, Amy. Finish your homework first.",
+    "ja": "まだだめよ、エイミー。先に宿題を終わらせなさい。"
+   },
+   {
+    "who": "A",
+    "en": "But you let Tom go out this morning!",
+    "ja": "でも、今朝トムは出かけさせてあげたじゃない！"
+   },
+   {
+    "who": "C",
+    "en": "I helped Mom first! She had me wash the car.",
+    "ja": "先にお母さんを手伝ったんだよ！ 車を洗ってって言われてね。"
+   },
+   {
+    "who": "A",
+    "en": "Mom, you always make me study on Sundays.",
+    "ja": "お母さん、日曜日はいつも私に勉強させるんだから。"
+   },
+   {
+    "who": "B",
+    "en": "Only for an hour. Then I'll let you go.",
+    "ja": "1 時間だけよ。そしたら行かせてあげる。"
+   },
+   {
+    "who": "C",
+    "en": "I can help you with your homework, Amy.",
+    "ja": "宿題、手伝ってあげるよ、エイミー。"
+   },
+   {
+    "who": "A",
+    "en": "Really? Thanks, Tom!",
+    "ja": "本当？ ありがとう、トム！"
+   },
+   {
+    "who": "B",
+    "en": "That's nice, but let her do it herself, Tom.",
+    "ja": "いいわね。でも、自分でやらせてあげてね、トム。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "トム (C) は出かける前に何をしましたか？",
+    "choices": [
+     "車を洗った",
+     "宿題を終わらせた",
+     "ミカに電話した"
+    ],
+    "answer": 0,
+    "why": "トムが「She had me wash the car」と言っているから。"
+   },
+   {
+    "q": "「Mom, you always make me study on Sundays.」の make には、どんな気持ちが出ていますか？",
+    "choices": [
+     "勉強してよいと許してもらった",
+     "いやでも勉強させられている",
+     "勉強を手伝ってもらっている"
+    ],
+    "answer": 1,
+    "why": "make + 人 + 動詞の原形は「(無理にでも) 〜させる」という意味だから。"
+   }
+  ],
+  "role": {
+   "ai": "きびしい親",
+   "you": "自由がほしい子ども",
+   "goal": "友達と出かけさせてほしいと頼み、させられている事を話す",
+   "starter": "Please let me go to the concert."
+  },
+  "translate": [
+   {
+    "line": 3,
+    "choices": [
+     "先にお母さんを手伝ったんだよ！ これから車も洗うけどね。",
+     "先にお母さんを手伝ったんだよ！ 車は洗ってもらったけどね。",
+     "先にお母さんを手伝ったんだよ！ 車を洗ってって言われてね。"
+    ],
+    "answer": 2,
+    "why": "had me wash は「私に洗わせた」。洗ったのは me、つまりトムです。"
+   },
+   {
+    "line": 8,
+    "choices": [
+     "いいわね。でも、あの子の代わりにやってあげてね、トム。",
+     "いいわね。でも、あなたも自分の宿題をやってね、トム。",
+     "いいわね。でも、自分でやらせてあげてね、トム。"
+    ],
+    "answer": 2,
+    "why": "let her do は「彼女にやらせる」。herself なので、するのはエイミー本人です。"
+   }
+  ]
+ },
+ {
+  "grammar": 24,
+  "title": "ロンドンの友達と",
+  "place": "ビデオ通話で、日本の友達とロンドンに住む友達が話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "How's your new life in London?",
+    "ja": "ロンドンの新しい生活はどう？"
+   },
+   {
+    "who": "B",
+    "en": "It's fun, but I wish I spoke better English.",
+    "ja": "楽しいけど、もっと上手に英語が話せたらなあ。"
+   },
+   {
+    "who": "A",
+    "en": "You're doing fine. Do you have any friends there?",
+    "ja": "うまくやってるよ。そっちに友達はいる？"
+   },
+   {
+    "who": "B",
+    "en": "A few. But I wish you were here.",
+    "ja": "何人かね。でも、あなたがここにいてくれたらなあ。"
+   },
+   {
+    "who": "A",
+    "en": "Me, too! I wish I had more vacation days.",
+    "ja": "私もそう思う！ もっと休みがあればなあ。"
+   },
+   {
+    "who": "B",
+    "en": "Then let's talk every Sunday.",
+    "ja": "じゃあ、毎週日曜日に話そうよ。"
+   },
+   {
+    "who": "A",
+    "en": "Great idea! Same time next week?",
+    "ja": "いいね！ 来週も同じ時間でいい？"
+   },
+   {
+    "who": "B",
+    "en": "Yes. Talk to you then!",
+    "ja": "うん。またそのときね！"
+   }
+  ],
+  "questions": [
+   {
+    "q": "2 人は何をすることにしましたか？",
+    "choices": [
+     "毎週日曜日に話す",
+     "来週ロンドンで会う",
+     "いっしょに英語を習う"
+    ],
+    "answer": 0,
+    "why": "B の「let's talk every Sunday」に、A が賛成しているから。"
+   },
+   {
+    "q": "「I wish you were here.」から分かることはどれですか？",
+    "choices": [
+     "A は今、B のそばにいる",
+     "A はもうすぐ B の所に着く",
+     "A は今、B のそばにいない"
+    ],
+    "answer": 2,
+    "why": "I wish + 過去形は、今の事実と違う願いを表すから。"
+   }
+  ],
+  "role": {
+   "ai": "話を聞いてくれる友達",
+   "you": "悩みのある人",
+   "goal": "今の生活で「こうだったらいいのに」と思う事を 2 つ話す",
+   "starter": "I wish I had more free time."
+  },
+  "translate": [
+   {
+    "line": 3,
+    "choices": [
+     "何人かね。でも、あなたもここに来るんだよね。",
+     "何人かね。でも、あなたがここにいてくれたらなあ。",
+     "ほとんどいないよ。でも、あなたがここにいてよかった。"
+    ],
+    "answer": 1,
+    "why": "a few は「少しはいる」。I wish + 過去形は、今かなわない願いです。"
+   },
+   {
+    "line": 6,
+    "choices": [
+     "いいね！ 来週は時間を変えてもいい？",
+     "いいね！ 先週も同じ時間だったよね？",
+     "いいね！ 来週も同じ時間でいい？"
+    ],
+    "answer": 2,
+    "why": "Is the ... OK? などが省かれた形。same time は「同じ時間」、next week は「来週」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 7,
+  "title": "遅れた朝",
+  "place": "朝の職場で、会議に遅れた人が同僚と話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "You missed the start of the meeting. What happened?",
+    "ja": "会議の始まりにいなかったね。どうしたの？"
+   },
+   {
+    "who": "B",
+    "en": "When I got to the station, my train had already left.",
+    "ja": "駅に着いたら、電車がもう出てしまっていたんだ。"
+   },
+   {
+    "who": "A",
+    "en": "Oh, no. Why didn't you call me?",
+    "ja": "それは大変。どうして電話してくれなかったの？"
+   },
+   {
+    "who": "B",
+    "en": "I couldn't. I had left my phone at home.",
+    "ja": "できなかったんだ。電話を家に置いてきちゃって。"
+   },
+   {
+    "who": "A",
+    "en": "What a morning! Did you hear Ken's talk?",
+    "ja": "ひどい朝だったね！ ケンの発表は聞けた？"
+   },
+   {
+    "who": "B",
+    "en": "No. He had already finished when I came in.",
+    "ja": "ううん。ぼくが入ったときには、もう終わってた。"
+   },
+   {
+    "who": "A",
+    "en": "Don't worry. I took notes for you.",
+    "ja": "大丈夫。あなたのためにメモを取っておいたよ。"
+   },
+   {
+    "who": "B",
+    "en": "Thank you! You're the best.",
+    "ja": "ありがとう！ 本当に助かるよ。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "B が電話をしなかったのはなぜですか？",
+    "choices": [
+     "電車の中だったから",
+     "電話を家に忘れたから",
+     "A の番号を知らなかったから"
+    ],
+    "answer": 1,
+    "why": "B が「I had left my phone at home」と言っているから。"
+   },
+   {
+    "q": "「When I got to the station, my train had already left.」で、先に起きたのはどちらですか？",
+    "choices": [
+     "B が駅に着いた",
+     "2 つは同時に起きた",
+     "電車が出た"
+    ],
+    "answer": 2,
+    "why": "had left は、駅に着いたときより前に起きたことを表すから。"
+   }
+  ],
+  "role": {
+   "ai": "待っていた友達",
+   "you": "映画に遅れた人",
+   "goal": "着いたときにはもう何が終わっていたかを話し、謝る",
+   "starter": "Sorry! When I got there, the movie had started."
+  },
+  "translate": [
+   {
+    "line": 5,
+    "choices": [
+     "ううん。終わる前に、ぼくは部屋を出たんだ。",
+     "ううん。ぼくが入ったときには、もう終わってた。",
+     "ううん。ぼくが入ったら、すぐに終わった。"
+    ],
+    "answer": 1,
+    "why": "had already finished は、部屋に入ったときより前に終わっていたことを表します。"
+   },
+   {
+    "line": 4,
+    "choices": [
+     "大変な朝だったね！ ケンと話はできた？",
+     "大変な朝だったね！ ケンの発表は聞けた？",
+     "すてきな朝だったね！ ケンの発表は聞けた？"
+    ],
+    "answer": 1,
+    "why": "What a 〜! はよい事にも悪い事にも使います。ここでは B の災難への言葉です。"
+   }
+  ]
+ },
+ {
+  "grammar": 58,
+  "title": "財布がない",
+  "place": "公園で、友達どうしがなくした財布の話をしている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "I can't find my wallet!",
+    "ja": "財布が見つからない！"
+   },
+   {
+    "who": "B",
+    "en": "You must have left it at the restaurant.",
+    "ja": "きっとレストランに忘れたんだよ。"
+   },
+   {
+    "who": "A",
+    "en": "No. I paid for the bus after lunch.",
+    "ja": "ちがうよ。昼食のあと、バス代を払ったもの。"
+   },
+   {
+    "who": "B",
+    "en": "Then you may have dropped it on the bus.",
+    "ja": "じゃあ、バスで落としたのかもしれないね。"
+   },
+   {
+    "who": "A",
+    "en": "Oh, no. I should have checked my seat.",
+    "ja": "ああ、しまった。座席を確かめればよかった。"
+   },
+   {
+    "who": "B",
+    "en": "Let's call the bus company right now.",
+    "ja": "今すぐバス会社に電話しよう。"
+   },
+   {
+    "who": "A",
+    "en": "Good idea. Someone may have found it.",
+    "ja": "そうだね。だれかが見つけてくれたかもしれないし。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "レストランに忘れたのではないと分かるのはなぜですか？",
+    "choices": [
+     "昼食のあとにバス代を払ったから",
+     "レストランに電話して聞いたから",
+     "昼食代を友達が払ったから"
+    ],
+    "answer": 0,
+    "why": "A が「I paid for the bus after lunch」と言っているから。"
+   },
+   {
+    "q": "「I should have checked my seat.」から分かることはどれですか？",
+    "choices": [
+     "A は座席を確かめた",
+     "A は座席を確かめなかったので、悔やんでいる",
+     "A はこれから座席を確かめに行く"
+    ],
+    "answer": 1,
+    "why": "should have + 過去分詞は「〜すべきだった (のにしなかった)」という意味だから。"
+   }
+  ],
+  "role": {
+   "ai": "心配してくれる友達",
+   "you": "かぎをなくした人",
+   "goal": "どこでなくしたかを推測し、すればよかった事を話す",
+   "starter": "I must have left my key at school."
+  },
+  "translate": [
+   {
+    "line": 3,
+    "choices": [
+     "じゃあ、きっとバスで落としたんだね。",
+     "じゃあ、バスで落とすかもしれないね。",
+     "じゃあ、バスで落としたのかもしれないね。"
+    ],
+    "answer": 2,
+    "why": "may have + 過去分詞は「〜したかもしれない」。「きっと」なら must have です。"
+   },
+   {
+    "line": 2,
+    "choices": [
+     "ちがうよ。バスを降りたあと、昼食代を払ったもの。",
+     "ちがうよ。昼食のあと、バス代を払ったもの。",
+     "ちがうよ。昼食の前に、バス代を払ったもの。"
+    ],
+    "answer": 1,
+    "why": "pay for the bus は「バス代を払う」。それが after lunch、昼食のあとです。"
+   }
+  ]
+ },
+ {
+  "grammar": 18,
+  "title": "町が見える丘",
+  "place": "旅行先の町で、旅行者がホテルの人におすすめを聞いている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Is there a place where I can see the whole town?",
+    "ja": "町全体が見える場所はありますか？"
+   },
+   {
+    "who": "B",
+    "en": "Yes. Go to the hill where the old church stands.",
+    "ja": "はい。古い教会が立っている丘へ行ってください。"
+   },
+   {
+    "who": "A",
+    "en": "What's the best time to go?",
+    "ja": "行くのにいちばんいい時間は？"
+   },
+   {
+    "who": "B",
+    "en": "Around six. That's the time when the lights come on.",
+    "ja": "6 時ごろです。明かりがつく時間なんです。"
+   },
+   {
+    "who": "A",
+    "en": "Is that the reason why everyone has a camera?",
+    "ja": "だから、みんなカメラを持っているんですか？"
+   },
+   {
+    "who": "B",
+    "en": "Yes! It's a famous view.",
+    "ja": "そうなんです！ 有名な景色なんですよ。"
+   },
+   {
+    "who": "A",
+    "en": "Then I'll go this evening. Thank you!",
+    "ja": "じゃあ、今日の夕方に行きます。ありがとう！"
+   },
+   {
+    "who": "B",
+    "en": "Enjoy your evening!",
+    "ja": "すてきな夕べを！"
+   }
+  ],
+  "questions": [
+   {
+    "q": "6 時ごろに行くとよいのはなぜですか？",
+    "choices": [
+     "教会が開くから",
+     "人が少ないから",
+     "町の明かりがつくから"
+    ],
+    "answer": 2,
+    "why": "B が「That's the time when the lights come on」と言っているから。"
+   },
+   {
+    "q": "「the hill where the old church stands」の意味に合うものはどれですか？",
+    "choices": [
+     "丘の上から見える古い教会",
+     "古い教会が立っている丘",
+     "古い教会へ行く時間"
+    ],
+    "answer": 1,
+    "why": "where the old church stands が、場所を表す the hill を説明しているから。"
+   }
+  ],
+  "role": {
+   "ai": "観光に来た外国人",
+   "you": "町に住む人",
+   "goal": "食事ができる所や買い物ができる所など、町の場所を紹介する",
+   "starter": "This is a place where you can eat good fish."
+  },
+  "translate": [
+   {
+    "line": 3,
+    "choices": [
+     "6 時ごろです。明かりがつく時間なんです。",
+     "6 時ごろです。時間になったら明かりをつけてください。",
+     "6 時ごろです。明かりが消える時間なんです。"
+    ],
+    "answer": 0,
+    "why": "when 以下が the time を説明しています。come on は「(明かりが) つく」です。"
+   },
+   {
+    "line": 7,
+    "choices": [
+     "すてきな夕べを！",
+     "夕方にお会いしましょう！",
+     "すてきな夕方でしたね！"
+    ],
+    "answer": 0,
+    "why": "Enjoy 〜! は「〜を楽しんで」と、これからの時間について言うあいさつです。"
+   }
+  ]
+ },
+ {
+  "grammar": 56,
+  "title": "姉への贈り物",
+  "place": "雑貨店で、客が店員に贈り物の相談をしている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "I need a present for my sister, who loves coffee.",
+    "ja": "姉への贈り物を探しています。コーヒーが大好きなんです。"
+   },
+   {
+    "who": "B",
+    "en": "How about this cup? It's very popular.",
+    "ja": "このカップはいかがですか？ とても人気です。"
+   },
+   {
+    "who": "A",
+    "en": "It's cute, but she has a lot of cups.",
+    "ja": "かわいいけど、カップはたくさん持っているんです。"
+   },
+   {
+    "who": "B",
+    "en": "I see. Does she make coffee at home?",
+    "ja": "そうですか。おうちでコーヒーをいれますか？"
+   },
+   {
+    "who": "A",
+    "en": "Yes. What she really needs is a good coffee maker.",
+    "ja": "はい。姉に本当に必要なのは、いいコーヒーメーカーなんです。"
+   },
+   {
+    "who": "B",
+    "en": "This one, which came in yesterday, is easy to use.",
+    "ja": "こちらは昨日入ったばかりで、使いやすいですよ。"
+   },
+   {
+    "who": "A",
+    "en": "That's exactly what I wanted! I'll take it.",
+    "ja": "まさにそういうのがほしかったんです！ それにします。"
+   },
+   {
+    "who": "B",
+    "en": "Great. I'll put it in a nice box.",
+    "ja": "ありがとうございます。すてきな箱にお入れしますね。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "A は何を買うことにしましたか？",
+    "choices": [
+     "コーヒーメーカー",
+     "人気のカップ",
+     "コーヒー豆"
+    ],
+    "answer": 0,
+    "why": "B が見せたコーヒーメーカーに、A が「I'll take it」と言っているから。"
+   },
+   {
+    "q": "「That's exactly what I wanted!」の what I wanted の意味はどれですか？",
+    "choices": [
+     "私が何をほしかったか、という質問",
+     "私がほしくなかったもの",
+     "私がほしかったもの"
+    ],
+    "answer": 2,
+    "why": "この what は「〜するもの・こと」という意味の関係代名詞だから。"
+   }
+  ],
+  "role": {
+   "ai": "相談に乗る店員",
+   "you": "贈り物を探す客",
+   "goal": "贈る相手を紹介し、本当にほしいものを説明して品を選ぶ",
+   "starter": "What I want is something for my father."
+  },
+  "translate": [
+   {
+    "line": 5,
+    "choices": [
+     "こちらは、昨日来た人にも使いやすかったですよ。",
+     "こちらは、昨日使ってみたら簡単でしたよ。",
+     "こちらは昨日入ったばかりで、使いやすいですよ。"
+    ],
+    "answer": 2,
+    "why": "which came in yesterday は This one の説明で、品物が昨日店に入ったことです。"
+   },
+   {
+    "line": 1,
+    "choices": [
+     "このカップはいかがですか？ とても人気です。",
+     "このカップはどう使うんですか？ とても人気です。",
+     "このカップはどうでしたか？ とても人気です。"
+    ],
+    "answer": 0,
+    "why": "How about 〜? は「〜はどうですか」とすすめる言い方です。"
+   }
+  ]
+ },
+ {
+  "grammar": 47,
+  "title": "時間がない",
+  "place": "会議室で、同僚の A、B (ダン)、C (ユキ) が催しの準備をしている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "We're running out of time. The event is next week.",
+    "ja": "もう時間がなくなってきたよ。催しは来週だ。"
+   },
+   {
+    "who": "B",
+    "en": "And we need a game for the kids. Any ideas, Yuki?",
+    "ja": "それに、子ども向けのゲームがいるね。何か案はある、ユキ？"
+   },
+   {
+    "who": "C",
+    "en": "Not yet. Can we put off the event?",
+    "ja": "まだなの。催しを延期できないかな？"
+   },
+   {
+    "who": "A",
+    "en": "No, we can't. We already sent the invitations.",
+    "ja": "無理だよ。もう招待状を送っちゃった。"
+   },
+   {
+    "who": "B",
+    "en": "Then how about a picture quiz?",
+    "ja": "じゃあ、絵のクイズはどう？"
+   },
+   {
+    "who": "C",
+    "en": "I like it! How did you come up with that, Dan?",
+    "ja": "いいね！ どうやって思いついたの、ダン？"
+   },
+   {
+    "who": "B",
+    "en": "My kids love quizzes. I'll make one tonight.",
+    "ja": "うちの子がクイズ好きなんだ。今夜作るよ。"
+   },
+   {
+    "who": "A",
+    "en": "Thanks, Dan! That will save us.",
+    "ja": "ありがとう、ダン！ それで助かるよ。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "催しを延期できないのはなぜですか？",
+    "choices": [
+     "絵のクイズがもうできているから",
+     "もう招待状を送ったから",
+     "子どもたちが楽しみにしているから"
+    ],
+    "answer": 1,
+    "why": "A が「We already sent the invitations」と言っているから。"
+   },
+   {
+    "q": "「We're running out of time.」の意味に合うものはどれですか？",
+    "choices": [
+     "時間がなくなってきた",
+     "外で走る時間だ",
+     "時間はまだたくさんある"
+    ],
+    "answer": 0,
+    "why": "run out of 〜 は「〜を使い切る、〜がなくなる」という意味だから。"
+   }
+  ],
+  "role": {
+   "ai": "同じ係の仲間",
+   "you": "文化祭の係の学生",
+   "goal": "足りない物を伝え、延期するか新しい案を出すかを決める",
+   "starter": "We're running out of paper."
+  },
+  "translate": [
+   {
+    "line": 2,
+    "choices": [
+     "まだなの。催しを中止できないかな？",
+     "まだなの。催しを延期できないかな？",
+     "まだなの。催しを早められないかな？"
+    ],
+    "answer": 1,
+    "why": "put off は「延期する」。やめるなら call off です。"
+   },
+   {
+    "line": 5,
+    "choices": [
+     "いいね！ どうやってここに来たの、ダン？",
+     "いいね！ どうやって思いついたの、ダン？",
+     "いいね！ いつそれを終わらせたの、ダン？"
+    ],
+    "answer": 1,
+    "why": "come up with は「〜を思いつく」。that は絵のクイズの案です。"
+   }
+  ]
+ },
+ {
+  "grammar": 50,
+  "title": "テントの外の音",
+  "place": "夜のテントの中で、友達の A (トム)、B、C (ミア) が話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Wake up, you two! I heard something move outside.",
+    "ja": "起きて、2 人とも！ 外で何かが動く音がした。"
+   },
+   {
+    "who": "B",
+    "en": "It's just the wind, Tom.",
+    "ja": "ただの風だよ、トム。"
+   },
+   {
+    "who": "C",
+    "en": "No, listen. Can you hear someone walking?",
+    "ja": "ちがうよ、聞いて。だれかが歩いているのが聞こえない？"
+   },
+   {
+    "who": "B",
+    "en": "Yes, I can. Now I'm scared.",
+    "ja": "うん、聞こえる。こわくなってきた。"
+   },
+   {
+    "who": "A",
+    "en": "I'll look. Oh, I see a deer eating our bread!",
+    "ja": "見てみる。あっ、シカがぼくらのパンを食べてる！"
+   },
+   {
+    "who": "B",
+    "en": "That's our breakfast! Did you leave it on the table, Mia?",
+    "ja": "朝ごはんなのに！ テーブルに置いたままにしたの、ミア？"
+   },
+   {
+    "who": "C",
+    "en": "Sorry. I forgot to put it away.",
+    "ja": "ごめん。しまうのを忘れてた。"
+   },
+   {
+    "who": "A",
+    "en": "It's OK, Mia. Let's take a picture of the deer!",
+    "ja": "いいよ、ミア。シカの写真をとろう！"
+   }
+  ],
+  "questions": [
+   {
+    "q": "外にいたのは何ですか？",
+    "choices": [
+     "道に迷った人",
+     "友達の犬",
+     "パンを食べているシカ"
+    ],
+    "answer": 2,
+    "why": "A が「I see a deer eating our bread」と言っているから。"
+   },
+   {
+    "q": "「Can you hear someone walking?」で、歩いているのはだれですか？",
+    "choices": [
+     "you (B)",
+     "someone (だれか)",
+     "I (C)"
+    ],
+    "answer": 1,
+    "why": "hear + 人 + -ing は「人が〜しているのが聞こえる」で、する人は someone だから。"
+   }
+  ],
+  "role": {
+   "ai": "話を聞く警察官",
+   "you": "窓から見ていた人",
+   "goal": "昨日の夜に見た事や聞いた音を、くわしく説明する",
+   "starter": "I saw a man run out of the shop."
+  },
+  "translate": [
+   {
+    "line": 4,
+    "choices": [
+     "見てみる。あっ、シカがぼくらのパンを食べてる！",
+     "見てみる。あっ、だれかがシカとパンを食べてる！",
+     "見てみる。あっ、シカがぼくらのパンを食べたがってる！"
+    ],
+    "answer": 0,
+    "why": "see + 目的語 + -ing は「〜がしているところが見える」。食べているのはシカです。"
+   },
+   {
+    "line": 6,
+    "choices": [
+     "ごめん。しまったことを忘れてた。",
+     "ごめん。捨てるのを忘れてた。",
+     "ごめん。しまうのを忘れてた。"
+    ],
+    "answer": 2,
+    "why": "forget to 〜 は「〜し忘れる」。put away は「片づける、しまう」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 37,
+  "title": "道で見つけた子犬",
+  "place": "朝の通学バスで、友達どうしが昨日の出来事を話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Walking home yesterday, I found a little dog.",
+    "ja": "昨日、歩いて帰る途中で、小さな犬を見つけたんだ。"
+   },
+   {
+    "who": "B",
+    "en": "Really? Was it all alone?",
+    "ja": "本当？ ひとりぼっちだったの？"
+   },
+   {
+    "who": "A",
+    "en": "Yes. Not knowing what to do, I went to the police.",
+    "ja": "うん。どうしたらいいか分からなくて、警察に行ったよ。"
+   },
+   {
+    "who": "B",
+    "en": "That was a good idea. What happened then?",
+    "ja": "それはよかったね。それからどうなったの？"
+   },
+   {
+    "who": "A",
+    "en": "Seeing the dog, a woman there started to cry.",
+    "ja": "そこにいた女の人が、犬を見て泣き出したんだ。"
+   },
+   {
+    "who": "B",
+    "en": "Oh! Was it her dog?",
+    "ja": "えっ！ その人の犬だったの？"
+   },
+   {
+    "who": "A",
+    "en": "Yes. She thanked me again and again.",
+    "ja": "そう。何度もお礼を言われたよ。"
+   },
+   {
+    "who": "B",
+    "en": "What a nice story!",
+    "ja": "すてきな話だね！"
+   }
+  ],
+  "questions": [
+   {
+    "q": "女の人が泣き出したのはなぜですか？",
+    "choices": [
+     "自分の犬が見つかったから",
+     "犬にかまれたから",
+     "A に怒られたから"
+    ],
+    "answer": 0,
+    "why": "犬を見て泣き、それが自分の犬だったと分かるから。"
+   },
+   {
+    "q": "「Not knowing what to do, I went to the police.」の前半の意味はどれですか？",
+    "choices": [
+     "どうしたらいいか分かっていたのに",
+     "どうしたらいいか教えるために",
+     "どうしたらいいか分からなかったので"
+    ],
+    "answer": 2,
+    "why": "分詞構文の Not knowing が、警察に行った理由を表しているから。"
+   }
+  ],
+  "role": {
+   "ai": "話を聞く友達",
+   "you": "昨日外出した人",
+   "goal": "歩いているときに見た物と、そのあとした事を話す",
+   "starter": "Walking in the park, I saw an old friend."
+  },
+  "translate": [
+   {
+    "line": 4,
+    "choices": [
+     "そこで泣いていた女の人が、犬を見つけたんだ。",
+     "そこにいた女の人を見て、犬が鳴き出したんだ。",
+     "そこにいた女の人が、犬を見て泣き出したんだ。"
+    ],
+    "answer": 2,
+    "why": "Seeing と started の主語は、どちらも a woman。犬を見たあとで泣き始めました。"
+   },
+   {
+    "line": 6,
+    "choices": [
+     "そう。何度もお礼を言ったよ。",
+     "そう。何度もお礼を言われたよ。",
+     "そう。もう一度お礼を言われたよ。"
+    ],
+    "answer": 1,
+    "why": "主語は She で、お礼を言ったのは女の人。again and again は「何度も」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 57,
+  "title": "1 時間待ったバス",
+  "place": "映画館で、遅れてきた A (マリ) が友達の B と C に話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Sorry I'm late! I had been waiting for an hour when the bus came.",
+    "ja": "遅れてごめん！ 1 時間待って、やっとバスが来たんだ。"
+   },
+   {
+    "who": "B",
+    "en": "An hour? Why was it so late?",
+    "ja": "1 時間も？ どうしてそんなに遅れたの？"
+   },
+   {
+    "who": "A",
+    "en": "It had been snowing all morning, so traffic was slow.",
+    "ja": "午前中ずっと雪が降っていて、車がなかなか進まなかったんだ。"
+   },
+   {
+    "who": "C",
+    "en": "You poor thing, Mari! Do you want a hot drink?",
+    "ja": "大変だったね、マリ！ 温かい飲み物でもどう？"
+   },
+   {
+    "who": "A",
+    "en": "Yes, please. Did I miss the movie?",
+    "ja": "うん、お願い。映画はもう始まっちゃった？"
+   },
+   {
+    "who": "B",
+    "en": "No. It starts in ten minutes.",
+    "ja": "ううん。10 分後に始まるよ。"
+   },
+   {
+    "who": "A",
+    "en": "Great! Had you two been waiting long when I got here?",
+    "ja": "よかった！ 私が着いたとき、2 人は長く待ってたの？"
+   },
+   {
+    "who": "C",
+    "en": "No, only five minutes. Let's go in!",
+    "ja": "ううん、5 分だけだよ。中に入ろう！"
+   }
+  ],
+  "questions": [
+   {
+    "q": "バスが遅れたのはなぜですか？",
+    "choices": [
+     "運転手が道をまちがえたから",
+     "雪で車が進みにくかったから",
+     "バスがこわれたから"
+    ],
+    "answer": 1,
+    "why": "A が「It had been snowing all morning, so traffic was slow」と言っているから。"
+   },
+   {
+    "q": "「I had been waiting for an hour when the bus came.」の意味に合うものはどれですか？",
+    "choices": [
+     "バスが来たあとで、1 時間待った",
+     "バスはあと 1 時間で来る",
+     "バスが来るまで、1 時間ずっと待っていた"
+    ],
+    "answer": 2,
+    "why": "had been + -ing は、過去のある時点までずっと続いていた動作を表すから。"
+   }
+  ],
+  "role": {
+   "ai": "心配する家族",
+   "you": "疲れて帰った人",
+   "goal": "帰る前まで何をどのくらい続けていたかを話し、疲れた訳を伝える",
+   "starter": "I had been working for ten hours before I came home."
+  },
+  "translate": [
+   {
+    "line": 2,
+    "choices": [
+     "午前中に雪がやんだあと、車がなかなか進まなかったんだ。",
+     "午前中ずっと雪が降っていて、車が 1 台も通らなかったんだ。",
+     "午前中ずっと雪が降っていて、車がなかなか進まなかったんだ。"
+    ],
+    "answer": 2,
+    "why": "had been snowing は、ずっと降り続いていたこと。traffic was slow は車の流れの話です。"
+   },
+   {
+    "line": 3,
+    "choices": [
+     "大変だったね、マリ！ 温かい飲み物を買ってきてくれる？",
+     "大変だったね、マリ！ 温かい飲み物でもどう？",
+     "お金がないんだね、マリ！ 温かい飲み物でもどう？"
+    ],
+    "answer": 1,
+    "why": "You poor thing! は「かわいそうに」と同情する言葉。Do you want 〜? は勧める言い方です。"
+   }
+  ]
+ },
+ {
+  "grammar": 23,
+  "title": "1 点差の負け",
+  "place": "試合のあとの体育館で、バスケ部の仲間どうしが話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "We lost by one point. It's my fault.",
+    "ja": "1 点差で負けた。ぼくのせいだ。"
+   },
+   {
+    "who": "B",
+    "en": "Why do you say that?",
+    "ja": "どうしてそんなこと言うの？"
+   },
+   {
+    "who": "A",
+    "en": "If I had passed the ball, we would have won.",
+    "ja": "ぼくがボールをパスしていたら、勝てたのに。"
+   },
+   {
+    "who": "B",
+    "en": "Come on. You got twenty points today!",
+    "ja": "何言ってるの。今日 20 点も取ったじゃない！"
+   },
+   {
+    "who": "A",
+    "en": "Yes, but I missed the last shot.",
+    "ja": "うん、でも最後のシュートを外した。"
+   },
+   {
+    "who": "B",
+    "en": "If you hadn't played, we would have lost by twenty.",
+    "ja": "きみが出ていなかったら、20 点差で負けていたよ。"
+   },
+   {
+    "who": "A",
+    "en": "Thanks. I feel a little better.",
+    "ja": "ありがとう。少し元気が出た。"
+   },
+   {
+    "who": "B",
+    "en": "Good. We'll win next time!",
+    "ja": "よかった。次は勝とう！"
+   }
+  ],
+  "questions": [
+   {
+    "q": "試合の結果はどうでしたか？",
+    "choices": [
+     "1 点差で負けた",
+     "20 点差で負けた",
+     "1 点差で勝った"
+    ],
+    "answer": 0,
+    "why": "A が最初に「We lost by one point」と言っているから。"
+   },
+   {
+    "q": "「If I had passed the ball, we would have won.」から分かる、実際に起きたことはどれですか？",
+    "choices": [
+     "パスをして、勝った",
+     "パスをしないで、負けた",
+     "パスをしたのに、負けた"
+    ],
+    "answer": 1,
+    "why": "If + had + 過去分詞は、過去の事実と逆のことを想像する言い方だから。"
+   }
+  ],
+  "role": {
+   "ai": "なぐさめてくれる友達",
+   "you": "テストに失敗した人",
+   "goal": "あのとき違う事をしていたらどうなったかを 2 つ話す",
+   "starter": "If I had studied more, I would have passed."
+  },
+  "translate": [
+   {
+    "line": 5,
+    "choices": [
+     "きみが出ていなかったら、20 点差で負けていたよ。",
+     "きみが出ていなかったら、20 点差で勝っていたよ。",
+     "きみが出ていなかったから、20 点差で負けたんだよ。"
+    ],
+    "answer": 0,
+    "why": "If + had + 過去分詞は、過去の事実と逆の想像。実際には試合に出ていました。"
+   },
+   {
+    "line": 3,
+    "choices": [
+     "こっちに来て。今日 20 点も取ったじゃない！",
+     "何言ってるの。今日 20 点も取ったじゃない！",
+     "何言ってるの。今日 20 点も差がついたじゃない！"
+    ],
+    "answer": 1,
+    "why": "この Come on. は「そんなこと言わないで」とはげます言葉。got points は「点を取った」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 42,
+  "title": "10 年ぶりの再会",
+  "place": "高校の同窓会で、昔のクラスメートどうしが再会した",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Hi! You're Naomi, aren't you?",
+    "ja": "こんにちは！ ナオミだよね？"
+   },
+   {
+    "who": "B",
+    "en": "Yes! And you're Dan. You played the guitar, didn't you?",
+    "ja": "うん！ あなたはダンね。ギターをひいてたよね？"
+   },
+   {
+    "who": "A",
+    "en": "That's right! You haven't changed at all.",
+    "ja": "そのとおり！ きみは全然変わらないね。"
+   },
+   {
+    "who": "B",
+    "en": "Thank you. You don't live here now, do you?",
+    "ja": "ありがとう。今はこの町に住んでいないよね？"
+   },
+   {
+    "who": "A",
+    "en": "No. I moved to Osaka five years ago.",
+    "ja": "うん、住んでいないよ。5 年前に大阪に引っ越したんだ。"
+   },
+   {
+    "who": "B",
+    "en": "The food is great there, isn't it?",
+    "ja": "大阪は食べ物がおいしいよね？"
+   },
+   {
+    "who": "A",
+    "en": "Yes, it is. Come and visit me someday!",
+    "ja": "うん、おいしいよ。いつか遊びに来てよ！"
+   },
+   {
+    "who": "B",
+    "en": "I'd love to!",
+    "ja": "ぜひ行きたい！"
+   }
+  ],
+  "questions": [
+   {
+    "q": "ダンは高校のころ、何をしていましたか？",
+    "choices": [
+     "料理の店で働いていた",
+     "大阪に住んでいた",
+     "ギターをひいていた"
+    ],
+    "answer": 2,
+    "why": "B の「You played the guitar, didn't you?」に、A が「That's right!」と答えているから。"
+   },
+   {
+    "q": "「You don't live here now, do you?」に「No.」と答えると、どんな意味になりますか？",
+    "choices": [
+     "ここに住んでいない",
+     "ここに住んでいる",
+     "住んでいるかどうか分からない"
+    ],
+    "answer": 0,
+    "why": "No は No, I don't. のことで、「住んでいない」という意味になるから。"
+   }
+  ],
+  "role": {
+   "ai": "パーティーの参加者",
+   "you": "前に会った気がする人",
+   "goal": "相手の名前や仕事を「〜ですよね」と確かめ、仲良くなる",
+   "starter": "We met last year, didn't we?"
+  },
+  "translate": [
+   {
+    "line": 5,
+    "choices": [
+     "大阪は食べ物の量が多いよね？",
+     "大阪は食べ物がおいしいよね？",
+     "大阪は食べ物がおいしくないよね？"
+    ],
+    "answer": 1,
+    "why": "肯定文 + isn't it? は「〜だよね」。great は「すばらしい」という意味です。"
+   },
+   {
+    "line": 2,
+    "choices": [
+     "そのとおり！ きみは少し変わったね。",
+     "そのとおり！ きみはすっかり変わったね。",
+     "そのとおり！ きみは全然変わらないね。"
+    ],
+    "answer": 2,
+    "why": "not ... at all は「全然〜ない」。少しも変わっていないという意味です。"
+   }
+  ]
+ },
+ {
+  "grammar": 39,
+  "title": "カレーの買い物",
+  "place": "スーパーの入り口で、夫婦がカレーの材料を確かめている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "What do we need for the curry?",
+    "ja": "カレーには何がいるかな？"
+   },
+   {
+    "who": "B",
+    "en": "We need three onions and some meat.",
+    "ja": "玉ねぎ 3 個と、肉が少し必要だね。"
+   },
+   {
+    "who": "A",
+    "en": "How many carrots do we have at home?",
+    "ja": "家ににんじんは何本ある？"
+   },
+   {
+    "who": "B",
+    "en": "Two. That's enough. But we don't have much rice.",
+    "ja": "2 本。それで足りるよ。でも、お米があまりないね。"
+   },
+   {
+    "who": "A",
+    "en": "OK. How much rice should we get?",
+    "ja": "わかった。お米はどのくらい買おうか？"
+   },
+   {
+    "who": "B",
+    "en": "One bag is fine. And a bottle of milk, please.",
+    "ja": "1 袋でいいよ。あと、牛乳を 1 本お願い。"
+   },
+   {
+    "who": "A",
+    "en": "Do we need any eggs?",
+    "ja": "卵はいる？"
+   },
+   {
+    "who": "B",
+    "en": "No, we still have six. That's everything!",
+    "ja": "いらない、まだ 6 個あるよ。これで全部だね！"
+   }
+  ],
+  "questions": [
+   {
+    "q": "2 人が買わないものはどれですか？",
+    "choices": [
+     "米",
+     "にんじん",
+     "牛乳"
+    ],
+    "answer": 1,
+    "why": "にんじんは家に 2 本あって、B が「That's enough」と言っているから。"
+   },
+   {
+    "q": "「How much rice should we get?」で、many ではなく much を使うのはなぜですか？",
+    "choices": [
+     "値段を聞いているから",
+     "米をたくさん買うから",
+     "rice は 1 つ、2 つと数えない名詞だから"
+    ],
+    "answer": 2,
+    "why": "数えられない名詞の量を聞くときは how much を使うから。"
+   }
+  ],
+  "role": {
+   "ai": "市場の店員",
+   "you": "料理の材料を買う客",
+   "goal": "数えられる物と数えられない物を、数や量を伝えて買う",
+   "starter": "I need four tomatoes and some cheese."
+  },
+  "translate": [
+   {
+    "line": 3,
+    "choices": [
+     "2 本。それで足りるよ。でも、お米が全然ないね。",
+     "2 本。それで足りるよ。でも、お米があまりないね。",
+     "2 本。それで足りるよ。でも、お米が多すぎるね。"
+    ],
+    "answer": 1,
+    "why": "not ... much は「あまり〜ない」。少しは残っているという意味です。"
+   },
+   {
+    "line": 7,
+    "choices": [
+     "いらない、まだ 6 個あるよ。これで全部だね！",
+     "いらない、もう 6 個買ったよ。これで全部だね！",
+     "いらない、まだ 6 個あるよ。何でも売ってるね！"
+    ],
+    "answer": 0,
+    "why": "still have は「まだ持っている」。That's everything! は「これで全部」という意味です。"
+   }
+  ]
+ },
+ {
+  "grammar": 43,
+  "title": "コーチからの伝言",
+  "place": "放課後の学校のろうかで、サッカー部の部員どうしが話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Did you talk to the coach?",
+    "ja": "コーチと話した？"
+   },
+   {
+    "who": "B",
+    "en": "Yes. He said that there was no practice today.",
+    "ja": "うん。今日は練習がないって言ってた。"
+   },
+   {
+    "who": "A",
+    "en": "Really? Is he all right?",
+    "ja": "本当？ コーチは大丈夫なの？"
+   },
+   {
+    "who": "B",
+    "en": "He said that he had a cold.",
+    "ja": "かぜをひいてるって言ってた。"
+   },
+   {
+    "who": "A",
+    "en": "That's too bad. What about the game on Sunday?",
+    "ja": "それは心配だね。日曜日の試合は？"
+   },
+   {
+    "who": "B",
+    "en": "He said that we would meet here at nine.",
+    "ja": "9 時にここに集合だって言ってたよ。"
+   },
+   {
+    "who": "A",
+    "en": "OK. I'll tell the other players.",
+    "ja": "わかった。ほかの部員に伝えるね。"
+   },
+   {
+    "who": "B",
+    "en": "Thanks! See you on Sunday.",
+    "ja": "ありがとう！ また日曜日にね。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "今日の練習がないのはなぜだと考えられますか？",
+    "choices": [
+     "コーチがかぜをひいたから",
+     "日曜日に試合がないから",
+     "部員が足りないから"
+    ],
+    "answer": 0,
+    "why": "B が「He said that he had a cold」と伝えているから。"
+   },
+   {
+    "q": "「He said that he had a cold.」で、コーチが実際に言った言葉はどれですか？",
+    "choices": [
+     "I will have a cold.",
+     "I have a cold.",
+     "You have a cold."
+    ],
+    "answer": 1,
+    "why": "伝える文では he had になっているが、本人は今のこととして I have と言ったから。"
+   }
+  ],
+  "role": {
+   "ai": "休んでいた友達",
+   "you": "伝言を伝える生徒",
+   "goal": "先生が言っていた事を 2 つ、休んでいた友達に伝える",
+   "starter": "Ms. Mori said that the test was on Friday."
+  },
+  "translate": [
+   {
+    "line": 5,
+    "choices": [
+     "9 時にここで、そう言ってたよ。",
+     "9 時にここに集まったって言ってたよ。",
+     "9 時にここに集合だって言ってたよ。"
+    ],
+    "answer": 2,
+    "why": "will が would に変わった形で、これからの予定です。at nine は meet にかかります。"
+   },
+   {
+    "line": 4,
+    "choices": [
+     "それは心配だね。日曜日の試合はどうなるの？",
+     "それは心配だね。日曜日の試合はどうだったの？",
+     "それはコーチが悪いね。日曜日の試合はどうなるの？"
+    ],
+    "answer": 0,
+    "why": "That's too bad. は同情の言葉。What about 〜? は「〜についてはどう？」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 44,
+  "title": "ケーキを作った人",
+  "place": "家のパーティーで、お客 (A) がエミ (B) とその父 (C) と話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "This cake is wonderful! Did you make it, Emi?",
+    "ja": "このケーキ、すごくおいしい！ エミが作ったの？"
+   },
+   {
+    "who": "B",
+    "en": "No. It was my father that made it. Dad, this is Ken.",
+    "ja": "ううん。作ったのは父なの。お父さん、こちらはケン。"
+   },
+   {
+    "who": "C",
+    "en": "Hi, Ken. I'm glad you like it.",
+    "ja": "こんにちは、ケン。気に入ってもらえてうれしいよ。"
+   },
+   {
+    "who": "A",
+    "en": "Nice to meet you. When did you start cooking?",
+    "ja": "はじめまして。いつ料理を始めたんですか？"
+   },
+   {
+    "who": "C",
+    "en": "Last year. It was a TV show that changed me.",
+    "ja": "去年だよ。私を変えたのは、あるテレビ番組なんだ。"
+   },
+   {
+    "who": "A",
+    "en": "That's great! Emi, who chose these pretty flowers?",
+    "ja": "すごいですね！ エミ、このきれいな花を選んだのはだれ？"
+   },
+   {
+    "who": "B",
+    "en": "It was my brother that chose them.",
+    "ja": "それを選んだのは弟だよ。"
+   },
+   {
+    "who": "A",
+    "en": "Then what did you do?",
+    "ja": "じゃあ、エミは何をしたの？"
+   },
+   {
+    "who": "B",
+    "en": "Me? I just ate the strawberries!",
+    "ja": "私？ いちごを食べただけ！"
+   }
+  ],
+  "questions": [
+   {
+    "q": "花を選んだのはだれですか？",
+    "choices": [
+     "エミ",
+     "エミのお父さん",
+     "エミの弟"
+    ],
+    "answer": 2,
+    "why": "B が「It was my brother that chose them」と言っているから。"
+   },
+   {
+    "q": "「It was my father that made it.」で、いちばん強く伝えたいのはどこですか？",
+    "choices": [
+     "my father (父が)",
+     "made (作った)",
+     "it (ケーキを)"
+    ],
+    "answer": 0,
+    "why": "It was と that の間に置いた言葉が強められるから。"
+   }
+  ],
+  "role": {
+   "ai": "うわさを聞いた友達",
+   "you": "本当の事を知る人",
+   "goal": "友達の思い違いを、「それをしたのは〜だ」と正しく直す",
+   "starter": "It was Ken that broke the window."
+  },
+  "translate": [
+   {
+    "line": 4,
+    "choices": [
+     "去年だよ。私を変えたのは、あるテレビ番組なんだ。",
+     "去年だよ。私が変えたのは、あるテレビ番組なんだ。",
+     "去年だよ。私が出たのは、あるテレビ番組なんだ。"
+    ],
+    "answer": 0,
+    "why": "強められた a TV show が changed の主語。変わったのは me です。"
+   },
+   {
+    "line": 2,
+    "choices": [
+     "こんにちは、ケン。気に入ってもらえてうれしいよ。",
+     "こんにちは、ケン。きみのことが気に入ったよ。",
+     "こんにちは、ケン。気に入ってもらえるといいな。"
+    ],
+    "answer": 0,
+    "why": "like の主語は you、it はケーキ。I'm glad は「うれしい」という今の気持ちです。"
+   }
+  ]
+ },
+ {
+  "grammar": 45,
+  "title": "雪の日のホテル",
+  "place": "ホテルの受付で、帰る客が受付の人と話している",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Good morning, Ms. Brown. How was your stay?",
+    "ja": "おはようございます、ブラウン様。ご滞在はいかがでしたか？"
+   },
+   {
+    "who": "B",
+    "en": "Wonderful! Never have I slept so well.",
+    "ja": "すばらしかったです！ こんなによく眠れたことはありません。"
+   },
+   {
+    "who": "A",
+    "en": "I'm glad to hear that. Did you enjoy the snow?",
+    "ja": "それはよかったです。雪は楽しまれましたか？"
+   },
+   {
+    "who": "B",
+    "en": "Yes! Never have I seen such a beautiful garden.",
+    "ja": "はい！ あんなに美しい庭は見たことがありません。"
+   },
+   {
+    "who": "A",
+    "en": "You're lucky. Rarely do we have snow in November.",
+    "ja": "運がいいですね。11 月に雪が降ることはめったにないんですよ。"
+   },
+   {
+    "who": "B",
+    "en": "Really? I took a lot of pictures.",
+    "ja": "そうなんですか？ 写真をたくさんとりました。"
+   },
+   {
+    "who": "A",
+    "en": "Please come and see us again.",
+    "ja": "ぜひまたお越しください。"
+   },
+   {
+    "who": "B",
+    "en": "I will. Thank you for everything.",
+    "ja": "そうします。いろいろとありがとう。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "このホテルの 11 月の雪について、正しいものはどれですか？",
+    "choices": [
+     "毎年たくさん降る",
+     "めったに降らない",
+     "一度も降ったことがない"
+    ],
+    "answer": 1,
+    "why": "A が「Rarely do we have snow in November」と言っているから。"
+   },
+   {
+    "q": "「Never have I slept so well.」は、ふつうの順番ではどんな文ですか？",
+    "choices": [
+     "I have never slept so well.",
+     "Have you ever slept so well?",
+     "I will never sleep so well."
+    ],
+    "answer": 0,
+    "why": "never を前に出して強めたので、have と I が入れかわっているから。"
+   }
+  ],
+  "role": {
+   "ai": "旅行番組の記者",
+   "you": "感動した旅行者",
+   "goal": "旅行で感動した事を「こんな〜は初めて」と強めて伝える",
+   "starter": "Never have I seen such a blue sea."
+  },
+  "translate": [
+   {
+    "line": 3,
+    "choices": [
+     "はい！ でも、美しい庭は見られませんでした。",
+     "はい！ あの美しい庭は前にも見たことがあります。",
+     "はい！ あんなに美しい庭は見たことがありません。"
+    ],
+    "answer": 2,
+    "why": "Never have I seen は「一度も見たことがない」。それほど美しかったとほめています。"
+   },
+   {
+    "line": 6,
+    "choices": [
+     "ぜひもう一度ご覧ください。",
+     "ぜひまた伺いますね。",
+     "ぜひまたお越しください。"
+    ],
+    "answer": 2,
+    "why": "come and see us は「私たちに会いに来る」。ホテルの人の「またお越しを」です。"
+   }
+  ]
+ },
+ {
+  "grammar": 38,
+  "title": "忘れたかさ",
+  "place": "美術館の受付で、来た人が忘れ物の相談をしている",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Excuse me. I left an umbrella here this morning.",
+    "ja": "すみません。今朝ここに、かさを忘れたんです。"
+   },
+   {
+    "who": "B",
+    "en": "What color is the umbrella?",
+    "ja": "そのかさは何色ですか？"
+   },
+   {
+    "who": "A",
+    "en": "It's blue, and it has a wooden handle.",
+    "ja": "青で、木の持ち手が付いています。"
+   },
+   {
+    "who": "B",
+    "en": "Where did you leave it?",
+    "ja": "どこに忘れましたか？"
+   },
+   {
+    "who": "A",
+    "en": "In a small room with a big clock.",
+    "ja": "大きな時計のある小さな部屋です。"
+   },
+   {
+    "who": "B",
+    "en": "Oh, the clock room! Is this the umbrella?",
+    "ja": "ああ、時計の部屋ですね！ このかさですか？"
+   },
+   {
+    "who": "A",
+    "en": "Yes, that's it! Thank you so much.",
+    "ja": "はい、それです！ 本当にありがとうございます。"
+   },
+   {
+    "who": "B",
+    "en": "You're welcome. It's still raining, so take care.",
+    "ja": "どういたしまして。まだ雨なので、お気をつけて。"
+   }
+  ],
+  "questions": [
+   {
+    "q": "A はどこにかさを忘れましたか？",
+    "choices": [
+     "美術館の入り口",
+     "雨の日のバスの中",
+     "時計のある小さな部屋"
+    ],
+    "answer": 2,
+    "why": "A が「In a small room with a big clock」と言っているから。"
+   },
+   {
+    "q": "B が「What color is the umbrella?」と the を使ったのはなぜですか？",
+    "choices": [
+     "世界に 1 本しかないかさだから",
+     "A が今話した、そのかさのことだから",
+     "どのかさでもよいから"
+    ],
+    "answer": 1,
+    "why": "初めて話に出るときは an umbrella、もう分かっているものは the umbrella と言うから。"
+   }
+  ],
+  "role": {
+   "ai": "駅の忘れ物の係",
+   "you": "かばんを忘れた人",
+   "goal": "忘れたかばんと、その中の物を説明して見つけてもらう",
+   "starter": "I left a bag on the train."
+  },
+  "translate": [
+   {
+    "line": 4,
+    "choices": [
+     "小さな時計のある大きな部屋です。",
+     "大きな時計のある小さな部屋です。",
+     "小さな部屋の大きな時計の中です。"
+    ],
+    "answer": 1,
+    "why": "with a big clock が a small room を説明しています。かさがあったのは部屋です。"
+   },
+   {
+    "line": 6,
+    "choices": [
+     "はい、以上です！ 本当にありがとうございます。",
+     "はい、そこです！ 本当にありがとうございます。",
+     "はい、それです！ 本当にありがとうございます。"
+    ],
+    "answer": 2,
+    "why": "「このかさですか」への答えなので、it はさがしていたかさのことです。"
+   }
+  ]
+ }
+]

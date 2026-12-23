@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { CONTRASTS } from "../data/sounds";
 import { shuffleArray } from "../utils/shuffle";
+import { canSpeak, hasAudio, speak } from "../utils/speak";
 import { ArrowIcon, CircleIcon, SpeakerIcon, XIcon } from "./icons";
 import "./Sounds.css";
 
@@ -12,21 +13,7 @@ function makeRound(contrast) {
   return shuffleArray(list).map((pair) => ({ pair, answer: Math.random() < 0.5 ? 0 : 1 }));
 }
 
-// 端末にある英語の声。はじめは空で、あとから届く端末がある
-function useVoices() {
-  const read = () => window.speechSynthesis?.getVoices().filter((v) => v.lang.startsWith("en")) ?? [];
-  const [voices, setVoices] = useState(read);
-  useEffect(() => {
-    const synth = window.speechSynthesis;
-    if (!synth) return undefined;
-    const update = () => setVoices(read());
-    synth.addEventListener("voiceschanged", update);
-    return () => synth.removeEventListener("voiceschanged", update);
-  }, []);
-  return voices;
-}
-
-function Listening({ contrast, voices, onEnd }) {
+function Listening({ contrast, onEnd }) {
   const [round] = useState(() => makeRound(contrast));
   const [at, setAt] = useState(0);
   const [picked, setPicked] = useState(null);
@@ -34,15 +21,8 @@ function Listening({ contrast, voices, onEnd }) {
   const { pair, answer } = round[at];
   const button = useRef(null);
 
-  const say = (word) => {
-    const u = new SpeechSynthesisUtterance(word);
-    // 聞き分けの練習は、いろいろな声で聞くと力が付く。問題ごとに声を変える
-    if (voices.length > 0) u.voice = voices[at % voices.length];
-    u.lang = u.voice?.lang ?? "en-US";
-    u.rate = 0.85;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
-  };
+  // 聞き分けの練習は、いろいろな声で聞くと力が付く。問題ごとに声を変える
+  const say = (word) => speak(word, { voice: at, rate: 0.85 });
   const pick = (i) => {
     setPicked(i);
     if (i === answer) setRight(right + 1);
@@ -106,10 +86,9 @@ export default function Sounds() {
   const [key, setKey] = useState(CONTRASTS[0].key);
   const [run, setRun] = useState(0); // 0 は始める前
   const [score, setScore] = useState(null);
-  const voices = useVoices();
   const contrast = CONTRASTS.find((c) => c.key === key);
 
-  if (!("speechSynthesis" in window)) {
+  if (!canSpeak) {
     return (
       <div className="sounds">
         <h1>音の聞き分け</h1>
@@ -146,7 +125,7 @@ export default function Sounds() {
         ))}
       </ul>
       {run > 0 && score === null ? (
-        <Listening key={`${key}-${run}`} contrast={contrast} voices={voices} onEnd={setScore} />
+        <Listening key={`${key}-${run}`} contrast={contrast} onEnd={setScore} />
       ) : (
         <div className="sounds-quiz">
           {score !== null && (
@@ -166,7 +145,9 @@ export default function Sounds() {
         </div>
       )}
       <p className="sounds-note">
-        声は端末の読み上げで、{voices.length > 1 ? `${voices.length} 種類を順に使います` : "端末にある声を使います"}。機械の声なので、慣れてきたら人の声でも確かめてください。
+        {hasAudio(contrast.pairs[0][0])
+          ? "アメリカとイギリスの、男女 4 人の声を順に使います。どれも合成した声なので、慣れてきたら人の声でも確かめてください。"
+          : "声は端末の読み上げです。慣れてきたら、人の声でも確かめてください。"}
       </p>
     </div>
   );

@@ -1,5 +1,6 @@
 import words, { aliases } from "../data/wordIndex";
 import { applyAliases } from "./aliases";
+import { savePractice } from "./practice";
 import { saveGrammarDone, saveGrammarLog, saveSettings } from "./settings";
 
 const STORAGE_KEY = "vocab-quiz-results";
@@ -40,13 +41,14 @@ export function saveResult(wordId, isCorrect) {
 }
 
 // 読み込んだ記録で置き換える。容量が足りなければ元のまま残して false を返す
-export function replaceAll({ results, settings, grammarDone, grammarLog }) {
+export function replaceAll({ results, settings, grammarDone, grammarLog, practice }) {
   const before = localStorage.getItem(STORAGE_KEY);
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(results));
     saveSettings(settings);
     saveGrammarDone(grammarDone);
     saveGrammarLog(grammarLog);
+    savePractice(practice);
     return true;
   } catch {
     if (before === null) localStorage.removeItem(STORAGE_KEY);
