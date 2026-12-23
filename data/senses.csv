@@ -51,6 +51,7 @@
 42,1,noun,状況,,Under no circumstance should you open that door.,いかなる状況でもそのドアを開けてはいけない。
 43,1,noun,同僚,,I discussed the idea with my colleague.,私はそのアイデアについて同僚と話し合った。
 44,1,verb,命令する,,The general commanded the troops to advance.,将軍は部隊に前進を命じた。
+44,2,noun,命令、（コンピューターへの）コマンド,,Type this command and press Enter.,このコマンドを打って、Enter を押して。
 45,1,noun,献身、約束,,He showed great commitment to the project.,彼はそのプロジェクトへの大きな献身を示した。
 46,1,verb,伝える,,It's important to communicate clearly.,明確に伝えることが重要だ。
 47,1,noun,仲間,,The dog was her loyal companion.,その犬は彼女の忠実な仲間だった。
@@ -3098,7 +3099,8 @@
 2784,2,verb,予約する,予約の紙の束に、名前を書く,I'd like to book a room for two nights.,部屋を 2 泊予約したいのですが。
 2785,1,adjective,退屈な、つまらない,,The movie was so boring that I fell asleep.,映画はとても退屈で、私は眠ってしまった。
 2786,1,verb,借りる,,Can I borrow your pen for a minute?,ちょっとペンを借りてもいい？
-2787,1,adverb,（A も B も）両方とも,,He can play both the piano and the guitar.,彼はピアノもギターも両方とも弾ける。
+2787,1,adjective,両方の,,I like both colors.,私は、両方の色が好きだ。
+2787,2,adverb,（A も B も）両方とも,,He can play both the piano and the guitar.,彼はピアノもギターも両方とも弾ける。
 2788,1,noun,瓶、ボトル,,There is a bottle of water in my bag.,かばんの中に水のボトルが 1 本ある。
 2788,2,verb,瓶に詰める,,They bottle fresh apple juice on this farm.,この農場では新鮮なリンゴジュースを瓶に詰めている。
 2789,1,noun,底、一番下,入れ物や山の、いちばん下,My keys were at the bottom of my bag.,鍵はかばんの底にあった。
@@ -3741,6 +3743,7 @@
 3196,1,noun,〜さん、〜先生（男性）,,Mr. Brown is our new English teacher.,ブラウン先生は私たちの新しい英語の先生だ。
 3197,1,noun,〜さん（結婚している女性）,,Mrs. White and her husband live next door.,ホワイトさんと夫は隣に住んでいる。
 3198,1,adverb,とても、ずっと,,"I feel much better today, thank you.",今日はずっと気分がいいです、ありがとう。
+3198,2,adjective,（量が）たくさんの,,Did you get much rain last week?,先週は、雨がたくさん降りましたか？
 3199,1,noun,お母さん、ママ,,"Mum, can I go out and play?",お母さん、外に遊びに行ってもいい？
 3200,1,noun,音楽,,He listens to music on his way to school.,彼は学校へ行く途中に音楽を聞く。
 3201,1,noun,音楽家、ミュージシャン,,The musician played the piano beautifully.,その音楽家は見事にピアノを弾いた。
@@ -3757,6 +3760,7 @@
 3211,1,adjective,すてきな、感じのよい,,We had nice weather at the beach.,海辺ではすてきな天気に恵まれた。
 3212,1,noun,夜,,I can see many stars at night.,夜にはたくさんの星が見える。
 3213,1,adverb,いいえ,,"No, thank you. I'm not hungry.",いいえ、結構です。おなかはすいていません。
+3213,2,adjective,少しも〜ない、1 つも〜ない,,There is no milk in the fridge.,冷蔵庫に、牛乳は少しも無い。
 3214,1,noun,騒音、物音,,I can't sleep because of the noise outside.,外の騒音のせいで眠れない。
 3215,1,noun,鼻,,"I have a cold, and my nose is red.",風邪をひいていて、鼻が赤い。
 3216,1,adverb,〜ない,,This is not my bag. Mine is blue.,これは私のかばんではない。私のは青い。
@@ -4164,6 +4168,7 @@
 3463,1,verb,感謝する、礼を言う,,I want to thank you for your help.,手伝ってくれたことに感謝したい。
 3464,1,noun,感謝、ありがとう,,Thanks for the lovely present!,すてきなプレゼントをありがとう。
 3465,1,conjunction,〜ということ,,I know that he is busy.,彼が忙しいということは知っている。
+3465,2,adjective,あの、その,,Who is that man over there?,あそこにいる、あの男の人はだれ？
 3466,1,noun,劇場,,We saw a play at the theater.,私たちは劇場で芝居を見た。
 3467,1,adverb,それから、その次に,それが済んだ、その時に次へ,"Wash your hands, and then have dinner.",手を洗って、それから夕食を食べて。
 3467,2,adverb,その時,前に話した、その時,I was only five then.,その時、私はまだ 5 歳だった。
@@ -4372,7 +4377,8 @@
 3595,2,verb,不安にさせる,「危ないかも」と、思わせる,"I don't want to alarm you, but it's serious.",不安にさせたくはないが、これは深刻だ。
 3596,1,noun,目覚まし時計,,My alarm clock didn't ring this morning.,今朝、目覚まし時計が鳴らなかった。
 3597,1,adjective,生きている,,The fish is still alive in the water.,その魚は水の中でまだ生きている。
-3598,1,adverb,すっかり、まったく,,She lives all alone in a big house.,彼女は大きな家にまったく一人で住んでいる。
+3598,1,adjective,すべての、全部の,1 つも残さず、全部の,All the students are here today.,今日は、すべての生徒が来ている。
+3598,2,adverb,すっかり、まったく,少しも残さず、まるごと,She lives all alone in a big house.,彼女は大きな家にまったく一人で住んでいる。
 3599,1,verb,許す、許可する,「していい」と、道をあける,My parents don't allow me to stay out late.,両親は私が遅くまで外にいることを許さない。
 3599,2,verb,〜できるようにする,物やしくみが、できる道をあける,This camera allows you to take pictures at night.,このカメラがあれば、夜でも写真を撮れるようになる。
 3600,1,adjective,大丈夫な,,Are you alright after your fall?,転んだけれど、大丈夫？
@@ -5000,6 +5006,7 @@
 4067,1,noun,気分、機嫌,,She is in a good mood today.,今日、彼女は機嫌がいい。
 4068,1,noun,モスク（イスラム教の礼拝所）,,Many people pray at the mosque on Fridays.,金曜日には多くの人がモスクで祈る。
 4069,1,adverb,最も、いちばん,,This is the most beautiful beach in the country.,ここは国内で最も美しい海岸だ。
+4069,2,adjective,たいていの、ほとんどの,,Most students walk to school.,たいていの生徒は、歩いて学校へ行く。
 4070,1,adverb,たいてい、大部分は,,We mostly eat at home on weekdays.,平日はたいてい家で食べる。
 4071,1,noun,高速道路,,There was a lot of traffic on the motorway.,高速道路はとても混んでいた。
 4072,1,noun,〜さん、〜先生（女性の名字の前）,,Ms. Green is our new English teacher.,グリーン先生は私たちの新しい英語の先生だ。
@@ -5029,7 +5036,8 @@
 4090,1,adjective,緊張した、不安な,,I always feel nervous before an exam.,試験の前はいつも緊張する。
 4091,1,noun,網、ネット,,He caught the fish in a net.,彼は網で魚を捕まえた。
 4091,2,adjective,正味の、手取りの,別の語,My net pay is two thousand dollars a month.,私の手取りの給料は、月に 2000 ドルだ。
-4092,1,adverb,次に,,What should we do next?,次に何をすればいい？
+4092,1,adjective,次の、今度の,,The next train leaves at ten.,次の電車は、10 時に出る。
+4092,2,adverb,次に,,What should we do next?,次に何をすればいい？
 4093,1,preposition,〜の隣に,,The bank is next to the post office.,銀行は郵便局の隣にある。
 4094,1,adjective,ふつうの、正常な,,It's normal to feel tired after a long trip.,長旅の後に疲れるのはふつうのことだ。
 4095,1,noun,北,,Cold winds come from the north.,冷たい風は北から吹いてくる。
@@ -6414,6 +6422,7 @@
 5252,1,noun,怪物,,The child thinks a monster lives under his bed.,その子は、ベッドの下に怪物がいると思っている。
 5253,1,adjective,毎月の、月 1 回の,,We have a monthly meeting on the first Friday.,私たちは第 1 金曜日に毎月の会議を開く。
 5254,1,adverb,もっと、より多く,,This book is more interesting than that one.,この本はあの本よりもっと面白い。
+5254,2,adjective,もっと多くの,,I need more time to finish this.,これを終えるには、もっと多くの時間が要る。
 5255,1,adverb,その上、さらに,,"The room is cheap; moreover, it is near the station.",その部屋は安い。その上、駅に近い。
 5256,1,noun,コケ,,The old stones by the river are covered with moss.,川辺の古い石はコケで覆われている。
 5257,1,noun,母国、祖国,,"After ten years abroad, he returned to his motherland.",外国で 10 年過ごした後、彼は母国に帰った。
