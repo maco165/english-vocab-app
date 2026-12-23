@@ -176,7 +176,10 @@ td.g4 {
 }
 
 .chart-bands {
-  margin-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0 0 10px;
   font-size: 14px;
 }
 
@@ -318,4 +321,70 @@ td.g4 {
   margin: 6px 0 10px;
   gap: 6px;
   font-size: 14px;
+}
+
+/* ガイドの本文の中の図 */
+.figure {
+  margin: 24px 0;
+  padding: 20px;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.figure .chart-key {
+  margin: 0 0 16px;
+}
+
+/* 大母音推移 */
+.vowels {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.vowels rect {
+  fill: var(--surface);
+  stroke: var(--c);
+  stroke-width: 2.5;
+}
+
+.vowels text {
+  font-size: 13px;
+  text-anchor: middle;
+  fill: var(--text-sub);
+}
+
+.vowels .en {
+  font-family: var(--font-en);
+  font-size: 16px;
+  font-weight: 800;
+  fill: var(--text);
+}
+
+.vowels .side {
+  text-anchor: start;
+  fill: var(--text-muted);
+}
+
+.vowels .now {
+  text-anchor: start;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+.vowels .mid {
+  text-anchor: middle;
+}
+
+.vowels .end {
+  text-anchor: end;
+}
+
+.vowels .move path {
+  fill: none;
+  stroke: var(--chart-2);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }

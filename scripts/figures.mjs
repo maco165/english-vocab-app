@@ -1,0 +1,57 @@
+// ガイドの本文に {図 名前} と書いた所に入る図。値は、その章の本文か表にあるものだけを使う
+import { key, stack, track } from "./charts.mjs";
+
+const GRADES = ["年長", "小1", "小2", "小3", "小4", "小5", "小6", "中1", "中2", "中3"];
+
+// 学年の濃淡 (charts.css の g1〜g4)
+export const gradeStep = (g) => (g === "中学" ? 4 : [3, 5, 7, 10].findIndex((end) => GRADES.indexOf(g) < end) + 1);
+
+const cells = (body, first) => body.split("\n").find((l) => l.startsWith(`| ${first} |`))?.split("|").slice(1, -1).map((x) => x.trim());
+
+// 学年の表 (先頭の列が「文法」) の 1 行を、目盛りの上に並べる
+function grades(body, name) {
+  const [countries, row] = [cells(body, "文法"), cells(body, name)];
+  const rows = countries.slice(1).map((country, i) =>
+    row[i + 1] === "中学"
+      ? { name: country, text: "中学のどこか", from: GRADES.indexOf("中1"), to: GRADES.indexOf("中3") }
+      : { name: country, text: row[i + 1], at: GRADES.indexOf(row[i + 1]) });
+  return track({ rows: rows.sort((a, b) => (a.at ?? a.to) - (b.at ?? b.to)), min: -0.4, max: GRADES.length - 0.6, ticks: GRADES.map((g, i) => [i, g]) });
+}
+
+// 時代の表の年代を、長さに直す
+function ages(body, now) {
+  const list = [...body.matchAll(/^\| (\S+) \| (\d+)(?: 年)?〜(\d+|現在)/gm)].map(([, name, from, to]) => ({ name, from: Number(from), to: Number(to) || now }));
+  const classes = ["c-none", "c3", "c2", "c1"];
+  return key(list.map((a, i) => [classes[i], `${a.name}（約 ${Math.round((a.to - a.from) / 10) * 10} 年）`]))
+    + stack([{ name: `${list[0].from} 年`, text: "いま", values: list.map((a) => a.to - a.from) }], classes);
+}
+
+const verbs = () => key([["c-none", "語そのものが消えた"], ["c3", "-ed に乗り換えた"], ["c1", "今も母音で変化する"]])
+  + stack([{ name: "古英語の約 300 語", text: "約 150 ・ 約 80 ・ 約 70", values: [150, 80, 70] }], ["c-none", "c3", "c1"]);
+
+// 大母音推移。上ほど、舌が高い位置にある
+function vowels() {
+  const [front, back, mid] = [96, 264, 180];
+  const node = (x, y, word, kana, cls) => `<g class="${cls}"><rect x="${x - 44}" y="${y - 24}" width="88" height="48" rx="14"/><text x="${x}" y="${y - 3}" class="en">${word}</text><text x="${x}" y="${y + 15}">${kana}</text></g>`;
+  const arrow = (x1, y1, x2, y2) => {
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    const wing = (d) => `${(x2 - 9 * Math.cos(a + d)).toFixed(1)} ${(y2 - 9 * Math.sin(a + d)).toFixed(1)}`;
+    return `<path d="M${x1} ${y1}L${x2} ${y2}M${wing(0.5)}L${x2} ${y2}L${wing(-0.5)}"/>`;
+  };
+  return `<svg class="vowels" viewBox="0 0 360 330" role="img" aria-label="大母音推移。name の母音は meet の位置の近くへ、meet は bite のあった高い位置へ、boot は out のあった高い位置へ上がり、bite と out は二重母音になった">
+<text x="8" y="16" class="side">舌が高い</text><text x="8" y="322" class="side">舌が低い</text>
+${node(front, 60, "bite", "ビート", "c1")}${node(back, 60, "out", "ウート", "c1")}
+${node(front, 170, "meet", "メート", "c1")}${node(back, 170, "boot", "ボート", "c1")}
+${node(front, 280, "name", "ナーム", "c1")}
+<g class="move">${arrow(front, 254, front, 198)}${arrow(front, 144, front, 88)}${arrow(back, 144, back, 88)}${arrow(front + 46, 62, mid - 6, 100)}${arrow(back - 46, 62, mid + 6, 100)}</g>
+<text x="${front - 12}" y="231" class="now end">ネイム</text><text x="${front - 12}" y="121" class="now end">ミート</text><text x="${back + 12}" y="121" class="now">ブート</text>
+<text x="${mid}" y="120" class="now mid">バイト</text><text x="${mid}" y="138" class="now mid">アウト</text>
+</svg>`;
+}
+
+export const FIGURES = {
+  "受け身を習う学年": (body) => grades(body, "受け身"),
+  四つの時代: (body, updated) => ages(body, Number(updated.slice(0, 4))),
+  強変化動詞のゆくえ: verbs,
+  母音の動き: vowels,
+};

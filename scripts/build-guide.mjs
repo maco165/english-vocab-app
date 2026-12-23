@@ -1,5 +1,5 @@
 // guide/*.md と pages/*.html から、1 つずつ URL を持つ静的なページと sitemap.xml を public/ に作る。
-// 本文で使う書き方: [[demand]] は単語へのリンク、[HW 205] は出典と印刷ページ、_ask_ は英語の語。
+// 本文で使う書き方: [[demand]] は単語へのリンク、[HW 205] は出典と印刷ページ、_ask_ は英語の語、{図 名前} は figures.mjs の図。
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,7 +8,7 @@ import { isFocus, perHundred } from "../src/data/focus.js";
 import { EFFECTS, GRAMMAR_FIT, NO_VERB, REAL, REGIONS, STUDY_METHODS } from "../src/data/overlap.js";
 import { USAGE } from "../src/data/usage.js";
 import { COMPARE, NOTES, ROLE_LABEL } from "../src/data/compare.js";
-import { COVERAGE, LEVELS } from "../src/data/coverage.js";
+import { COVERAGE, KNOWN, LEVEL_SIZE, LEVELS } from "../src/data/coverage.js";
 import { CORES, IMAGE_USES } from "../src/data/images.js";
 import { mouth, MOUTH_BOX } from "../src/data/mouths.js";
 import { CONTRASTS, SOUND_STEPS } from "../src/data/sounds.js";
@@ -17,6 +17,7 @@ import { FRAME, GROUPS, METHODS, PATHS } from "../src/data/paths.js";
 import { aiLinks, pagePrompt } from "../src/utils/askAi.js";
 import { buildData } from "./build-data.mjs";
 import { bars, key, lines, pairs, stack, track } from "./charts.mjs";
+import { FIGURES, gradeStep } from "./figures.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const SITE = "https://maco165.github.io/english-vocab-app/";
@@ -39,21 +40,6 @@ function readFront(file, text, keys) {
 function readChapter(file, text) {
   const meta = readFront(file, text, ["title", "question", "description", "updated", "grammar"]);
   return { ...meta, file, grammar: JSON.parse(meta.grammar), slug: file.replace(/^\d+-|\.md$/g, "") };
-}
-
-// 学年の表 (先頭の列が「文法」) の 1 行を、目盛りの上の図にする。本文には {学年 受け身} と書く
-const GRADES = ["年長", "小1", "小2", "小3", "小4", "小5", "小6", "中1", "中2", "中3"];
-const gradeStep = (g) => (g === "中学" ? 4 : [3, 5, 7, 10].findIndex((end) => GRADES.indexOf(g) < end) + 1);
-function gradeTrack(body, name) {
-  const cells = (first) => body.split("\n").find((l) => l.startsWith(`| ${first} |`))?.split("|").slice(1, -1).map((x) => x.trim());
-  const [countries, grades] = [cells("文法"), cells(name)];
-  const rows = countries.slice(1).map((country, i) => {
-    const grade = grades[i + 1];
-    return grade === "中学"
-      ? { name: country, text: "中学のどこか", from: GRADES.indexOf("中1"), to: GRADES.indexOf("中3") }
-      : { name: country, text: grade, at: GRADES.indexOf(grade) };
-  });
-  return track({ rows: rows.sort((a, b) => (a.at ?? a.to) - (b.at ?? b.to)), min: -0.4, max: GRADES.length - 0.6, ticks: GRADES.map((g, i) => [i, g]) });
 }
 
 // ページをまたいで決まるもの (本文の誤りもここで見つける)
@@ -101,7 +87,10 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
         c.used.add(key);
         return `<a class="cite" href="#source-${key}">[${key}${page ? ` p.${page}` : ""}]</a>`;
       });
-    c.html = marked.parse(md.replace(/^\{学年 (.+)\}$/gm, (_, name) => gradeTrack(c.body, name)))
+    c.html = marked.parse(md.replace(/^\{図 (.+)\}$/gm, (_, name) => {
+      if (!FIGURES[name]) fail(`図 ${name} はありません`);
+      return `<div class="figure">${FIGURES[name](c.body, c.updated)}</div>`;
+    }))
       .replace(/<td>(年長|小\d|中\d|中学)<\/td>/g, (_, g) => `<td class="g${gradeStep(g)}">${g}</td>`)
       .replaceAll("<em>", '<em lang="en">')
       .replaceAll("<table>", '<div class="table-wrap" tabindex="0" role="region" aria-label="表"><table>')
@@ -365,6 +354,30 @@ ${COVERAGE.map((c) => `<tr><th scope="row">${c.name}</th>${c.known.map((k) => `<
 <p class="fact-sub">語族は、use・user・useful などをまとめて 1 つと数える単位です。上の表の「語」とは数え方が違うので、数をそのまま比べることはできません。</p>
 </section>
 <section class="story-part">
+<h2 id="known">みんなは、実際に何語知っている？</h2>
+<div class="fact-card">
+<p class="fact-lead">日本の大学生は、平均で約 3,700 の語族。会話を聞く目安は超え、辞書なしで読む目安の半分に届きません。</p>
+${track({
+    rows: KNOWN.map((k) => ({ ...k, text: `約 ${n(Math.round(k.at / 100) * 100)}` })),
+    bands: [{ from: 2000, to: 3000, name: "会話を聞いて分かる目安 2,000〜3,000" }, { from: 8000, to: 9000, name: "辞書なしで読む目安 8,000〜9,000" }],
+    ticks: [0, 5000, 10000, 15000].map((x) => [x, n(x)]),
+    max: 17000,
+  })}
+<p class="fact-text">点が平均か真ん中の人、太い線は 10 人中 9 人が入る幅です。日本の大学生には、いちばんよく使う語にも抜けがありました。先に埋めるのは、難しい語ではなく、この抜けです。</p>
+<p class="fact-note">日本: <a href="https://doi.org/10.7820/vli.v03.2.mclean.et.al">McLean ほか (2014)。要旨で確認</a>。意味を選ぶテスト<br>英語で育った人: <a href="https://doi.org/10.3389/fpsyg.2016.01116">Brysbaert ほか (2016)</a>。「見たことがある」程度も、知っている数に入る測り方<br>テストが違うので、細かい差は比べられません。</p>
+</div>
+<div class="fact-card">
+<p class="fact-lead">段階ごとに見ると、よく使う 5,000 語のうち、このくらい。</p>
+${track({
+    rows: LEVEL_SIZE.map((l) => ({ name: l.level + (l.eiken ? `（英検${l.eiken}の目安）` : ""), text: l.from === 0 ? `${n(l.to)} 未満` : `${n(l.from)}〜${n(l.to)}`, from: l.from, to: l.to })),
+    ticks: [0, 1000, 2000, 3000, 4000, 5000].map((x) => [x, n(x)]),
+    max: 5000,
+  })}
+<p class="fact-text">ギリシャの英語学校では、年に約 100 時間の授業で、約 500 語ずつ増えていました。</p>
+<p class="fact-note"><a href="https://www.enl.auth.gr/gala/14th/Papers/English%20papers/Milton&amp;Alexiou.pdf">Milton と Alexiou (2010) の表 2</a>。5,000 語より先の語は数えていないので、上の図の数とは比べられません。</p>
+</div>
+</section>
+<section class="story-part">
 <h2>日本で習う量は、4,000〜5,000 語。</h2>
 <div class="fact-card">
 <ul class="bars">
@@ -372,8 +385,7 @@ ${COVERAGE.map((c) => `<tr><th scope="row">${c.name}</th>${c.known.map((k) => `<
 <li><b>中学校</b><i style="width:36%"></i><span>1,600〜1,800 語</span></li>
 <li><b>高校</b><i style="width:50%"></i><span>1,800〜2,500 語</span></li>
 </ul>
-<p class="fact-text">ただし、習った語を全部覚えているとは限りません。日本の大学生 3,449 人のテストでは、平均は約 3,700 の語族でした。</p>
-<p class="fact-note"><a href="https://www.mext.go.jp/content/1407073_09_1_2.pdf">文部科学省『高等学校学習指導要領解説 外国語編・英語編』</a><br><a href="https://doi.org/10.7820/vli.v03.2.mclean.et.al">McLean ほか (2014)。要旨で確認</a></p>
+<p class="fact-note"><a href="https://www.mext.go.jp/content/1407073_09_1_2.pdf">文部科学省『高等学校学習指導要領解説 外国語編・英語編』</a></p>
 </div>
 </section>
 <section class="story-part">
