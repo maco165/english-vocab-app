@@ -54,7 +54,7 @@ export const CONTRASTS = [
     label: "S と TH",
     mouths: ["S", "TH"],
     how: ["S は、舌を歯に当てずに息を出す", "TH は、舌の先を上の歯に軽く当てて息を出す"],
-    pairs: [["sink", "think"], ["sick", "thick"], ["mouse", "mouth"], ["pass", "path"], ["sing", "thing"]],
+    pairs: [["sink", "think"], ["sick", "thick"], ["mouse", "mouth"], ["face", "faith"], ["sing", "thing"]],
   },
   {
     key: "h-f",

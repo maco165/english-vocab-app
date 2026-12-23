@@ -74,7 +74,7 @@
 - `/countries/`: 日本とほかの国の差（授業の時間・習う語の数・言葉の遠さ・教室の外で触れる量）と、共通点。比べてはいけない数字も理由つきで書く
 - `/connect/`: 単語を何とつなげると覚えやすいか。8 つのつなげ方の効き目と、逆効果になるつなげ方
 - `/japanese-learners/`: 日本人がつまずきやすい所を、6 つの言語の語順と並べて見せる
-- `/pronunciation/`: 発音の進め方を、論文をもとに順番で説明する。アプリの「音の聞き分け」（`?page=sounds`）で、端末の読み上げを使って練習できる。音声は外へ送らない。5 組の音は、舌と唇の位置を横から見た図で見せる
+- `/pronunciation/`: 発音の進め方を、論文をもとに順番で説明する。アプリの「音の聞き分け」（`?page=sounds`）で、合成した 4 人の声を使って練習できる。音声は外へ送らない。5 組の音は、舌と唇の位置を横から見た図で見せる
 - 端末の読み上げの声は、端末によって違う。Mac と iPhone は、わざとおかしくした声（Albert・Bells など）も英語の声として返すので、並びの先頭を使わず、話す人ごとに決めた名前の声から選ぶ。文を外へ送って作る声（Chrome の Google など）は、ほかに英語の声が無いときだけ使う（`src/utils/deviceVoice.js`）
 - `/imagery/`: 前置詞の中心のイメージと、絵・由来・身ぶりの使い分け
 
@@ -84,6 +84,7 @@
 - 文を押すと、訳と手がかりのほかに、その文の言い方と単語が、その文での意味で出る。`Excuse me` のように分けると意味が変わる言い方は、1 つのかたまりで見せる。押すと、発音・語源・中の語が出る（[決まり](#文の言い方と単語)）
 - 文字を隠して、耳だけで聞くこともできる。読み上げの速さ（0.6 倍・0.8 倍・ふつう・1.2 倍）を選べて、ほかの画面の「聞く」にも効く
 - 文章は `src/data/readings/`、会話は `src/data/conversations.json`、文の中の言い方と意味は `src/data/linePhrases.json`
+- 音声は、前もって合成したファイル（`public/audio/`）を鳴らす。英文を直したら `node scripts/audio-list.mjs | <kokoro-onnx の入った python> scripts/make-audio.py <モデルのフォルダー>` で、変わった文だけ作り直す。日付・時刻・記号などの読み方の直しは、`make-audio.py` の `SPOKEN` と `SOUNDS` に書く。聞き分けの組を変えたら、相手の語と聞き分けられるかを確かめ、まぎらわしい組は、作り方を `audio-takes.json` で組ごとに選び直す。音声の無い文は、端末の読み上げで鳴る
 
 ### AI に聞く
 - 単語・文法・解説・静的なページから、質問の文を入れた状態で Claude か ChatGPT を新しいタブで開く。サイトからは何も送らない
@@ -266,6 +267,7 @@ english-vocab-app/
 ├── guide/                    # ガイドの本文（Markdown）、出典（sources.json）、章のトップの絵（art/）
 ├── pages/                    # 「英語の歴史」と「調べて分かったこと」の本文、トップと共通の地図（europe-map.html）
 ├── public/maps/              # 地図（Natural Earth から作成）
+├── public/audio/             # 会話・文章・聞き分けの音声（合成）。ファイル名は、声と英文から決まる鍵
 ├── scripts/
 │   ├── build-guide.mjs       # ガイド・歴史・研究の静的なページと sitemap.xml を作る
 │   ├── build-guide.test.mjs  # 出典やリンクの抜けで止まることを確かめる
@@ -280,6 +282,7 @@ english-vocab-app/
 │   ├── count-coverage.py     # 段階ごとの語で、実際の英文の何割が分かるかを数える
 │   ├── audio-list.mjs        # 音声を作る英文の一覧
 │   ├── make-audio.py         # 音声を作る（Kokoro-82M。無くても、端末の読み上げで動く）
+│   ├── audio-takes.json      # まぎらわしい組と短い文の、選んだ作り方
 │   ├── render-og.cjs         # ガイドの章の共有用の画像を作る（playwright が要る）
 │   ├── render-readme.cjs     # README の看板と画面の写真を作る（playwright が要る）
 │   ├── count-path-words.py   # 技術の文書・ログ・会話に、収録語がどれだけ出るかを数える
@@ -344,7 +347,7 @@ english-vocab-app/
     │   ├── GrammarGoals.jsx  # 文法のゴールと到達度
     │   ├── GrammarStage.jsx  # 並べる以外の工程の問題
     │   ├── GrammarReview.jsx # 文法の復習
-    │   ├── Say.jsx           # 「聞く」ボタン（端末の読み上げ）
+    │   ├── Say.jsx           # 「聞く」ボタン（作った音声か、端末の読み上げ）
     │   ├── GrammarCheck.jsx  # 例文の並べ替え
     │   ├── Find.jsx          # どこで詰まっているかを見つける 3 問と解説
     │   ├── Scene.jsx         # その絵（人や動物が役割の場所へ動く）
