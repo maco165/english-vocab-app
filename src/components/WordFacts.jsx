@@ -112,10 +112,13 @@ export function WordTags({ word }) {
   );
 }
 
-// 反対の意味・派生語・つづりが似た語。似た意味の語は、違いと一緒に Meaning.jsx が出す。onPick があれば、押してその単語へ移れる。
+// 反対の意味・派生語・つづりが似た語。似た意味の語は、違いと一緒に Meaning.jsx が、語源の図に出る語は Etymology が出す。
+// onPick があれば、押してその単語へ移れる。
 // known があれば、派生語のほかは、もう覚えた語だけを出す。まだ知らない似た語どうしを並べると、取り違えやすい (/connect/)
 export function WordLinks({ word, onPick, known }) {
-  const idsOf = (type) => (word.links[type] ?? []).filter((id) => type === "family" || !known || known.has(id));
+  const inPicture = word.etymology?.split?.find((p) => p.word)?.word;
+  const idsOf = (type) =>
+    (word.links[type] ?? []).filter((id) => (type === "family" ? id !== inPicture : !known || known.has(id)));
   const groups = Object.keys(LINK_LABEL).filter((type) => idsOf(type).length > 0);
   if (groups.length === 0) return null;
   return (
