@@ -279,7 +279,7 @@ ${SOUND_STEPS.map((s) => `<li><b>${esc(s.title)}</b><p>${esc(s.text)}</p><a href
 ${CONTRASTS.map((c) => `<div class="fact-card"><h3>${esc(c.label)}</h3><div class="mouths">${c.how.map((h, i) => `<figure>${mouthSvg(c.mouths[i])}<figcaption>${esc(h)}</figcaption></figure>`).join("")}</div><p class="sound-pairs" lang="en">${c.pairs.slice(0, 4).map(([a, b]) => `<span>${a} / ${b}</span>`).join("")}</p></div>`).join("\n")}
 </div>
 <p class="fact-sub">口を横から見た図です。左が唇、右がのど。形が分かるように、当サイトが簡単に描きました。</p>
-<p class="fact-so"><b>だから</b> アプリで、どちらに聞こえたかを選ぶ練習ができます。声は端末の読み上げで、選べる声の中から変えて出します。</p>
+<p class="fact-so"><b>だから</b> アプリで、どちらに聞こえたかを選ぶ練習ができます。声は合成した音声で、アメリカとイギリスの男女 4 人の声を順に使います。</p>
 </section>`,
   `<a class="cta" href="../?page=sounds">聞き分けを練習する${arrow}</a><a class="cta is-sub" href="../japanese-learners/">つまずきやすい所を読む${arrow}</a>`);
 

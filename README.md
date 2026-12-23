@@ -60,6 +60,6 @@ npm run build  # 組み立て
 
 ## ライセンス
 
-[MIT](LICENSE)。ただし、公開の語彙リストから作った `data/lists.csv` と `data/units.csv`（[出典](data/LICENSE-lists.md)）と、Wiktionary をもとにした語源と発音記号のファイル（[出典](data/LICENSE-wiktionary.md)）は CC BY-SA 4.0 です。
+[MIT](LICENSE)。ただし、公開の語彙リストから作った `data/lists.csv` と `data/units.csv`（[出典](data/LICENSE-lists.md)）と、Wiktionary をもとにした語源と発音記号のファイル（[出典](data/LICENSE-wiktionary.md)）は CC BY-SA 4.0 です。`public/audio/` の音声は、[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M)（Apache License 2.0）で合成しました。
 
 試験の分類は、公開の語彙リストから推した目安です。このサイトは、英検・TOEIC・TOEFL を実施する団体とは関係ありません。

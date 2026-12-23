@@ -94,7 +94,7 @@ function Listening({ contrast, onEnd }) {
   );
 }
 
-// 音の聞き分け。端末の読み上げを使い、音声はどこにも送らない
+// 音の聞き分け。作った音声 (無ければ端末の読み上げ) を使い、音声はどこにも送らない
 export default function Sounds() {
   const [key, setKey] = useState(CONTRASTS[0].key);
   const [run, setRun] = useState(0); // 0 は始める前
