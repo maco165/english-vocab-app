@@ -120,3 +120,26 @@
   line-height: 1.7;
   color: var(--text-muted);
 }
+
+.review-grammar {
+  max-width: 720px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border: 2px solid var(--ok-border);
+  border-radius: 18px;
+  background: var(--ok-soft);
+  color: var(--ok-deep);
+}
+
+.review-grammar p {
+  margin: 0;
+}
+
+.review-grammar-title {
+  margin: 0 0 16px;
+  font-size: 26px;
+}

@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import words from "../data/words";
-import { cardStates, dayOf, dueIds, formFor } from "../utils/srs";
-import { getSettings } from "../utils/settings";
+import { cardStates, dayOf, dueIds, formFor, grammarDue } from "../utils/srs";
+import { getGrammarDone, getGrammarLog, getSettings } from "../utils/settings";
 import { getStats, getWordResults } from "../utils/storage";
 import Question from "./Question";
-import { CheckIcon, RefreshIcon, XIcon } from "./icons";
+import { ArrowIcon, CheckIcon, RefreshIcon, XIcon } from "./icons";
 import "./Quiz.css";
 import "./Review.css";
+
+const GrammarReview = lazy(() => import("./GrammarReview"));
 
 const byId = new Map(words.map((w) => [w.id, w]));
 const MAX_DOTS = 30;
@@ -26,7 +28,7 @@ function pick(due, lastId, n) {
   return { ...item, n, missed: getStats().wordStats[item.word.id].incorrect };
 }
 
-export default function Review() {
+function WordReview() {
   const [due, setDue] = useState(loadDue);
   const [current, setCurrent] = useState(() => pick(due, null, 0));
 
@@ -42,7 +44,7 @@ export default function Review() {
         <div className="review-empty-icon">
           <CheckIcon size={32} />
         </div>
-        <h1>今日の復習はありません</h1>
+        <h1>今日の単語の復習はありません</h1>
         <p>
           間違えた単語と、復習の時期が来た単語がここに出ます。
           <br />
@@ -94,5 +96,42 @@ export default function Review() {
         </div>
       )}
     </div>
+  );
+}
+
+// 復習の画面。文法の復習があれば上に置き、始めたらそれだけを見せる
+export default function Review() {
+  const [grammar, setGrammar] = useState(() => grammarDue(getGrammarDone(), getGrammarLog(), dayOf(Date.now())).length);
+  const [open, setOpen] = useState(false);
+  if (open) {
+    return (
+      <div className="quiz">
+        <h1 className="review-grammar-title">文法の復習</h1>
+        <Suspense fallback={<p className="app-loading">読み込んでいます…</p>}>
+          <GrammarReview
+            onDone={() => {
+              setOpen(false);
+              setGrammar(grammarDue(getGrammarDone(), getGrammarLog(), dayOf(Date.now())).length);
+            }}
+          />
+        </Suspense>
+      </div>
+    );
+  }
+  return (
+    <>
+      {grammar > 0 && (
+        <div className="review-grammar">
+          <p>
+            <b>文法の復習</b> {grammar} 項目
+          </p>
+          <button className="btn-secondary" onClick={() => setOpen(true)}>
+            始める
+            <ArrowIcon size={16} />
+          </button>
+        </div>
+      )}
+      <WordReview />
+    </>
   );
 }

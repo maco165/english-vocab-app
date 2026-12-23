@@ -5,7 +5,7 @@ import { PATHS } from "../data/paths";
 import { EXAMS, STARTS } from "../utils/exams";
 import { studyPlanIcs } from "../utils/ics";
 import { cardStates, isMastered } from "../utils/srs";
-import { choosePath, clearFind, clearGrammarDone, getGrammarDone, getSettings, saveSettings } from "../utils/settings";
+import { choosePath, clearFind, clearGrammarDone, getGrammarDone, getGrammarLog, getSettings, saveSettings } from "../utils/settings";
 import { getResults, getWordResults, replaceAll, resetResults } from "../utils/storage";
 import { applyTheme } from "../utils/theme";
 import { ArrowIcon } from "./icons";
@@ -168,7 +168,7 @@ function RecordsCard({ onReplaced }) {
           onClick={() => {
             const now = new Date();
             const day = now.toLocaleDateString("sv-SE");
-            download(exportText(getResults(), getSettings(), getGrammarDone(), now), "application/json", `engle-${day}.json`);
+            download(exportText({ results: getResults(), settings: getSettings(), grammarDone: getGrammarDone(), grammarLog: getGrammarLog() }, now), "application/json", `engle-${day}.json`);
           }}
         >
           記録を書き出す (JSON)

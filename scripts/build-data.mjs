@@ -85,6 +85,33 @@ export function grammarMap(rows, needs, parts) {
   }));
 }
 
+const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2", null];
+const APART = 10; // 似た意味・つづりの似た語は、この数だけ離して出す
+
+// and や of のような語は、いちばん多く出るが、単語カードで覚えるものではない。物や動きの語を先に出す
+const LATER = { preposition: 400, conjunction: 400, adverb: 150 };
+
+// 新しい単語を出す順。段階ごとに、よく使う語から。混ざりやすい組が 1 日の中に並ばないよう、後ろへずらす
+export function studyOrder(words, rank) {
+  const at = (w) => (rank.get(w.id) ?? Infinity) + (LATER[w.senses[0].pos] ?? 0);
+  const order = new Map();
+  for (const level of LEVELS) {
+    let waiting = words
+      .filter((w) => w.cefr === level)
+      .sort((a, b) => at(a) - at(b) || a.unit - b.unit || a.position - b.position);
+    const recent = [];
+    while (waiting.length > 0) {
+      const clash = (w) => [...(w.links.synonym ?? []), ...(w.links.confusable ?? [])].some((id) => recent.includes(id));
+      const next = waiting.slice(0, 60).find((w) => !clash(w)) ?? waiting[0];
+      waiting = waiting.filter((w) => w !== next);
+      order.set(next.id, order.size);
+      recent.push(next.id);
+      if (recent.length >= APART) recent.shift();
+    }
+  }
+  return order;
+}
+
 // 制約では書けない、行をまたぐ決まり。1 行でも返れば誤り。
 const RULES = [
   [
@@ -181,6 +208,14 @@ export function buildData(dir = join(ROOT, "data")) {
         etymology: etymology.get(id) ?? null,
       };
     });
+    // NGSL (基本語) → TSL → NAWL の順に、リストの中の順位で並べる
+    const base = { NGSL: 0, TSL: 1e5, NAWL: 2e5 };
+    const rank = new Map();
+    for (const [id, list] of lists) {
+      for (const l of list) if (l.list in base) rank.set(id, Math.min(rank.get(id) ?? Infinity, base[l.list] + Number(l.value)));
+    }
+    const order = studyOrder(words, rank);
+    for (const w of words) w.order = order.get(w.id);
     const examples = Map.groupBy(
       db.prepare("SELECT * FROM grammar_examples ORDER BY grammar_id, no").all(),
       (e) => e.grammar_id
@@ -204,7 +239,7 @@ export function buildData(dir = join(ROOT, "data")) {
 }
 
 // 最初の画面で使う軽い一覧の 1 行 (src/data/wordIndex.js が読む)
-export const indexRow = (w) => [w.id, w.cefr, w.unit, w.position, (w.toeic && 1) | (w.toefl && 2) | (w.basic && 4) | (w.tech !== null && 8)];
+export const indexRow = (w) => [w.id, w.cefr, w.order, (w.toeic && 1) | (w.toefl && 2) | (w.basic && 4) | (w.tech !== null && 8)];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {

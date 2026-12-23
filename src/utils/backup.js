@@ -52,8 +52,17 @@ export function cleanGrammarDone(raw) {
   );
 }
 
-export function exportText(results, settings, grammarDone, now) {
-  return JSON.stringify({ app: APP, version: 1, exportedAt: now.toISOString(), settings, results, grammarDone });
+// 文法の復習の記録。形の違うものと、先の日付のものは捨てる
+export function cleanGrammarLog(raw, now = Date.now()) {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter((r) => r && Number.isInteger(r.grammarId) && typeof r.isCorrect === "boolean" && Number.isFinite(r.timestamp) && r.timestamp >= 0 && r.timestamp <= now + 86400000)
+    .map(({ grammarId, isCorrect, timestamp }) => ({ grammarId, isCorrect, timestamp }))
+    .sort((a, b) => a.timestamp - b.timestamp);
+}
+
+export function exportText({ results, settings, grammarDone, grammarLog }, now) {
+  return JSON.stringify({ app: APP, version: 1, exportedAt: now.toISOString(), settings, results, grammarDone, grammarLog });
 }
 
 // 読めなければ null
@@ -78,5 +87,10 @@ export function parseBackup(text, now = Date.now()) {
   const results = data.results
     .map(({ wordId, isCorrect, timestamp }) => ({ wordId, isCorrect, timestamp }))
     .sort((a, b) => a.timestamp - b.timestamp);
-  return { results, settings: cleanSettings(data.settings), grammarDone: cleanGrammarDone(data.grammarDone) };
+  return {
+    results,
+    settings: cleanSettings(data.settings),
+    grammarDone: cleanGrammarDone(data.grammarDone),
+    grammarLog: cleanGrammarLog(data.grammarLog, now),
+  };
 }

@@ -270,3 +270,15 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
+
+.check-title {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.check-title span {
+  font-family: var(--font-en);
+  color: var(--text-muted);
+}

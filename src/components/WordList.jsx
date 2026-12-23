@@ -4,6 +4,7 @@ import { EXAMS } from "../utils/exams";
 import { SearchIcon } from "./icons";
 import { wordPrompt } from "../utils/askAi";
 import AskAi from "./AskAi";
+import Say from "./Say";
 import GuideLinks from "./GuideLinks";
 import { guidesForWord } from "../utils/guides";
 import { Etymology, Ipa, MoreSenses, WordLinks, WordTags, TechNote, Tip } from "./WordFacts";
@@ -84,13 +85,16 @@ export default function WordList({ initialSearch = "" }) {
             <div className="word-head">
               <span className="word-en wordlist-english">{w.english}</span>
               <Ipa word={w} />
+              <Say text={w.english} />
               <span className="word-ja wordlist-japanese">{w.japanese}</span>
             </div>
             <WordTags word={w} />
             <TechNote word={w} />
             <Tip word={w} />
             <div>
-              <p className="word-example wordlist-example">{w.example}</p>
+              <p className="word-example wordlist-example">
+                {w.example} <Say text={w.example} label="例文" />
+              </p>
               <p className="word-example-ja wordlist-example-ja">{w.exampleJa}</p>
               <MoreSenses word={w} />
             </div>

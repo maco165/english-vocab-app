@@ -98,7 +98,7 @@ export default function App() {
       <main className="app-main">
         <LoadError key={page}>
           <Suspense fallback={<p className="app-loading">読み込んでいます…</p>}>
-            {page === "quiz" && <Quiz onFind={() => handleNav("find")} onPath={() => handleNav("path")} />}
+            {page === "quiz" && <Quiz onFind={() => handleNav("find")} onPath={() => handleNav("path")} onReview={() => handleNav("review")} />}
             {page === "path" && <Path onOpen={handleNav} />}
             {page === "find" && (
               <Find onHome={() => handleNav("quiz")} onGrammar={(id) => handleNav("grammar", { grammar: id })} />

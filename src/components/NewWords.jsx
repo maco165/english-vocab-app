@@ -1,4 +1,5 @@
 import { Etymology, Ipa, WordLinks, WordTags, TechNote, Tip } from "./WordFacts";
+import Say from "./Say";
 import { ArrowIcon } from "./icons";
 import "./Today.css";
 
@@ -17,13 +18,16 @@ export default function NewWords({ words: list, onNext }) {
             <div className="word-head">
               <span className="word-en">{w.english}</span>
               <Ipa word={w} />
+              <Say text={w.english} />
               <span className="word-ja">{w.japanese}</span>
             </div>
             <WordTags word={w} />
             <TechNote word={w} />
             <Tip word={w} />
             <div>
-              <p className="word-example">{w.example}</p>
+              <p className="word-example">
+                {w.example} <Say text={w.example} label="例文" />
+              </p>
               <p className="word-example-ja">{w.exampleJa}</p>
             </div>
             <WordLinks word={w} />

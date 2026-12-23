@@ -1,5 +1,6 @@
 import { wordPrompt } from "../utils/askAi";
 import AskAi from "./AskAi";
+import Say from "./Say";
 import { ArrowIcon, CircleIcon, XIcon } from "./icons";
 import { Etymology, Ipa, MoreSenses, WordLinks, WordTags, TechNote, Tip } from "./WordFacts";
 import "./Result.css";
@@ -36,14 +37,14 @@ export default function Result({ isCorrect, correctWord, picked, onNext }) {
             {isCorrect ? "正解！" : "おしい、不正解"}
           </p>
           <p className="result-answer">
-            正解は <strong>{correctWord.english}</strong> <Ipa word={correctWord} /> ＝ {correctWord.japanese}
+            正解は <strong>{correctWord.english}</strong> <Ipa word={correctWord} /> <Say text={correctWord.english} /> ＝ {correctWord.japanese}
           </p>
         </div>
       </div>
       <div className="example-box">
         <p className="example-label">例文</p>
         <p className="example-en">
-          {highlightWord(correctWord.example, correctWord.english)}
+          {highlightWord(correctWord.example, correctWord.english)} <Say text={correctWord.example} label="例文" />
         </p>
         {correctWord.exampleJa && (
           <p className="example-ja">{correctWord.exampleJa}</p>

@@ -30,7 +30,7 @@ const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2", null];
 // 新しい単語をどの段階から始めるか (設定の start)
 export const STARTS = { A1: "最初から", A2: "中学校の途中から", B1: "高校から", B2: "大学・仕事の語から" };
 
-// 新しい単語を出す順。易しいレベルから、単元の順に。start より易しい語は、知っているものとして最後に回す
+// 新しい単語を出す順。易しいレベルから、よく使う語の順に (order は scripts/build-data.mjs が決める)。start より易しい語は、知っているものとして最後に回す
 export function learningOrder(words, exam, start = "A1") {
   const from = LEVELS.indexOf(start);
   const place = (w) => {
@@ -41,7 +41,7 @@ export function learningOrder(words, exam, start = "A1") {
     .filter((w) => !EXAMS[exam] || EXAMS[exam].learn(w))
     .sort(
       (a, b) =>
-        place(a) - place(b) || a.unit - b.unit || a.position - b.position
+        place(a) - place(b) || a.order - b.order
     );
 }
 

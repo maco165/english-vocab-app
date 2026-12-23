@@ -3,11 +3,12 @@ import { grammarPrompt } from "../utils/askAi";
 import { isRightOrder, orderTask } from "../utils/grammarGoals";
 import { shuffleArray } from "../utils/shuffle";
 import AskAi from "./AskAi";
+import Say from "./Say";
 import { ArrowIcon, CheckIcon } from "./icons";
 import "./GrammarGoals.css";
 
 // 例文 1 つの並べ替え。別の文に移るときは key を変えて作り直す
-function OrderQuestion({ item, no, onRight, onNext }) {
+export function OrderQuestion({ item, no, onRight, onJudge, onNext }) {
   const [task] = useState(() => orderTask(item.examples[no]));
   const [bank] = useState(() => {
     const ids = task.words.map((_, i) => i);
@@ -25,7 +26,8 @@ function OrderQuestion({ item, no, onRight, onNext }) {
     if (next.length < bank.length) return;
     const ok = isRightOrder(task, next.map((x) => task.words[x]));
     setJudged(ok);
-    if (ok) onRight(no);
+    onJudge?.(ok);
+    if (ok) onRight?.(no);
   };
 
   return (
@@ -50,6 +52,7 @@ function OrderQuestion({ item, no, onRight, onNext }) {
       )}
       <p role="status" className="order-said">
         {judged === true && "その順です。声に出して、もう一度言ってみましょう。"}
+        {judged !== null && <Say text={task.answers[0]} />}
         {judged === false && (
           <>
             正しくは <b lang="en">{task.answers[0]}</b>
