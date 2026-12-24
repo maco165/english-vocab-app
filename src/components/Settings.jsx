@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import words from "../data/wordIndex";
 import { exportText, isDate, DAILY_CHOICES, MAX_IMPORT_BYTES, parseBackup, SPEED_CHOICES } from "../utils/backup";
 import { canSpeak, setSpeed, speak } from "../utils/speak";
@@ -6,7 +6,7 @@ import { PATHS } from "../data/paths";
 import { EXAMS, STARTS } from "../utils/exams";
 import { studyPlanIcs } from "../utils/ics";
 import { clearPractice, getPractice } from "../utils/practice";
-import { cardStates, isMastered } from "../utils/srs";
+import { cardStates, forecast, isMastered } from "../utils/srs";
 import { choosePath, clearFind, clearGrammarDone, getGrammarDone, getGrammarLog, getSettings, saveSettings } from "../utils/settings";
 import { getResults, getWordResults, replaceAll, resetResults } from "../utils/storage";
 import { applyTheme } from "../utils/theme";
@@ -15,6 +15,7 @@ import "./Settings.css";
 
 const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
 const COLORS = [["light", "ライト"], ["dark", "ダーク"], ["system", "端末に合わせる"]];
+const about = (n) => (n < 100 ? n : Math.round(n / 10) * 10); // 見込みなので、細かい端数は見せない
 
 function download(text, type, name) {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -214,6 +215,7 @@ export default function Settings({ onOpen }) {
   };
   const target = EXAMS[settings.exam];
   const count = target ? words.filter(target.learn).length : words.length;
+  const { days, perDay } = useMemo(() => forecast(count, settings.dailyNew), [count, settings.dailyNew]);
 
   return (
     <div className="settings">
@@ -236,6 +238,10 @@ export default function Settings({ onOpen }) {
           options={DAILY_CHOICES.map((n) => [n, `${n} 語`])}
           onChange={(dailyNew) => update({ dailyNew })}
         />
+        <p>
+          復習と合わせて、慣れたころで 1 日およそ {Math.round(perDay / 10) * 10} 問です。{target ? "目標の" : "全部の"} {count.toLocaleString()} 語を始め終わるまで、約{" "}
+          {about(days).toLocaleString()} 日かかります。毎日解いて、9 割正解したときの見込みです。
+        </p>
         <Choices
           label="週に学ぶ日数"
           value={settings.weeklyDays}
@@ -254,10 +260,7 @@ export default function Settings({ onOpen }) {
           options={Object.entries(STARTS)}
           onChange={(start) => update({ start })}
         />
-        <p>
-          新しい単語を {count} 語から、易しい順に出します。1 日 {settings.dailyNew} 語なら、最初から始めて約{" "}
-          {Math.ceil(count / settings.dailyNew)} 日で一巡します。試験の分類は、公開の語彙リストから推した目安です。
-        </p>
+        <p>新しい単語は、易しい順に出します。試験の分類は、公開の語彙リストから推した目安です。</p>
         <label className="settings-line">
           受験日
           <input

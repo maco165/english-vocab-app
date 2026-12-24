@@ -4,6 +4,7 @@ import { Collapsible, CollapsibleGroup } from "@astryxdesign/core/Collapsible";
 import { Link } from "@astryxdesign/core/Link";
 import words from "../data/words";
 import grammar from "../data/grammar";
+import { DAY_LIMIT } from "../utils/srs";
 import AstryxScope from "./AstryxScope";
 
 const REPO = "https://github.com/maco165/english-vocab-app";
@@ -23,7 +24,7 @@ const items = [
   {
     id: "count",
     q: "1 日にどのくらい学びますか？",
-    a: `「今日の分」に、復習の時期が来た単語と新しい単語が出ます。新しい単語は 1 日 5・10・20 語から設定で選べ、復習が溜まった日と、自由練習で新しい単語を解いた日は、そのぶん減ります。もっと解きたいときは、「練習」の「自由練習」で、30 問、100 問、全 ${words.length} 問か、好きな数を選べます。`,
+    a: `「今日の分」に、復習の時期が来た単語と新しい単語が出ます。新しい単語は 1 日 5・10・20 語から設定で選べます。復習と合わせて 1 日に出すのは、その ${DAY_LIMIT} 倍（10 語なら ${10 * DAY_LIMIT} 語）までで、復習が溜まった日は新しい単語が減ります。もっと解きたいときは、「練習」の「自由練習」で、30 問、100 問、全 ${words.length} 問か、好きな数を選べます。`,
   },
   {
     id: "choices",
