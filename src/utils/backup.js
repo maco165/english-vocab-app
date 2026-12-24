@@ -91,7 +91,7 @@ export function parseBackup(text, now = Date.now()) {
   );
   if (!ok) return null;
   const results = data.results
-    .map(({ wordId, isCorrect, timestamp }) => ({ wordId, isCorrect, timestamp }))
+    .map(({ wordId, isCorrect, timestamp, free }) => ({ wordId, isCorrect, timestamp, ...(free === true && { free }) }))
     .sort((a, b) => a.timestamp - b.timestamp);
   return {
     results,

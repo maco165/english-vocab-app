@@ -18,6 +18,8 @@ import { CONTRASTS, SOUND_STEPS } from "../src/data/sounds.js";
 import { MAP_STAGES, ROLES, shortTitle } from "../src/data/grammarRoles.js";
 import { FRAME, GROUPS, METHODS, PATHS } from "../src/data/paths.js";
 import { aiLinks, pagePrompt } from "../src/utils/askAi.js";
+import { EXAMS } from "../src/utils/exams.js";
+import { forecast } from "../src/utils/srs.js";
 import { buildData } from "./build-data.mjs";
 import { bars, key, lines, pairs, scatter, stack, track } from "./charts.mjs";
 import { FIGURES, gradeStep } from "./figures.mjs";
@@ -104,7 +106,7 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
   for (const p of PATHS) {
     for (const id of p.grammar) if (!grammar.has(id)) throw new Error(`paths.js の ${p.key}: 文法 ${id} はありません`);
   }
-  return { chapters, sources, extra: [{ ...APPROACH, html: approachPage(grammar) }, { ...GRAMMAR_MAP, html: grammarMapPage(grammar) }, { ...JAPANESE, html: japanesePage(grammar) }, { ...SOUNDS, html: soundsPage() }, { ...IMAGERY, html: imageryPage() }, { ...HOW_MANY, html: howManyPage() }, { ...OVERLAP, html: overlapPage(grammar) }, { ...COUNTRIES, html: countriesPage() }, { ...CONNECT, html: connectPage() }] };
+  return { chapters, sources, extra: [{ ...APPROACH, html: approachPage(grammar) }, { ...GRAMMAR_MAP, html: grammarMapPage(grammar) }, { ...JAPANESE, html: japanesePage(grammar) }, { ...SOUNDS, html: soundsPage() }, { ...IMAGERY, html: imageryPage() }, { ...HOW_MANY, html: howManyPage() }, { ...OVERLAP, html: overlapPage(grammar, data.words) }, { ...COUNTRIES, html: countriesPage() }, { ...CONNECT, html: connectPage() }] };
 }
 
 // 学び方の枠組みと 4 つの道すじのページ。中身は src/data/paths.js (アプリの道すじの画面と共通)
@@ -420,11 +422,12 @@ const OVERLAP = {
   slug: "overlap",
   title: "英検・学校・TOEIC・TOEFL は、実際の英語と重なる？",
   description: "学校で習う単語、TOEIC、TOEFL の単語はどこが重なり、日常会話やニュースはどこに当たるのか。ベン図と実際の英文の数え上げで示し、重点的にやる文法と学び方をまとめます。",
-  updated: "2026-12-23",
+  updated: "2026-12-24",
 };
 
-function overlapPage(grammar) {
+function overlapPage(grammar, words) {
   const r = REGIONS;
+  const core = words.filter(EXAMS.core.learn).length;
   const label = (x, y, count, text, big) => `<text x="${x}" y="${y}" class="${big ? "v-big" : "v-num"}">${n(count)}</text>${text ? `<text x="${x}" y="${y + (big ? 26 : 20)}" class="v-text">${text}</text>` : ""}`;
   const items = [...grammar.values()];
   const top = Math.max(...Object.values(USAGE).filter(Boolean).flatMap((u) => [u[0], u[2]]));
@@ -461,6 +464,12 @@ ${stack(REAL.map((x) => ({ name: x.name, values: [x.center, x.title, x.part, x.n
 <p class="fact-note"><a href="https://github.com/UniversalDependencies/UD_English-GUM">英文資料 GUM</a> の各 1 万 4 千語前後を、当サイトで数えました。</p>
 </div>
 <p class="fact-so"><b>だから</b> どの試験を受けるにしても、先に真ん中の約 ${n(Math.round(r.STA / 100) * 100)} 語です。試験だけの語は、そのあとで足ります。</p>
+<div class="fact-card">
+<p class="fact-lead">真ん中の語だけを、先に覚える。</p>
+<p class="fact-text">アプリの単語カードでは ${n(core)} 語です。1 日 10 語なら、約 ${n(Math.round(forecast(core, 10).days / 10) * 10)} 日で全部を始め終わります。</p>
+<p><a class="cta" href="../?goal=core">この語だけを覚える${arrow}</a></p>
+<p class="fact-note">${n(r.STA)} 語との差は、冠詞や代名詞のように文法で学ぶ語と、別つづりや略語、最初に覚える意味が難しめの語です。日数は、毎日解いて 9 割正解したときの見込みです。</p>
+</div>
 </section>
 <section class="story-part">
 <h2>文法は、学校の範囲で足りている？</h2>

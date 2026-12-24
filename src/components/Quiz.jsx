@@ -16,7 +16,8 @@ const QuizSession = lazy(loadSession);
 
 // 続けている人には今日やることだけを、はじめての人には英語の成り立ちから見せる
 function Home({ onStart, onFind, onPath, onReview, onOpen }) {
-  const [isNew] = useState(() => getResults().length === 0 && getFind() === null);
+  // 読み物から目標を選んで来た人には、はじめてでも今日の分を先に見せる
+  const [isNew] = useState(() => getResults().length === 0 && getFind() === null && !window.history.state?.goal);
   const today = <Today onStart={onStart} onReview={onReview} onStats={() => onOpen("stats")} titleAs={isNew ? "h2" : "h1"} />;
   if (!isNew) {
     return (

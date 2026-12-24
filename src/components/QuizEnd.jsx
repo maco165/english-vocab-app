@@ -28,7 +28,7 @@ function Stat({ value, label }) {
 const pickOne = (list) => list[Math.floor(Math.random() * list.length)];
 
 // onRetry は自由練習だけにある (今日の分は、同じ量をもう一度は出さない)
-export default function QuizEnd({ total, correct, mistakes, onRetry, onBack, backLabel = "ホームへ" }) {
+export default function QuizEnd({ total, correct, mistakes, free, onRetry, onBack, backLabel = "ホームへ" }) {
   const [reviewMode, setReviewMode] = useState(false);
   const [remaining, setRemaining] = useState(mistakes);
   const [current, setCurrent] = useState(null); // 出題中の { word, n }。n は問題ごとに変える
@@ -71,7 +71,7 @@ export default function QuizEnd({ total, correct, mistakes, onRetry, onBack, bac
           </div>
           <span className="review-remaining">残り {remaining.length} 語</span>
         </div>
-        <Question key={current.n} word={current.word} onAnswer={handleAnswer} onNext={handleNext} />
+        <Question key={current.n} word={current.word} free={free} onAnswer={handleAnswer} onNext={handleNext} />
       </div>
     );
   }

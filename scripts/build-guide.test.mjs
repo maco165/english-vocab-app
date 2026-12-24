@@ -5,6 +5,8 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { buildData } from "./build-data.mjs";
 import { REPO } from "../src/data/menu.js";
+import { REAL } from "../src/data/overlap.js";
+import { EXAMS } from "../src/utils/exams.js";
 import { loadGuide, loadPages, renderGuide } from "./build-guide.mjs";
 
 const GUIDE = join(import.meta.dirname, "../guide");
@@ -87,6 +89,16 @@ test("アプリにも、どの読み物のページにも、上の帯に同じ�
     const links = [...header.matchAll(/<a class="repo-link" href="([^"]*)"[^>]* aria-label="GitHub[^"]*"/g)].map(([, href]) => href);
     assert.deepEqual(links, [REPO], path);
   }
+});
+
+test("「この語だけを覚える」は、学校・TOEIC・TOEFL のどれにも入る語だけを目標にする", () => {
+  const files = renderGuide(loadGuide(GUIDE, data));
+  const goals = [...files].flatMap(([path, html]) => [...html.matchAll(/\?goal=([\w-]*)/g)].map(([, goal]) => [path, goal]));
+  assert.deepEqual(goals, [["overlap/index.html", "core"]]);
+  const core = data.words.filter((w) => ["A1", "A2", "B1"].includes(w.cefr) && (w.toeic || w.basic) && (w.toefl || w.basic));
+  assert.deepEqual(data.words.filter(EXAMS.core.learn).map((w) => w.english), core.map((w) => w.english));
+  assert.ok(files.get("overlap/index.html").includes(`単語カードでは ${core.length.toLocaleString("en-US")} 語`));
+  assert.ok(EXAMS.core.note.includes(`約 ${Math.round(REAL[0].center)}%`), REAL[0].name);
 });
 
 test("目次に無いページや、ページの無い札があれば止める", () => {

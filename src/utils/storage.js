@@ -26,13 +26,10 @@ export function getResults() {
 const known = new Set(words.map((w) => w.id));
 export const getWordResults = () => getResults().filter((r) => known.has(r.wordId));
 
-export function saveResult(wordId, isCorrect) {
+// free は自由練習での回答。復習の予定と今日の量の数え方が変わる (srs.js の cardStates)
+export function saveResult(wordId, isCorrect, free = false) {
   const results = getResults();
-  results.push({
-    wordId,
-    isCorrect,
-    timestamp: Date.now(),
-  });
+  results.push({ wordId, isCorrect, timestamp: Date.now(), ...(free && { free }) });
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(results));
   } catch {

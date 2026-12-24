@@ -4,8 +4,9 @@ import { buildData } from "../../scripts/build-data.mjs";
 import { cleanSettings, DEFAULT_SETTINGS, exportText, parseBackup } from "./backup.js";
 import { EXAMS, learningOrder } from "./exams.js";
 import { studyPlanIcs } from "./ics.js";
+import { isOpenRow } from "./openRow.js";
 import { isAmbiguous, makeChoices, nuanceOf } from "./question.js";
-import { cardStates, dayOf, dueIds, formFor, grammarDue, grammarForm, growth, isMastered, planToday, step, studyDaysThisWeek } from "./srs.js";
+import { cardStates, dayOf, dueIds, formFor, grammarDue, grammarForm, growth, isMastered, planToday, DAY_LIMIT, forecast, step, studyDaysThisWeek } from "./srs.js";
 
 const at = (day, hour = 12) => new Date(2027, 0, day, hour).getTime();
 const today = (day) => dayOf(at(day));
@@ -50,19 +51,62 @@ test("今日の分: 今日始めた数を引き、復習が溜まると新しい
   assert.deepEqual(planToday(some, ids, 10, today(5)).fresh, [4, 5, 6, 7, 8, 9, 10]);
   const load = (n) => planToday(cardStates(ids.slice(0, n).map((id) => answer(id, true, 1))), ids, 10, today(5));
   assert.deepEqual([load(15).reviews.length, load(15).fresh.length], [15, 10]);
-  assert.deepEqual([load(26).reviews.length, load(26).fresh.length], [26, 4]);
-  assert.deepEqual([load(80).reviews.length, load(80).fresh.length], [30, 0]);
+  assert.deepEqual([load(76).reviews.length, load(76).fresh.length], [76, 4]);
+  assert.deepEqual([load(100).reviews.length, load(100).fresh.length], [80, 0]);
 });
 
 test("今日の分を解き終えたら、同じ日にはもう出ない", () => {
   const ids = Array.from({ length: 300 }, (_, i) => i + 1);
-  for (const backlog of [0, 5, 26, 200]) {
+  for (const backlog of [0, 5, 76, 200]) {
     const results = ids.slice(0, backlog).map((id) => answer(id, true, 1));
     const first = planToday(cardStates(results), ids, 10, today(5));
-    assert.ok(first.reviews.length + first.fresh.length <= 30);
+    assert.ok(first.reviews.length + first.fresh.length <= 10 * DAY_LIMIT);
     results.push(...[...first.reviews, ...first.fresh].map((id) => answer(id, true, 5)));
     assert.deepEqual(planToday(cardStates(results), ids, 10, today(5)), { reviews: [], fresh: [] }, `${backlog}`);
   }
+});
+
+test("自由練習: まだ始めていない語は予定に入れず、始めた語も今日の量には数えない", () => {
+  const ids = Array.from({ length: 300 }, (_, i) => i + 1);
+  const free = (id, isCorrect, day) => ({ ...answer(id, isCorrect, day, 10), free: true });
+  // 始めていない語は、間違えても復習に出ず、新しい単語として出る
+  const many = ids.map((id) => free(id, id % 5 > 0, 5));
+  assert.deepEqual(planToday(cardStates(many), ids, 10, today(5)), { reviews: [], fresh: ids.slice(0, 10) });
+  // 始めた語を 100 語解いても、今日の新しい単語は減らない
+  const learned = ids.slice(0, 100).flatMap((id) => [answer(id, true, 1), answer(id, true, 2), free(id, true, 4)]);
+  assert.deepEqual(planToday(cardStates(learned), ids, 10, today(4)), { reviews: [], fresh: ids.slice(100, 110) });
+  // 始めた語を間違えると、復習に戻る
+  const wrong = cardStates([answer(1, true, 4), answer(1, true, 5), free(1, false, 6)]);
+  assert.deepEqual(dueIds(wrong, today(6)), [1]);
+  // あとで新しい単語として答えたら、その日から始まる
+  assert.equal(cardStates([free(1, true, 5), answer(1, true, 9)]).get(1).firstDay, today(9));
+});
+
+test("復習が増えきっても、新しい単語は目標の 9 割より多く進み、設定に出す見込みもそれと合う", () => {
+  const count = 900;
+  const daily = 5; // 少ないほど、同じ語数でも上限に届いてからの日が長くなる
+  const ids = Array.from({ length: count }, (_, i) => i + 1);
+  let seed = 7;
+  const isRight = () => (seed = (seed * 48271) % 2147483647) / 2147483647 < 0.9;
+  const results = [];
+  const asked = [];
+  let day = 0;
+  for (let states = new Map(); states.size < count && day < 400; day++) {
+    const plan = planToday(states, ids, daily, today(1 + day));
+    asked.push(0);
+    for (const id of [...plan.reviews, ...plan.fresh]) {
+      const right = isRight();
+      results.push(answer(id, right, 1 + day));
+      if (!right) results.push(answer(id, true, 1 + day, 13));
+      asked[day] += right ? 1 : 2;
+    }
+    states = cardStates(results);
+  }
+  assert.ok(count / day > daily * 0.9, `1 日 ${count / day} 語`);
+  const { days, perDay } = forecast(count, daily);
+  const last = asked.slice(-30).reduce((a, b) => a + b, 0) / 30;
+  assert.ok(Math.abs(days - day) <= 3, `見込み ${days} 日、実際の決まりでは ${day} 日`);
+  assert.ok(Math.abs(perDay - last) <= 4, `見込み ${perDay} 問、実際の決まりでは ${last} 問`);
 });
 
 test("今週は月曜から数える", () => {
@@ -72,7 +116,7 @@ test("今週は月曜から数える", () => {
 });
 
 test("書き出した記録は読み込むと元に戻り、壊れたファイルは読まない", () => {
-  const results = [answer(1, true, 1), answer(2, false, 2)];
+  const results = [answer(1, true, 1), answer(2, false, 2), { ...answer(3, true, 2), free: true }];
   const settings = { ...DEFAULT_SETTINGS, exam: "toeic", examDate: "2027-03-01" };
   const practice = { read: { "tech-01": 3 }, talked: [9], tried: ["OK."] };
   const text = exportText({ results, settings, grammarDone: { 1: [0, 2] }, grammarLog: [{ grammarId: 1, isCorrect: true, timestamp: at(1) }], practice }, new Date());
@@ -232,6 +276,14 @@ test("最後の復習は、似た語の中から意味合いで選ぶ。似た�
   }
   assert.ok(nuanceOf(stare, inside(big, stare), new Set([see.id])).choices.includes(see)); // 逆向きは、選択肢に残す
   assert.equal(nuanceOf(see), null);
+});
+
+test("単語一覧は、打った語そのものか、1 語だけ見つかった語を開いて出す", () => {
+  const run = { id: 1, english: "Run" };
+  const open = (toggled, text, found) => isOpenRow(run, { toggled, text, found });
+  assert.deepEqual([open({}, "run", 12), open({}, "走る", 1), open({}, "ru", 12), open({}, "", 6130)], [true, true, false, false]);
+  // 押して開け閉めした語は、そのとおりに
+  assert.deepEqual([open({ 1: false }, "run", 12), open({ 1: true }, "", 6130)], [false, true]);
 });
 
 test("読み上げの速さは、選べる値だけを受け付ける", () => {

@@ -19,6 +19,15 @@ export function saveSettings(settings) {
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
 }
 
+// 単語の目標だけを変える
+export function saveGoal(exam) {
+  try {
+    saveSettings({ ...getSettings(), exam });
+  } catch {
+    // 保存できなくても、画面は使えるようにする
+  }
+}
+
 // 学ぶ理由を選ぶ。練習の向きと単語の目標も、その理由に合わせる。空なら理由だけを消す
 export function choosePath(path) {
   const settings = getSettings();
