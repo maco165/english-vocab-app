@@ -21,6 +21,14 @@
   text-underline-offset: 3px;
 }
 
+/* 組ごとの、これまでの最高点 */
+.sounds .category-btn small {
+  margin-left: 8px;
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .sounds-how {
   display: flex;
   flex-direction: column;

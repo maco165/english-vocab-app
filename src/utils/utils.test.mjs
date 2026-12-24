@@ -118,7 +118,7 @@ test("今週は月曜から数える", () => {
 test("書き出した記録は読み込むと元に戻り、壊れたファイルは読まない", () => {
   const results = [answer(1, true, 1), answer(2, false, 2), { ...answer(3, true, 2), free: true }];
   const settings = { ...DEFAULT_SETTINGS, exam: "toeic", examDate: "2027-03-01" };
-  const practice = { read: { "tech-01": 3 }, talked: [9], tried: ["OK."] };
+  const practice = { read: { "tech-01": 3 }, sounds: { "b-v": 8 }, talked: [9], tried: ["OK."] };
   const text = exportText({ results, settings, grammarDone: { 1: [0, 2] }, grammarLog: [{ grammarId: 1, isCorrect: true, timestamp: at(1) }], practice }, new Date());
   assert.deepEqual(parseBackup(text, at(3)), { results, settings, grammarDone: { 1: [0, 2] }, grammarLog: [{ grammarId: 1, isCorrect: true, timestamp: at(1) }], practice });
   const bad = (change) => {
@@ -136,8 +136,9 @@ test("書き出した記録は読み込むと元に戻り、壊れたファイ�
   assert.notEqual(bad(() => {}), null);
   // 文法の記録が無い、前の版のファイルも読める
   assert.deepEqual(bad((d) => delete d.grammarDone).grammarDone, {});
-  assert.deepEqual(bad((d) => delete d.practice).practice, { read: {}, talked: [], tried: [] });
-  assert.deepEqual(bad((d) => (d.practice = { read: { a: "3", b: 2 }, talked: ["x", 1, 1], tried: 5 })).practice, { read: { b: 2 }, talked: [1], tried: [] });
+  assert.deepEqual(bad((d) => delete d.practice).practice, { read: {}, sounds: {}, talked: [], tried: [] });
+  assert.deepEqual(bad((d) => delete d.practice.sounds).practice, { ...practice, sounds: {} });
+  assert.deepEqual(bad((d) => (d.practice = { read: { a: "3", b: 2 }, sounds: { a: -1, b: 10, c: 1.5, d: 0 }, talked: ["x", 1, 1], tried: 5 })).practice, { read: { b: 2 }, sounds: { d: 0 }, talked: [1], tried: [] });
   assert.deepEqual(bad((d) => delete d.grammarLog).grammarLog, []);
   assert.deepEqual(bad((d) => (d.grammarLog = [{ grammarId: "1" }, null, { grammarId: 2, isCorrect: true, timestamp: at(9) }])).grammarLog, []);
   assert.deepEqual(bad((d) => (d.grammarDone = { x: [1], 2: "a", 3: [1, 1, "b", -1] })).grammarDone, { 3: [1] });
