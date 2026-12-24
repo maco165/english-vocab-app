@@ -23,14 +23,17 @@ export function step(state, isCorrect, day) {
   return { stage, due: stage === MASTERED ? Infinity : day + INTERVALS[stage - 1] };
 }
 
-// 単語の id → { stage, due, firstDay, lastDay }
+// 単語の id → { stage, due, firstDay, lastDay }。lastDay は、今日の分か復習で最後に答えた日。
+// 自由練習の回答 (free) は、もう始めた語の覚え具合だけを動かし、今日の量には数えない。
+// まだ始めていない語は、新しい単語として出るまで予定に入れない
 export function cardStates(results) {
   const states = new Map();
   for (const r of results) {
-    const day = dayOf(r.timestamp);
     const before = states.get(r.wordId);
+    if (r.free && !before) continue;
+    const day = dayOf(r.timestamp);
     const next = step(before, r.isCorrect, day);
-    states.set(r.wordId, { ...next, firstDay: before?.firstDay ?? day, lastDay: day });
+    states.set(r.wordId, { ...next, firstDay: before?.firstDay ?? day, lastDay: r.free ? before.lastDay : day });
   }
   return states;
 }

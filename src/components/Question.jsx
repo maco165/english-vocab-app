@@ -19,8 +19,9 @@ const LABEL = {
 };
 
 // 1 問。出題・採点・正誤の表示までを受け持つ。次の問題では key を変えて作り直す。
+// free は自由練習での出題 (まだ始めていない語は、解いても復習の予定に入れない)。
 // form は en-ja (英→日) / ja-en (日→英) / cloze (例文の穴埋め) / listen (音→意味) / nuance (似た語から、意味合いで選ぶ)
-export default function Question({ word, form = "en-ja", note, onAnswer, onNext }) {
+export default function Question({ word, form = "en-ja", free, note, onAnswer, onNext }) {
   const [nuance] = useState(() => (form === "nuance" ? nuanceOf(word, groupsOf.get(word.id), knownIds()) : null));
   const [choices] = useState(() => nuance?.choices ?? makeChoices(word, words, knownIds()));
   const [selectedId, setSelectedId] = useState(null);
@@ -38,7 +39,7 @@ export default function Question({ word, form = "en-ja", note, onAnswer, onNext 
     if (answered) return;
     setSelectedId(choice.id);
     const isCorrect = choice.id === word.id;
-    saveResult(word.id, isCorrect);
+    saveResult(word.id, isCorrect, free);
     onAnswer?.(isCorrect);
   };
 

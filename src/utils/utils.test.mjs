@@ -65,6 +65,22 @@ test("今日の分を解き終えたら、同じ日にはもう出ない", () =>
   }
 });
 
+test("自由練習: まだ始めていない語は予定に入れず、始めた語も今日の量には数えない", () => {
+  const ids = Array.from({ length: 300 }, (_, i) => i + 1);
+  const free = (id, isCorrect, day) => ({ ...answer(id, isCorrect, day, 10), free: true });
+  // 始めていない語は、間違えても復習に出ず、新しい単語として出る
+  const many = ids.map((id) => free(id, id % 5 > 0, 5));
+  assert.deepEqual(planToday(cardStates(many), ids, 10, today(5)), { reviews: [], fresh: ids.slice(0, 10) });
+  // 始めた語を 100 語解いても、今日の新しい単語は減らない
+  const learned = ids.slice(0, 100).flatMap((id) => [answer(id, true, 1), answer(id, true, 2), free(id, true, 4)]);
+  assert.deepEqual(planToday(cardStates(learned), ids, 10, today(4)), { reviews: [], fresh: ids.slice(100, 110) });
+  // 始めた語を間違えると、復習に戻る
+  const wrong = cardStates([answer(1, true, 4), answer(1, true, 5), free(1, false, 6)]);
+  assert.deepEqual(dueIds(wrong, today(6)), [1]);
+  // あとで新しい単語として答えたら、その日から始まる
+  assert.equal(cardStates([free(1, true, 5), answer(1, true, 9)]).get(1).firstDay, today(9));
+});
+
 test("復習が増えきっても、新しい単語は目標の 9 割より多く進み、設定に出す見込みもそれと合う", () => {
   const count = 900;
   const ids = Array.from({ length: count }, (_, i) => i + 1);
@@ -98,7 +114,7 @@ test("今週は月曜から数える", () => {
 });
 
 test("書き出した記録は読み込むと元に戻り、壊れたファイルは読まない", () => {
-  const results = [answer(1, true, 1), answer(2, false, 2)];
+  const results = [answer(1, true, 1), answer(2, false, 2), { ...answer(3, true, 2), free: true }];
   const settings = { ...DEFAULT_SETTINGS, exam: "toeic", examDate: "2027-03-01" };
   const practice = { read: { "tech-01": 3 }, talked: [9], tried: ["OK."] };
   const text = exportText({ results, settings, grammarDone: { 1: [0, 2] }, grammarLog: [{ grammarId: 1, isCorrect: true, timestamp: at(1) }], practice }, new Date());
