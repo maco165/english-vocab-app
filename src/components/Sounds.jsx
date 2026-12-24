@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { mouth, MOUTH_BOX } from "../data/mouths";
-import { CONTRASTS } from "../data/sounds";
+import { CONTRASTS, voicesFor } from "../data/sounds";
 import { addSounds, getPractice } from "../utils/practice";
 import { shuffleArray } from "../utils/shuffle";
 import { canSpeak, hasAudio, speak } from "../utils/speak";
@@ -36,8 +36,9 @@ function Listening({ contrast, onEnd }) {
   const { pair, answer } = round[at];
   const button = useRef(null);
 
-  // 聞き分けの練習は、いろいろな声で聞くと力が付く。問題ごとに声を変える
-  const say = (word) => speak(word, { voice: at, rate: 0.85 });
+  // 聞き分けの練習は、いろいろな声で聞くと力が付く。問題ごとに、その組で使う声を変える
+  const voices = voicesFor(pair);
+  const say = (word) => speak(word, { voice: voices[at % voices.length], rate: 0.85 });
   const pick = (i) => {
     setPicked(i);
     if (i === answer) setRight(right + 1);
@@ -183,8 +184,8 @@ export default function Sounds({ onOpen }) {
           </div>
         )}
         <p className="sounds-note">
-          {hasAudio(contrast.pairs[0][0])
-            ? "アメリカとイギリスの、男女 4 人の声を順に使います。どれも合成した声なので、慣れてきたら人の声でも確かめてください。"
+          {hasAudio(contrast.pairs[0][0], voicesFor(contrast.pairs[0])[0])
+            ? "アメリカとイギリスの、男女 4 人の声のうち、2 語の違いがはっきり聞こえる声を使います。どれも合成した声なので、慣れてきたら人の声でも確かめてください。"
             : "声は端末の読み上げです。慣れてきたら、人の声でも確かめてください。"}
         </p>
       </div>

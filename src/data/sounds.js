@@ -1,4 +1,5 @@
 // 発音の進め方と、聞き分けの練習。静的なページ /pronunciation/ と、アプリの聞き分けの画面 (Sounds.jsx) で使う
+import { VOICES } from "../utils/voice.js";
 
 export const SOUND_STEPS = [
   {
@@ -71,3 +72,22 @@ export const CONTRASTS = [
     pairs: [["hat", "hut"], ["cap", "cup"], ["bag", "bug"], ["match", "much"], ["ankle", "uncle"]],
   },
 ];
+
+// 組ごとの、使わない声。2 語の違いがはっきりしないと、正しく聞いても間違いになる。
+// 公開している音声を 2 つの音声認識 (Whisper の base.en と small.en) に聞かせ、どちらかで、2 択で当たる割合が約 90% に届かなかった声
+export const UNCLEAR = {
+  "glass grass": ["bf_emma"],
+  "berry very": ["bf_emma"],
+  "boat vote": ["am_michael"],
+  "ban van": ["am_michael", "bf_emma"],
+  "curb curve": ["bf_emma"],
+  "sick thick": ["af_heart"],
+  "mouse mouth": ["af_heart"],
+  "hat fat": ["bf_emma", "bm_george"],
+  "heel feel": ["am_michael"],
+  "hat hut": ["bf_emma", "bm_george"],
+  "cap cup": ["bm_george"],
+};
+
+// その組で使う声 (voice.js の VOICES の番号)
+export const voicesFor = (pair) => VOICES.map((_, i) => i).filter((i) => !UNCLEAR[pair.join(" ")]?.includes(VOICES[i]));
