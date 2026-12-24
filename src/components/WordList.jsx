@@ -5,6 +5,7 @@ import { isOpenRow } from "../utils/openRow";
 import { ChevronDownIcon, ChevronUpIcon, SearchIcon } from "./icons";
 import { wordPrompt } from "../utils/askAi";
 import AskAi from "./AskAi";
+import ExamSelect from "./ExamSelect";
 import Say from "./Say";
 import GuideLinks from "./GuideLinks";
 import { guidesForWord } from "../utils/guides";
@@ -70,24 +71,11 @@ export default function WordList({ initialSearch = "", initialView = "list" }) {
         />
       </div>
 
-      <div className="filter-row" role="group" aria-label="試験や目的の目安で絞る">
-        {[["all", "すべて"], ...Object.entries(EXAMS).map(([key, e]) => [key, e.label])].map(([key, label]) => (
-          <button
-            key={key}
-            className={`category-btn ${exam === key ? "active" : ""}`}
-            aria-pressed={exam === key}
-            onClick={() => show(search, key)}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      {exam === "tech" && (
-        <p className="wordlist-note">Kubernetes・MDN・Git の文書と、公開のログ集によく出る語です。技術での意味が違う語には、その意味を添えています。</p>
-      )}
-      {!["all", "tech"].includes(exam) && (
+      <ExamSelect label="絞る" all="全部の語" value={exam} onChange={(key) => show(search, key)} />
+      {exam !== "all" && (
         <p className="wordlist-note">
-          試験の実施団体が公表した一覧ではなく、公開の語彙リストから推した目安です。
+          {EXAMS[exam].note}
+          {exam !== "tech" && "試験の実施団体が公表した一覧ではなく、公開の語彙リストから推した目安です。"}
         </p>
       )}
 

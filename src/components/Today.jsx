@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import words from "../data/wordIndex";
 import { EXAMS, learningOrder } from "../utils/exams";
 import { cardStates, dayOf, dueIds, formFor, grammarDue, isMastered, planToday, studyDaysThisWeek } from "../utils/srs";
-import { getGrammarDone, getGrammarLog, getSettings } from "../utils/settings";
+import { getGrammarDone, getGrammarLog, getSettings, saveGoal } from "../utils/settings";
 import { getWordResults } from "../utils/storage";
 import { shuffleArray } from "../utils/shuffle";
+import ExamSelect from "./ExamSelect";
 import { ArrowIcon, CheckIcon } from "./icons";
 import "./Today.css";
 
@@ -44,7 +45,6 @@ export default function Today({ onStart, onReview, onStats, titleAs }) {
   }, []);
   const { dueLeft, grammar, settings, reviews, fresh, total, started, mastered, weekDays, daysLeft } = plan;
   const count = reviews.length + fresh.length;
-  const goal = EXAMS[settings.exam]?.label;
 
   return (
     <section className="today" aria-labelledby="today-title">
@@ -52,7 +52,6 @@ export default function Today({ onStart, onReview, onStats, titleAs }) {
         <Title id="today-title">今日の分</Title>
         <p className="today-meta">
           {[
-            goal && `目標 ${goal}`,
             daysLeft !== null && daysLeft >= 0 && (daysLeft === 0 ? "今日が試験日" : `試験まで ${daysLeft} 日`),
             settings.weeklyDays > 0 && `今週 ${weekDays} / ${settings.weeklyDays} 日`,
           ]
@@ -60,6 +59,19 @@ export default function Today({ onStart, onReview, onStats, titleAs }) {
             .join(" · ")}
         </p>
       </div>
+
+      <ExamSelect
+        label="覚える語"
+        all="全部の語"
+        value={settings.exam}
+        onChange={(exam) => {
+          saveGoal(exam);
+          setPlan(load());
+        }}
+      />
+      {window.history.state?.goal === settings.exam && (
+        <p className="today-meta">新しい単語を「{EXAMS[settings.exam].label}」だけにしました。上の欄で、いつでも戻せます。</p>
+      )}
 
       {count > 0 ? (
         <div className="today-body">

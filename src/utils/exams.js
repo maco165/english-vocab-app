@@ -11,8 +11,12 @@ const grade = (label, levels) => ({
 });
 const L = [["A1"], ["A2"], ["B1"], ["B2"], ["C1", "C2"]];
 
-// match: 単語一覧で絞る条件 / learn: 目標にしたとき、新しい単語として出す条件 (下の級も含む)
+// 学校・TOEIC・TOEFL のどの目標にも入る語。読み物の /overlap/ で「先に真ん中」とすすめている所
+const isCore = (w) => ["high", "toeic", "toefl"].every((key) => EXAMS[key].learn(w));
+
+// match: 単語一覧で絞る条件 / learn: 目標にしたとき、新しい単語として出す条件 (下の級も含む) / note: 選んだときに添える説明
 export const EXAMS = {
+  core: { label: "共通の土台", match: isCore, learn: isCore, note: "学校・TOEIC・TOEFL のどれにも入る語だけです。会話に出てくる語の約 86% は、ここに当たります。" },
   "eiken-3": grade("3級", L.slice(0, 1)),
   "eiken-p2": grade("準2級", L.slice(0, 2)),
   "eiken-2": grade("2級", L.slice(0, 3)),
@@ -20,7 +24,12 @@ export const EXAMS = {
   "eiken-1": grade("1級", L),
   toeic: { label: "TOEIC", match: (w) => w.toeic, learn: (w) => w.toeic || w.basic },
   toefl: { label: "TOEFL（学術語）", match: (w) => w.toefl, learn: (w) => w.toefl || w.basic },
-  tech: { label: "技術文書とログ", match: (w) => w.tech !== null, learn: (w) => w.tech !== null },
+  tech: {
+    label: "技術文書とログ",
+    match: (w) => w.tech !== null,
+    learn: (w) => w.tech !== null,
+    note: "Kubernetes・MDN・Git の文書と、公開のログ集によく出る語です。技術での意味が違う語には、その意味を添えています。",
+  },
   junior: { label: "中学校まで", match: (w) => ["A1", "A2"].includes(w.cefr), learn: (w) => ["A1", "A2"].includes(w.cefr) },
   high: { label: "高校", match: (w) => w.cefr === "B1", learn: (w) => ["A1", "A2", "B1"].includes(w.cefr) },
 };

@@ -254,6 +254,7 @@ export default function Settings({ onOpen }) {
           options={[["all", "決めない"], ...Object.entries(EXAMS).map(([key, e]) => [key, e.label])]}
           onChange={(exam) => update({ exam })}
         />
+        {target?.note && <p>{target.note}</p>}
         <Choices
           label="新しい単語を、どこから始める？"
           value={settings.start}
