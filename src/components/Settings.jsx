@@ -239,7 +239,7 @@ export default function Settings({ onOpen }) {
           onChange={(dailyNew) => update({ dailyNew })}
         />
         <p>
-          復習と合わせて、慣れたころで 1 日およそ {Math.round(perDay / 10) * 10} 問です。{target ? "目標の" : "全部の"} {count.toLocaleString()} 語を始め終わるまで、約{" "}
+          復習と合わせて、慣れたころで 1 日およそ {Math.round(perDay / 10) * 10} 問です。はじめから数えると、{target ? "目標の" : "全部の"} {count.toLocaleString()} 語を始め終わるまで約{" "}
           {about(days).toLocaleString()} 日かかります。毎日解いて、9 割正解したときの見込みです。
         </p>
         <Choices
