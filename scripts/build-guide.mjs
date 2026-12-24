@@ -1,5 +1,6 @@
 // guide/*.md と pages/*.html から、1 つずつ URL を持つ静的なページと sitemap.xml を public/ に作る。
-// 本文で使う書き方: [[demand]] は単語へのリンク、[HW 205] は出典と印刷ページ、_ask_ は英語の語、{図 名前} は figures.mjs の図。
+// 本文で使う書き方: [[demand]] は単語へのリンク、[HW 205] は出典と印刷ページ、_ask_ は英語の語、{図 名前} は figures.mjs の図、
+// ```名前 〜 ``` は blocks.mjs の図・答え・問題。
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,6 +22,7 @@ import { aiLinks, pagePrompt } from "../src/utils/askAi.js";
 import { EXAMS } from "../src/utils/exams.js";
 import { forecast } from "../src/utils/srs.js";
 import { buildData } from "./build-data.mjs";
+import { block } from "./blocks.mjs";
 import { bars, key, lines, pairs, scatter, stack, track } from "./charts.mjs";
 import { FIGURES, gradeStep } from "./figures.mjs";
 import { BEFORE, HISTORY } from "./reading-cards.mjs";
@@ -47,6 +49,9 @@ function readChapter(file, text) {
   return { ...meta, file, grammar: JSON.parse(meta.grammar), slug: file.replace(/^\d+-|\.md$/g, "") };
 }
 
+// 節の題で決まる見た目 (chapter.css)
+const SECTION = { 学習に使うと: "use", 確かめる: "check" };
+
 // ページをまたいで決まるもの (本文の誤りもここで見つける)
 export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
   const sources = JSON.parse(readFileSync(join(dir, "sources.json"), "utf8"));
@@ -72,30 +77,45 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
       if (!slugs.has(/^\.\.\/([^/]+)\/$/.exec(to)?.[1])) fail(`リンク ${to} は開けません (章へは ../章の名前/ と書く)`);
     }
 
-    // 事実を述べる節には、出典が 1 つ以上要る。助言の節と、まとめて末尾に出典を書く部品の表の節は除く
+    // 事実を述べる節には、出典が 1 つ以上要る。助言の節・確かめる問題と、まとめて末尾に出典を書く部品の表の節は除く
     for (const part of c.body.split(/^## /m).slice(1)) {
       const title = part.split("\n")[0];
-      if (!/^(学習に使うと|頭:|根:|尾:|三つの注意)/.test(title) && !/\[[A-Z]+ [\d-]+\]/.test(part)) {
+      if (!/^(学習に使うと|確かめる|頭:|根:|尾:|三つの注意)/.test(title) && !/\[[A-Z]+ [\d-]+\]/.test(part)) {
         fail(`「${title}」の節に出典がありません`);
       }
     }
+    c.cites = []; // 本文に出る順の「出典 ページ」。何番目かを、小さな番号にして見せる
+    const blocks = [];
+    let ids = 0;
     const md = c.body
-      .replace(/\[\[([^\]]+)\]\]/g, (_, w) => {
+      // 語には、単語データの 1 つ目の意味を添える。別の意味なら [[demand|求める]]、要らなければ [[aid|]]。続けて（…）と書いてあれば添えない
+      .replace(/\[\[([^\]|]+)(?:\|([^\]]*))?\]\](（?)/g, (_, w, meaning, next) => {
         const word = words.get(w.toLowerCase());
         if (!word) fail(`単語 ${w} は収録していません`);
         c.words.add(word.id);
-        return `<a class="word" lang="en" href="../../?word=${encodeURIComponent(word.english)}">${esc(word.english)}</a>`;
+        const ja = next ? "" : (meaning ?? word.japanese.split("、")[0]);
+        return `<a class="word" lang="en" href="../../?word=${encodeURIComponent(word.english)}">${esc(word.english)}</a>${ja && `（${esc(ja)}）`}${next}`;
       })
       .replace(/ ?\[([A-Z]+)(?: ([\d-]+))?\](?!\()/g, (_, key, page) => {
         if (!sources[key]) fail(`出典 ${key} はありません`);
         if (page && page.split("-").some((n) => n < 1 || n > sources[key].pages)) fail(`出典 ${key} に ${page} ページはありません`);
         c.used.add(key);
-        return `<a class="cite" href="#source-${key}">[${key}${page ? ` p.${page}` : ""}]</a>`;
-      });
+        const cite = page ? `${key} ${page}` : key;
+        const n = c.cites.indexOf(cite) + 1 || c.cites.push(cite);
+        return `&NoBreak;<a class="cite" href="#s${n}" aria-label="出典 ${n}">${n}</a>`; // 番号だけが次の行へ落ちないようにする
+      })
+      .replace(/^```(\S+)(?: (.*))?\n([^]*?)\n```$/gm, (_, name, info = "", text) => `<div data-block="${blocks.push(block(name, info, text, { id: () => `q${++ids}`, fail })) - 1}"></div>`);
     c.html = marked.parse(md.replace(/^\{図 (.+)\}$/gm, (_, name) => {
       if (!FIGURES[name]) fail(`図 ${name} はありません`);
       return `<div class="figure">${FIGURES[name](c.body, c.updated)}</div>`;
     }))
+      .replace(/<div data-block="(\d+)"><\/div>/g, (_, i) => blocks[i])
+      .split(/(?=<h2>)/)
+      .map((part) => {
+        const title = /^<h2>(.*?)<\/h2>/.exec(part)?.[1];
+        return title ? `<section${SECTION[title] ? ` class="${SECTION[title]}"` : ""}>\n${part.trim()}\n</section>\n` : part;
+      })
+      .join("")
       .replace(/<td>(年長|小\d|中\d|中学)<\/td>/g, (_, g) => `<td class="g${gradeStep(g)}">${g}</td>`)
       .replaceAll("<em>", '<em lang="en">')
       .replaceAll("<table>", '<div class="table-wrap" tabindex="0" role="region" aria-label="表"><table>')
@@ -904,8 +924,8 @@ ${c.art}
 ${c.html}
 ${related}
 <section class="sources"><h2>出典</h2><dl>
-${[...c.used].map((k) => `<dt id="source-${k}">${k}</dt><dd>${esc(sources[k].text)}<br><a href="${sources[k].url}">${sources[k].url}</a></dd>`).join("\n")}
-</dl><p>数字は印刷されたページ番号です。本文は出典をもとに書き下ろしたもので、「学習に使うと」は当サイトの助言です。</p></section>
+${[...c.used].map((k) => `<dt><a href="${sources[k].url}">${esc(sources[k].text)}</a></dt><dd>${c.cites.map((x, i) => [i + 1, ...x.split(" ")]).filter(([, key]) => key === k).map(([n, , at]) => `<span id="s${n}"><b>${n}</b> ${at ? `${at.replace("-", "〜")} ページ` : "各語のページ"}</span>`).join("")}</dd>`).join("\n")}
+</dl><p>ページは、印刷された番号です。本文は出典をもとに書き下ろしたもので、「学習に使うと」と「確かめる」は当サイトが作りました。</p></section>
 <nav class="pager" aria-label="前後の章">${link(chapters[i - 1], "前の章")}${link(chapters[i + 1], "次の章")}</nav>`,
     }));
   });
@@ -940,7 +960,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     const guide = loadGuide();
     const files = renderGuide(guide);
-    files.set("guide/guide.css", ["tokens.css", "guide/guide.css", "story.css", "mouth.css", "core-image.css", "guide/pages.css", "guide/readings.css", "charts.css"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"));
+    files.set("guide/guide.css", ["tokens.css", "guide/guide.css", "guide/chapter.css", "story.css", "mouth.css", "core-image.css", "guide/pages.css", "guide/readings.css", "charts.css"].map((f) => readFileSync(join(ROOT, "src", f), "utf8")).join("\n"));
     rmSync(join(ROOT, "public/guide"), { recursive: true, force: true });
     for (const [path, text] of files) {
       mkdirSync(join(ROOT, "public", path, ".."), { recursive: true });
