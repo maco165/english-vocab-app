@@ -16,7 +16,7 @@ const isCore = (w) => ["high", "toeic", "toefl"].every((key) => EXAMS[key].learn
 
 // match: 単語一覧で絞る条件 / learn: 目標にしたとき、新しい単語として出す条件 (下の級も含む) / note: 選んだときに添える説明
 export const EXAMS = {
-  core: { label: "共通の土台", match: isCore, learn: isCore, note: "学校・TOEIC・TOEFL のどれにも入る語だけです。会話に出てくる語の約 86% は、ここに当たります。" },
+  core: { label: "共通の土台", match: isCore, learn: isCore, note: "学校・TOEIC・TOEFL のどれにも入る語だけです。I や the のように文法で学ぶ語と合わせると、会話に出てくる語の約 86% に当たります。" },
   "eiken-3": grade("3級", L.slice(0, 1)),
   "eiken-p2": grade("準2級", L.slice(0, 2)),
   "eiken-2": grade("2級", L.slice(0, 3)),
