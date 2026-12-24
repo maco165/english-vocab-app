@@ -166,7 +166,9 @@ stateDiagram-v2
   state "設定 (Settings)" as settings
   state "統計 (Stats)" as stats
   state "Q&A (QA)" as qa
+  state "読み物の /overlap/（静的なページ）" as overlap
   [*] --> quiz: 起動時
+  overlap --> quiz: 「この語だけを覚える」
   quiz --> find: 「まず 3 問やってみる」
   quiz --> path: 学ぶ理由を選ぶ
   quiz --> talk: 「会話の練習」
@@ -241,6 +243,8 @@ flowchart TD
   Sounds -.-> speak
   App ==> QA["QA.jsx"]
   Quiz --> Today["Today.jsx<br/>今日の分"]
+  Today --> Select["ExamSelect.jsx<br/>覚える語を選ぶ欄"]
+  WordList --> Select
   Quiz ==> Session["QuizSession.jsx<br/>出題から結果まで"]
   Free ==> Session
   Session --> New["NewWords.jsx<br/>新しい単語"]
@@ -263,6 +267,8 @@ flowchart TD
   Today -.-> srs[["utils/srs.js"]]
   Review -.-> srs
   Stats -.-> srs
+  Free -.-> srs
+  Settings -.-> srs
   Settings -.-> storage
 ```
 
