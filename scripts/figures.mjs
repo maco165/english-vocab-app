@@ -49,7 +49,21 @@ ${node(front, 280, "name", "ナーム", "c1")}
 </svg>`;
 }
 
+// 「英語の歴史」と同じ地図の絵に、その章の道だけを描く。座標は絵 (600 × 560) のもので、view の所だけを大きく見せる
+const map = ({ view: [x, y, w, h], alt, marks, labels }) => () => `<div class="map is-close"><svg viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="${alt}"><image href="../../maps/europe.svg" width="600" height="560"/>
+${marks}</svg>
+${labels.map(([cls, lx, ly, text]) => `<div class="map-label ${cls}" style="left:${Math.round(((lx - x) / w) * 100)}%;top:${Math.round(((ly - y) / h) * 100)}%">${text}</div>`).join("\n")}</div>`;
+const arrow = (cls, d, width) => `<path class="${cls}" d="${d}" fill="none" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const dot = (cls, x, y, r) => `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}" stroke="#FFFFFF" stroke-width="2"/>`;
+
 export const FIGURES = {
+  // 起点はカーンのあたり、矢印の先はヘイスティングズのあたり
+  "地図 ノルマンディー": map({
+    view: [40, 50, 270, 250],
+    alt: "地図。今のフランス北部のノルマンディーから、海を渡ってブリテン島の南の海岸へ、矢印が伸びている",
+    marks: arrow("map-french", "M176 268Q170 250 184 234M172 236L185 233L186 246", 4.5) + dot("map-french", 176, 268, 5.5),
+    labels: [["is-dark", 206, 66, "ブリテン島"], ["is-french", 188, 256, "ノルマンディー<br><span>1066 年</span>"]],
+  }),
   "受け身を習う学年": (body) => grades(body, "受け身"),
   四つの時代: (body, updated) => ages(body, Number(updated.slice(0, 4))),
   強変化動詞のゆくえ: verbs,

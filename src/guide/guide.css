@@ -246,15 +246,30 @@ li {
   overflow-wrap: anywhere;
 }
 
-.sources dt {
-  float: left;
-  clear: left;
-  width: 44px;
-  font-weight: 700;
+.sources dt a {
+  color: var(--text-sub);
 }
 
 .sources dd {
-  margin: 0 0 8px 44px;
+  margin: 2px 0 14px;
+}
+
+.sources dd span {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 0 6px;
+  border-radius: 8px;
+  scroll-margin-top: 40vh;
+}
+
+.sources dd span:target {
+  background: var(--accent-soft);
+}
+
+.sources dd b {
+  margin-right: 4px;
+  font-family: var(--font-en);
+  font-size: 12px;
 }
 
 .sources p {
