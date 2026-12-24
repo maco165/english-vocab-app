@@ -1,0 +1,104 @@
+.path-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 26px 28px;
+  background: var(--surface);
+  border: 2px solid var(--ok-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.path-card > h2,
+.path-card > p,
+.path-card-head h2 {
+  margin: 0;
+}
+
+.path-card h2 {
+  font-size: 24px;
+  word-break: auto-phrase;
+}
+
+.path-card > p {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.path-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.path-change {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* 理由を選ぶ */
+.path-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 20px;
+}
+
+.path-groups > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.path-groups h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--accent-deep);
+}
+
+.path-groups button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 14px 18px;
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.path-groups button:hover {
+  border-color: var(--accent);
+}
+
+.path-groups b {
+  font-size: 17px;
+}
+
+.path-groups small {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 480px) {
+  .path-card {
+    padding: 22px 20px;
+  }
+
+  .seed-actions .btn-primary {
+    width: 100%;
+  }
+}

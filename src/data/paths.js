@@ -1,7 +1,7 @@
 import { MORE_SEEDS } from "./seeds.js";
 
 // 学ぶ理由ごとの道すじ。サイト全体の枠組み「なぜ → どこで詰まる → 何から → どう練習 → 本物で試す」の、理由で変わる所をまとめる。
-// アプリの道すじの画面 (Path.jsx) と、静的なページ /approach/ (scripts/build-guide.mjs) の両方で使う
+// アプリの進み具合 (Progress.jsx) と、静的なページ /approach/ (scripts/build-guide.mjs) の両方で使う
 
 export const GROUPS = [
   { aim: "read", label: "読むため" },

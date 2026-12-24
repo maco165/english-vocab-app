@@ -24,7 +24,7 @@ export const PRACTICES = [
 // 会話・文章・聞き分けの組・文法の項目の数。大きいデータを読まずに、ホームや Q&A に出すため (menu.test.mjs が実際の数と照らす)
 export const TOTALS = { talk: 58, read: 44, sounds: 5, grammar: 58 };
 
-const TAB = { find: "quiz", path: "quiz", stats: "settings", qa: "settings" };
+const TAB = { find: "quiz", progress: "quiz", qa: "settings" };
 
 // その画面を開いているときに、メニューのどれを光らせるか
 export const tabOf = (page) => (PRACTICES.some(([key]) => key === page) ? "talk" : (TAB[page] ?? page));

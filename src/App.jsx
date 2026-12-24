@@ -12,11 +12,10 @@ import "./App.css";
 const Quiz = lazy(() => import("./components/Quiz"));
 const Find = lazy(() => import("./components/Find"));
 const FreePractice = lazy(() => import("./components/FreePractice"));
-const Path = lazy(() => import("./components/Path"));
+const Progress = lazy(() => import("./components/Progress"));
 const Read = lazy(() => import("./components/Read"));
 const Review = lazy(() => import("./components/Review"));
 const Sounds = lazy(() => import("./components/Sounds"));
-const Stats = lazy(() => import("./components/Stats"));
 const Talk = lazy(() => import("./components/Talk"));
 const WordList = lazy(() => import("./components/WordList"));
 const GrammarList = lazy(() => import("./components/GrammarList"));
@@ -102,8 +101,8 @@ export default function App() {
               </>
             }
           >
-            {page === "quiz" && <Quiz onFind={() => nav("find")} onPath={() => nav("path")} onReview={() => nav("review")} onOpen={nav} />}
-            {page === "path" && <Path onOpen={nav} />}
+            {page === "quiz" && <Quiz onFind={() => nav("find")} onReview={() => nav("review")} onOpen={nav} />}
+            {page === "progress" && <Progress onOpen={nav} />}
             {page === "find" && (
               <Find onHome={() => nav("quiz")} onGrammar={(id) => nav("grammar", { grammar: id })} />
             )}
@@ -114,7 +113,6 @@ export default function App() {
             {page === "free" && <FreePractice onOpen={nav} />}
             {page === "words" && <WordList initialSearch={at.word} initialView={at.view} />}
             {page === "grammar" && <GrammarList initialId={at.grammar} onTalk={(id) => nav("talk", { talk: id })} />}
-            {page === "stats" && <Stats onReview={() => nav("review")} />}
             {page === "settings" && <Settings onOpen={nav} />}
             {page === "qa" && <QA />}
           </Suspense>

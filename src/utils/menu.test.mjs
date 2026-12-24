@@ -17,6 +17,6 @@ test("ホームや Q&A に出す会話・文章・聞き分け・文法の数は
 test("練習の 5 つはどれを開いても「練習」が光り、ほかの画面もメニューのどれかに入る", () => {
   for (const [key] of PRACTICES) assert.equal(tabOf(key), "talk", key);
   const keys = MENU.map(([key]) => key);
-  for (const key of ["quiz", "find", "path", "words", "grammar"]) assert.ok(keys.includes(tabOf(key)), key);
-  for (const key of ["settings", "stats", "qa"]) assert.equal(tabOf(key), "settings", key);
+  for (const key of ["quiz", "find", "progress", "words", "grammar"]) assert.ok(keys.includes(tabOf(key)), key);
+  for (const key of ["settings", "qa"]) assert.equal(tabOf(key), "settings", key);
 });

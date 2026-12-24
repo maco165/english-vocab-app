@@ -1,0 +1,227 @@
+/* 学び方の 5 つの段、進みの棒、単語のグラフ、間違えた単語 */
+.progress {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.progress h1,
+.progress h2 {
+  margin: 0;
+}
+
+.progress h1 {
+  font-size: 32px;
+}
+
+.progress h2 {
+  font-size: 22px;
+}
+
+.progress > section:not(.summary-card) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.progress .row-body {
+  align-items: flex-start;
+}
+
+.progress .row-body p {
+  margin: 0;
+  line-height: 1.75;
+}
+
+/* 段の 1 行。番号・名前・いまの状態 */
+.path-row {
+  grid-template-columns: 26px 6.6em minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.path-row > b {
+  font-size: 16px;
+}
+
+.path-no {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-family: var(--font-en);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.path-no.is-ok {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok-deep);
+}
+
+.path-now {
+  color: var(--text-sub);
+  text-wrap: balance; /* 2 行になるとき、1 字だけ残さない */
+}
+
+.path-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.path-how {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.progress .row-body a {
+  color: var(--accent-deep);
+  font-size: 14px;
+  text-underline-offset: 3px;
+}
+
+.progress .path-how a {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* 進みの 1 行。名前と数の下に、横いっぱいの棒 */
+.meter-row {
+  grid-template: "name count" "bar bar" / auto 1fr;
+  gap: 4px 12px;
+}
+
+.meter-row b {
+  font-size: 16px;
+}
+
+.meter-row span {
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: right;
+}
+
+.meter-row small {
+  font-size: inherit;
+  white-space: nowrap;
+}
+
+.meter-row strong {
+  font-family: var(--font-en);
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.meter-row > i {
+  grid-area: bar;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+}
+
+.meter-row i i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px 32px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.summary-card p {
+  margin: 0;
+}
+
+.progress-next {
+  line-height: 1.8;
+}
+
+.progress-next b {
+  font-family: var(--font-en);
+  font-size: 24px;
+  color: var(--accent);
+}
+
+.progress-next a {
+  display: block;
+  color: var(--accent-deep);
+  text-underline-offset: 3px;
+}
+
+.mistakes-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mistakes-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 回数の列があるので、英語の列を単語一覧より狭くする */
+.progress .word-row {
+  grid-template-columns: minmax(30%, max-content) minmax(0, 1fr) auto;
+}
+
+.word-row small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-family: var(--font-en);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.word-row small svg:last-of-type {
+  margin-left: 6px;
+}
+
+@media (max-width: 480px) {
+  .summary-card {
+    padding: 24px 20px;
+  }
+}
+
+/* 狭い画面では、いまの状態を名前の下に置く */
+@media (max-width: 380px) {
+  .path-row {
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    row-gap: 0;
+  }
+
+  .path-row > :is(.path-no, svg) {
+    grid-row: 1 / span 2;
+  }
+
+  .path-now {
+    grid-area: 2 / 2;
+  }
+
+  .path-row > svg {
+    grid-column: 3;
+  }
+}

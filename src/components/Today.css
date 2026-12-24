@@ -156,20 +156,30 @@
   cursor: pointer;
 }
 
+/* 数と「進み具合」。幅が足りなければ 2 行に分ける */
 .today-stats {
-  align-self: flex-start;
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 2px 16px;
   min-height: 44px;
-  margin: -8px 0 -12px;
+  margin-bottom: -8px;
   padding: 0;
   border: none;
   background: none;
   color: var(--text-muted);
   font-size: 15px;
   text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.today-stats b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-deep);
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: pointer;
 }

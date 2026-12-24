@@ -57,29 +57,15 @@ export function replaceAll({ results, settings, grammarDone, grammarLog, practic
 // 1 回でも正解した単語の id。新しい語を、もう覚えた語にだけつなげるために使う
 export const knownIds = () => new Set(getWordResults().filter((r) => r.isCorrect).map((r) => r.wordId));
 
+// 答えた数と正解の数。wordStats は、単語の id → { correct, incorrect }
 export function getStats() {
   const results = getWordResults();
-  const total = results.length;
-  const correct = results.filter((r) => r.isCorrect).length;
-  const incorrect = total - correct;
-  const rate = total > 0 ? Math.round((correct / total) * 100) : 0;
-
-  // 単語ごとの統計（連続正解数を含む）
   const wordStats = {};
-  results.forEach((r) => {
-    if (!wordStats[r.wordId]) {
-      wordStats[r.wordId] = { correct: 0, incorrect: 0, streak: 0 };
-    }
-    if (r.isCorrect) {
-      wordStats[r.wordId].correct++;
-      wordStats[r.wordId].streak++;
-    } else {
-      wordStats[r.wordId].incorrect++;
-      wordStats[r.wordId].streak = 0;
-    }
-  });
-
-  return { total, correct, incorrect, rate, wordStats };
+  for (const { wordId, isCorrect } of results) {
+    wordStats[wordId] ??= { correct: 0, incorrect: 0 };
+    wordStats[wordId][isCorrect ? "correct" : "incorrect"]++;
+  }
+  return { total: results.length, correct: results.filter((r) => r.isCorrect).length, wordStats };
 }
 
 export function resetResults() {
