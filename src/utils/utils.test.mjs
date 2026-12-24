@@ -4,6 +4,7 @@ import { buildData } from "../../scripts/build-data.mjs";
 import { cleanSettings, DEFAULT_SETTINGS, exportText, parseBackup } from "./backup.js";
 import { EXAMS, learningOrder } from "./exams.js";
 import { studyPlanIcs } from "./ics.js";
+import { isOpenRow } from "./openRow.js";
 import { isAmbiguous, makeChoices, nuanceOf } from "./question.js";
 import { cardStates, dayOf, dueIds, formFor, grammarDue, grammarForm, growth, isMastered, planToday, DAY_LIMIT, forecast, step, studyDaysThisWeek } from "./srs.js";
 
@@ -274,6 +275,14 @@ test("最後の復習は、似た語の中から意味合いで選ぶ。似た�
   }
   assert.ok(nuanceOf(stare, inside(big, stare), new Set([see.id])).choices.includes(see)); // 逆向きは、選択肢に残す
   assert.equal(nuanceOf(see), null);
+});
+
+test("単語一覧は、打った語そのものか、1 語だけ見つかった語を開いて出す", () => {
+  const run = { id: 1, english: "Run" };
+  const open = (toggled, text, found) => isOpenRow(run, { toggled, text, found });
+  assert.deepEqual([open({}, "run", 12), open({}, "走る", 1), open({}, "ru", 12), open({}, "", 6130)], [true, true, false, false]);
+  // 押して開け閉めした語は、そのとおりに
+  assert.deepEqual([open({ 1: false }, "run", 12), open({ 1: true }, "", 6130)], [false, true]);
 });
 
 test("読み上げの速さは、選べる値だけを受け付ける", () => {
