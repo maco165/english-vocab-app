@@ -84,6 +84,7 @@ test("自由練習: まだ始めていない語は予定に入れず、始めた
 
 test("復習が増えきっても、新しい単語は目標の 9 割より多く進み、設定に出す見込みもそれと合う", () => {
   const count = 900;
+  const daily = 5; // 少ないほど、同じ語数でも上限に届いてからの日が長くなる
   const ids = Array.from({ length: count }, (_, i) => i + 1);
   let seed = 7;
   const isRight = () => (seed = (seed * 48271) % 2147483647) / 2147483647 < 0.9;
@@ -91,7 +92,7 @@ test("復習が増えきっても、新しい単語は目標の 9 割より多�
   const asked = [];
   let day = 0;
   for (let states = new Map(); states.size < count && day < 400; day++) {
-    const plan = planToday(states, ids, 10, today(1 + day));
+    const plan = planToday(states, ids, daily, today(1 + day));
     asked.push(0);
     for (const id of [...plan.reviews, ...plan.fresh]) {
       const right = isRight();
@@ -101,8 +102,8 @@ test("復習が増えきっても、新しい単語は目標の 9 割より多�
     }
     states = cardStates(results);
   }
-  assert.ok(count / day > 9, `1 日 ${count / day} 語`);
-  const { days, perDay } = forecast(count, 10);
+  assert.ok(count / day > daily * 0.9, `1 日 ${count / day} 語`);
+  const { days, perDay } = forecast(count, daily);
   const last = asked.slice(-30).reduce((a, b) => a + b, 0) / 30;
   assert.ok(Math.abs(days - day) <= 3, `見込み ${days} 日、実際の決まりでは ${day} 日`);
   assert.ok(Math.abs(perDay - last) <= 4, `見込み ${perDay} 問、実際の決まりでは ${last} 問`);
