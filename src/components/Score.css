@@ -1,0 +1,55 @@
+.score {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.score dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 0;
+}
+
+.score dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.score dt {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.score dd {
+  margin: 0;
+  font-family: var(--font-en);
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.score dd small {
+  font-size: 20px;
+}
+
+.score .is-ok dd {
+  color: var(--ok);
+}
+
+.score .is-ng dd {
+  color: var(--accent);
+}
+
+.score > i {
+  height: 12px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+}
+
+.score > i > i {
+  display: block;
+  height: 100%;
+  background: var(--ok);
+}

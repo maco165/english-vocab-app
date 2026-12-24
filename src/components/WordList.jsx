@@ -79,18 +79,18 @@ export default function WordList({ initialSearch = "", initialView = "list" }) {
         </p>
       )}
 
-      <ol className="wordlist-items">
+      <ol className="rows">
         {filtered.slice(0, limit).map((w) => {
           const isOpen = isOpenRow(w, { toggled, text, found: filtered.length });
           return (
             <li key={w.id} className={`wordlist-item ${isOpen ? "open" : ""}`}>
-              <button className="wordlist-row" aria-expanded={isOpen} onClick={() => keep({ toggled: { ...toggled, [w.id]: !isOpen } })}>
+              <button className="row word-row wordlist-row" aria-expanded={isOpen} onClick={() => keep({ toggled: { ...toggled, [w.id]: !isOpen } })}>
                 <b lang="en">{w.english}</b>
                 <span>{w.japanese}</span>
                 {isOpen ? <ChevronUpIcon size={18} /> : <ChevronDownIcon size={18} />}
               </button>
               {isOpen && (
-                <div className="wordlist-body">
+                <div className="row-body wordlist-body">
                   <div className="word-head">
                     <Ipa word={w} />
                     <Say text={w.english} />
@@ -111,7 +111,7 @@ export default function WordList({ initialSearch = "", initialView = "list" }) {
         })}
       </ol>
       {filtered.length > limit && (
-        <button className="btn-secondary wordlist-more" onClick={() => keep({ limit: limit + PAGE })}>
+        <button className="btn-secondary rows-more" onClick={() => keep({ limit: limit + PAGE })}>
           続きを見る（残り {filtered.length - limit} 語）
         </button>
       )}

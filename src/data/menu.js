@@ -21,8 +21,8 @@ export const PRACTICES = [
   ["free", "自由練習"],
 ];
 
-// 会話・文章・聞き分けの組の数。大きいデータを読まずに、ホームに出すため (menu.test.mjs が実際の数と照らす)
-export const TOTALS = { talk: 58, read: 44, sounds: 5 };
+// 会話・文章・聞き分けの組・文法の項目の数。大きいデータを読まずに、ホームや Q&A に出すため (menu.test.mjs が実際の数と照らす)
+export const TOTALS = { talk: 58, read: 44, sounds: 5, grammar: 58 };
 
 const TAB = { find: "quiz", path: "quiz", stats: "settings", qa: "settings" };
 

@@ -1,11 +1,9 @@
-import { useState, lazy, Suspense } from "react";
+import { useState } from "react";
 import words from "../data/words";
 import NewWords from "./NewWords";
 import Question from "./Question";
+import QuizEnd from "./QuizEnd";
 import "./Quiz.css";
-
-// 結果画面は Astryx の部品と CSS を使うので、結果を出すときに読む。
-const QuizEnd = lazy(() => import("./QuizEnd"));
 
 const byId = new Map(words.map((w) => [w.id, w]));
 
@@ -23,8 +21,12 @@ export default function QuizSession({ reviews, fresh, free, onRetry, onBack, bac
   };
 
   const handleNext = () => {
-    if (index + 1 >= queue.length) setPhase("end");
-    else setIndex(index + 1);
+    if (index + 1 < queue.length) {
+      setIndex(index + 1);
+      return;
+    }
+    window.scrollTo(0, 0); // 「次へ」は画面の下にあるので、点数が見える上から見せる
+    setPhase("end");
   };
 
   if (phase === "study") {
@@ -40,11 +42,7 @@ export default function QuizSession({ reviews, fresh, free, onRetry, onBack, bac
   }
 
   if (phase === "end") {
-    return (
-      <Suspense fallback={null}>
-        <QuizEnd total={queue.length} correct={correctCount} mistakes={mistakes} free={free} onRetry={onRetry} onBack={onBack} backLabel={backLabel} />
-      </Suspense>
-    );
+    return <QuizEnd total={queue.length} correct={correctCount} mistakes={mistakes} free={free} onRetry={onRetry} onBack={onBack} backLabel={backLabel} />;
   }
 
   const { word, form } = queue[index];
