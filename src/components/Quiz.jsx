@@ -15,15 +15,15 @@ const loadSession = () => import("./QuizSession");
 const QuizSession = lazy(loadSession);
 
 // 続けている人には今日やることだけを、はじめての人には英語の成り立ちから見せる
-function Home({ onStart, onFind, onPath, onReview, onOpen }) {
+function Home({ onStart, onFind, onReview, onOpen }) {
   // 読み物から目標を選んで来た人には、はじめてでも今日の分を先に見せる
   const [isNew] = useState(() => getResults().length === 0 && getFind() === null && !window.history.state?.goal);
-  const today = <Today onStart={onStart} onReview={onReview} onStats={() => onOpen("stats")} titleAs={isNew ? "h2" : "h1"} />;
+  const today = <Today onStart={onStart} onReview={onReview} onProgress={() => onOpen("progress")} titleAs={isNew ? "h2" : "h1"} />;
   if (!isNew) {
     return (
       <div className="quiz-start">
         {today}
-        <PathCard onOpen={onPath} />
+        <PathCard onOpen={onOpen} />
         <PracticeTiles onOpen={onOpen} />
       </div>
     );
@@ -31,7 +31,7 @@ function Home({ onStart, onFind, onPath, onReview, onOpen }) {
   return (
     <div className="quiz-start">
       <Origins onFind={onFind} />
-      <PathCard onOpen={onPath} />
+      <PathCard onOpen={onOpen} />
       {today}
       <PracticeTiles onOpen={onOpen} />
       <Recall />
@@ -44,7 +44,7 @@ function Home({ onStart, onFind, onPath, onReview, onOpen }) {
   );
 }
 
-export default function Quiz({ onFind, onPath, onReview, onOpen }) {
+export default function Quiz({ onFind, onReview, onOpen }) {
   const [plan, setPlan] = useState(null); // 今日の分 { reviews, fresh }。中身は { id, form }
 
   useEffect(() => {
@@ -56,7 +56,6 @@ export default function Quiz({ onFind, onPath, onReview, onOpen }) {
     return (
       <Home
         onFind={onFind}
-        onPath={onPath}
         onReview={onReview}
         onOpen={onOpen}
         onStart={(reviews, fresh) => {

@@ -6,7 +6,7 @@ import { getGrammarDone, getGrammarLog, getSettings } from "../utils/settings";
 import { getStats, getWordResults } from "../utils/storage";
 import PracticeSwitch from "./PracticeSwitch";
 import Question from "./Question";
-import { ArrowIcon, CheckIcon, RefreshIcon, XIcon } from "./icons";
+import { ArrowIcon, CheckIcon, XIcon } from "./icons";
 import "./Quiz.css";
 import "./Review.css";
 
@@ -58,20 +58,7 @@ function WordReview() {
 
   return (
     <div className="quiz">
-      <div className="review-banner">
-        <div className="review-banner-main">
-          <span className="review-banner-icon">
-            <RefreshIcon size={18} />
-          </span>
-          <div className="review-banner-text">
-            <p className="review-banner-title">復習モード</p>
-            <p className="review-banner-desc">
-              正解するたびに、次に出るまでの間隔が延びます
-            </p>
-          </div>
-        </div>
-        <span className="review-remaining">残り {due.length} 語</span>
-      </div>
+      <p className="quiz-count">残り {due.length} 語</p>
 
       <Question
         key={current.n}

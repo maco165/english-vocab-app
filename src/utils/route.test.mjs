@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { MENU, PRACTICES } from "../data/menu.js";
-import { readUrl, toUrl } from "./route.js";
+import { readUrl, titleOf, toUrl } from "./route.js";
+
+const PAGES = ["find", "progress", "talk", "read", "sounds", "review", "free", "words", "grammar", "settings", "qa"];
 
 test("どの画面も、URL から同じ画面に戻る", () => {
   const places = [
-    ...["quiz", "find", "path", "talk", "read", "sounds", "review", "free", "words", "grammar", "settings", "stats", "qa"].map((page) => ({ page })),
+    ...["quiz", ...PAGES].map((page) => ({ page })),
     { page: "words", view: "map" },
     ...["demand", "ice cream", "C++", "café", "a & b"].map((word) => ({ page: "words", word })),
     { page: "grammar", grammar: 13 },
@@ -21,8 +23,20 @@ test("ホームの URL には何も付かない", () => {
   assert.equal(new URL(toUrl({ page: "quiz" }), "https://example.com/app/?page=words").href, "https://example.com/app/");
 });
 
+test("前の名前の「あなたの道すじ」と「学習統計」は、どちらも進み具合を開く", () => {
+  for (const old of ["path", "stats"]) assert.deepEqual(readUrl(`?page=${old}`), { page: "progress" });
+});
+
+test("ホームのほかの画面は、どれも違う題をタブに出す", () => {
+  const titles = PAGES.map(titleOf);
+  assert.ok(titles.every(Boolean), titles.join());
+  assert.equal(new Set(titles).size, PAGES.length);
+  assert.equal(titleOf("quiz"), undefined);
+});
+
 test("知らない画面の名前なら、ホームを開く", () => {
   assert.deepEqual(readUrl("?page=nowhere"), { page: "quiz" });
+  assert.deepEqual(readUrl("?page=toString"), { page: "quiz" });
   assert.deepEqual(readUrl("?utm_source=x"), { page: "quiz" });
 });
 

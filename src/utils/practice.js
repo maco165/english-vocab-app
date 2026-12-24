@@ -1,13 +1,20 @@
-// 読む練習・会話・学習のタネの記録。{ read: { 文章の id: 正解の数 }, talked: [文法の id], tried: [タネの英文] }
+import { TOTALS } from "../data/menu.js";
+
+// 読む練習・聞き分け・会話・学習のタネの記録。
+// { read: { 文章の id: 正解の数 }, sounds: { 組の key: 正解の数 }, talked: [文法の id], tried: [タネの英文] }
 const KEY = "vocab-practice";
 
 const isText = (v) => typeof v === "string" && v.length < 300;
 
+// 1 回の問題は 9 問まで。数でない点や、あり得ない点は捨てる
+const cleanScores = (raw) =>
+  Object.fromEntries(Object.entries(raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {}).filter(([id, n]) => isText(id) && Number.isInteger(n) && n >= 0 && n <= 9));
+
 export function cleanPractice(raw) {
   const p = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
-  const read = p.read && typeof p.read === "object" && !Array.isArray(p.read) ? p.read : {};
   return {
-    read: Object.fromEntries(Object.entries(read).filter(([id, n]) => isText(id) && Number.isInteger(n) && n >= 0 && n <= 9)),
+    read: cleanScores(p.read),
+    sounds: cleanScores(p.sounds),
     talked: Array.isArray(p.talked) ? [...new Set(p.talked.filter(Number.isInteger))] : [],
     tried: Array.isArray(p.tried) ? [...new Set(p.tried.filter(isText))] : [],
   };
@@ -32,10 +39,12 @@ export function savePractice(practice) {
 export const clearPractice = () => localStorage.removeItem(KEY);
 
 // よいほうの点を残す
-export function addRead(id, right) {
+const addBest = (kind) => (id, right) => {
   const p = getPractice();
-  savePractice({ ...p, read: { ...p.read, [id]: Math.max(p.read[id] ?? 0, right) } });
-}
+  savePractice({ ...p, [kind]: { ...p[kind], [id]: Math.max(p[kind][id] ?? 0, right) } });
+};
+export const addRead = addBest("read");
+export const addSounds = addBest("sounds");
 
 export function addTalked(grammarId) {
   const p = getPractice();
@@ -45,4 +54,11 @@ export function addTalked(grammarId) {
 export function addTried(en) {
   const p = getPractice();
   savePractice(cleanPractice({ ...p, tried: [...p.tried, en] }));
+}
+
+// 会話・読む・聞き分けの [やった数, 全部の数]。あとで中身が減っても、全部の数は超えない
+export function practiceCounts() {
+  const { talked, read, sounds } = getPractice();
+  const count = (key, n) => [Math.min(n, TOTALS[key]), TOTALS[key]];
+  return { talk: count("talk", talked.length), read: count("read", Object.keys(read).length), sounds: count("sounds", Object.keys(sounds).length) };
 }

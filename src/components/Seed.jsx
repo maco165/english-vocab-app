@@ -8,7 +8,7 @@ import AskAi from "./AskAi";
 import { CheckIcon, SeedIcon, SpeakerIcon } from "./icons";
 import "./Seed.css";
 
-// 学習のタネ。1 日 1 つ、本物の英語で試すこと。path を変えるときは key も変える
+// 学習のタネ。1 日 1 つ、本物の英語で試すこと
 export default function Seed({ path }) {
   const [first] = useState(() => path.seeds.indexOf(seedOf(path, dayOf(Date.now()))));
   const [at, setAt] = useState(first);

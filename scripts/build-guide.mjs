@@ -109,7 +109,7 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
   return { chapters, sources, extra: [{ ...APPROACH, html: approachPage(grammar) }, { ...GRAMMAR_MAP, html: grammarMapPage(grammar) }, { ...JAPANESE, html: japanesePage(grammar) }, { ...SOUNDS, html: soundsPage() }, { ...IMAGERY, html: imageryPage() }, { ...HOW_MANY, html: howManyPage() }, { ...OVERLAP, html: overlapPage(grammar, data.words) }, { ...COUNTRIES, html: countriesPage() }, { ...CONNECT, html: connectPage() }] };
 }
 
-// 学び方の枠組みと 4 つの道すじのページ。中身は src/data/paths.js (アプリの道すじの画面と共通)
+// 学び方の枠組みと 4 つの道すじのページ。中身は src/data/paths.js (アプリの進み具合と共通)
 const APPROACH = {
   slug: "approach",
   title: "理由から始める、英語の学び方",
@@ -160,7 +160,7 @@ ${METHODS.map((m) => `<li><b>${m.name}</b><p><strong>効いた所</strong> ${m.g
 <p class="fact-so"><b>だから</b> 1 つの方法に賭けず、目的に合わせて組み合わせます。合わない方法は、やめて大丈夫です。</p>
 </section>
 ${PATHS.map(path).join("\n")}
-<section class="story-actions"><a class="cta" href="../?page=path">理由を選んで始める${arrow}</a><a class="cta is-sub" href="../research/">ほかの研究の結果を見る${arrow}</a></section>`;
+<section class="story-actions"><a class="cta" href="../?page=progress">理由を選んで始める${arrow}</a><a class="cta is-sub" href="../research/">ほかの研究の結果を見る${arrow}</a></section>`;
 }
 
 // 文法の地図のページ。中身は data/grammar*.csv (アプリの地図と共通)
@@ -313,7 +313,7 @@ ${IMAGE_USES.map((s) => `<li><b>${esc(s.title)}</b><p>${esc(s.text)}</p><a href=
 <div class="fact-card"><p class="fact-text">音の似た日本語と絵を結びつける覚え方 (キーワード法) は有名です。しかし中国の大学生 121 人の実験では、訳を書くテストで、語の部品で覚える方法や、自分なりの覚え方に負けました。一方、思い出す練習と組むと、読み直すだけより多く覚えた実験もあります。</p><p class="fact-note"><a href="https://doi.org/10.1177/1362168814541734">Wei (2014)。要旨で確認</a>、<a href="https://doi.org/10.1016/j.heliyon.2024.e25212">Qu ほか (2024)。中国の大学生 110 人</a></p></div>
 <p class="fact-so"><b>だから</b> イメージは入口に使い、覚えるのは、間を空けたクイズに任せます。<a href="../connect/">ほかのつなげ方と比べる</a></p>
 </section>`,
-  `<a class="cta" href="../?page=path">理由を選んで始める${arrow}</a><a class="cta is-sub" href="../japanese-learners/">つまずきやすい所を読む${arrow}</a>`);
+  `<a class="cta" href="../?page=progress">理由を選んで始める${arrow}</a><a class="cta is-sub" href="../japanese-learners/">つまずきやすい所を読む${arrow}</a>`);
 
 // 何語覚えればよいか。中身は src/data/coverage.js
 const HOW_MANY = {
@@ -415,7 +415,7 @@ ${LEVELS.slice(0, 3).map((l) => `<div class="fact-card pace"><strong>${n(l.words
 <p class="fact-sub">新しい語を毎日 10 語、休まずに進めた計算です。復習の時間は別に要ります。知っている語は飛ばせるので、実際はもっと短くなります。</p>
 <p class="fact-so"><b>だから</b> 1 日の数は少なく決めて、復習を優先します。数は、設定からいつでも変えられます。</p>
 </section>`,
-  `<a class="cta" href="../?page=path">目的を選んで始める${arrow}</a><a class="cta is-sub" href="../research/">ほかの研究の結果を見る${arrow}</a>`);
+  `<a class="cta" href="../?page=progress">目的を選んで始める${arrow}</a><a class="cta is-sub" href="../research/">ほかの研究の結果を見る${arrow}</a>`);
 
 // 試験・学校の範囲と、実際の英語の重なり。中身は src/data/overlap.js・usage.js
 const OVERLAP = {
@@ -646,7 +646,7 @@ ${track({
 <li><b><a href="../?grammar=38">a と the</a>、<a href="../?grammar=39">数えられる名詞</a> は、長く付き合う</b><p>日本語に無いので、だれでも時間がかかります。読むときに気にする所から始めます。</p></li>
 </ol>
 </section>`,
-  `<a class="cta" href="../?page=path">理由を選んで始める${arrow}</a><a class="cta is-sub" href="../how-many-words/">何語覚えればよいかを見る${arrow}</a>`);
+  `<a class="cta" href="../?page=progress">理由を選んで始める${arrow}</a><a class="cta is-sub" href="../how-many-words/">何語覚えればよいかを見る${arrow}</a>`);
 
 // 単語を何とつなげるか。中身は src/data/connect.js
 const CONNECT = {

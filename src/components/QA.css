@@ -1,0 +1,50 @@
+.qa {
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.qa h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+.qa .row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-height: 52px;
+}
+
+.qa .row b {
+  font-size: 16px;
+}
+
+.qa .row::-webkit-details-marker {
+  display: none;
+}
+
+.qa [open] > .row > b {
+  color: var(--accent-deep);
+}
+
+.qa [open] > .row > svg {
+  rotate: 180deg;
+}
+
+.qa .row-body {
+  margin: 0;
+  line-height: 1.75;
+}
+
+.qa > p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.qa a {
+  color: var(--accent-deep);
+  text-underline-offset: 3px;
+}

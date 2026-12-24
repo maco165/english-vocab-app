@@ -1,20 +1,15 @@
-import { Stack } from "@astryxdesign/core/Stack";
-import { Heading, Text } from "@astryxdesign/core/Text";
-import { Collapsible, CollapsibleGroup } from "@astryxdesign/core/Collapsible";
-import { Link } from "@astryxdesign/core/Link";
-import words from "../data/words";
-import grammar from "../data/grammar";
+import { REPO, TOTALS } from "../data/menu";
+import words from "../data/wordIndex";
 import { DAY_LIMIT } from "../utils/srs";
-import AstryxScope from "./AstryxScope";
-
-const REPO = "https://github.com/maco165/english-vocab-app";
+import { ChevronDownIcon } from "./icons";
+import "./QA.css";
 
 // 答えはコードの動きに合わせる。動きを変えたらここも直す。
 const items = [
   {
     id: "about",
     q: "どんなアプリですか？",
-    a: `4 択のクイズで、英単語を覚えるための Web アプリです。収録しているのは英単語 ${words.length} 語と、英文法 ${grammar.length} 項目です。`,
+    a: `4 択のクイズで、英単語を覚えるための Web アプリです。収録しているのは英単語 ${words.length} 語と、英文法 ${TOTALS.grammar} 項目です。`,
   },
   {
     id: "account",
@@ -58,40 +53,37 @@ const items = [
   },
 ];
 
+const Out = ({ href, children }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer">
+    {children}
+  </a>
+);
+
 export default function QA() {
   return (
-    <AstryxScope>
-      <Stack gap={6}>
-        <Heading level={1}>Q&amp;A</Heading>
-        <CollapsibleGroup type="single" hasDividers defaultValue="about">
-          {items.map((item) => (
-            <Collapsible key={item.id} value={item.id} trigger={item.q}>
-              <Text as="p" display="block">
-                {item.a}
-              </Text>
-            </Collapsible>
-          ))}
-        </CollapsibleGroup>
-        <Text as="p" display="block" type="supporting">
-          ほかの質問や不具合の報告は、
-          <Link href={`${REPO}/issues`} isExternalLink>
-            GitHub の Issues
-          </Link>
-          で受け付けています。
-        </Text>
-        <Text as="p" display="block" type="supporting">
-          語彙リストの出典: CEFR-J Wordlist 1.5（東京外国語大学 投野由紀夫研究室）、Octanove Vocabulary
-          Profile C1/C2、New General Service List・TOEIC Service List・New Academic Word List（Browne, C.
-          ほか）。{" "}
-          <Link href={`${REPO}/blob/main/data/LICENSE-lists.md`} isExternalLink>
-            ライセンスと変えた点
-          </Link>
-          。語源と発音記号の出典: Wiktionary 英語版（CC BY-SA 4.0）。{" "}
-          <Link href={`${REPO}/blob/main/data/LICENSE-wiktionary.md`} isExternalLink>
-            変えた点
-          </Link>
-        </Text>
-      </Stack>
-    </AstryxScope>
+    <div className="qa">
+      <h1>Q&amp;A</h1>
+      <ul className="rows">
+        {items.map(({ id, q, a }, i) => (
+          <li key={id}>
+            <details open={i === 0}>
+              <summary className="row">
+                <b>{q}</b>
+                <ChevronDownIcon size={18} />
+              </summary>
+              <p className="row-body">{a}</p>
+            </details>
+          </li>
+        ))}
+      </ul>
+      <p>
+        ほかの質問や不具合の報告は、<Out href={`${REPO}/issues`}>GitHub の Issues</Out> で受け付けています。
+      </p>
+      <p>
+        語彙リストの出典: CEFR-J Wordlist 1.5（東京外国語大学 投野由紀夫研究室）、Octanove Vocabulary Profile C1/C2、New General Service List・TOEIC Service
+        List・New Academic Word List（Browne, C. ほか）。<Out href={`${REPO}/blob/main/data/LICENSE-lists.md`}>ライセンスと変えた点</Out>
+        。語源と発音記号の出典: Wiktionary 英語版（CC BY-SA 4.0）。<Out href={`${REPO}/blob/main/data/LICENSE-wiktionary.md`}>変えた点</Out>
+      </p>
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-/* グラフの共通の見た目。静的なページ (scripts/charts.mjs) と、アプリの記録の画面 (Progress.jsx) で使う */
+/* グラフの共通の見た目。静的なページ (scripts/charts.mjs) と、アプリの進み具合 (WordGraphs.jsx) で使う */
 .c-soft { --c: color-mix(in srgb, var(--chart-1) 45%, var(--surface)); }
 .c-none,
 .is-weak { --c: var(--text-faint); }

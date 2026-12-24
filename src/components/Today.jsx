@@ -32,7 +32,7 @@ function load() {
 }
 
 // ホームの「今日の分」
-export default function Today({ onStart, onReview, onStats, titleAs }) {
+export default function Today({ onStart, onReview, onProgress, titleAs }) {
   const Title = titleAs;
   const [plan, setPlan] = useState(load);
   // 開いたまま日をまたいだら、画面に戻ったときに作り直す
@@ -112,9 +112,14 @@ export default function Today({ onStart, onReview, onStats, titleAs }) {
         <div className="quiz-progress-bar">
           <div className="quiz-progress-fill" style={{ width: `${(started / total) * 100}%` }} />
         </div>
-        <button className="today-stats" onClick={onStats} aria-label={`学び始めた ${started} / ${total} 語、覚えた ${mastered} 語。学習統計を見る`}>
-          学び始めた {started} / {total} 語 · 覚えた {mastered} 語
-          <ArrowIcon size={14} />
+        <button className="today-stats" onClick={onProgress}>
+          <span>
+            学び始めた {started} / {total} 語 · 覚えた {mastered} 語
+          </span>
+          <b>
+            進み具合
+            <ArrowIcon size={14} />
+          </b>
         </button>
       </div>
     </section>

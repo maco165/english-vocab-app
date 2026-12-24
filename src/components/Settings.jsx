@@ -311,8 +311,8 @@ export default function Settings({ onOpen }) {
       />
 
       <div className="settings-actions settings-more">
-        <button className="btn-secondary" onClick={() => onOpen("stats")}>
-          学習統計
+        <button className="btn-secondary" onClick={() => onOpen("progress")}>
+          進み具合
           <ArrowIcon size={16} />
         </button>
         <button className="btn-secondary" onClick={() => onOpen("qa")}>

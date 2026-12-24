@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { mouth, MOUTH_BOX } from "../data/mouths";
 import { CONTRASTS } from "../data/sounds";
+import { addSounds, getPractice } from "../utils/practice";
 import { shuffleArray } from "../utils/shuffle";
 import { canSpeak, hasAudio, speak } from "../utils/speak";
 import PracticeSwitch from "./PracticeSwitch";
@@ -100,7 +101,14 @@ export default function Sounds({ onOpen }) {
   const [key, setKey] = useState(CONTRASTS[0].key);
   const [run, setRun] = useState(0); // 0 は始める前
   const [score, setScore] = useState(null);
+  const [best, setBest] = useState(() => getPractice().sounds); // 組ごとの、これまでの最高点
   const contrast = CONTRASTS.find((c) => c.key === key);
+
+  const end = (right) => {
+    addSounds(key, right);
+    setBest(getPractice().sounds);
+    setScore(right);
+  };
 
   if (!canSpeak) {
     return (
@@ -135,6 +143,7 @@ export default function Sounds({ onOpen }) {
               }}
             >
               {c.label}
+              {c.key in best && <small>{best[c.key]} / {LENGTH}</small>}
             </button>
           ))}
         </div>
@@ -153,12 +162,13 @@ export default function Sounds({ onOpen }) {
           </p>
         </div>
         {run > 0 && score === null ? (
-          <Listening key={`${key}-${run}`} contrast={contrast} onEnd={setScore} />
+          <Listening key={`${key}-${run}`} contrast={contrast} onEnd={end} />
         ) : (
           <div className="sounds-quiz">
             {score !== null && (
               <p className="sounds-score" role="status">
                 {LENGTH} 問中 <b>{score}</b> 問 聞き分けられました。
+                {best[key] > score && `これまでの最高は ${best[key]} 問です。`}
               </p>
             )}
             <button

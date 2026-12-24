@@ -9,13 +9,12 @@
 - [フォルダーの一覧](#フォルダーの一覧)
 - [データ](#データ) / [単語データの直し方](#単語データの直し方)
 - [ガイドの作り方](#ガイドの作り方) / [グラフの決まり](#グラフの決まり)
-- [見た目と画面の幅](#見た目と画面の幅) / [Astryx の使い方](#astryx-の使い方)
+- [見た目と画面の幅](#見た目と画面の幅)
 - [ビルドと公開](#ビルドと公開) / [README の絵の作り直し方](#readme-の絵の作り直し方)
-- [既知の課題](#既知の課題)
 
 ## 全体の作り
 
-サーバーを持たない静的なアプリです。GitHub Pages が配る HTML・JS・CSS がブラウザの中だけで動き、単語と文法のデータは JS に同梱されています。回答の記録はブラウザの localStorage に保存するので、外部との通信はページの読み込みだけです。結果画面と Q&A は Astryx の部品で描き、その JS と CSS は画面を開いたときに読み込みます（`React.lazy`）。
+サーバーを持たない静的なアプリです。GitHub Pages が配る HTML・JS・CSS がブラウザの中だけで動き、単語と文法のデータは JS に同梱されています。回答の記録はブラウザの localStorage に保存するので、外部との通信はページの読み込みだけです。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="architecture-dark.png">
@@ -29,7 +28,6 @@
 | フレームワーク | React 19 |
 | ビルドツール | Vite 7 |
 | スタイル | CSS（CSS カスタムプロパティによるデザイントークン） |
-| UI 部品（一部） | [Astryx](https://github.com/meta/astryx) 0.7.11。結果画面と Q&A だけで使い、開いたときに読み込む（[Astryx の使い方](#astryx-の使い方)） |
 | データ保存 | localStorage |
 | 単語データ | `data/*.csv`（例文・日本語訳付き）。ビルド時に SQLite で検査し、JSON にして同梱する（[単語データの直し方](#単語データの直し方)） |
 | 文法データ | `data/grammar*.csv`。単語と同じ検査を通す |
@@ -44,7 +42,7 @@
 ### どこで詰まっているかを見つける
 - 英文に合う絵を選ぶ 3 問。絵はよくある読み違いから作ってあり、選んだ絵から詰まった所の目安が分かる
 - 読み違えると、自分の選んだ絵から正しい絵へ変わる解説が、最後まで自動で流れる
-- はじめての人のホームと「英語の歴史」から始める。前に見つけた結果は、「あなたの道すじ」に出す
+- はじめての人のホームと「英語の歴史」から始める。前に見つけた結果は、「進み具合」に出す
 
 ### 英語の成り立ちと、調べて分かったこと
 - はじめての人のホームで、英語がどこから来たかを地図で見せる
@@ -68,11 +66,15 @@
 - 正解するたびに次は 1・3・7・14・30 日後と間が空き、出題の形も「英→日」「日→英」「例文の穴埋め」「音を聞いて意味を選ぶ」「似た語から、意味合いで選ぶ」と変わる
 - 文法も、例文を 3 つ並べられた項目が、同じ間隔で復習に出る（1 度に 5 項目まで）
 
-### 学ぶ理由と、あなたの道すじ
+### 学ぶ理由と、進み具合
 - 学び方の枠組みは「なぜ → どこで詰まる → 何から → どう練習 → 本物で試す」。サイトの機能をこの順につなぐ
 - 理由は 4 つ。読むため（技術の文書やログ・試験）と、話すため（海外の人と話す・話せる人への憧れ）
 - 選んだ理由で、最初に出す単語、先にやる文法、復習の向きが変わる。話すためなら、3 日後からの復習が「日→英」になり、選ぶ前に声に出して言う
-- 「学習のタネ」を 1 日 1 つ出す（理由ごとに 30 個。試したものを記録する）。短い英文と読み方、実際の英語で試すことの組
+- 「学習のタネ」を 1 日 1 つ、ホームに出す（理由ごとに 30 個。試したものを記録する）。短い英文と読み方、実際の英語で試すことの組
+- 理由を選び直す所は設定、タネを出す所はホームの 1 か所ずつにする
+- **進み具合**（`?page=progress`）: ホームの「今日の分」から開く。枠組みの 5 つの段を 1 行ずつ、いまの状態と並べ、押した段を下に開く。まだ 1 語も始めていない人には、次にやる段を開いておく
+- 段の下に、単語・文法・会話・読む・聞き分けの進みを並べる。押すとその画面へ移る。続けて、覚え具合（次に出るまでの日数）ごとの語の数、学び始めた語の積み上げ、次の目安までの残り、正解の数と割合を見せる
+- 間違えた単語は、間違いの多い順に 1 語 1 行で並べ、押すと単語の画面へ移る。和訳の入った大きいデータが要るのはここだけなので、ほかを描いたあとに読み込む
 - 枠組みと根拠は `/approach/` でも読める。中身は `src/data/paths.js` の 1 か所で直す
 
 ### 学ぶ前の読み物
@@ -81,7 +83,7 @@
 - `/countries/`: 日本とほかの国の差（授業の時間・習う語の数・言葉の遠さ・教室の外で触れる量）と、共通点。比べてはいけない数字も理由つきで書く
 - `/connect/`: 単語を何とつなげると覚えやすいか。8 つのつなげ方の効き目と、逆効果になるつなげ方
 - `/japanese-learners/`: 日本人がつまずきやすい所を、6 つの言語の語順と並べて見せる
-- `/pronunciation/`: 発音の進め方を、論文をもとに順番で説明する。アプリの「音の聞き分け」（`?page=sounds`）で、合成した 4 人の声を使って練習できる。音声は外へ送らない。5 組の音は、舌と唇の位置を横から見た図で見せる
+- `/pronunciation/`: 発音の進め方を、論文をもとに順番で説明する。アプリの「音の聞き分け」（`?page=sounds`）で、合成した 4 人の声を使って練習できる。組ごとの、これまでの最高点を残す。音声は外へ送らない。5 組の音は、舌と唇の位置を横から見た図で見せる
 - 端末の読み上げの声は、端末によって違う。Mac と iPhone は、わざとおかしくした声（Albert・Bells など）も英語の声として返すので、並びの先頭を使わず、話す人ごとに決めた名前の声から選ぶ。文を外へ送って作る声（Chrome の Google など）は、ほかに英語の声が無いときだけ使う（`src/utils/deviceVoice.js`）
 - `/imagery/`: 前置詞の中心のイメージと、絵・由来・身ぶりの使い分け
 
@@ -123,11 +125,6 @@
 - ガイドは、英語の歴史と、単語・文法の背景を説明する。言語学の本と各国の公式文書を出典にし、主張にページ番号を付ける
 - 章から単語・文法へ、単語・文法から章へ移れる
 
-### 統計
-- 総回答数・正解数・不正解数・正解率を表示
-- 覚え具合（次に出るまでの日数）ごとの語の数、学び始めた語の積み上げ、次の目安までの残りをグラフで見せる
-- 間違えた単語の一覧（連続正解数バッジ・「復習の N 語へ」ボタン付き）
-
 ### 設定
 - 新しい単語を始める段階、1 日の新しい単語の数、週に学ぶ日数、目標の試験・学校、受験日
 - 学ぶ予定をカレンダーに入れる .ics の書き出し
@@ -136,7 +133,7 @@
 
 ### Q&A
 - アプリの使い方の質問 9 つと答え。設定の画面から開く
-- 質問を押すと答えが開く。開くのは一度に 1 つ
+- 質問を押すと答えが開く。語数などは軽い一覧から出し、大きい単語データは読まない
 
 ## 画面の移り方
 
@@ -144,7 +141,7 @@
 
 - 「練習」は会話の一覧を開く。上の切り替えで、読む・聞き分け・復習・自由練習へ移れる。1 本を読んでいる間と出題中は、切り替えを出さない
 - 「読み物」は静的なページ（`/guide/`）を開く
-- 統計と Q&A は設定の画面から開く
+- 進み具合はホームの「今日の分」から、Q&A は設定の画面から開く
 
 図には、メニューと切り替えのほかの、おもな移り方だけを矢印で描いています。
 
@@ -152,7 +149,7 @@
 stateDiagram-v2
   direction LR
   state "ホーム (Quiz)" as quiz
-  state "あなたの道すじ (Path)" as path
+  state "進み具合 (Progress)" as progress
   state "3 問で見つける (Find)" as find
   state "練習" as practice {
     state "会話 (Talk)" as talk
@@ -164,27 +161,27 @@ stateDiagram-v2
   state "単語一覧・意味の地図 (WordList)" as words
   state "文法 (GrammarList)" as grammar
   state "設定 (Settings)" as settings
-  state "統計 (Stats)" as stats
   state "Q&A (QA)" as qa
   state "読み物の /overlap/（静的なページ）" as overlap
   [*] --> quiz: 起動時
   overlap --> quiz: 「この語だけを覚える」
   quiz --> find: 「まず 3 問やってみる」
-  quiz --> path: 学ぶ理由を選ぶ
+  quiz --> progress: 「進み具合」・学ぶ理由を選ぶ
   quiz --> talk: 「会話の練習」
   quiz --> read: 「読む練習」
   quiz --> sounds: 「音の聞き分け」
   quiz --> words: 「意味の地図」
-  quiz --> stats: 「学び始めた N 語」
+  quiz --> settings: 「理由を変える」
   find --> grammar: 詰まった文法へ
   grammar --> talk: 「この文法を使う会話へ」
   talk --> grammar: 「並べて確かめる」
-  settings --> stats: 「学習統計」
-  stats --> review: 「復習の N 語へ」
+  settings --> progress: 「進み具合」
+  progress --> review: 「復習の N 語へ」
+  progress --> words: 間違えた単語へ
   settings --> qa: 「使い方と出典」
 ```
 
-どの画面も URL を持ちます（`utils/route.js`）。`?page=words`・`?page=map`・`?word=demand`・`?grammar=13`・`?talk=2`・`?read=tech-03` のように、読み物からも直接開けます。`?goal=core` は、単語の目標を変えてホームを開きます（`main.jsx`。読み込み直しても変え直さないように、URL からは消します）。「戻る」のために、履歴は次のように扱います（`utils/history.js`）。
+どの画面も URL と、ブラウザーのタブに出す題を持ちます（`utils/route.js`）。`?page=words`・`?page=map`・`?word=demand`・`?grammar=13`・`?talk=2`・`?read=tech-03` のように、読み物からも直接開けます。前の名前の `?page=path`（あなたの道すじ）と `?page=stats`（学習統計）は、進み具合を開きます。`?goal=core` は、単語の目標を変えてホームを開きます（`main.jsx`。読み込み直しても変え直さないように、URL からは消します）。「戻る」のために、履歴は次のように扱います（`utils/history.js`）。
 
 | すること | 履歴 |
 |---|---|
@@ -227,11 +224,10 @@ flowchart TD
   main["main.jsx"] --> App["App.jsx<br/>ヘッダー・メニュー・いまの画面"]
   App -.-> history[["utils/history.js・route.js<br/>URL と「戻る」"]]
   App ==> Quiz["Quiz.jsx"]
-  App ==> Path["Path.jsx<br/>あなたの道すじ"]
+  App ==> Progress["Progress.jsx<br/>進み具合"]
   App ==> Review["Review.jsx"]
   App ==> WordList["WordList.jsx"]
   App ==> GrammarList["GrammarList.jsx"]
-  App ==> Stats["Stats.jsx"]
   App ==> Settings["Settings.jsx"]
   App ==> Read["Read.jsx<br/>読む練習"]
   App ==> Talk["Talk.jsx<br/>会話の練習"]
@@ -249,7 +245,7 @@ flowchart TD
   Free ==> Session
   Session --> New["NewWords.jsx<br/>新しい単語"]
   Session --> Question["Question.jsx<br/>1 問の出題と採点"]
-  Session ==> QuizEnd["QuizEnd.jsx<br/>結果と復習"]
+  Session --> QuizEnd["QuizEnd.jsx<br/>結果と復習"]
   Review --> Question
   QuizEnd --> Question
   Question --> Result["Result.jsx<br/>正誤と例文"]
@@ -261,12 +257,14 @@ flowchart TD
   WordList --> Meaning
   WordList --> Map["MeaningMap.jsx<br/>意味の地図"]
   Map --> Meaning
-  QuizEnd --> Scope["AstryxScope.jsx<br/>テーマ・CSS・幅"]
-  QA --> Scope
+  QuizEnd --> Score["Score.jsx<br/>正解の数と割合"]
+  Progress --> Score
+  Progress --> Graphs["WordGraphs.jsx<br/>単語のグラフ"]
+  Progress ==> Mistakes["Mistakes.jsx<br/>間違えた単語"]
   Question -.-> storage[["utils/storage.js"]]
   Today -.-> srs[["utils/srs.js"]]
   Review -.-> srs
-  Stats -.-> srs
+  Progress -.-> srs
   Free -.-> srs
   Settings -.-> srs
   Settings -.-> storage
@@ -336,7 +334,7 @@ english-vocab-app/
     ├── index.css             # グローバルリセット・共通部品
     ├── tokens.css            # 色・字体・形の定義（アプリとガイドで共通）
     ├── story.css             # ホームと読み物で共通の見た目（地図・2 枚組のカード）
-    ├── charts.css            # グラフの見た目（静的なページと統計画面で共通）
+    ├── charts.css            # グラフの見た目（静的なページと進み具合で共通）
     ├── mouth.css             # 横から見た口の図の見た目
     ├── core-image.css        # 前置詞の中心のイメージの図の見た目
     ├── guide/guide.css       # 静的なページの共通の見た目
@@ -361,20 +359,16 @@ english-vocab-app/
     │   ├── groups.js         # 意味の仲間の入口（中身は groups.generated.json）
     │   ├── fields.js         # 意味の地図の分野
     │   └── grammar.js        # 文法データの入口（中身は grammar.generated.json）
-    ├── themes/
-    │   └── vocab/            # Astryx のテーマ（neutral の字体を丸ゴシックにしたもの）
-    │       ├── vocabTheme.ts       # テーマの元（defineTheme）
-    │       ├── vocabTheme.doc.mjs  # テーマの説明（CLI が読む）
-    │       └── vocab.js / vocab.css / *.d.ts  # theme build の出力（手で直さない）
     ├── components/
     │   ├── icons.jsx         # インライン SVG アイコン
     │   ├── LoadError.jsx     # 画面を読み込めなかったときの案内
-    │   ├── AstryxScope.jsx   # Astryx の画面の土台（テーマ・CSS の読み込み・幅）
-    │   ├── astryx-scope-reset.css  # Astryx の画面の中だけに効かせる reset
     │   ├── Quiz.jsx          # ホーム（今日の分の出題も）
     │   ├── Quiz.css
     │   ├── Intro.jsx         # はじめての人のホームの、英語の成り立ちと「思い出すほど残る」
-    │   ├── Path.jsx          # あなたの道すじ（枠組みの 5 つと、いまの進み具合）
+    │   ├── Progress.jsx      # 進み具合（枠組みの 5 つの段と、単語・文法・会話・読む・聞き分けの進み）
+    │   ├── WordGraphs.jsx    # 覚え具合と積み上げのグラフ
+    │   ├── Mistakes.jsx      # 間違えた単語（大きい単語データを読む）
+    │   ├── Score.jsx         # 正解の数と割合（進み具合と結果画面で共通）
     │   ├── PathCard.jsx      # ホームの、理由の選択と今日のタネ
     │   ├── Seed.jsx          # 学習のタネ
     │   ├── Read.jsx          # 読む練習
@@ -406,21 +400,18 @@ english-vocab-app/
     │   ├── WordFacts.jsx     # 品詞・試験の札、発音記号、語源、反対の意味・派生語・つづりが似た語
     │   ├── GuideLinks.jsx    # 単語・文法から、触れているガイドの章へのリンク
     │   ├── Settings.jsx      # 設定
-    │   ├── QuizEnd.jsx       # 出題の結果と、間違えた問題の復習（Astryx）
-    │   ├── QA.jsx            # Q&A（Astryx）
+    │   ├── QuizEnd.jsx       # 出題の結果と、間違えた問題の復習
+    │   ├── QA.jsx            # Q&A
     │   ├── Result.jsx        # 1問ごとの正誤フィードバック
     │   ├── Result.css
     │   ├── Review.jsx        # 復習（間違えたままの語と、時期が来た語）
     │   ├── Review.css
-    │   ├── Stats.jsx         # 統計画面
-    │   ├── Progress.jsx      # 覚え具合と積み上げのグラフ
-    │   ├── Stats.css
     │   ├── WordList.jsx      # 単語一覧（検索付き。意味の地図へ切り替えられる）
     │   ├── WordList.css
     │   ├── GrammarList.jsx   # 文法一覧（カテゴリ・検索付き）
     │   └── GrammarList.css
     └── utils/
-        ├── route.js          # 画面と URL の対応
+        ├── route.js          # 画面と URL の対応、タブの題
         ├── history.js        # 「戻る」のための、履歴の扱い
         ├── follow.js         # アプリの中のリンク（新しいタブで開く操作はブラウザに任せる）
         ├── route.test.mjs / history.test.mjs / menu.test.mjs  # URL・「戻る」・メニューのテスト
@@ -431,7 +422,8 @@ english-vocab-app/
         ├── deviceVoice.js    # 端末の読み上げの声の選び方（おかしな声を避ける）
         ├── speak.js          # 英語を鳴らす（作った音声か、端末の読み上げ）
         ├── voice.js          # 作った音声の声と、ファイル名の決まり
-        ├── practice.js       # 読んだ・話した・試した記録
+        ├── practice.js       # 読んだ・話した・聞き分けた・試した記録と、やった数
+        ├── practice.test.mjs # その記録のテスト
         ├── askAi.js          # AI に渡す質問の文とリンク
         ├── grammarGoals.js   # 文法のゴール・到達度・並べ替えの答え合わせ
         ├── goals.test.mjs    # ゴール・並べ替え・目指す力・AI に聞くリンクのテスト
@@ -446,8 +438,6 @@ english-vocab-app/
         ├── question.js       # 4 択の選択肢、穴埋め、意味合いで選ぶ問題の作り方
         └── storage.js        # localStorage操作ユーティリティ
 ```
-
-`.claude/CLAUDE.md` は Claude Code などの AI 向けの説明です。Astryx の部品の一覧と使い方を `astryx init` が書き込み、版を上げたときは `npm run astryx -- upgrade` で直します。
 
 ## データ
 
@@ -530,11 +520,11 @@ erDiagram
 | `data/grammar.csv`・`data/grammar_examples.csv` | `GRAMMAR` と例文 |
 | `data/grammar_needs.csv`・`data/grammar_parts.csv` | 先に要る文法と、例文の分解 |
 | localStorage の `vocab-quiz-results` | `RESULT` の配列を JSON にしたもの。回答するたびに末尾に 1 件足す。上限は無い |
-| localStorage のほかのキー | `vocab-settings`（設定）、`vocab-find`（詰まる所）、`vocab-grammar`（並べられた例文）、`vocab-grammar-log`（文法の復習）、`vocab-practice`（読んだ・話した・試した） |
+| localStorage のほかのキー | `vocab-settings`（設定）、`vocab-find`（詰まる所）、`vocab-grammar`（並べられた例文）、`vocab-grammar-log`（文法の復習）、`vocab-practice`（読んだ・話した・聞き分けた・試した） |
 
-統計は、保存した `RESULT` をその都度読み直して計算します（`utils/storage.js`）。
+進み具合は、保存した `RESULT` をその都度読み直して計算します（`utils/storage.js`）。
 
-- `getStats()`: 総回答数・正解数・不正解数・正解率と、単語ごとの正解数・不正解数・連続正解数（`streak`）を出す。`streak` は正解で 1 増え、不正解で 0 に戻る
+- `getStats()`: 総回答数・正解数と、単語ごとの正解数・不正解数を出す
 - `resetResults()`: 設定の「記録を消す」で、キーごと消す
 
 単語データは大きいので、ヘッダーとメニューを先に描き、画面と単語データはそのあとに読み込みます（`App.jsx` の `React.lazy`）。設定の読み書き（`utils/settings.js`）は、単語データに頼らないように分けています。
@@ -617,35 +607,13 @@ erDiagram
 - アクセント: `#C9461F`（朱）/ 復習: `#B7791F`（琥珀）
 - 正解: `#1E7F6E`（ティール）/ 不正解: `#C9461F`（朱）。赤／緑の対比は使わない
 - フォント: Zen Maru Gothic（日本語）＋ Nunito（英単語・数字）
-- Astryx の画面（結果画面・Q&A）は、Astryx の neutral テーマの配色に、字体だけ Zen Maru Gothic を合わせている。数字は色を付けず、主なボタンは黒
+- 押すと開く 1 行（単語一覧・進み具合・Q&A）は、`index.css` の `.rows` と `.row` を使う
 
 画面の幅には、次のように合わせます。
 
 - 中身の段組みはブレークポイントを設けず、`flex-wrap` と `repeat(auto-fit, minmax(min(Npx, 100%), 1fr))` で折り返す
 - ヘッダーとメニューだけ 839px 以下で組み方を変える（`App.css` と、読み物の `src/guide/guide.css` の `@media (max-width: 839px)`）。ヘッダーにはロゴと、設定・GitHub のアイコンを置き、メニューは画面の下に固定したタブにする。5 つのタブと「練習」の切り替えは、320px まで 1 段に収まる。下のタブに本文の最後が隠れないよう、`.app-main` の下の余白を広げる。GitHub のリンクは、メニューと 1 段に収まるよう、919px 以下で文字を消してアイコンだけにする
 - スマホ幅ではカード・選択肢が 1 列になる
-
-## Astryx の使い方
-
-結果画面と Q&A は、Meta の OSS のデザインシステム Astryx の部品で描いています。ほかの画面は今までどおり自前の CSS です。2 つの作り方が同じ画面に混ざらないよう、次のように分けています。
-
-| 決めたこと | 理由 |
-|---|---|
-| Astryx の画面は `React.lazy` で開いたときに読み込む | Astryx の JS と CSS は gzip で約 120 kB ある。最初の読み込み（ヘッダーとメニューまでで gzip の JS 約 72 kB）を変えないため |
-| Astryx の `reset.css` は全体に読み込まない。部品が前提にする指定だけを `astryx-scope-reset.css` に写し、`@scope ([data-astryx-theme])` で Astryx の画面の中に限る | 全体に読み込むと、行の高さ・見出し・余白・`color-scheme` が変わり、Astryx を使っていない画面の見た目が変わる |
-| テーマは neutral を受け継ぎ、字体だけを丸ゴシックにした `themes/vocab` | 他の画面と字体をそろえるため。`tokens` で字体を上書きしても反映されないので `typography` で指定している |
-| テーマの明暗は、アプリの `data-theme` に合わせる（`utils/theme.js` の `useTheme`） | Astryx の画面だけ明るさが変わるのを防ぐ |
-| Astryx の CSS はすべて `@layer` の中に入る | 層の外にある `index.css` などの既存の指定が常に勝つので、既存の画面に影響しない |
-
-テーマを変えたときと、Astryx の版を上げたときは、次を実行します。
-
-```bash
-npm run astryx -- theme build src/themes/vocab/vocabTheme.ts   # テーマを組み立て直す（出力もコミットする）
-npm run astryx -- upgrade --from <前の版> --apply                # 版を上げたあと、.claude/CLAUDE.md などを直す
-npm run build && npm run astryx -- doctor --built dist          # 納品前の検査
-```
-
-版を上げたら、`astryx-scope-reset.css` と写し元の `@astryxdesign/core/src/reset.css` の差分も見直します。CLI（`@astryxdesign/cli`）は Node 22.13 以上が要ります。GitHub Actions のビルドは Node 22 です。
 
 ## ビルドと公開
 
@@ -674,10 +642,3 @@ NODE_PATH=<playwright のある node_modules> node scripts/render-readme.cjs htt
 ```
 
 ホームの写真には、台本の中で作った見本の記録を使います。
-
-## 既知の課題
-
-| 課題 | 場所 | 中身 |
-|---|---|---|
-| 出題の結果を初めて出すとき、一瞬だけ何も出ない | `QuizSession.jsx` の `Suspense` | 読み込みのあいだの表示（`fallback`）を `null` にしている |
-| `@scope` に対応していないブラウザでは、Q&A の質問の行がブラウザ標準のボタンの見た目になる | `src/components/astryx-scope-reset.css` | 操作はできる。主なブラウザは対応済み |
