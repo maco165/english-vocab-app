@@ -5,6 +5,7 @@ import { MAP_STAGES, shortTitle } from "../data/grammarRoles";
 import { conversationPrompt } from "../utils/askAi";
 import { addTalked, getPractice } from "../utils/practice";
 import AskAi from "./AskAi";
+import PracticeSwitch from "./PracticeSwitch";
 import Reader, { BackButton } from "./Reader";
 import Say from "./Say";
 import { CheckIcon } from "./icons";
@@ -12,13 +13,9 @@ import { CheckIcon } from "./icons";
 const byId = new Map(grammar.map((g) => [g.id, g]));
 
 // 会話の練習。文法の地図の順に並ぶ。読む → 聞く → 問題 → AI と役を分けて話す
-export default function Talk({ initialId = null, onGrammar }) {
-  const [current, setCurrent] = useState(() => conversations.find((c) => c.grammar === initialId) ?? null);
+export default function Talk({ id, onOpen }) {
+  const current = conversations.find((c) => c.grammar === id);
   const [talked, setTalked] = useState(() => getPractice().talked);
-  const open = (c) => {
-    setCurrent(c);
-    window.scrollTo(0, 0);
-  };
 
   if (current) {
     const g = byId.get(current.grammar);
@@ -26,9 +23,8 @@ export default function Talk({ initialId = null, onGrammar }) {
     const { role } = current;
     return (
       <div className="reading">
-        <BackButton onClick={() => open(null)}>会話の一覧へ</BackButton>
+        <BackButton onClick={() => onOpen("talk")}>会話の一覧へ</BackButton>
         <Reader
-          key={current.grammar}
           title={current.title}
           kind={`${current.place}（使う文法: ${shortTitle(g)}）`}
           lines={current.lines.map((l) => ({ ...l, grammar: null }))}
@@ -66,11 +62,11 @@ export default function Talk({ initialId = null, onGrammar }) {
                 {talked.includes(current.grammar) ? "話した" : "話してみた"}
               </button>
               <div className="talk-next">
-                <button className="btn-secondary" onClick={() => onGrammar(current.grammar)}>
+                <button className="btn-secondary" onClick={() => onOpen("grammar", { grammar: current.grammar })}>
                   「{shortTitle(g)}」を並べて確かめる
                 </button>
                 {next && (
-                  <button className="btn-primary" onClick={() => open(next)}>
+                  <button className="btn-primary" onClick={() => onOpen("talk", { talk: next.grammar })}>
                     次の会話へ
                   </button>
                 )}
@@ -82,34 +78,37 @@ export default function Talk({ initialId = null, onGrammar }) {
     );
   }
   return (
-    <div className="reading">
-      <h1>会話の練習</h1>
-      <p>文法を 1 つずつ使う、短い会話です。読んで聞いたら、同じ文法を使って AI と話してみましょう。</p>
-      <p className="reading-count">
-        {talked.length} / {conversations.length} 話した
-      </p>
-      {MAP_STAGES.map(([stage, label]) => (
-        <section key={stage}>
-          <h2>{label}</h2>
-          <ol className="reading-list">
-            {conversations
-              .filter((c) => byId.get(c.grammar).stage === stage)
-              .map((c) => (
-                <li key={c.grammar}>
-                  <button onClick={() => open(c)}>
-                    <b>{c.title}</b>
-                    <small>{shortTitle(byId.get(c.grammar))}</small>
-                    {talked.includes(c.grammar) && (
-                      <em>
-                        <CheckIcon size={16} /> 話した
-                      </em>
-                    )}
-                  </button>
-                </li>
-              ))}
-          </ol>
-        </section>
-      ))}
-    </div>
+    <>
+      <PracticeSwitch page="talk" onOpen={onOpen} />
+      <div className="reading">
+        <h1>会話の練習</h1>
+        <p>文法を 1 つずつ使う、短い会話です。読んで聞いたら、同じ文法を使って AI と話してみましょう。</p>
+        <p className="reading-count">
+          {talked.length} / {conversations.length} 話した
+        </p>
+        {MAP_STAGES.map(([stage, label]) => (
+          <section key={stage}>
+            <h2>{label}</h2>
+            <ol className="reading-list">
+              {conversations
+                .filter((c) => byId.get(c.grammar).stage === stage)
+                .map((c) => (
+                  <li key={c.grammar}>
+                    <button onClick={() => onOpen("talk", { talk: c.grammar })}>
+                      <b>{c.title}</b>
+                      <small>{shortTitle(byId.get(c.grammar))}</small>
+                      {talked.includes(c.grammar) && (
+                        <em>
+                          <CheckIcon size={16} /> 話した
+                        </em>
+                      )}
+                    </button>
+                  </li>
+                ))}
+            </ol>
+          </section>
+        ))}
+      </div>
+    </>
   );
 }

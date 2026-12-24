@@ -1,25 +1,20 @@
 import { useState } from "react";
 import europeMap from "../../pages/europe-map.html?raw";
-import { WALLS } from "../data/find";
-import { getFind } from "../utils/settings";
 import { ArrowIcon } from "./icons";
 import "./Intro.css";
 
 const MAP = { __html: europeMap.replace("{root}", import.meta.env.BASE_URL) };
 
-// 英語の成り立ち。titleAs は、画面のいちばん上に来るときだけ h1 にする
-export function Origins({ onFind, titleAs }) {
-  const Title = titleAs;
-  const last = getFind();
-  const walls = WALLS.filter((w) => last?.includes(w.key)).map((w) => w.name);
+// 英語の成り立ち
+export function Origins({ onFind }) {
   return (
     <section className="origins-intro">
       <div className="origins-text">
-        <Title>
+        <h1>
           そもそも、英語は
           <br />
           どうできている？
-        </Title>
+        </h1>
         <p>ドイツ語の親戚としてブリテン島で生まれ、よその言葉の単語が重なりました。</p>
         <ul>
           <li className="from-old">
@@ -34,7 +29,7 @@ export function Origins({ onFind, titleAs }) {
         </ul>
         <div className="origins-actions">
           <button className="cta" onClick={onFind}>
-            {last ? "3 問をもう一度（約 2 分）" : "まず 3 問やってみる（約 2 分）"}
+            まず 3 問やってみる（約 2 分）
             <ArrowIcon size={18} />
           </button>
           <a className="cta is-sub" href="history/">
@@ -42,7 +37,6 @@ export function Origins({ onFind, titleAs }) {
             <ArrowIcon size={18} />
           </a>
         </div>
-        {walls.length > 0 && <p className="origins-last">前回の 3 問で詰まっていそうだった所: {walls.join("、")}</p>}
       </div>
       <div className="origins-map" dangerouslySetInnerHTML={MAP} />
     </section>

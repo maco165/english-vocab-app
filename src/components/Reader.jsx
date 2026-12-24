@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import grammar from "../data/grammar";
 import { shortTitle } from "../data/grammarRoles";
 import { sentencePrompt } from "../utils/askAi";
@@ -123,6 +123,7 @@ export default function Reader({ title, kind, lines, questions, translate = [], 
   const [playing, setPlaying] = useState(false);
   const [hidden, setHidden] = useState(false); // 文字を隠して、耳だけで聞く
   const voiceFor = (line) => (line.who ? voiceOf(line.who) : voice);
+  useEffect(() => stopSpeaking, []); // ほかの画面へ移ったら、読み上げを止める
 
   const playFrom = (i) => {
     if (i >= lines.length) return setPlaying(false);
@@ -178,13 +179,7 @@ export default function Reader({ title, kind, lines, questions, translate = [], 
 
 export function BackButton({ onClick, children }) {
   return (
-    <button
-      className="reader-back"
-      onClick={() => {
-        stopSpeaking();
-        onClick();
-      }}
-    >
+    <button className="reader-back" onClick={onClick}>
       <ArrowIcon size={16} /> {children}
     </button>
   );

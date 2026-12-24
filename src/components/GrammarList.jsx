@@ -4,6 +4,7 @@ import { guidesForGrammar } from "../utils/guides";
 import { grammarPrompt } from "../utils/askAi";
 import { pathOf } from "../data/paths";
 import { GOALS, goalFor, isDone, orderTask, pathGoal, progress } from "../utils/grammarGoals";
+import { push, useKept } from "../utils/history";
 import { addGrammarResult, getGrammarDone, getSettings, saveGrammarDone } from "../utils/settings";
 import { FOCUS } from "../data/focus";
 import { ROLES } from "../data/grammarRoles";
@@ -25,17 +26,20 @@ function splitTitle(title) {
 }
 
 export default function GrammarList({ initialId = null, onTalk }) {
-  const [search, setSearch] = useState("");
-  const [role, setRole] = useState("all"); // 何をするための文法か (data/grammarRoles.js の番号)
-  const [focus, setFocus] = useState(null); // 実際の英文で多い文法だけを目立たせる ("talk" か "read")
-  const [view, setView] = useState(initialId ? "list" : "map");
-  const [stage, setStage] = useState("all");
-  const [openId, setOpenId] = useState(initialId);
   const [jump, setJump] = useState({ id: initialId }); // そこまで送る項目。同じ項目へもう一度送れるよう、毎回作り直す
   const [done, setDone] = useState(getGrammarDone);
   // 学ぶ理由を選んでいれば、その文法を最初のゴールにする
   const [goals] = useState(() => [pathGoal(pathOf(getSettings().path)), ...GOALS].filter(Boolean));
-  const [goalKey, setGoalKey] = useState(() => (goals[0].key === "path" ? "path" : goalFor(getSettings().exam)));
+  const [{ search, role, focus, view, stage, openId, goalKey, trail }, keep] = useKept({
+    search: "",
+    role: "all", // 何をするための文法か (data/grammarRoles.js の番号)
+    focus: null, // 実際の英文で多い文法だけを目立たせる ("talk" か "read")
+    view: initialId ? "list" : "map",
+    stage: "all",
+    openId: initialId,
+    goalKey: goals[0].key === "path" ? "path" : goalFor(getSettings().exam),
+    trail: null, // 地図で開いている文法と、そこまで戻ってきた道
+  });
 
   useEffect(() => {
     if (jump.id) document.getElementById(`grammar-${jump.id}`)?.scrollIntoView({ block: "start" });
@@ -43,11 +47,8 @@ export default function GrammarList({ initialId = null, onTalk }) {
 
   // 絞り込みで隠れていても開けるように、条件を戻してから送る
   const open = (id) => {
-    setSearch("");
-    setRole("all");
-    setStage("all");
-    setView("list");
-    setOpenId(id);
+    if (view === "map" || openId !== id) push({ page: "grammar", grammar: id });
+    keep({ search: "", role: "all", stage: "all", view: "list", openId: id });
     setJump({ id });
   };
   const addDone = (id, no) => {
@@ -57,8 +58,8 @@ export default function GrammarList({ initialId = null, onTalk }) {
     setDone(next);
     saveGrammarDone(next);
   };
-  const { next } = progress(grammar, done, goals.find((g) => g.key === goalKey));
-  const [trail, setTrail] = useState(() => (next ? [next.id] : [])); // 地図で開いている文法と、そこまで戻ってきた道
+  const { next } = progress(grammar, done, goals.find((g) => g.key === goalKey) ?? goals[0]);
+  const [first] = useState(() => (next ? [next.id] : [])); // 地図を開いたときに見せる文法
   const [listTrail, setListTrail] = useState([]);
   const openNext = () => {
     if (next) open(next.id);
@@ -82,11 +83,11 @@ export default function GrammarList({ initialId = null, onTalk }) {
         <span className="page-count grammar-count">{view === "map" ? grammar.length : `${filtered.length} / ${grammar.length}`} 項目</span>
       </div>
 
-      <GrammarGoals goals={goals} grammar={grammar} done={done} goalKey={goalKey} onGoal={setGoalKey} onOpen={open} />
+      <GrammarGoals goals={goals} grammar={grammar} done={done} goalKey={goalKey} onGoal={(key) => keep({ goalKey: key })} onOpen={open} />
 
       <div className="grammar-view" role="group" aria-label="見せ方">
         {[["map", "学ぶ順番の地図"], ["list", "一覧"]].map(([key, label]) => (
-          <button key={key} aria-pressed={view === key} onClick={() => setView(key)}>
+          <button key={key} aria-pressed={view === key} onClick={() => keep({ view: key })}>
             {label}
           </button>
         ))}
@@ -97,7 +98,7 @@ export default function GrammarList({ initialId = null, onTalk }) {
           const items = grammar.filter((g) => g.role === Number(key));
           const on = role === Number(key);
           return (
-            <button key={key} aria-pressed={on} onClick={() => setRole(on ? "all" : Number(key))}>
+            <button key={key} aria-pressed={on} onClick={() => keep({ role: on ? "all" : Number(key) })}>
               <b>{r.label}</b>
               <small>
                 {items.filter((g) => isDone(g, done)).length} / {items.length}
@@ -115,13 +116,13 @@ export default function GrammarList({ initialId = null, onTalk }) {
           <div className="grammar-focus" role="group" aria-label="実際の英文で多い文法">
             <span>重点</span>
             {Object.entries(FOCUS).map(([key, f]) => (
-              <button key={key} className={`category-btn ${focus === key ? "active" : ""}`} aria-pressed={focus === key} onClick={() => setFocus(focus === key ? null : key)}>
+              <button key={key} className={`category-btn ${focus === key ? "active" : ""}`} aria-pressed={focus === key} onClick={() => keep({ focus: focus === key ? null : key })}>
                 {f.label}
               </button>
             ))}
             <a href="overlap/#focus">数えた結果を見る</a>
           </div>
-          <GrammarMap focus={focus} done={done} nextId={next?.id} role={role} trail={trail} onTrail={setTrail} onPractice={open} onTalk={onTalk} />
+          <GrammarMap focus={focus} done={done} nextId={next?.id} role={role} trail={trail ?? first} onTrail={(next) => keep({ trail: next })} onPractice={open} onTalk={onTalk} />
           <p className="grammar-map-note">
             段階は学習指導要領に、線は「この形を使うのに要るか」で当サイトが引いたものです。覚えやすい順は母語でも変わることが分かっていて、日本語を話す人は複数の
             s と冠詞が身につくのが遅めでした（
@@ -143,7 +144,7 @@ export default function GrammarList({ initialId = null, onTalk }) {
           type="text"
           placeholder="文法を検索..."
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => keep({ search: e.target.value })}
         />
       </div>
 
@@ -153,7 +154,7 @@ export default function GrammarList({ initialId = null, onTalk }) {
             key={key}
             className={`category-btn ${stage === key ? "active" : ""}`}
             aria-pressed={stage === key}
-            onClick={() => setStage(key)}
+            onClick={() => keep({ stage: key })}
           >
             {label}
           </button>
@@ -169,7 +170,7 @@ export default function GrammarList({ initialId = null, onTalk }) {
               <button
                 className="grammar-item-header"
                 onClick={() => {
-                  setOpenId(isOpen ? null : g.id);
+                  keep({ openId: isOpen ? null : g.id });
                   setListTrail([]);
                 }}
               >

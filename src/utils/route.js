@@ -1,0 +1,19 @@
+// 画面と URL の対応。どの画面も URL を持ち、戻る・再読み込み・読み物からのリンクで同じ画面が開く
+const PAGES = ["find", "path", "talk", "read", "sounds", "review", "free", "words", "grammar", "settings", "stats", "qa"];
+
+// ?page=words / ?page=map (意味の地図) / ?word=demand / ?grammar=13 / ?talk=13 / ?read=tech-03 (?read=tech は、その一覧)
+export function readUrl(search) {
+  const q = new URLSearchParams(search);
+  if (q.has("word")) return { page: "words", word: q.get("word") };
+  if (q.has("grammar")) return { page: "grammar", grammar: Number(q.get("grammar")) };
+  if (q.has("talk")) return { page: "talk", talk: Number(q.get("talk")) };
+  if (q.has("read")) return { page: "read", read: q.get("read") };
+  if (q.get("page") === "map") return { page: "words", view: "map" };
+  return { page: PAGES.includes(q.get("page")) ? q.get("page") : "quiz" };
+}
+
+export function toUrl({ page, view, ...to }) {
+  for (const key of ["word", "grammar", "talk", "read"]) if (to[key]) return `?${new URLSearchParams({ [key]: to[key] })}`;
+  if (view === "map") return "?page=map";
+  return page === "quiz" ? "./" : `?page=${page}`;
+}

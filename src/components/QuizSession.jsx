@@ -10,7 +10,7 @@ const QuizEnd = lazy(() => import("./QuizEnd"));
 const byId = new Map(words.map((w) => [w.id, w]));
 
 // 出題から結果まで。新しい単語があれば、先に見て覚えてもらう
-export default function QuizSession({ reviews, fresh, onRetry, onBack }) {
+export default function QuizSession({ reviews, fresh, onRetry, onBack, backLabel }) {
   const [queue] = useState(() => [...reviews, ...fresh].map(({ id, form }) => ({ word: byId.get(id), form })));
   const [phase, setPhase] = useState(fresh.length > 0 ? "study" : "playing"); // "study" | "playing" | "end"
   const [index, setIndex] = useState(0);
@@ -42,7 +42,7 @@ export default function QuizSession({ reviews, fresh, onRetry, onBack }) {
   if (phase === "end") {
     return (
       <Suspense fallback={null}>
-        <QuizEnd total={queue.length} correct={correctCount} mistakes={mistakes} onRetry={onRetry} onBack={onBack} />
+        <QuizEnd total={queue.length} correct={correctCount} mistakes={mistakes} onRetry={onRetry} onBack={onBack} backLabel={backLabel} />
       </Suspense>
     );
   }

@@ -28,7 +28,7 @@ function Stat({ value, label }) {
 const pickOne = (list) => list[Math.floor(Math.random() * list.length)];
 
 // onRetry は自由練習だけにある (今日の分は、同じ量をもう一度は出さない)
-export default function QuizEnd({ total, correct, mistakes, onRetry, onBack }) {
+export default function QuizEnd({ total, correct, mistakes, onRetry, onBack, backLabel = "ホームへ" }) {
   const [reviewMode, setReviewMode] = useState(false);
   const [remaining, setRemaining] = useState(mistakes);
   const [current, setCurrent] = useState(null); // 出題中の { word, n }。n は問題ごとに変える
@@ -88,7 +88,7 @@ export default function QuizEnd({ total, correct, mistakes, onRetry, onBack }) {
           />
           <Stack direction="horizontal" gap={2} wrap="wrap">
             {onRetry && <Button variant="primary" label="もう一度挑戦" onClick={onRetry} />}
-            <Button variant="ghost" label="ホームへ" onClick={onBack} />
+            <Button variant="ghost" label={backLabel} onClick={onBack} />
           </Stack>
         </Stack>
       </AstryxScope>
@@ -126,7 +126,7 @@ export default function QuizEnd({ total, correct, mistakes, onRetry, onBack }) {
               onClick={onRetry}
             />
           )}
-          <Button variant="ghost" label="ホームへ" onClick={onBack} />
+          <Button variant="ghost" label={backLabel} onClick={onBack} />
         </Stack>
         {hasMistakes && (
           <List header={`間違えた単語 (${mistakes.length}問)`} hasDividers>

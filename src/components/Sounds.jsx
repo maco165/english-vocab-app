@@ -3,6 +3,7 @@ import { mouth, MOUTH_BOX } from "../data/mouths";
 import { CONTRASTS } from "../data/sounds";
 import { shuffleArray } from "../utils/shuffle";
 import { canSpeak, hasAudio, speak } from "../utils/speak";
+import PracticeSwitch from "./PracticeSwitch";
 import { ArrowIcon, CircleIcon, SpeakerIcon, XIcon } from "./icons";
 import "../mouth.css";
 import "./Sounds.css";
@@ -95,7 +96,7 @@ function Listening({ contrast, onEnd }) {
 }
 
 // 音の聞き分け。作った音声 (無ければ端末の読み上げ) を使い、音声はどこにも送らない
-export default function Sounds() {
+export default function Sounds({ onOpen }) {
   const [key, setKey] = useState(CONTRASTS[0].key);
   const [run, setRun] = useState(0); // 0 は始める前
   const [score, setScore] = useState(null);
@@ -103,74 +104,80 @@ export default function Sounds() {
 
   if (!canSpeak) {
     return (
-      <div className="sounds">
-        <h1>音の聞き分け</h1>
-        <p>この端末のブラウザでは、読み上げが使えません。別のブラウザで開いてください。</p>
-      </div>
+      <>
+        <PracticeSwitch page="sounds" onOpen={onOpen} />
+        <div className="sounds">
+          <h1>音の聞き分け</h1>
+          <p>この端末のブラウザでは、読み上げが使えません。別のブラウザで開いてください。</p>
+        </div>
+      </>
     );
   }
   return (
-    <div className="sounds">
-      <h1>音の聞き分け</h1>
-      <p>
-        聞こえたほうを選びます。上から順に、取り違えると通じにくい音です。
-        <a href="pronunciation/">発音の進め方と、もとになった論文</a>
-      </p>
-      <div className="filter-row" role="group" aria-label="練習する音">
-        {CONTRASTS.map((c) => (
-          <button
-            key={c.key}
-            className={`category-btn ${c.key === key ? "active" : ""}`}
-            aria-pressed={c.key === key}
-            onClick={() => {
-              setKey(c.key);
-              setRun(0);
-              setScore(null);
-            }}
-          >
-            {c.label}
-          </button>
-        ))}
-      </div>
-      <div className="sounds-how">
-        <div className="mouths">
-          {contrast.how.map((h, i) => (
-            <figure key={h}>
-              <Mouth sound={contrast.mouths[i]} />
-              <figcaption>{h}</figcaption>
-            </figure>
+    <>
+      <PracticeSwitch page="sounds" onOpen={onOpen} />
+      <div className="sounds">
+        <h1>音の聞き分け</h1>
+        <p>
+          聞こえたほうを選びます。上から順に、取り違えると通じにくい音です。
+          <a href="pronunciation/">発音の進め方と、もとになった論文</a>
+        </p>
+        <div className="filter-row" role="group" aria-label="練習する音">
+          {CONTRASTS.map((c) => (
+            <button
+              key={c.key}
+              className={`category-btn ${c.key === key ? "active" : ""}`}
+              aria-pressed={c.key === key}
+              onClick={() => {
+                setKey(c.key);
+                setRun(0);
+                setScore(null);
+              }}
+            >
+              {c.label}
+            </button>
           ))}
         </div>
-        <p className="mouth-key">
-          <span>触れる所</span>
-          <span className="is-air">息の通り道・口の開き</span>
+        <div className="sounds-how">
+          <div className="mouths">
+            {contrast.how.map((h, i) => (
+              <figure key={h}>
+                <Mouth sound={contrast.mouths[i]} />
+                <figcaption>{h}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mouth-key">
+            <span>触れる所</span>
+            <span className="is-air">息の通り道・口の開き</span>
+          </p>
+        </div>
+        {run > 0 && score === null ? (
+          <Listening key={`${key}-${run}`} contrast={contrast} onEnd={setScore} />
+        ) : (
+          <div className="sounds-quiz">
+            {score !== null && (
+              <p className="sounds-score" role="status">
+                {LENGTH} 問中 <b>{score}</b> 問 聞き分けられました。
+              </p>
+            )}
+            <button
+              className="btn-primary"
+              onClick={() => {
+                setScore(null);
+                setRun(run + 1);
+              }}
+            >
+              {score === null ? "始める" : "もう一度"}（{LENGTH} 問）
+            </button>
+          </div>
+        )}
+        <p className="sounds-note">
+          {hasAudio(contrast.pairs[0][0])
+            ? "アメリカとイギリスの、男女 4 人の声を順に使います。どれも合成した声なので、慣れてきたら人の声でも確かめてください。"
+            : "声は端末の読み上げです。慣れてきたら、人の声でも確かめてください。"}
         </p>
       </div>
-      {run > 0 && score === null ? (
-        <Listening key={`${key}-${run}`} contrast={contrast} onEnd={setScore} />
-      ) : (
-        <div className="sounds-quiz">
-          {score !== null && (
-            <p className="sounds-score" role="status">
-              {LENGTH} 問中 <b>{score}</b> 問 聞き分けられました。
-            </p>
-          )}
-          <button
-            className="btn-primary"
-            onClick={() => {
-              setScore(null);
-              setRun(run + 1);
-            }}
-          >
-            {score === null ? "始める" : "もう一度"}（{LENGTH} 問）
-          </button>
-        </div>
-      )}
-      <p className="sounds-note">
-        {hasAudio(contrast.pairs[0][0])
-          ? "アメリカとイギリスの、男女 4 人の声を順に使います。どれも合成した声なので、慣れてきたら人の声でも確かめてください。"
-          : "声は端末の読み上げです。慣れてきたら、人の声でも確かめてください。"}
-      </p>
-    </div>
+    </>
   );
 }
