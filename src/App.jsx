@@ -2,7 +2,7 @@ import { useEffect, useState, lazy, Suspense } from "react";
 import LoadError from "./components/LoadError";
 import PracticeSwitch from "./components/PracticeSwitch";
 import { CodeIcon, ExternalLinkIcon, SettingsIcon } from "./components/icons";
-import { MENU, tabOf } from "./data/menu";
+import { MENU, REPO, tabOf } from "./data/menu";
 import { follow } from "./utils/follow";
 import { leaveRun, move } from "./utils/history";
 import { readUrl } from "./utils/route";
@@ -81,7 +81,7 @@ export default function App() {
 
         <a
           className="repo-link"
-          href="https://github.com/maco165/english-vocab-app"
+          href={REPO}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHubリポジトリを開く（新しいタブ）"

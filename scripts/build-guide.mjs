@@ -12,7 +12,7 @@ import { AFTER, APP_TRIAL, MIXED, OPPOSITE, PREPOSITIONS, SECOND, SOUND, STAGES,
 import { CHANCE, DISTANCE, HOURS, MEDIA, SCHOOL_WORDS, SHARED, TESTS } from "../src/data/countries.js";
 import { BANDS, COVERAGE, LEVEL_SIZE, LEVELS, NATIVE } from "../src/data/coverage.js";
 import { CORES, IMAGE_USES } from "../src/data/images.js";
-import { MENU } from "../src/data/menu.js";
+import { MENU, REPO } from "../src/data/menu.js";
 import { mouth, MOUTH_BOX } from "../src/data/mouths.js";
 import { CONTRASTS, SOUND_STEPS } from "../src/data/sounds.js";
 import { MAP_STAGES, ROLES, shortTitle } from "../src/data/grammarRoles.js";
@@ -821,6 +821,7 @@ function page({ path, title, description, body, jsonLd, type, mainClass, image =
 ${MENU.map(([key, label, href]) => `<a href="${up}${href}"${key === "guide" ? ' aria-current="page"' : ""}>${label}</a>`).join("\n")}
 </nav>
 <a class="header-icon" href="${up}?page=settings" aria-label="設定">${icon(22, 2, '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>')}</a>
+<a class="repo-link" href="${REPO}" target="_blank" rel="noopener noreferrer" aria-label="GitHubリポジトリを開く（新しいタブ）">${icon(18, 2, '<path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/>')}<span>GitHub</span>${icon(14, 2, '<path d="M7 17L17 7"/><path d="M8 7h9v9"/>')}</a>
 </header>
 <main${mainClass ? ` class="${mainClass}"` : ""}>
 ${body}

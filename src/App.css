@@ -147,11 +147,24 @@
   padding: 40px 24px 80px;
 }
 
+/* 文字の付いた GitHub のボタンは、幅 890px 以下で 2 段目に落ちるので、その手前でアイコンだけにする */
+@media (max-width: 919px) {
+  .repo-link {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .repo-link__label,
+  .repo-link__ext {
+    display: none;
+  }
+}
+
 /*
- * The full link (label + arrow) wraps to a second row below about 819px, so the
- * header switches at 839px: the brand and the icon-only link stay on top, and
- * the nav becomes a tab bar fixed to the bottom of the screen. The tabs fit in
- * one row down to 320px (the app's min-width), so nothing wraps or scrolls.
+ * The header switches at 839px: the brand and the icon-only links stay on top,
+ * and the nav becomes a tab bar fixed to the bottom of the screen. The tabs fit
+ * in one row down to 320px (the app's min-width), so nothing wraps or scrolls.
  */
 @media (max-width: 839px) {
   .app-nav {
@@ -192,17 +205,6 @@
 
   .settings-link {
     margin-left: auto;
-  }
-
-  .repo-link {
-    width: 44px;
-    padding: 0;
-    justify-content: center;
-  }
-
-  .repo-link__label,
-  .repo-link__ext {
-    display: none;
   }
 
   /* Keep the last lines of every page above the tab bar. */

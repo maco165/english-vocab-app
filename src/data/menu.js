@@ -9,6 +9,9 @@ export const MENU = [
   ["guide", "読み物", "guide/"],
 ];
 
+// 上の帯の右端に置く、GitHub のボタンの行き先
+export const REPO = "https://github.com/maco165/english-vocab-app";
+
 // 「練習」の中の切り替え。[画面, 名前]。最初の 1 つが、メニューの「練習」で開く画面
 export const PRACTICES = [
   ["talk", "会話"],
