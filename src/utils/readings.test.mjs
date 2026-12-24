@@ -4,10 +4,10 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { buildData } from "../../scripts/build-data.mjs";
 import { audioList } from "../../scripts/audio-list.mjs";
-import { CONTRASTS } from "../data/sounds.js";
+import { CONTRASTS, UNCLEAR, voicesFor } from "../data/sounds.js";
 import { conversationPrompt } from "./askAi.js";
 import { findItems, findWords } from "./findWords.js";
-import { audioKey } from "./voice.js";
+import { audioKey, VOICES } from "./voice.js";
 
 const read = (name) => JSON.parse(readFileSync(join(import.meta.dirname, "../data", name), "utf8"));
 const { grammar, words } = buildData();
@@ -56,6 +56,22 @@ test("音声の鍵は重ならず、一覧に載せた音声は全部ある", ()
     assert.ok(keys.has(key), `使っていない音声 ${key}`);
     assert.ok(existsSync(join(import.meta.dirname, `../../public/audio/${key}.mp3`)), key);
   }
+});
+
+test("聞き分けの組は、2 語の違いがはっきりした声だけを 2 人以上使い、その音声が全部ある", () => {
+  const pairs = CONTRASTS.flatMap((c) => c.pairs);
+  // 組や声の名前を書き違えると、外したはずの声が残る
+  assert.deepEqual(Object.keys(UNCLEAR).filter((k) => !pairs.some((p) => p.join(" ") === k)), []);
+  assert.deepEqual(Object.values(UNCLEAR).flat().filter((v) => !VOICES.includes(v)), []);
+  const made = new Set(read("audio.json"));
+  for (const pair of pairs) {
+    const voices = voicesFor(pair).map((i) => VOICES[i]);
+    assert.ok(voices.length >= 2, pair.join("/"));
+    assert.deepEqual(VOICES.filter((v) => !voices.includes(v)), UNCLEAR[pair.join(" ")] ?? [], pair.join("/"));
+    for (const v of voices) for (const w of pair) assert.ok(made.has(audioKey(v, w)), `${v} ${w}`);
+  }
+  // 画面も、組の声だけを鳴らす (外した声の音声は、もう無いので、端末の読み上げになってしまう)
+  assert.match(readFileSync(join(import.meta.dirname, "../components/Sounds.jsx"), "utf8"), /const voices = voicesFor\(pair\);\s+const say = \(word\) => speak\(word, \{ voice: voices\[at % voices\.length\]/);
 });
 
 test("音声の作り方を選んだ表には、いま使う語と文だけがあり、聞き分けの組は同じ作り方にそろえてある", () => {
