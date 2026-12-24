@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { MENU, PRACTICES } from "../data/menu.js";
-import { readUrl, toUrl } from "./route.js";
+import { readUrl, titleOf, toUrl } from "./route.js";
 
 const PAGES = ["find", "progress", "talk", "read", "sounds", "review", "free", "words", "grammar", "settings", "qa"];
 
@@ -25,6 +25,13 @@ test("ホームの URL には何も付かない", () => {
 
 test("前の名前の「あなたの道すじ」と「学習統計」は、どちらも進み具合を開く", () => {
   for (const old of ["path", "stats"]) assert.deepEqual(readUrl(`?page=${old}`), { page: "progress" });
+});
+
+test("ホームのほかの画面は、どれも違う題をタブに出す", () => {
+  const titles = PAGES.map(titleOf);
+  assert.ok(titles.every(Boolean), titles.join());
+  assert.equal(new Set(titles).size, PAGES.length);
+  assert.equal(titleOf("quiz"), undefined);
 });
 
 test("知らない画面の名前なら、ホームを開く", () => {

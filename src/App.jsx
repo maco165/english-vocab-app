@@ -5,7 +5,7 @@ import { CodeIcon, ExternalLinkIcon, SettingsIcon } from "./components/icons";
 import { MENU, REPO, tabOf } from "./data/menu";
 import { follow } from "./utils/follow";
 import { leaveRun, move } from "./utils/history";
-import { readUrl } from "./utils/route";
+import { readUrl, titleOf } from "./utils/route";
 import "./App.css";
 
 // 単語データは大きいので、どの画面もヘッダーとメニューを描いたあとに読み込む
@@ -21,6 +21,8 @@ const WordList = lazy(() => import("./components/WordList"));
 const GrammarList = lazy(() => import("./components/GrammarList"));
 const QA = lazy(() => import("./components/QA"));
 const Settings = lazy(() => import("./components/Settings"));
+
+const HOME_TITLE = document.title;
 
 export default function App() {
   // n は画面を移るたびに増える。key に使い、同じ画面を開き直したときも最初から作る
@@ -42,6 +44,11 @@ export default function App() {
     window.addEventListener("popstate", show);
     return () => window.removeEventListener("popstate", show);
   }, []);
+
+  // ブラウザーのタブと、「戻る」の一覧に出る題
+  useEffect(() => {
+    document.title = titleOf(page) ? `${titleOf(page)} | Engle 英単語` : HOME_TITLE;
+  }, [page]);
 
   const tab = tabOf(page);
   return (
