@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { buildData } from "./build-data.mjs";
+import { REPO } from "../src/data/menu.js";
 import { loadGuide, loadPages, renderGuide } from "./build-guide.mjs";
 
 const GUIDE = join(import.meta.dirname, "../guide");
@@ -74,6 +75,17 @@ test("読み物の目次にすべてのページと章が並び、どのペー�
     const lit = [...html.matchAll(/<a href="([^"]*)" aria-current="page">([^<]*)</g)];
     assert.deepEqual(lit.map(([, , label]) => label), ["読み物"], path);
     if (path !== "guide/") assert.ok([...html.matchAll(/href="(\.\.\/[^"]*)"/g)].filter(([, href]) => join(path, href) === "guide/").length >= 2, `${path}: 目次へ戻るリンク`);
+  }
+});
+
+test("アプリにも、どの読み物のページにも、上の帯に同じ行き先の GitHub のボタンが 1 つある", () => {
+  const app = readFileSync(join(import.meta.dirname, "../src/App.jsx"), "utf8");
+  assert.match(app, /className="repo-link"\s+href=\{REPO\}/);
+  for (const [path, html] of renderGuide(loadGuide(GUIDE, data))) {
+    if (!path.endsWith(".html")) continue;
+    const header = html.slice(html.indexOf('<header class="site-header">'), html.indexOf("</header>"));
+    const links = [...header.matchAll(/<a class="repo-link" href="([^"]*)"[^>]* aria-label="GitHub[^"]*"/g)].map(([, href]) => href);
+    assert.deepEqual(links, [REPO], path);
   }
 });
 
