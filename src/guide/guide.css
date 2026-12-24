@@ -169,6 +169,11 @@ em {
   font-weight: 700;
 }
 
+/* 英語の書体は背が高いので、そのままだと、英語の入った行だけ間が開く */
+:is(em, .word) {
+  line-height: 1;
+}
+
 .table-wrap {
   overflow-x: auto;
   margin: 20px 0;

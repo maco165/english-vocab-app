@@ -6,36 +6,45 @@ import { key, stack, track } from "./charts.mjs";
 const JAPANESE = /[ぁ-んァ-ヶ一-龠]/;
 const bare = (html) => html.replace(/<[^>]*>/g, "");
 const inline = (s) => marked.parseInline(s);
+const mark = (s) => inline(s.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, "<i>$1</i>")); // 語の一部に、*k*nife のように印を付ける
 const cut = (s, by) => s.split(by).map((x) => x.trim());
+const pair = (line, fail) => {
+  const sides = cut(line, " = ");
+  if (sides.length !== 2 || sides.includes("")) fail(`図の「${line}」は、「左 = 右」の形で書きます`);
+  return sides;
+};
 const langOf = (text) => (JAPANESE.test(bare(text)) || !/[a-z]/i.test(bare(text)) ? "" : ' lang="en"');
 
 // 語の札。「government（政府）」
 function chip(text) {
   const [, word, note] = /^(.*?)(?:（([^（）]*)）)?$/.exec(text);
-  return `<span class="chip"><b${langOf(word)}>${inline(word)}</b>${note ? `<small>${note}</small>` : ""}</span>`;
+  return `<span class="chip"><b${langOf(word)}>${mark(word)}</b>${note ? `<small>${inline(note)}</small>` : ""}</span>`;
 }
 
-const ORIGIN = { 昔からの英語: "is-old", フランス語から: "is-french", ラテン語から: "is-latin" };
-const ROLE = { だれが: "who", どうする: "do", 何を: "what" };
+const ORIGIN = { 昔からの英語: "is-old", 英語: "is-old", ドイツ語: "is-old", フランス語から: "is-french", フランス語: "is-french", ラテン語から: "is-latin", ラテン語: "is-latin" };
+const heading = (h) => /^(.*?)(?:（(.*)）)?(?: \/ (\w+))?$/.exec(h).slice(1); // 「昔からの英語（ふだんの言葉）」「ラテン語 / la」
+const ROLE = { だれが: "who", どうする: "do", 動詞: "do", 何を: "what" };
 const role = (name) => `r-${ROLE[name] ?? "rest"}`;
 
 // 並べかえ (動く図)。「席: だれが | どうする | 何を」があれば、役割は場所に付く。無ければ「だれが: 犬*が*」のように、札に付ける。
-// 1 行が 1 つの並び。ボタンを押すと、同じ札が次の並びの場所へ動く。札の中の *が* は、役割の印。空の所は、まだ何も無い席
+// 1 行が 1 つの並び。ボタンを押すと、同じ札が次の並びの場所へ動く。札の中の *が* は、役割の印。空の所は、まだ何も無い席。
+// 1 つの語の部品は「trans + port」のように + で並べる (読み上げで、つなげて読む)
 function move({ lines, info, id, fail }) {
   const rows = [];
   for (const line of lines) {
-    if (line.startsWith("席:")) rows.at(-1).seats = cut(line.slice(2), "|");
-    else if (!line.includes("|")) rows.push({ name: line.replace(/ \/ (\w+)$/, ""), lang: / \/ (\w+)$/.exec(line)?.[1], states: [] });
+    const by = /[|+]/.exec(line)?.[0];
+    if (line.startsWith("席:") && rows.length) rows.at(-1).seats = cut(line.slice(2), "|");
+    else if (!by) rows.push({ name: line.replace(/ \/ (\w+)$/, ""), lang: / \/ (\w+)$/.exec(line)?.[1], states: [] });
     else {
       const [tiles, say] = cut(line, " = ");
       if (!say || !rows.length) fail(`並べかえの「${line}」に、図の名前か、= の右の説明がありません`);
-      rows.at(-1).states.push({ say, tiles: tiles.split("|").map((t) => /^(?:([^:<]+):)?(.*)$/.exec(t.trim()).slice(1).map((x) => x?.trim())) });
+      if (tiles.includes("|") && tiles.includes("+")) fail(`並べかえの「${line}」で、| と + が混ざっています`);
+      rows.at(-1).states.push({ say, joined: by === "+", tiles: tiles.split(by).map((t) => /^(?:([^:<]+):)?(.*)$/.exec(t.trim()).slice(1).map((x) => x?.trim())) });
     }
   }
   const count = rows[0].states.length;
-  const width = rows[0].states[0].tiles.length;
   if (count < 2 || count > 4) fail("並べかえの並びは、2〜4 つにします (chapter.css が 4 つまで)");
-  if (rows.some((r) => r.states.length !== count || r.states.some((s) => s.tiles.length !== width))) fail("並べかえの、並びの数か札の数がそろっていません");
+  if (rows.some((r) => r.states.length !== count || r.states.some((s) => s.tiles.length !== (r.seats ?? r.states[0].tiles).length))) fail("並べかえの、並びの数か札の数がそろっていません");
 
   const name = id();
   const steps = rows[0].states.map((_, k) => k + 1);
@@ -46,11 +55,10 @@ function move({ lines, info, id, fail }) {
     texts.forEach((t, k) => t !== null && groups.set(t, [...(groups.get(t) ?? []), k + 1]));
     return [...groups].map(([t, list]) => (list.length === count ? make(t, "") : `<${tag} class="${on(list)}">${make(t, "")}</${tag}>`)).join("");
   };
-  const text = (t) => inline(t.replace(/\*(.+?)\*/g, "<i>$1</i>"));
 
   const body = rows.map((r) => {
     // 前の並びに同じ札があれば、それが動いたもの。無ければ、同じ場所の札が言葉を変えたもの
-    const plain = (t) => bare(t).replace(/\*/g, "").toLowerCase();
+    const plain = (t) => bare(t).replace(/[*.?!,]/g, "").toLowerCase();
     const tiles = [];
     r.states.forEach((s, k) => {
       const left = new Set(tiles);
@@ -70,46 +78,64 @@ function move({ lines, info, id, fail }) {
     const read = (s) => {
       const words = s.tiles.map(([, t]) => bare(t).replace(/\*/g, "")).filter(Boolean);
       const ja = JAPANESE.test(words.join(""));
-      return `<span class="move-read"${lang ?? (ja ? "" : ' lang="en"')}>${words.join(ja ? "" : " ")}${ja ? "。" : ". "}</span>`;
+      const line = words.join(ja || s.joined ? "" : " ");
+      return `<span class="move-read"${lang ?? (ja ? "" : ' lang="en"')}>${line}${ja ? "。" : /[.?!]$/.test(line) ? " " : ". "}</span>`;
     };
-    return `<div class="move-row"><p class="move-name">${inline(r.name)}</p>
-${r.seats ? `<p class="move-seats" aria-hidden="true">${r.seats.map((s) => `<span class="${role(s)}">${s}</span>`).join("")}</p>` : ""}<p class="move-tiles${r.seats ? " has-seats" : ""}" aria-hidden="true">${tiles.map((o) => {
+    return `<div class="move-row" style="--n:${r.states[0].tiles.length}"><p class="move-name">${inline(r.name)}</p>
+${r.seats ? `<p class="move-seats" aria-hidden="true">${r.seats.map((s) => `<span class="${role(s)}"${langOf(s)}>${s}</span>`).join("")}</p>` : ""}<p class="move-tiles${r.seats ? " has-seats" : ""}" aria-hidden="true">${tiles.map((o) => {
       const near = o.at.find(Boolean); // まだ無い札は、出てくる場所で待つ
       const vars = o.at.map((x, k) => `--p${k + 1}:${(x ?? near).p}${x ? "" : `;--o${k + 1}:0`}`).join(";");
-      return `<b class="${near.as ? role(near.as) : "r-tile"}" style="${vars}">${near.as ? `<small>${near.as}</small>` : ""}<span class="move-word">${swap("span", o.at.map((x) => x?.t ?? null), (t) => `<span${lang ?? langOf(t)}>${text(t)}</span>`)}</span></b>`;
+      return `<b class="${near.as ? role(near.as) : "r-tile"}" style="${vars}">${near.as ? `<small>${near.as}</small>` : ""}<span class="move-word">${swap("span", o.at.map((x) => x?.t ?? null), (t) => `<span${lang ?? langOf(t)}>${mark(t)}</span>`)}</span></b>`;
     }).join(" ")}</p>
 <p class="move-say" aria-live="polite">${swap("span", r.states.map((s) => `${read(s)}${inline(s.say)}`), (t) => t)}</p></div>`;
   }).join("\n");
   const label = (k) => (k === count ? (count > 2 ? "最初から" : "もどす") : info || (count > 2 ? "次へ" : "並べかえる"));
-  return `<div class="figure move" style="--n:${width}">
+  return `<div class="figure move">
 ${steps.map((k) => `<input type="radio" name="${name}" id="${name}-${k}" aria-label="${k === 1 ? "はじめの並び" : `並び ${k}`}"${k === 1 ? " checked" : ""}>`).join("")}
 ${body}
 <p class="move-go">${steps.map((k) => `<label class="${on([k])}" for="${name}-${(k % count) + 1}">${label(k)}</label>`).join("")}</p>`;
 }
 
-// 組。1 行目は左右の見出し。「help | 助け | aid」
+// 組。1 行目は左右の見出し。「help | 助け | aid」。見出しに「ラテン語 / la」と書くと、その側の語の言語になる
 function duo({ lines, fail }) {
   const [head, ...rows] = lines.map((l) => cut(l, " | "));
   if (head.length !== 2 || rows.some((r) => r.length !== 3)) fail("組は、1 行目に左右の見出し、2 行目から「左 | 意味 | 右」で書きます");
-  const [a, b] = head.map((h) => /^(.*?)(?:（(.*)）)?$/.exec(h).slice(1));
-  const side = (word, [origin]) => `<b class="${ORIGIN[origin] ?? ""}"${langOf(word)}>${inline(word)}</b>`;
+  const [a, b] = head.map(heading);
+  const side = (word, [origin, , lang]) => `<b class="${ORIGIN[origin] ?? ""}"${lang ? ` lang="${lang}"` : langOf(word)}>${mark(word)}</b>`;
   const top = ([name, note]) => `<b class="${ORIGIN[name] ?? ""}">${name}${note ? `<small>${note}</small>` : ""}</b>`;
   return `<div class="figure duo"><p class="duo-head">${top(a)}${top(b)}</p>
 <ul>${rows.map(([l, ja, r]) => `<li>${side(l, a)}<span>${inline(ja)}</span>${side(r, b)}</li>`).join("")}</ul>`;
 }
 
-// 札。「政治 = government（政府） | [[authority]]」
-const groups = ({ lines }) => `<div class="figure groups"><dl>${lines.map((l) => cut(l, " = ")).map(([name, words]) => `<dt>${inline(name)}</dt><dd>${cut(words, " | ").map(chip).join("")}</dd>`).join("")}</dl>`;
+// くらべ。1 行目は、比べる 3 つの言葉「英語 | ドイツ語 / de | フランス語 / fr」。次の行から「water（水） | *Wasser* | eau」。似ているほうを * で囲む
+function compare({ lines, fail }) {
+  const [head, ...rows] = lines.map((l) => cut(l, " | "));
+  if (head.length !== 3 || !rows.length || rows.some((r) => r.length !== 3)) fail("くらべは、1 行目に 3 つの言葉、2 行目から「語（意味） | 語 | 語」で書きます");
+  const [, ...others] = head.map(heading);
+  for (const [name, , lang] of others) if (!ORIGIN[name] || !lang) fail(`くらべの「${name}」は、「ドイツ語 / de」のように、色の決まっている言葉と、その記号で書きます`);
+  return `<div class="figure compare"><table class="compare-table"><thead><tr>${head.map((h) => `<th scope="col">${heading(h)[0]}</th>`).join("")}</tr></thead>
+<tbody>${rows.map(([word, ...rest]) => {
+    const [name, ja] = heading(word);
+    return `<tr><th scope="row"><b${langOf(name)}>${inline(name)}</b>${ja ? `<small>${ja}</small>` : ""}</th>${rest.map((w, i) => {
+      const near = /^\*([^*]+)\*$/.exec(w)?.[1];
+      if (!near && w.includes("*")) fail(`くらべの「${w}」は、語の全体を * で囲みます`);
+      return `<td${near ? ` class="${ORIGIN[others[i][0]]}"` : ""} lang="${others[i][2]}">${near ?? w}</td>`;
+    }).join("")}</tr>`;
+  }).join("\n")}</tbody></table>`;
+}
 
-// 段。上ほど新しく重なった言葉。「ラテン語から = interrogate | 硬い」
-const layers = ({ lines }) => `<div class="figure layers">${lines.map((l) => cut(l, " = ")).map(([name, rest]) => {
+// 札。「政治 = government（政府） | [[authority]]」
+const groups = ({ lines, fail }) => `<div class="figure groups"><dl>${lines.map((l) => pair(l, fail)).map(([name, words]) => `<dt>${inline(name)}</dt><dd>${cut(words, " | ").map(chip).join("")}</dd>`).join("")}</dl>`;
+
+// 段。上ほど硬い言葉。「ラテン語から = interrogate | 硬い」
+const layers = ({ lines, fail }) => `<div class="figure layers">${lines.map((l) => pair(l, fail)).map(([name, rest]) => {
   const [word, note] = cut(rest, " | ");
   return `<div class="${ORIGIN[name] ?? ""}"><b>${inline(name)}</b><span><strong${langOf(word)}>${inline(word)}</strong><br>${inline(note)}</span></div>`;
 }).join("")}`;
 
 // 流れ。「 → 」で進み、「 | 」で並べる。左に名前を付けるなら「beef = 牛と牛肉 → 牛肉だけ」
-const flow = ({ lines }) => `<div class="figure flow">${lines.map((l) => {
-  const [chain, name] = cut(l, " = ").reverse();
+const flow = ({ lines, fail }) => `<div class="figure flow">${lines.map((l) => {
+  const [name, chain] = l.includes(" = ") ? pair(l, fail) : ["", l];
   return `<p>${name ? `<strong${langOf(name)}>${inline(name)}</strong>` : ""}${cut(chain, " → ").map((step) => cut(step, " | ").map(chip)).map((chips) => `<span class="flow-step${chips.length > 5 ? " is-many" : ""}">${chips.join("")}</span>`).join('<i aria-label="から">→</i>')}</p>`;
 }).join("")}`;
 
@@ -117,20 +143,21 @@ const flow = ({ lines }) => `<div class="figure flow">${lines.map((l) => {
 function years({ lines, info, fail }) {
   const [min, max] = info.split("-").map(Number);
   if (!(min < max)) fail("年表は、```年表 1000-1600 のように、はじめと終わりの年を書きます");
-  const rows = lines.map((l) => cut(l, " = ")).map(([when, name]) => {
+  const rows = lines.map((l) => pair(l, fail)).map(([when, name]) => {
     const [from, to] = when.split("-").map(Number);
-    if (!(from >= min && (to ?? from) <= max)) fail(`年表の「${when}」が、${info} の外です`);
+    const last = to ?? from;
+    if (!(min <= from && from <= last && last <= max)) fail(`年表の「${when}」が、${info} の外です`);
     return { name: inline(name), text: to ? `${from}〜${to} 年` : `${from} 年`, ...(to ? { from, to } : { at: from }) };
   });
-  const step = max - min > 700 ? 500 : 100;
+  const step = max - min > 700 ? 500 : max - min > 500 ? 200 : 100;
   const ticks = Array.from({ length: Math.floor((max - min) / step) + 1 }, (_, i) => [min + i * step, `${min + i * step}`]);
   return `<div class="figure">${track({ rows, min, max, ticks })}`;
 }
 
-// 割合。```割合 全体の名前。「今も使う | 約 4 分の 3 | 75」。色は上から順に付き、2 つ目からは灰色と青
+// 割合。```割合 全体の名前。「今も使う | 約 4 分の 3 | 75」。緑・青の順に色が付き、最後の行 (そのほか) は灰色になる
 const share = ({ lines, info }) => {
   const rows = lines.map((l) => cut(l, " | "));
-  const colors = ["c1", "c-none", "c3"];
+  const colors = [...["c1", "c3"].slice(0, rows.length - 1), "c-none"];
   return `<div class="figure">${key(rows.map(([name, text], i) => [colors[i], `${name} ${text}`]))}${stack([{ name: inline(info), text: "", values: rows.map((r) => Number(r[2])) }], colors)}`;
 };
 
@@ -151,7 +178,7 @@ function quiz({ lines, id, fail }) {
   }).join("")}</fieldset>`;
 }
 
-const BLOCKS = { 並べかえ: move, 組: duo, 札: groups, 段: layers, 流れ: flow, 年表: years, 割合: share };
+const BLOCKS = { 並べかえ: move, 組: duo, くらべ: compare, 札: groups, 段: layers, 流れ: flow, 年表: years, 割合: share };
 const WHOLE = { 答え: answer, 問題: quiz }; // 枠を自分で閉じるもの。注は付かない
 
 export function block(name, info, text, { id, fail }) {

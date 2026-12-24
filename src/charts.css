@@ -383,7 +383,7 @@ td.g4 {
   text-anchor: end;
 }
 
-.vowels .move path {
+.vowels .shift path {
   fill: none;
   stroke: var(--chart-2);
   stroke-width: 3;
