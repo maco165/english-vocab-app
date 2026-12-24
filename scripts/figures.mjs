@@ -26,7 +26,7 @@ function ages(body, now) {
     + stack([{ name: `${list[0].from} 年`, text: "いま", values: list.map((a) => a.to - a.from) }], classes);
 }
 
-const verbs = () => key([["c-none", "語そのものが消えた"], ["c3", "-ed に乗り換えた"], ["c1", "今も母音で変化する"]])
+const verbs = () => key([["c-none", "語そのものが消えた"], ["c3", "<em>-ed</em> に乗り換えた"], ["c1", "今も母音で変化する"]])
   + stack([{ name: "古英語の約 300 語", text: "約 150 ・ 約 80 ・ 約 70", values: [150, 80, 70] }], ["c-none", "c3", "c1"]);
 
 // 大母音推移。上ほど、舌が高い位置にある
@@ -43,7 +43,7 @@ function vowels() {
 ${node(front, 60, "bite", "ビート", "c1")}${node(back, 60, "out", "ウート", "c1")}
 ${node(front, 170, "meet", "メート", "c1")}${node(back, 170, "boot", "ボート", "c1")}
 ${node(front, 280, "name", "ナーム", "c1")}
-<g class="move">${arrow(front, 254, front, 198)}${arrow(front, 144, front, 88)}${arrow(back, 144, back, 88)}${arrow(front + 46, 62, mid - 6, 100)}${arrow(back - 46, 62, mid + 6, 100)}</g>
+<g class="shift">${arrow(front, 254, front, 198)}${arrow(front, 144, front, 88)}${arrow(back, 144, back, 88)}${arrow(front + 46, 62, mid - 6, 100)}${arrow(back - 46, 62, mid + 6, 100)}</g>
 <text x="${front - 12}" y="231" class="now end">ネイム</text><text x="${front - 12}" y="121" class="now end">ミート</text><text x="${back + 12}" y="121" class="now">ブート</text>
 <text x="${mid}" y="120" class="now mid">バイト</text><text x="${mid}" y="138" class="now mid">アウト</text>
 </svg>`;
@@ -53,7 +53,7 @@ ${node(front, 280, "name", "ナーム", "c1")}
 const map = ({ view: [x, y, w, h], alt, marks, labels }) => () => `<div class="map is-close"><svg viewBox="${x} ${y} ${w} ${h}" role="img" aria-label="${alt}"><image href="../../maps/europe.svg" width="600" height="560"/>
 ${marks}</svg>
 ${labels.map(([cls, lx, ly, text]) => `<div class="map-label ${cls}" style="left:${Math.round(((lx - x) / w) * 100)}%;top:${Math.round(((ly - y) / h) * 100)}%">${text}</div>`).join("\n")}</div>`;
-const arrow = (cls, d, width) => `<path class="${cls}" d="${d}" fill="none" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const arrow = (cls, d, width, dash = "") => `<path class="${cls}" d="${d}" fill="none" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"${dash && ` stroke-dasharray="${dash}"`}/>`;
 const dot = (cls, x, y, r) => `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}" stroke="#FFFFFF" stroke-width="2"/>`;
 
 export const FIGURES = {
@@ -63,6 +63,18 @@ export const FIGURES = {
     alt: "地図。今のフランス北部のノルマンディーから、海を渡ってブリテン島の南の海岸へ、矢印が伸びている",
     marks: arrow("map-french", "M176 268Q170 250 184 234M172 236L185 233L186 246", 4.5) + dot("map-french", 176, 268, 5.5),
     labels: [["is-dark", 206, 66, "ブリテン島"], ["is-french", 188, 256, "ノルマンディー<br><span>1066 年</span>"]],
+  }),
+  "地図 昔からの英語": map({
+    view: [60, 50, 340, 240],
+    alt: "地図。今のドイツ北部とデンマーク南部のあたりから、北海を渡ってブリテン島へ、矢印が伸びている",
+    marks: arrow("map-old", "M322 148Q262 122 210 172M213 158L210 172L225 171", 5.5) + dot("map-old", 322, 148, 6.5),
+    labels: [["is-dark", 216, 64, "ブリテン島"], ["is-old", 250, 164, "今のドイツ北部と<br>デンマーク南部"]],
+  }),
+  "地図 ラテン語": map({
+    view: [60, 40, 520, 510],
+    alt: "地図。ローマとギリシャから、本を通してブリテン島へ、点線の矢印が伸びている",
+    marks: arrow("map-latin", "M368 425Q318 300 214 208M538 502Q420 290 218 206", 5, "1 11") + arrow("map-latin", "M218 224L213 206L231 207", 5) + dot("map-latin", 368, 425, 8) + dot("map-latin", 538, 502, 8),
+    labels: [["is-dark", 206, 66, "ブリテン島"], ["is-latin", 232, 440, "ラテン語"], ["is-latin", 430, 440, "ギリシャ語"]],
   }),
   "受け身を習う学年": (body) => grades(body, "受け身"),
   四つの時代: (body, updated) => ages(body, Number(updated.slice(0, 4))),

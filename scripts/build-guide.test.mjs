@@ -49,15 +49,43 @@ test("本文の出典の番号は、出る順に 1 から付き、章の終わ�
   }
 });
 
-test("語のリンクには、単語データの 1 つ目の意味が付く。書いてあれば、書いたほうを使う", () => {
+test("どの章も、疑問の図 → 答え → 図か表のある節 → 学習に使うと → 確かめる 3 問、の順に並ぶ", () => {
+  const guide = loadGuide(GUIDE, data);
+  const files = renderGuide(guide);
+  for (const c of guide.chapters) {
+    const [intro, ...sections] = c.html.split("<section");
+    const titles = sections.map((s) => /<h2>(.*?)<\/h2>/.exec(s)[1]);
+    assert.match(intro, /class="figure[^]*class="answer"/, `${c.slug}: 答えの前の図`);
+    assert.equal(c.html.match(/class="answer"/g).length, 1, `${c.slug}: 答えの数`);
+    assert.deepEqual(titles.slice(-2), ["学習に使うと", "確かめる"], c.slug);
+    sections.slice(0, -2).forEach((s, i) => assert.ok(titles[i] === "三つの注意" || /class="(figure|table-wrap)/.test(s), `${c.slug}「${titles[i]}」: 図か表`));
+    assert.equal(sections.at(-1).match(/class="quiz"/g).length, 3, `${c.slug}: 問題の数`);
+    const html = files.get(`guide/${c.slug}/index.html`);
+    assert.equal(html.match(/<\/div>/g).length, html.match(/<div\b/g).length, `${c.slug}: 枠の開きと閉じ`);
+  }
+});
+
+test("章の中の英語には、どこにも言語の印が付いている (読み上げが英語の声になる)", () => {
+  for (const c of loadGuide(GUIDE, data).chapters) {
+    const inside = []; // 開いている要素ごとに、言語の印の中かどうか。図の絵 (svg) は、日本語の説明 1 つで読まれる
+    for (const [, close, tag, attrs, text] of c.html.matchAll(/<(\/?)([a-z0-9]+)([^>]*)>|([^<]+)/gi)) {
+      if (text) assert.ok(inside.at(-1) || !/[a-z]{2,}/.test(text.replace(/&#?\w+;/g, "")), `${c.slug}: 「${text.trim().slice(0, 40)}」の英語を _…_ で囲む`);
+      else if (close) inside.pop();
+      else if (!/^(input|br|wbr)$/.test(tag) && !attrs.endsWith("/")) inside.push(inside.at(-1) || tag === "svg" || attrs.includes(' lang="'));
+    }
+    assert.equal(inside.length, 0, c.slug);
+  }
+});
+
+test("語のリンクには、単語データの 1 つ目の意味が付く。書いてあれば、書いたほうを使う。*…* の文字には印が付く", () => {
   const dir = mkdtempSync(join(tmpdir(), "guide-"));
   try {
     cpSync(GUIDE, dir, { recursive: true });
     const file = join(dir, "02-french-words.md");
-    writeFileSync(file, `${readFileSync(file, "utf8")}\n[[money]]/[[money|おかね]]/[[money|]]/[[money]]（書いた意味）\n`);
+    writeFileSync(file, `${readFileSync(file, "utf8")}\n[[money]]/[[money|おかね]]/[[money|]]/[[money]]（書いた意味）/[[money|]] は/[[money|おかね]] は/[[*trans*port|]]/_-ment_/_go_\n`);
     const { html } = loadGuide(dir, data).chapters.find((c) => c.slug === "french-words");
     const link = '<a class="word" lang="en" href="../../?word=money">money</a>';
-    assert.ok(html.includes(`${link}（${data.words.find((w) => w.english === "money").japanese.split("、")[0]}）/${link}（おかね）/${link}/${link}（書いた意味）`));
+    assert.ok(html.includes(`${link}（${data.words.find((w) => w.english === "money").japanese.split("、")[0]}）/${link}（おかね）/${link}/${link}（書いた意味）/${link} は/${link}（おかね）は/<a class="word" lang="en" href="../../?word=transport"><i>trans</i>port</a>/<em class="part" lang="en">-ment</em>/<em lang="en">go</em>`));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -101,6 +129,30 @@ I | read | a book = できた`);
   assert.deepEqual([...html.matchAll(/<label class="s s(\d)" for="t1-(\d)">([^<]+)</g)].map(([, ...x]) => x), [["1", "2", "次へ"], ["2", "3", "次へ"], ["3", "1", "最初から"]]);
 });
 
+test("部品の並べかえは、つなげて 1 つの語として読み上げる。行ごとに、部品の数は違ってよい", () => {
+  const html = draw("並べかえ", `語
+trans + port + ation = 分ける
+越えて + 運ぶ + こと = 意味
+短い語
+*im* + port = 中へ
+*ex* + port = 外へ`);
+  assert.deepEqual([...html.matchAll(/<span class="move-read"[^>]*>(.*?)<\/span>/g)].map(([, t]) => t), ["transportation. ", "越えて運ぶこと。", "import. ", "export. "]);
+  assert.deepEqual([...html.matchAll(/class="move-row" style="--n:(\d)"/g)].map(([, n]) => n), ["3", "2"]);
+});
+
+test("くらべは、語ごとに言語を付け、*…* の語に、その言葉の色を付ける。組は、見出しに書いた言語を使う", () => {
+  const html = draw("くらべ", "英語 | ドイツ語 / de | フランス語 / fr\nwater（水） | *Wasser* | eau\nquestion（質問） | Frage | *question*");
+  assert.deepEqual([...html.matchAll(/<th scope="col">(.*?)</g)].map(([, t]) => t), ["英語", "ドイツ語", "フランス語"]);
+  assert.deepEqual([...html.matchAll(/<th scope="row"><b lang="en">(.*?)<\/b><small>(.*?)</g)].map(([, ...x]) => x), [["water", "水"], ["question", "質問"]]);
+  assert.deepEqual([...html.matchAll(/<td( class="[\w-]+")? lang="(\w+)">(.*?)</g)].map(([, ...x]) => x), [[' class="is-old"', "de", "Wasser"], [undefined, "fr", "eau"], [undefined, "de", "Frage"], [' class="is-french"', "fr", "question"]]);
+  assert.match(draw("組", "ラテン語 / la | 英語\n*t*res | 三 | *th*ree"), /<b class="is-latin" lang="la"><i>t<\/i>res<\/b><span>三<\/span><b class="is-old" lang="en"><i>th<\/i>ree<\/b>/);
+});
+
+test("札は、*…* の文字に印を付け、**…** は太字にする。意味の中の _…_ には、言語の印が付く", () => {
+  const html = draw("札", "例 = *k*nife（ナイフ） | **太い**字（_bold_）");
+  assert.match(html, /<dt>例<\/dt><dd><span class="chip"><b lang="en"><i>k<\/i>nife<\/b><small>ナイフ<\/small><\/span><span class="chip"><b><strong>太い<\/strong>字<\/b><small><em>bold<\/em><\/small>/);
+});
+
 test("問題は、選んだ答えの下に、その答えの説明だけが出る形になっている", () => {
   const html = draw("問題", "どちら？\n× あ = ちがう理由\n○ い = 合う理由");
   assert.deepEqual([...html.matchAll(/<div class="is-(right|wrong)"><input type="radio" name="t1" id="(t1-\d)"><label for="(t1-\d)">(.*?)<\/label><div role="status"><p><b>(.).*?<\/b>(.*?)<\/p>/g)].map(([, ...x]) => x), [
@@ -116,7 +168,14 @@ const broken = [
   ["答えの無い問題", (s) => s.replace("○ _Can you help me?_", "× _Can you help me?_"), /「○ 答え = 説明」を 1 つ/],
   ["説明の無い選択肢", (s) => s.replace(/^(× _Can you aid me\?_) = .*$/m, "$1"), /「○ 答え = 説明」を 1 つ/],
   ["年表の外の年", (s) => s.replace("1300-1350 =", "1300-1550 ="), /1000-1500 の外/],
+  ["年表の、逆に書いた年", (s) => s.replace("1300-1350 =", "1350-1300 ="), /「1350-1300」が/],
   ["組の抜け", (s) => s.replace("start | 始める | ", "start | "), /左 \| 意味 \| 右/],
+  ["くらべの抜け", (s) => s + "\n```くらべ\n英語 | ドイツ語 / de | フランス語 / fr\nwater（水） | Wasser\n```\n", /1 行目に 3 つの言葉/],
+  ["くらべの言語の抜け", (s) => s + "\n```くらべ\n英語 | ドイツ語 | フランス語 / fr\nwater（水） | Wasser | eau\n```\n", /「ドイツ語」は、「ドイツ語 \/ de」のように/],
+  ["くらべの、色の無い言葉", (s) => s + "\n```くらべ\n英語 | オランダ語 / nl | フランス語 / fr\nwater（水） | *water* | eau\n```\n", /色の決まっている言葉/],
+  ["くらべの、語の途中の印", (s) => s + "\n```くらべ\n英語 | ドイツ語 / de | フランス語 / fr\nwater（水） | *W*asser | eau\n```\n", /語の全体を/],
+  ["札の = の抜け", (s) => s + "\n```札\n法律 judge（裁判官）\n```\n", /02-french-words.md: 図の「法律 judge（裁判官）」は、「左 = 右」/],
+  ["並べかえの | と + の混ざり", (s) => s + "\n```並べかえ\n語\ntrans + port | s = 今\nex + port | s = 次\n```\n", /\| と \+ が混ざって/],
   ["並べかえの札の数", (s) => s + "\n```並べかえ\n英語\nI | run = 今\nI | run | fast = 次\n```\n", /札の数がそろっていません/],
   ["並べかえの説明の抜け", (s) => s + "\n```並べかえ\n英語\nI | run = 今\nrun | I\n```\n", /右の説明がありません/],
   ["無い出典", (s) => s.replace("[HW 177]", "[ZZ 177]"), /出典 ZZ/],

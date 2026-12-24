@@ -88,13 +88,15 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
     const blocks = [];
     let ids = 0;
     const md = c.body
-      // 語には、単語データの 1 つ目の意味を添える。別の意味なら [[demand|求める]]、要らなければ [[aid|]]。続けて（…）と書いてあれば添えない
-      .replace(/\[\[([^\]|]+)(?:\|([^\]]*))?\]\](（?)/g, (_, w, meaning, next) => {
-        const word = words.get(w.toLowerCase());
+      // 語には、単語データの 1 つ目の意味を添える。別の意味なら [[demand|求める]]、要らなければ [[aid|]]。続けて（…）と書いてあれば添えない。
+      // 意味の「）」のあとに日本語が続くときは、間の空白を取る
+      // 札の中では、[[*trans*port]] と書くと、注目する文字に印が付く
+      .replace(/\[\[([^\]|]+)(?:\|([^\]]*))?\]\](（| (?=[ぁ-んァ-ヶ一-龠]))?/g, (_, w, meaning, next = "") => {
+        const word = words.get(w.replaceAll("*", "").toLowerCase());
         if (!word) fail(`単語 ${w} は収録していません`);
         c.words.add(word.id);
-        const ja = next ? "" : (meaning ?? word.japanese.split("、")[0]);
-        return `<a class="word" lang="en" href="../../?word=${encodeURIComponent(word.english)}">${esc(word.english)}</a>${ja && `（${esc(ja)}）`}${next}`;
+        const ja = next === "（" ? "" : (meaning ?? word.japanese.split("、")[0]);
+        return `<a class="word" lang="en" href="../../?word=${encodeURIComponent(word.english)}">${w.includes("*") ? w.replace(/\*(.+?)\*/g, "<i>$1</i>") : esc(word.english)}</a>${ja ? `（${esc(ja)}）` : next}`;
       })
       .replace(/ ?\[([A-Z]+)(?: ([\d-]+))?\](?!\()/g, (_, key, page) => {
         if (!sources[key]) fail(`出典 ${key} はありません`);
@@ -117,9 +119,9 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
       })
       .join("")
       .replace(/<td>(年長|小\d|中\d|中学)<\/td>/g, (_, g) => `<td class="g${gradeStep(g)}">${g}</td>`)
+      .replace(/([、。]?)<em>(-[^<]+|[^<]+-)<\/em>/g, (_, mark, part) => `${mark && `${mark}<wbr>`}<em class="part" lang="en">${part}</em>`) // _-ment_ のような部品は、- の後ろでなく、前の句読点で行を分ける
       .replaceAll("<em>", '<em lang="en">')
-      .replaceAll("<table>", '<div class="table-wrap" tabindex="0" role="region" aria-label="表"><table>')
-      .replaceAll("</table>", "</table></div>");
+      .replace(/<table>[^]*?<\/table>/g, '<div class="table-wrap" tabindex="0" role="region" aria-label="表">$&</div>');
     // かぎ括弧が太字の端にあると Markdown が太字と見なさず、記号のまま出る
     if (/\*\*|(^|[^\w])_\w/.test(c.html.replace(/<[^>]*>/g, ""))) fail("太字か斜体の記号が、本文にそのまま残っています");
   }
