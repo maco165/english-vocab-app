@@ -29,10 +29,11 @@ function loadRanges() {
 // 自由練習。範囲と問題数を選んで解く
 export default function FreePractice({ onOpen }) {
   const [ranges] = useState(loadRanges);
-  const [{ range, count }, keep] = useKept({ range: ranges.find((r) => r.pool.length > 0).key, count: 50 });
+  const [{ range, count }, keep] = useKept({ range: null, count: 50 });
   const [questions, setQuestions] = useState(null); // [{ id, form }]
   const [run, setRun] = useState(0);
-  const { pool, note } = ranges.find((r) => r.key === range) ?? ranges.at(-1);
+  const usable = ranges.filter((r) => r.pool.length > 0);
+  const { pool, note } = usable.find((r) => r.key === range) ?? usable[0];
   const counts = [
     ...[[30, "すきま時間に"], [100, "じっくり"]].filter(([n]) => n < pool.length),
     ...(pool.length <= 100 ? [[pool.length, "この範囲の全部"]] : []),
