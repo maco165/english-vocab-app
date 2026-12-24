@@ -27,7 +27,7 @@ a {
   justify-content: space-between;
   gap: 8px 16px;
   min-height: 72px;
-  padding: 8px 32px;
+  padding: 7px 32px 8px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   line-height: 1.5;
@@ -300,17 +300,7 @@ main > .ask-ai {
   font-weight: 800;
 }
 
-@media (max-width: 839px) {
-  .site-header {
-    gap: 8px;
-    padding: 8px 16px;
-  }
-
-  .header-icon {
-    margin-left: auto;
-  }
-
-  /* 文字を消して、アイコンだけにする */
+@media (max-width: 919px) {
   .repo-link {
     width: 44px;
     padding: 0;
@@ -319,6 +309,17 @@ main > .ask-ai {
 
   .repo-link :is(span, svg:last-child) {
     display: none;
+  }
+}
+
+@media (max-width: 839px) {
+  .site-header {
+    gap: 8px;
+    padding-inline: 16px;
+  }
+
+  .header-icon {
+    margin-left: auto;
   }
 
   /* アプリと同じく、画面の下に固定したタブにする */
