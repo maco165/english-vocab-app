@@ -155,7 +155,7 @@ CREATE TABLE word_splits (
   sense   INTEGER NOT NULL CHECK (sense >= 0)
 ) STRICT;
 
--- 発音記号 (アメリカ発音)。pos が空の行は、最初に出す意味の読み。品詞で読みが変わる語 (record など) は、その品詞の行を足す。
+-- 発音記号 (アメリカ発音)。pos が空の行は、最初に出す意味の読みで、どの語にも要る。品詞で読みが変わる語 (record など) は、その品詞の行を足す。
 CREATE TABLE pronunciations (
   word_id INTEGER NOT NULL REFERENCES words (id),
   word    TEXT NOT NULL,

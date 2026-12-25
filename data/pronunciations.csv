@@ -312,7 +312,7 @@
 309,remote,,/ɹɪˈmoʊt/
 310,remove,,/ɹɪˈmuv/
 311,render,,/ˈɹɛndɚ/
-312,renew,,/ɹɪˈnju/
+312,renew,,/ɹɪˈnu/
 313,replace,,/ɹɪˈpleɪs/
 314,represent,,/ˌɹɛpɹɪˈzɛnt/
 315,reproduce,,/ˌɹipɹəˈdus/
@@ -2592,7 +2592,7 @@
 2120,positively,,/ˈpɑzɪtɪvli/
 1548,essence,,/ˈɛsəns/
 1057,alliance,,/əˈlaɪəns/
-1445,dimensional,,/daɪˈmɛnʃənəl/
+1445,dimensional,,/dɪˈmɛnʃənəl/
 2588,turbulent,,/ˈtɝbjələnt/
 2580,triangle,,/ˈtɹaɪˌæŋɡəl/
 1933,motif,,/moʊˈtif/
@@ -5990,3 +5990,198 @@
 6129,grin,,/ɡɹɪn/
 6130,insure,,/ɪnˈʃʊɹ/
 6131,found,,/faʊnd/
+268,prefer,,/pɹɪˈfɝ/
+462,variable,,/ˈvɛɹiəbəl/
+575,catalog,,/ˈkætəˌlɔɡ/
+727,dimension,,/dɪˈmɛnʃən/
+1029,additionally,,/əˈdɪʃənəli/
+1039,advisable,,/ədˈvaɪzəbəl/
+1047,airfare,,/ˈɛɹˌfɛɹ/
+1080,anytime,,/ˈɛniˌtaɪm/
+1112,attendee,,/əˌtɛnˈdi/
+1188,broaden,,/ˈbɹɔdən/
+1203,businessperson,,/ˈbɪznɪsˌpɝsən/
+1238,centimeter,,/ˈsɛntəˌmitɚ/
+1241,chairperson,,/ˈt͡ʃɛɹˌpɝsən/
+1355,coordinator,,/koʊˈɔɹdəˌneɪtɚ/
+1418,dependable,,/dɪˈpɛndəbəl/
+1440,differential,,/ˌdɪfəˈɹɛnʃəl/
+1470,distractor,,/dɪˈstɹæktɚ/
+1472,distributor,,/dɪˈstɹɪbjətɚ/
+1483,doorman,,/ˈdɔɹmən/
+1489,drastically,,/ˈdɹæstɪkli/
+1506,efficiently,,/ɪˈfɪʃəntli/
+1536,enthusiastically,,/ɪnˌθuziˈæstɪkli/
+1538,environmentally,,/ənˌvaɪɚnˈmɛntəli/
+1568,explicitly,,/ɪkˈsplɪsɪtli/
+1602,flextime,,/ˈflɛksˌtaɪm/
+1617,formulation,,/ˌfɔɹmjəˈleɪʃən/
+1643,generalization,,/ˌd͡ʒɛnəɹəlɪˈzeɪʃən/
+1649,getaway,,/ˈɡɛtəˌweɪ/
+1685,headquarter,,/ˈhɛdˌkwɔɹtɚ/
+1687,healthful,,/ˈhɛlθfəl/
+1704,homeowner,,/ˈhoʊmˌoʊnɚ/
+1709,hotline,,/ˈhɑtˌlaɪn/
+1717,ice cream,,/ˈaɪs ˌkɹim/
+1748,inexperience,,/ˌɪnɪkˈspɪɹiəns/
+1781,interestingly,,/ˈɪntəɹəstɪŋli/
+1784,internationally,,/ˌɪntɚˈnæʃənəli/
+1831,layoff,,/ˈleɪˌɔf/
+1836,lengthy,,/ˈlɛŋkθi/
+1914,misidentify,,/ˌmɪsaɪˈdɛntəfaɪ/
+1956,newsstand,,/ˈnuzˌstænd/
+1967,nonlinear,,/ˌnɑnˈlɪniɚ/
+1990,onwards,,/ˈɑnwɚdz/
+2016,overcharge,,/ˌoʊvɚˈt͡ʃɑɹd͡ʒ/
+2017,overcrowd,,/ˌoʊvɚˈkɹaʊd/
+2085,photocopier,,/ˈfoʊtəˌkɑpiɚ/
+2111,politically,,/pəˈlɪtɪkli/
+2122,postal,,/ˈpoʊstəl/
+2157,professionally,,/pɹəˈfɛʃənəli/
+2188,purchaser,,/ˈpɝt͡ʃəsɚ/
+2196,quarterly,,/ˈkwɔɹtɚli/
+2210,randomize,,/ˈɹændəmaɪz/
+2234,recreational,,/ˌɹɛkɹiˈeɪʃənəl/
+2239,redecorate,,/ɹiˈdɛkəɹeɪt/
+2249,refundable,,/ɹɪˈfʌndəbəl/
+2259,reliability,,/ɹɪˌlaɪəˈbɪləti/
+2266,remodel,,/ɹiˈmɑdəl/
+2268,renewal,,/ɹɪˈnuəl/
+2273,renter,,/ˈɹɛntɚ/
+2275,repairperson,,/ɹɪˈpɛɹˌpɝsən/
+2301,reviewer,,/ɹɪˈvjuɚ/
+2323,salesman,,/ˈseɪlzmən/
+2324,salesperson,,/ˈseɪlzˌpɝsən/
+2370,sightsee,,/ˈsaɪtˌsi/
+2409,someday,,/ˈsʌmˌdeɪ/
+2419,specification,,/ˌspɛsəfɪˈkeɪʃən/
+2428,sponsorship,,/ˈspɑnsɚʃɪp/
+2452,stockbroker,,/ˈstɑkˌbɹoʊkɚ/
+2454,storeroom,,/ˈstɔɹˌɹum/
+2468,substantially,,/səbˈstænʃəli/
+2489,susceptible,,/səˈsɛptəbəl/
+2498,symbolic,,/sɪmˈbɑlɪk/
+2505,tablecloth,,/ˈteɪbəlˌklɔθ/
+2510,takeover,,/ˈteɪkˌoʊvɚ/
+2576,traveler,,/ˈtɹævəlɚ/
+2592,unattended,,/ˌʌnəˈtɛndɪd/
+2595,undergraduate,,/ˌʌndɚˈɡɹæd͡ʒuət/
+2617,unsure,,/ʌnˈʃʊɹ/
+2620,upcoming,,/ˈʌpˌkʌmɪŋ/
+2626,urgently,,/ˈɝd͡ʒəntli/
+2654,videoconference,,/ˈvɪdioʊˌkɑnfəɹəns/
+2675,webpage,,/ˈwɛbˌpeɪd͡ʒ/
+2700,a.m.,,/eɪˈɛm/
+2964,favorite,,/ˈfeɪvəɹɪt/
+3197,Mrs.,,/ˈmɪsɪz/
+3232,Olympics,,/əˈlɪmpɪks/
+3674,bookshop,,/ˈbʊkˌʃɑp/
+3691,businesswoman,,/ˈbɪznɪsˌwʊmən/
+3711,chance,,/t͡ʃæns/
+3810,disappointing,,/ˌdɪsəˈpɔɪntɪŋ/
+3821,driver's license,,/ˈdɹaɪvɚz ˌlaɪsəns/
+3932,granddad,,/ˈɡɹænˌdæd/
+3933,granddaughter,,/ˈɡɹænˌdɔtɚ/
+3942,guidebook,,/ˈɡaɪdˌbʊk/
+3944,half-price,,/ˌhæfˈpɹaɪs/
+3996,IT,,/ˌaɪˈti/
+4016,left-hand,,/ˈlɛftˌhænd/
+4072,Ms.,,/mɪz/
+4104,olive oil,,/ˈɑlɪv ˌɔɪl/
+4106,omelet,,/ˈɑmlət/
+4133,penfriend,,/ˈpɛnˌfɹɛnd/
+4165,policewoman,,/pəˈlisˌwʊmən/
+4228,right-hand,,/ˈɹaɪtˌhænd/
+4288,sightseeing,,/ˈsaɪtˌsiɪŋ/
+4298,sitting room,,/ˈsɪtɪŋ ɹum/
+4300,skateboarding,,/ˈskeɪtbɔɹdɪŋ/
+4323,spaceship,,/ˈspeɪsˌʃɪp/
+4354,suitable,,/ˈsutəbəl/
+4356,sunglasses,,/ˈsʌnˌɡlæsɪz/
+4448,washing machine,,/ˈwɑʃɪŋ məˌʃin/
+4568,backpacker,,/ˈbækpækɚ/
+4569,backpacking,,/ˈbækpækɪŋ/
+4617,brand-new,,/ˌbɹændˈnu/
+4662,cashpoint,,/ˈkæʃˌpɔɪnt/
+4677,check-in counter,,/ˈt͡ʃɛkˌɪn ˌkaʊntɚ/
+4678,check-in desk,,/ˈt͡ʃɛkˌɪn ˌdɛsk/
+4683,chewing gum,,/ˈt͡ʃuɪŋ ˌɡʌm/
+4746,counseling,,/ˈkaʊnsəlɪŋ/
+4767,CV,,/ˌsiˈvi/
+4771,dangerously,,/ˈdeɪnd͡ʒəɹəsli/
+4807,devastating,,/ˈdɛvəsteɪtɪŋ/
+4817,disabled,,/dɪsˈeɪbəld/
+4851,duty-free,,/ˌdutiˈfɹi/
+4877,encouragement,,/ɪnˈkɝɪd͡ʒmənt/
+4893,environmentalist,,/ənˌvaɪɚnˈmɛntəlɪst/
+4904,excitedly,,/ɪkˈsaɪtɪdli/
+4918,face-to-face,,/ˌfeɪs tə ˈfeɪs/
+4938,film-maker,,/ˈfɪlmˌmeɪkɚ/
+4947,first-floor,,/ˌfɝstˈflɔɹ/
+4951,fluently,,/ˈfluəntli/
+4980,frying pan,,/ˈfɹaɪɪŋ ˌpæn/
+5028,hairdresser,,/ˈhɛɹˌdɹɛsɚ/
+5029,hairdryer,,/ˈhɛɹˌdɹaɪɚ/
+5032,handball,,/ˈhændbɔl/
+5038,hard-working,,/ˈhɑɹdˌwɝkɪŋ/
+5110,increasingly,,/ɪnˈkɹisɪŋli/
+5111,indefinite article,,/ɪnˈdɛfɪnɪt ˈɑɹtɪkəl/
+5143,ironing,,/ˈaɪɚnɪŋ/
+5205,lovingly,,/ˈlʌvɪŋli/
+5231,membership,,/ˈmɛmbɚʃɪp/
+5248,mixing bowl,,/ˈmɪksɪŋ ˌboʊl/
+5249,modal verb,,/ˌmoʊdəl ˈvɝb/
+5276,navy blue,,/ˌneɪvi ˈblu/
+5285,newborn,,/ˈnuˌbɔɹn/
+5289,next-door,,/ˌnɛkstˈdɔɹ/
+5294,noisily,,/ˈnɔɪzɪli/
+5304,noticeboard,,/ˈnoʊtɪsˌbɔɹd/
+5322,onstage,,/ˌɑnˈsteɪd͡ʒ/
+5334,out-of-date,,/ˌaʊt əv ˈdeɪt/
+5359,part-time,,/ˌpɑɹt ˈtaɪm/
+5379,phrasal verb,,/ˌfɹeɪzəl ˈvɝb/
+5495,recycled,,/ɹəˈsaɪkəld/
+5496,recycling,,/ɹəˈsaɪkəlɪŋ/
+5500,refreshments,,/ɹɪˈfɹɛʃmənts/
+5513,relaxing,,/ɹɪˈlæksɪŋ/
+5528,respectable,,/ɹɪˈspɛktəbəl/
+5535,reunification,,/ɹiˌjunəfɪˈkeɪʃən/
+5536,reunify,,/ɹiˈjunəfaɪ/
+5567,schoolteacher,,/ˈskulˌtit͡ʃɚ/
+5572,season,,/ˈsizən/
+5573,seawater,,/ˈsiˌwɔtɚ/
+5575,second-hand,,/ˌsɛkəndˈhænd/
+5576,secondary school,,/ˈsɛkənˌdɛɹi skul/
+5591,severely,,/sɪˈvɪɹli/
+5625,social networking,,/ˌsoʊʃəl ˈnɛtwɝkɪŋ/
+5658,sportsmanship,,/ˈspɔɹtsmənʃɪp/
+5670,storyteller,,/ˈstɔɹiˌtɛlɚ/
+5723,takeoff,,/ˈteɪkˌɔf/
+5733,teamwork,,/ˈtimˌwɝk/
+5736,telecommunications,,/ˌtɛləkəˌmjunɪˈkeɪʃənz/
+5797,uncontrollable,,/ˌʌnkənˈtɹoʊləbəl/
+5804,unfairly,,/ʌnˈfɛɹli/
+5809,uninterested,,/ʌnˈɪntəˌɹɛstɪd/
+5810,uninteresting,,/ʌnˈɪntəɹəstɪŋ/
+5817,unpredictable,,/ˌʌnpɹɪˈdɪktəbəl/
+5818,unrelated,,/ˌʌnɹɪˈleɪtɪd/
+5824,uplifted,,/ʌpˈlɪftɪd/
+5857,washbowl,,/ˈwɑʃˌboʊl/
+5867,well-dressed,,/ˌwɛlˈdɹɛst/
+5869,wetland,,/ˈwɛtˌlænd/
+5877,windsurfing,,/ˈwɪndˌsɝfɪŋ/
+804,export,noun,/ˈɛkspɔɹt/
+887,import,noun,/ˈɪmpɔɹt/
+805,extract,noun,/ˈɛkstɹækt/
+434,transfer,noun,/ˈtɹænsfɚ/
+730,discharge,noun,/ˈdɪst͡ʃɑɹd͡ʒ/
+178,implement,noun,/ˈɪmpləmənt/
+400,supplement,noun,/ˈsʌpləmənt/
+617,complement,noun,/ˈkɑmpləmənt/
+5488,recall,noun,/ˈɹiˌkɔl/
+283,protest,noun,/ˈpɹoʊtɛst/
+914,insult,noun,/ˈɪnsʌlt/
+5502,refuse,noun,/ˈɹɛfjus/
+505,advocate,noun,/ˈædvəkət/
+653,coordinate,noun,/koʊˈɔɹdənət/
+449,underline,noun,/ˈʌndɚˌlaɪn/

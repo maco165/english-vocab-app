@@ -182,6 +182,7 @@ const RULES = [
        SELECT 1 FROM group_words a JOIN group_words b ON b.group_id = a.group_id JOIN word_groups g ON g.id = a.group_id
        WHERE a.word_id = l.a_id AND b.word_id = l.b_id AND g.kind <> 'set')`,
   ],
+  ["発音記号の無い単語", "SELECT id, word FROM words WHERE id NOT IN (SELECT word_id FROM pronunciations WHERE pos = '')"],
   [
     "品詞ごとの発音記号なのに、その品詞の意味が無いか、最初に出す意味と品詞か読みが同じ",
     `SELECT p.word, p.pos FROM pronunciations p LEFT JOIN pronunciations top ON top.word_id = p.word_id AND top.pos = ''
