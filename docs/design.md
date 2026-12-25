@@ -517,7 +517,7 @@ erDiagram
 | `data/units.csv` | 単元。レベルごとに、よく使う語から 10 語までで区切る |
 | `data/etymology.csv`・`data/word_parts.csv`・`data/parts.csv` | 語源と語の部品。出典に説明の無い語には付けない |
 | `data/word_splits.csv` | 語源の図の、分け方の例外。`sense` は中に残る語の意味の番号で、0 なら分けない |
-| `data/pronunciations.csv` | 発音記号 (アメリカ発音)。`pos` が空の行は、最初に出す意味の読み。品詞で読みが変わる語 (record など) は、その品詞の行を足す |
+| `data/pronunciations.csv` | 発音記号 (アメリカ発音)。`pos` が空の行は、最初に出す意味の読みで、どの語にも要る。品詞で読みが変わる語 (record など) は、その品詞の行を足す |
 | `data/tips.csv` | 日本人がつまずきやすい点。1 語に 1 つまで |
 | `data/path_words.csv` | 学ぶ理由ごとに先に出す単語と、その分野での意味 |
 | `data/grammar.csv`・`data/grammar_examples.csv` | `GRAMMAR` と例文 |
@@ -536,7 +536,7 @@ erDiagram
 
 ## 単語データの直し方
 
-1. `data/` の CSV を直す。単語を足すときは、`words.csv` に使っていない id で 1 行、`senses.csv` に意味を 1 行以上、`group_words.csv` に仲間を 1 つ以上足す
+1. `data/` の CSV を直す。単語を足すときは、`words.csv` に使っていない id で 1 行、`senses.csv` に意味を 1 行以上、`pronunciations.csv` に発音記号を 1 行、`group_words.csv` に仲間を 1 つ以上足す
 2. 単語を足したときは `node scripts/assign-lists.mjs` と `node scripts/assign-units.mjs` を走らせ、分類と単元を付ける。決まった割り当ては動かない
 3. `npm run data` で検査する。誤りがあれば、ファイル名と行番号（行をまたぐ誤りは単語の id）を出して止まる
 

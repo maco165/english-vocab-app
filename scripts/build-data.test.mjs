@@ -185,6 +185,7 @@ const broken = [
   ["発音記号を 2 つ並べた", "pronunciations", (s) => s.replace("/əˈbændən/", "\"/əˈbændən/, /x/\""), /CHECK/],
   ["斜線で囲まない発音記号", "pronunciations", (s) => s.replace("/əˈbændən/", "əˈbændən"), /CHECK/],
   ["使わない発音の記号 (のばす印)", "pronunciations", (s) => s.replace("/əˈbændən/", "/əˈbæːndən/"), /CHECK/],
+  ["発音記号の無い単語", "pronunciations", (s) => s.replace("\n1,abandon,,/əˈbændən/", ""), /発音記号の無い単語/],
   ["その品詞の意味が無い発音記号", "pronunciations", (s) => s + "1,abandon,noun,/ˈæbəndən/\n", /その品詞の意味が無い/],
   ["最初に出す意味と同じ品詞の、別の発音記号", "pronunciations", (s) => s + "1,abandon,verb,/ˈæbəndən/\n", /品詞か読みが同じ/],
   ["最初に出す読みと同じ、品詞ごとの発音記号", "pronunciations", (s) => s.replace("record,noun,/ˈɹɛkɚd/", "record,noun,/ɹɪˈkɔɹd/"), /品詞か読みが同じ/],
