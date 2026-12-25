@@ -2,7 +2,8 @@
 1,1,verb,捨てる、放棄する,,He decided to abandon the project.,彼はそのプロジェクトを放棄することにした。
 2,1,noun,能力,,She has the ability to solve complex problems.,彼女には複雑な問題を解決する能力がある。
 3,1,verb,吸収する,,Plants absorb sunlight to grow.,植物は成長するために日光を吸収する。
-4,1,adjective,抽象的な,,The painting was very abstract.,その絵画はとても抽象的だった。
+4,1,adjective,抽象的な,形を除いて、考えだけを引き出した,The painting was very abstract.,その絵画はとても抽象的だった。
+4,2,noun,（論文の）要旨、要約,論文から、大事な所だけを引き出した文,Read the abstract before the whole paper.,論文の全体より先に、要旨を読みなさい。
 5,1,adjective,正確な,,The report was accurate and detailed.,その報告書は正確で詳細だった。
 6,1,verb,達成する,,She worked hard to achieve her goals.,彼女は目標を達成するために一生懸命働いた。
 7,1,verb,獲得する,,He acquired new skills through practice.,彼は練習を通じて新しいスキルを獲得した。
@@ -39,13 +40,15 @@
 31,2,verb,仮定する,ひとまず本当だと、受け取っておく,Let's assume that the answer is yes.,答えが「はい」だと仮定しよう。
 31,3,verb,（役目を）引き受ける,役目を、自分のほうへ取る,She will assume the role of manager in May.,彼女は 5 月に、部長の役目を引き受ける。
 32,1,verb,試みる,,He attempted to climb the mountain alone.,彼は一人で山に登ろうとした。
+32,2,noun,試み、挑戦,,He passed the test on his second attempt.,彼は 2 度目の挑戦で、試験に受かった。
 33,1,verb,引きつける,,The new museum attracts many tourists.,その新しい博物館は多くの観光客を引きつけている。
 34,1,noun,権威、当局,,The authority issued a warning about the storm.,当局は嵐に関する警告を発した。
 35,1,adjective,利用可能な,,Is this seat available?,この席は空いていますか？
 36,1,noun,障壁,,Language can be a barrier to communication.,言語はコミュニケーションの障壁になりうる。
 37,1,noun,代わりに、〜のために,,I'm speaking on behalf of my team.,私はチームを代表して話しています。
 38,1,noun,利益、恩恵,,Exercise has many health benefits.,運動には多くの健康上の利点がある。
-39,1,adjective,簡潔な,,He gave a brief summary of the report.,彼は報告書の簡潔な要約を述べた。
+39,1,adjective,簡潔な,話や文が、短くまとまっている,He gave a brief summary of the report.,彼は報告書の簡潔な要約を述べた。
+39,2,noun,（仕事の）指示書、指示,仕事の要点を、短くまとめた物,The designer followed the client's brief carefully.,デザイナーは、客の指示書にきちんと従った。
 40,1,adjective,有能な,,She is capable of handling any challenge.,彼女はどんな課題にも対応できる。
 41,1,noun,容量、能力,,"The stadium has a capacity of 50,000 people.",そのスタジアムの収容人数は5万人だ。
 42,1,noun,状況,,Under no circumstance should you open that door.,いかなる状況でもそのドアを開けてはいけない。
@@ -89,9 +92,11 @@
 73,1,adjective,重要な,,This is a crucial moment in history.,これは歴史における重要な瞬間だ。
 74,1,noun,好奇心,,Children are full of curiosity.,子どもたちは好奇心に満ちている。
 75,1,verb,討論する,,They debated the issue for hours.,彼らはその問題について何時間も討論した。
+75,2,noun,討論、議論,,We had a long debate about school uniforms.,私たちは学校の制服について、長い討論をした。
 76,1,noun,10 年間,,Technology has changed a lot in the last decade.,過去10年間でテクノロジーは大きく変わった。
 77,1,verb,断る、減少する,数は下へ傾き、誘いからはそれる,Sales have declined by 10 percent.,売上は10パーセント減少した。
 77,2,verb,衰える,体の力が、下へ傾いていく,His health began to decline last winter.,彼の健康は、去年の冬から衰え始めた。
+77,3,noun,減少、衰え,数や力が、下へ傾いていくこと,There was a sharp decline in sales.,売り上げに急な減少があった。
 78,1,verb,捧げる,,She dedicated her life to helping others.,彼女は他者を助けることに人生を捧げた。
 79,1,verb,定義する,,How do you define success?,あなたは成功をどう定義しますか？
 80,1,adjective,意図的な,,It was a deliberate attempt to mislead.,それは意図的な誤解を招く試みだった。
@@ -135,6 +140,7 @@
 111,1,verb,強調する,,The teacher emphasized the importance of reading.,先生は読書の重要性を強調した。
 112,1,verb,可能にする,,Technology enables us to work remotely.,テクノロジーのおかげでリモートワークが可能になった。
 113,1,verb,遭遇する,,We encountered several problems along the way.,途中でいくつかの問題に遭遇した。
+113,2,noun,遭遇、出会い,,It was my first encounter with a bear.,クマとの遭遇は、それが初めてだった。
 114,1,verb,励ます,,Parents should encourage their children to read.,親は子どもに読書を勧めるべきだ。
 115,1,verb,従事する、引きつける,,The students were fully engaged in the lesson.,生徒たちは授業に完全に集中していた。
 116,1,verb,向上させる,,This software enhances image quality.,このソフトウェアは画質を向上させる。
@@ -144,6 +150,7 @@
 120,1,adjective,全体の,,The entire team worked on the project.,チーム全体がそのプロジェクトに取り組んだ。
 121,1,noun,環境,,We must protect the environment.,私たちは環境を守らなければならない。
 122,1,adjective,同等の,,One mile is equivalent to 1.6 kilometers.,1マイルは1.6キロメートルに相当する。
+122,2,noun,相当するもの、同等のもの,,There is no English equivalent for this word.,この言葉に相当するものは、英語には無い。
 123,1,noun,時代,,We are living in the digital era.,私たちはデジタル時代に生きている。
 124,1,adjective,不可欠な,,Water is essential for life.,水は生命に不可欠だ。
 125,1,verb,設立する,,The university was established in 1850.,その大学は1850年に設立された。
@@ -155,6 +162,7 @@
 130,1,verb,超える,,Sales exceeded our expectations.,売上は私たちの期待を超えた。
 131,1,verb,除外する,,The price excludes tax.,その価格は税抜きだ。
 132,1,verb,展示する,,The museum exhibits rare artifacts.,その博物館は珍しい工芸品を展示している。
+132,2,noun,展示品、展示,,This exhibit shows how people lived long ago.,この展示は、昔の人の暮らし方を見せている。
 133,1,verb,拡大する,,The company plans to expand overseas.,その会社は海外進出を計画している。
 134,1,verb,（〜だろうと）思う、期待する,,I expect the package to arrive tomorrow.,荷物は明日届くと思う。
 135,1,noun,費用,,Travel expenses will be covered by the company.,旅費は会社が負担する。
@@ -181,6 +189,7 @@
 152,2,noun,（関心の）中心、焦点,みんなの目が集まる、1 つの点,The focus of today's class is writing.,今日の授業の中心は、書くことだ。
 153,1,verb,禁止する,,Smoking is forbidden in this building.,この建物内は禁煙だ。
 154,1,verb,予測する,,Experts forecast strong growth next year.,専門家は来年の力強い成長を予測している。
+154,2,noun,予報、予測,,The weather forecast says it will rain.,天気予報では、雨が降るそうだ。
 155,1,adjective,前の,,The former president attended the ceremony.,前大統領がその式典に出席した。
 156,1,noun,財産、運,,He made a fortune in real estate.,彼は不動産で財を成した。
 157,1,noun,基礎、財団,,Education is the foundation of society.,教育は社会の基盤だ。
@@ -194,11 +203,13 @@
 165,1,verb,与える,「ほしい」という願いを聞いて、渡す,The university granted him a scholarship.,大学は彼に奨学金を授与した。
 165,2,noun,助成金,願い出た学校などに、与えるお金,Our school received a grant for new computers.,私たちの学校は新しいコンピューターのための助成金を受けた。
 166,1,verb,保証する,,We guarantee the quality of our products.,私たちは製品の品質を保証します。
+166,2,noun,保証、保証書,,This watch comes with a two-year guarantee.,この時計には 2 年間の保証が付いている。
 167,1,noun,生息地,,Deforestation destroys animal habitats.,森林伐採は動物の生息地を破壊する。
 168,1,adjective,厳しい,,The winter weather was extremely harsh.,冬の天候は非常に厳しかった。
 169,1,adverb,したがって,,"He was tired, hence the mistakes.",彼は疲れていた、したがってミスが出た。
 170,1,verb,ためらう,,Don't hesitate to ask for help.,遠慮なく助けを求めてください。
 171,1,verb,強調する,,The report highlights key findings.,その報告書は主要な発見を強調している。
+171,2,noun,見どころ、ハイライト,,The boat ride was the highlight of our trip.,船に乗ったのが、私たちの旅行のハイライトだった。
 172,1,noun,仮説,,The scientist tested her hypothesis.,その科学者は自分の仮説を検証した。
 173,1,verb,特定する,,Police identified the suspect from CCTV footage.,警察は防犯カメラの映像から容疑者を特定した。
 174,1,noun,無知,,Ignorance of the law is no excuse.,法律を知らないことは言い訳にならない。
@@ -206,7 +217,8 @@
 176,1,noun,移民,住むために、よその国へ入ること,Immigration policy is a hot topic.,移民政策は注目の話題だ。
 176,2,noun,入国審査,国の中へ入る人を、調べる所,It took an hour to get through immigration.,入国審査を通るのに、1 時間かかった。
 177,1,noun,影響、衝撃,,Technology has a huge impact on education.,テクノロジーは教育に大きな影響を与えている。
-178,1,verb,実施する,,The government will implement new regulations.,政府は新しい規制を実施する予定だ。
+178,1,verb,実施する,決めた計画を、最後までやりとげる,The government will implement new regulations.,政府は新しい規制を実施する予定だ。
+178,2,noun,道具、用具,仕事を、やりとげるための物,They used a stone implement to cut meat.,彼らは肉を切るのに、石の道具を使った。
 179,1,verb,暗示する,,Are you implying that I'm wrong?,私が間違っていると暗示しているのですか？
 180,1,verb,課す,,The government imposed a new tax.,政府は新しい税を課した。
 181,1,verb,改善する,,She wants to improve her English skills.,彼女は英語力を向上させたいと思っている。
@@ -221,12 +233,14 @@
 188,2,verb,影響を与える,相手の中へ、力が流れこむ,My teacher influenced me a lot.,先生は、私に大きな影響を与えた。
 189,1,noun,インフラ,,The city invested in new infrastructure.,その都市は新しいインフラに投資した。
 190,1,adjective,最初の,,The initial response was positive.,最初の反応は好意的だった。
+190,2,noun,頭文字、イニシャル,,What does the initial K stand for?,頭文字の K は、何を表しているの？
 191,1,noun,革新,,Innovation drives economic growth.,革新は経済成長を推進する。
 192,1,verb,鼓舞する,,Her story inspired millions of people.,彼女の物語は何百万人もの人々を鼓舞した。
 193,1,noun,機関,研究などのために、立てた所,The research institute published its findings.,その研究機関は調査結果を発表した。
 193,2,verb,設立する、設ける,新しい仕組みを、立てる,The city instituted a new recycling system.,市は新しいリサイクルの制度を設けた。
 194,1,verb,統合する,,We need to integrate the two systems.,二つのシステムを統合する必要がある。
 195,1,adjective,知的な,,The book offers great intellectual stimulation.,その本は素晴らしい知的刺激を与えてくれる。
+195,2,noun,知識人,,She is a writer and an intellectual.,彼女は作家で、知識人でもある。
 196,1,adjective,激しい,,The competition was intense.,その競争は激しかった。
 197,1,noun,意図,,He had no intention of leaving.,彼には去るつもりはなかった。
 198,1,verb,交流する,,Children learn by interacting with others.,子どもたちは他者と交流することで学ぶ。
@@ -245,10 +259,12 @@
 207,2,noun,労働者（側）,働く側の、人たち,Labor and management could not agree on pay.,労働者側と会社側は、給料について合意できなかった。
 208,1,verb,発売する、打ち上げる,やりのように、空や世の中へ放つ,The company launched a new product.,その会社は新製品を発売した。
 208,2,verb,（活動を）始める,新しい計画を、勢いよく放つ,The city will launch a plan to plant more trees.,市は、木をもっと植える計画を始める。
+208,3,noun,発売、打ち上げ,新しい物を、世の中や空へ放つこと,The launch of the new phone is next week.,その新しい電話の発売は来週だ。
 209,1,noun,層,,Apply a thin layer of paint.,薄くペンキを塗ってください。
 210,1,noun,法律,,New legislation was introduced to protect workers.,労働者を保護するための新しい法律が導入された。
 211,1,adjective,正当な,,He raised a legitimate concern.,彼は正当な懸念を提起した。
 212,1,adjective,自由な、寛大な,,She holds liberal political views.,彼女はリベラルな政治的見解を持っている。
+212,2,noun,リベラルな人,,She is a liberal and supports new ideas.,彼女はリベラルな人で、新しい考えを支持している。
 213,1,adjective,ありそうな,,Rain is likely tomorrow.,明日は雨が降りそうだ。
 214,1,verb,制限する,境の線を引いて、越えさせない,We need to limit our spending.,私たちは支出を制限する必要がある。
 214,2,noun,限度、制限,越えてはいけない、境の線,There is no time limit for this test.,このテストには、時間の制限が無い。
@@ -259,6 +275,7 @@
 216,2,noun,（大学の）専攻,大学で、いちばん大きく学ぶこと,My major in college was history.,大学での私の専攻は、歴史だった。
 217,1,verb,操作する,,He tried to manipulate the results.,彼は結果を操作しようとした。
 218,1,verb,製造する,,The factory manufactures electronic components.,その工場は電子部品を製造している。
+218,2,noun,製造、生産,,The company is famous for the manufacture of clocks.,その会社は時計の製造で有名だ。
 219,1,noun,余白、差,,She won the election by a narrow margin.,彼女は僅差で選挙に勝った。
 220,1,adjective,成熟した,,He is very mature for his age.,彼は年齢のわりにとても成熟している。
 221,1,noun,仕組み,,The clock has a complex mechanism.,その時計は複雑な仕組みを持っている。
@@ -272,6 +289,7 @@
 229,1,verb,監視する,変わりがないか、見張る,Nurses monitor the patient's condition.,看護師が患者の状態を監視している。
 229,2,noun,（様子を映す）画面、モニター,見張るために、様子を映す機械,The nurse looked at the monitor beside the bed.,看護師は、ベッドのそばの画面を見た。
 230,1,adjective,道徳的な,,It was a moral dilemma.,それは道徳的なジレンマだった。
+230,2,noun,（話の）教訓、（複数で）道徳,,The moral of the story is to be honest.,その話の教訓は、正直でいなさいということだ。
 231,1,verb,動機づける,,Good leaders motivate their teams.,良いリーダーはチームのやる気を引き出す。
 232,1,adjective,相互の,,They have mutual respect for each other.,彼らはお互いに尊敬し合っている。
 233,1,verb,交渉する,,They negotiated a peace agreement.,彼らは和平協定を交渉した。
@@ -335,11 +353,13 @@
 281,1,noun,割合,,A high proportion of students passed the exam.,高い割合の学生が試験に合格した。
 282,1,noun,見込み,,The prospects for recovery look good.,回復の見込みは良好だ。
 283,1,verb,抗議する,,Citizens protested against the new law.,市民はその新しい法律に抗議した。
+283,2,noun,抗議、抗議の集まり,,Thousands of people joined the protest.,何千人もの人がその抗議に加わった。
 284,1,verb,提供する,,The hotel provides free Wi-Fi.,そのホテルは無料Wi-Fiを提供している。
 285,1,verb,追求する,夢や仕事を、どこまでも追う,He decided to pursue a career in medicine.,彼は医学のキャリアを追求することに決めた。
 285,2,verb,（人や車を）追いかける,逃げる人を、どこまでも追う,The police pursued the car for an hour.,警察は、その車を 1 時間追いかけた。
 286,1,verb,資格を得る,,She qualified as a doctor last year.,彼女は昨年、医師の資格を取得した。
 287,1,adjective,急進的な,,The plan proposed radical changes.,その計画は急進的な変革を提案した。
+287,2,noun,急進派の人,,He was a radical who wanted to change everything.,彼は、何もかも変えようとする急進派の人だった。
 288,1,noun,範囲,並べた物の、端から端まで,We offer a wide range of products.,私たちは幅広い製品を提供している。
 288,2,verb,（〜から〜まで）及ぶ、幅がある,端から端まで、数が並ぶ,The prices range from five to fifty dollars.,値段は、5 ドルから 50 ドルまで幅がある。
 288,3,noun,山脈,端から端まで、山が並ぶ,We can see a mountain range from here.,ここから、山脈が見える。
@@ -363,6 +383,7 @@
 301,1,verb,関連づける,,Can you relate this theory to practice?,この理論を実践に結びつけられますか？
 302,1,verb,解放する、公開する,人は自由へ、作品は世の中へ放す,The company released a new version of the app.,その会社はアプリの新バージョンを公開した。
 302,2,verb,（においや熱などを）出す,中にこもった物を、外へ放す,These flowers release a sweet smell at night.,これらの花は、夜に甘い香りを出す。
+302,3,noun,（作品などの）公開、発売,新しい物を、世の中へ放すこと,Fans are waiting for the game's release.,ファンはそのゲームの発売を待っている。
 303,1,adjective,関連のある,,Please provide only relevant information.,関連のある情報のみを提供してください。
 304,1,noun,安心、救援,,It was a relief to hear the good news.,その良い知らせを聞いて安心した。
 305,1,verb,頼る,,You can rely on me for support.,サポートについては私を頼ってください。
@@ -384,7 +405,9 @@
 318,1,verb,必要とする,,This job requires strong communication skills.,この仕事には高いコミュニケーション能力が必要だ。
 319,1,noun,研究,,She conducts research on climate change.,彼女は気候変動に関する研究を行っている。
 320,1,verb,似ている,,She resembles her mother.,彼女は母親に似ている。
-321,1,verb,予約する、保存する,,I reserved a table for two.,2名分のテーブルを予約した。
+321,1,verb,予約する、保存する,席や物を、後のために取っておく,I reserved a table for two.,2名分のテーブルを予約した。
+321,2,noun,蓄え,いざという時のために、取っておく物,We have a large reserve of food.,私たちには食べ物の蓄えがたくさんある。
+321,3,noun,（自然の）保護区,自然のままに、取っておく土地,Many wild birds live in this nature reserve.,この自然の保護区には、多くの野鳥がすんでいる。
 322,1,verb,居住する,,They reside in a small town.,彼らは小さな町に住んでいる。
 323,1,verb,辞任する,,The CEO resigned from the company.,CEOは会社を辞任した。
 324,1,verb,抵抗する,,She could not resist the temptation.,彼女はその誘惑に抵抗できなかった。
@@ -408,6 +431,7 @@
 342,1,noun,日課,,Exercise is part of my daily routine.,運動は私の日課の一部だ。
 343,1,adjective,田舎の,,Life in rural areas is peaceful.,田舎での生活は穏やかだ。
 344,1,verb,犠牲にする,,She sacrificed her free time for work.,彼女は仕事のために自由な時間を犠牲にした。
+344,2,noun,犠牲,,Success often requires some sacrifice.,成功には、たいてい何かの犠牲が要る。
 345,1,noun,ため,,He did it for the sake of his family.,彼は家族のためにそれをした。
 346,1,noun,見本、サンプル,,Can I have a free sample?,無料のサンプルをもらえますか？
 347,1,noun,衛星,,The satellite orbits the Earth.,その衛星は地球の周りを回っている。
@@ -425,6 +449,7 @@
 356,1,verb,探し求める,,She is seeking a new job opportunity.,彼女は新しい仕事の機会を探している。
 357,1,verb,選ぶ,,Please select your preferred language.,ご希望の言語を選んでください。
 358,1,adjective,上級の、年上の,,He is a senior manager at the firm.,彼はその会社の上級マネージャーだ。
+358,2,noun,（学校の）最上級生、高齢者,,My brother is a senior in high school.,兄は高校の最上級生だ。
 359,1,noun,順序、連続,,The numbers are in a specific sequence.,その数字は特定の順序で並んでいる。
 360,1,noun,会議、授業,,The training session lasted two hours.,研修は2時間続いた。
 361,1,adjective,厳しい、深刻な,,The region suffered severe flooding.,その地域は深刻な洪水に見舞われた。
@@ -442,6 +467,7 @@
 371,1,adjective,懐疑的な,,I am skeptical about his claims.,私は彼の主張に懐疑的だ。
 372,1,adjective,わずかな,,There was a slight delay.,わずかな遅延があった。
 373,1,adjective,唯一の,,He was the sole survivor of the crash.,彼はその墜落事故の唯一の生存者だった。
+373,2,noun,足の裏、靴底,別の語,There is a hole in the sole of my shoe.,私の靴底に穴が開いている。
 374,1,noun,解決策,困り事が、とけて無くなること,We found a creative solution to the problem.,私たちはその問題に対する創造的な解決策を見つけた。
 374,2,noun,溶液,物が、水などにとけた液,The solution contains salt and sugar.,その溶液には、塩と砂糖が入っている。
 375,1,adjective,洗練された,,The technology is highly sophisticated.,その技術は非常に洗練されている。
@@ -468,6 +494,7 @@
 391,1,verb,提出する,,Please submit your report by Friday.,金曜日までにレポートを提出してください。
 392,1,noun,物質,,This substance is harmful to health.,この物質は健康に有害だ。
 393,1,verb,代替する,,You can substitute butter with olive oil.,バターをオリーブオイルで代用できます。
+393,2,noun,代わりの物、代わりの人,,Honey is a good substitute for sugar.,はちみつは砂糖のよい代わりになる。
 394,1,adjective,微妙な,,There is a subtle difference between the two.,その2つには微妙な違いがある。
 395,1,verb,成功する,,She succeeded in passing the exam.,彼女は試験に合格することに成功した。
 396,1,adjective,十分な,,Is the evidence sufficient to convict?,有罪にするのに十分な証拠はありますか？
@@ -475,6 +502,7 @@
 398,1,noun,要約,,Please write a brief summary.,簡潔な要約を書いてください。
 399,1,adjective,優れた,,This brand offers superior quality.,このブランドは優れた品質を提供している。
 400,1,verb,補足する,,He supplements his income by teaching piano.,彼はピアノを教えて収入を補っている。
+400,2,noun,サプリメント、補うもの,,Some people take a vitamin supplement every day.,毎日、ビタミンのサプリメントを飲む人もいる。
 401,1,verb,供給する,足りない所へ、物を届けて満たす,The company supplies parts to manufacturers.,その会社は製造業者に部品を供給している。
 401,2,noun,蓄え、（必要な）物資,足りなくならないように、ためた物,Our supply of clean water is getting low.,きれいな水の蓄えが、少なくなってきた。
 402,1,verb,支援する,人の働きを、下から支える,We support local charities.,私たちは地元の慈善団体を支援している。
@@ -520,6 +548,7 @@
 434,2,verb,（別の部署や学校へ）移る,自分が、向こうの場所へ行く,She wants to transfer to another school.,彼女は、別の学校に移りたいと思っている。
 434,3,verb,乗り換える,自分の体を、別の列車へ移す,Transfer to the red line at the next station.,次の駅で、赤い線に乗り換えてください。
 434,4,verb,（お金を）振り込む,お金を、相手の口座へ移す,I need to transfer money to her account.,彼女の口座に、お金を振り込む必要がある。
+434,5,noun,（お金の）振り込み、移動,お金や人を、向こうへ移すこと,The bank transfer takes two days.,銀行の振り込みには 2 日かかる。
 435,1,verb,変換する,,Technology has transformed modern life.,テクノロジーは現代の生活を一変させた。
 436,1,noun,移行,,The transition to remote work was smooth.,リモートワークへの移行はスムーズだった。
 437,1,verb,伝える、送信する,,The virus can be transmitted through the air.,そのウイルスは空気を介して伝染する可能性がある。
@@ -531,12 +560,14 @@
 441,1,noun,傾向,,There is a growing trend toward online shopping.,オンラインショッピングへの傾向が高まっている。
 442,1,noun,裁判、試行,,The trial lasted for three weeks.,裁判は3週間続いた。
 443,1,verb,引き起こす,,The earthquake triggered a tsunami.,地震が津波を引き起こした。
+443,2,noun,きっかけ、（銃の）引き金,,Stress can be a trigger for headaches.,ストレスは頭痛のきっかけになることがある。
 444,1,noun,勝利,,It was a triumph of science over disease.,それは科学が病気に勝利した瞬間だった。
 445,1,adjective,熱帯の,,Tropical forests are rich in biodiversity.,熱帯林は生物多様性に富んでいる。
 446,1,adjective,信頼できる,,He is a trustworthy colleague.,彼は信頼できる同僚だ。
 447,1,adjective,究極の,,Their ultimate goal is world peace.,彼らの究極の目標は世界平和である。
 448,1,verb,経験する,,He underwent major surgery last month.,彼は先月大きな手術を受けた。
 449,1,verb,下線を引く、強調する,,She underlined the key points in the text.,彼女はテキストの重要なポイントに下線を引いた。
+449,2,noun,下線,,The red underline shows a spelling mistake.,赤い下線は、つづりのまちがいを示している。
 450,1,verb,引き受ける,,She undertook the responsibility of leading the team.,彼女はチームを率いる責任を引き受けた。
 451,1,noun,失業,,Unemployment rates dropped this quarter.,今四半期の失業率は低下した。
 452,1,verb,展開する,,The story unfolds gradually.,物語は徐々に展開していく。
@@ -545,7 +576,8 @@
 454,1,adjective,独特の,,Every person has a unique fingerprint.,すべての人は独自の指紋を持っている。
 455,1,verb,団結する,,The community united to help the victims.,地域社会は被害者を助けるために団結した。
 456,1,adjective,普遍的な,,Music is a universal language.,音楽は普遍的な言語である。
-457,1,verb,強く促す,,Doctors urge people to exercise regularly.,医師は定期的に運動するよう強く勧めている。
+457,1,verb,強く促す,しなさいと、相手を強く押す,Doctors urge people to exercise regularly.,医師は定期的に運動するよう強く勧めている。
+457,2,noun,衝動、強い気持ち,したいと、心が強く押される感じ,I felt a sudden urge to laugh.,私は急に、笑いたい衝動に駆られた。
 458,1,verb,活用する,,We should utilize all available resources.,私たちは利用可能なすべての資源を活用すべきだ。
 459,1,adjective,空いている,,The position has been vacant for months.,そのポストは何か月も空いたままだ。
 460,1,adjective,有効な,,Your passport must be valid for six months.,パスポートは6か月間有効でなければならない。
@@ -580,7 +612,8 @@
 487,1,verb,撤退する、引き出す,,He withdrew money from the ATM.,彼はATMからお金を引き出した。
 488,1,noun,目撃者、証人,,The witness described what he saw.,目撃者は自分が見たことを説明した。
 488,2,verb,目撃する,,Did anyone witness the accident?,その事故を目撃した人はいますか？
-489,1,verb,生み出す、譲る,,The farm yields a good harvest every year.,その農場は毎年豊作をもたらす。
+489,1,verb,生み出す、譲る,実りや道を、相手に差し出す,The farm yields a good harvest every year.,その農場は毎年豊作をもたらす。
+489,2,noun,収穫量,畑が差し出した、作物の量,The rice yield was high this year.,今年は米の収穫量が多かった。
 490,1,noun,地帯,,This is a no-parking zone.,ここは駐車禁止区域です。
 491,1,verb,廃止する,,The country abolished slavery in the 19th century.,その国は19世紀に奴隷制を廃止した。
 492,1,noun,不在,,His absence was noticed by everyone.,彼の不在は全員に気づかれた。
@@ -599,6 +632,7 @@
 504,1,adjective,青年期の,,Adolescent behavior can be unpredictable.,思春期の行動は予測できないことがある。
 504,2,noun,青年期の人、若者,,Every adolescent needs good friends.,青年期の人にはだれでも、よい友だちが必要だ。
 505,1,verb,提唱する,,She advocates for equal rights.,彼女は平等な権利を提唱している。
+505,2,noun,支持者、代弁する人,,She is an advocate of women's rights.,彼女は女性の権利の支持者だ。
 506,1,adjective,美的な,,The building has great aesthetic appeal.,その建物は優れた美的魅力を持っている。
 507,1,noun,議題,,What is on today's agenda?,今日の議題は何ですか？
 508,1,adjective,集合的な、合計の,,The aggregate score determines the winner.,合計得点が勝者を決定する。
@@ -657,20 +691,26 @@
 557,1,verb,入札する,,Several companies bid for the contract.,数社がその契約に入札した。
 558,1,verb,縛る、結びつける,,The contract binds both parties.,その契約は双方を拘束する。
 559,1,verb,混ぜる,,Blend the ingredients until smooth.,材料を滑らかになるまで混ぜてください。
+559,2,noun,混ぜたもの、ブレンド,,This coffee is a blend of three beans.,このコーヒーは 3 種類の豆のブレンドだ。
 560,1,verb,花が咲く,,Cherry blossoms bloom in spring.,桜は春に咲く。
-561,1,adjective,大胆な,,She made a bold decision.,彼女は大胆な決断を下した。
+560,2,noun,花盛り、（咲いている）花,,The cherry trees are in full bloom.,桜の木は、いま花盛りだ。
+561,1,adjective,大胆な,人の前へ、ためらわずに出ていく,She made a bold decision.,彼女は大胆な決断を下した。
+561,2,noun,太字,紙の上で、はっきり前に出る字,The important words are in bold.,大事な語は太字になっている。
 562,1,noun,絆、債券,,There is a strong bond between the sisters.,姉妹の間には強い絆がある。
 563,1,verb,高める,,The new campaign boosted sales.,新しいキャンペーンが売り上げを押し上げた。
+563,2,noun,後押し、押し上げること,,Her kind words gave me a boost.,彼女の優しい言葉が、私の後押しになった。
 564,1,noun,境界,,The river forms the boundary between the two states.,その川は二つの州の境界を形成している。
 565,1,noun,品種,同じ親から増えた、仲間,This breed of dog is very friendly.,この犬種はとても人懐っこい。
 565,2,verb,繁殖する,動物が子を産んで、増える,These birds breed in early spring.,これらの鳥は早春に繁殖する。
 566,1,verb,放送する,,The news was broadcast worldwide.,そのニュースは世界中に放送された。
+566,2,noun,放送、番組,,We watched a live broadcast of the game.,私たちはその試合の生放送を見た。
 567,1,noun,大量,,We buy in bulk to save money.,私たちは節約のためにまとめ買いをしている。
 568,1,noun,負担,,The debt was a heavy burden.,その借金は重い負担だった。
 569,1,noun,局、事務局,,He works at the Federal Bureau of Investigation.,彼は連邦捜査局で働いている。
 570,1,noun,運動、キャンペーン,,The election campaign started early.,選挙運動は早くから始まった。
 571,1,noun,候補者,,She is a strong candidate for the position.,彼女はそのポストの有力候補だ。
 572,1,verb,捕らえる,,The photographer captured a beautiful sunset.,写真家は美しい夕日を撮影した。
+572,2,noun,捕獲、捕らえること,,The capture of the lion took two days.,そのライオンの捕獲には 2 日かかった。
 573,1,noun,貨物,,The ship carries heavy cargo.,その船は重い貨物を運んでいる。
 574,1,adjective,カジュアルな、偶然の,,The restaurant has a casual dress code.,そのレストランはカジュアルなドレスコードだ。
 575,1,noun,カタログ,,She browsed through the product catalog.,彼女は商品カタログに目を通した。
@@ -709,6 +749,7 @@
 603,1,adjective,認知の,,Cognitive skills develop during childhood.,認知能力は幼少期に発達する。
 604,1,verb,一致する,,The holiday coincides with the festival.,その祝日はお祭りと重なっている。
 605,1,verb,崩壊する,,The old bridge collapsed during the storm.,古い橋が嵐の最中に崩壊した。
+605,2,noun,崩壊、倒れること,,The earthquake caused the collapse of the bridge.,その地震が、橋の崩壊を引き起こした。
 606,1,adjective,植民地の,,The city has many colonial-era buildings.,その都市には植民地時代の建物が多くある。
 607,1,noun,戦闘,,Soldiers were sent into combat.,兵士たちは戦闘に送られた。
 607,2,verb,戦う,,The government took steps to combat crime.,政府は犯罪と戦う対策を取った。
@@ -722,12 +763,14 @@
 615,1,verb,補償する,,The company compensated victims for damages.,会社は被害者に損害を補償した。
 616,1,verb,編集する,,She compiled a list of references.,彼女は参考文献のリストを編集した。
 617,1,verb,補完する,,The wine complements the meal perfectly.,そのワインは食事を完璧に引き立てる。
+617,2,noun,引き立てるもの、（文法の）補語,,This sauce is a perfect complement to fish.,このソースは、魚を引き立てるのにぴったりだ。
 618,1,verb,従う,,All employees must comply with safety rules.,全従業員は安全規則に従わなければならない。
 619,1,noun,構成要素,,Each component must be tested individually.,各構成要素は個別にテストされなければならない。
 620,1,verb,構成する、作曲する,,The team is composed of five members.,そのチームは5人のメンバーで構成されている。
 621,1,adjective,包括的な,,The report provides a comprehensive analysis.,その報告書は包括的な分析を提供している。
 622,1,verb,構成する,,The committee comprises ten members.,その委員会は10人のメンバーで構成されている。
 623,1,verb,妥協する,,Both sides agreed to compromise.,双方が妥協に同意した。
+623,2,noun,妥協、歩み寄り,,Both sides finally reached a compromise.,両者はようやく妥協に達した。
 624,1,adjective,義務的な,,Education is compulsory until age 16.,教育は16歳まで義務である。
 625,1,verb,計算する,,The software can compute complex equations.,そのソフトウェアは複雑な方程式を計算できる。
 626,1,verb,隠す,,He tried to conceal the evidence.,彼は証拠を隠そうとした。
@@ -742,9 +785,11 @@
 635,1,adjective,意識している,,She is conscious of her responsibilities.,彼女は自分の責任を意識している。
 636,1,noun,合意,,The group reached a consensus.,グループは合意に達した。
 637,1,verb,同意する,,Her parents consented to the plan.,彼女の両親はその計画に同意した。
+637,2,noun,同意、承諾,,You need your parents' consent to join.,参加するには両親の同意が必要だ。
 638,1,verb,保全する,,We must conserve water resources.,私たちは水資源を保全しなければならない。
 639,1,adjective,目立つ,,His absence was conspicuous.,彼の不在は目立っていた。
-640,1,adjective,絶え間ない,,There is constant noise from the construction.,工事からの絶え間ない騒音がある。
+640,1,adjective,絶え間ない,止まらずに、ずっと続く,There is constant noise from the construction.,工事からの絶え間ない騒音がある。
+640,2,noun,定数、変わらないもの,計算の間、ずっと変わらない数,"In this formula, c is a constant.",この式では、c は定数だ。
 641,1,noun,制約,,Budget constraints limit our options.,予算の制約が選択肢を限定している。
 642,1,verb,相談する,,You should consult a doctor.,医者に相談すべきだ。
 643,1,verb,熟考する,,She contemplated her future career.,彼女は将来のキャリアについて熟考した。
@@ -757,7 +802,8 @@
 650,1,noun,対比,,There is a sharp contrast between the two styles.,その二つのスタイルの間には鮮明な対比がある。
 651,1,noun,転換,,The conversion to digital took several years.,デジタルへの転換には数年かかった。
 652,1,verb,伝える,,Words cannot convey how grateful I am.,どれほど感謝しているか言葉では伝えきれない。
-653,1,verb,調整する,,She coordinates events for the company.,彼女は会社のイベントを調整している。
+653,1,verb,調整する,人や予定を、うまくそろえる,She coordinates events for the company.,彼女は会社のイベントを調整している。
+653,2,noun,座標,場所を、数字でそろえて表した物,What is the x coordinate of this point?,この点の x 座標はいくつですか？
 654,1,verb,対処する,,She learned to cope with stress.,彼女はストレスに対処することを学んだ。
 655,1,noun,核心、中心部,,Innovation is at the core of our business.,革新は私たちのビジネスの核心にある。
 656,1,adjective,企業の,,Corporate profits increased this quarter.,今四半期、企業の利益が増加した。
@@ -765,12 +811,14 @@
 658,1,adjective,腐敗した,,The corrupt official was arrested.,その腐敗した役人は逮捕された。
 659,1,noun,議会、評議会,,The city council approved the plan.,市議会はその計画を承認した。
 660,1,verb,助言する,,The therapist counseled the patient.,セラピストは患者に助言した。
+660,2,noun,助言、（法廷の）弁護人,,She listened to her father's wise counsel.,彼女は父の賢い助言に耳を傾けた。
 661,1,noun,対応するもの、対応する人,,She met with her Japanese counterpart.,彼女は日本側の対応者と会った。
 662,1,noun,郡,,He lives in Orange County.,彼はオレンジ郡に住んでいる。
 663,1,noun,勇気,,It takes courage to speak the truth.,真実を語るには勇気が必要だ。
 664,1,noun,礼儀,,He showed great courtesy to his guests.,彼はお客様に大変な礼儀を示した。
 665,1,noun,工芸、技術,,She learned the craft of pottery.,彼女は陶芸の技術を学んだ。
 666,1,verb,衝突する,,The plane crashed in the mountains.,飛行機が山中に墜落した。
+666,2,noun,衝突、墜落,,No one was hurt in the car crash.,その車の衝突で、けが人は出なかった。
 667,1,verb,這う,,The baby started to crawl.,赤ちゃんがハイハイを始めた。
 668,1,adjective,信頼できる,,The witness gave a credible testimony.,その証人は信頼できる証言をした。
 669,1,noun,乗組員,,The ship's crew prepared for departure.,船の乗組員は出発の準備をした。
@@ -782,7 +830,8 @@
 673,3,adjective,とても重要な,うまくいくかどうかの、分かれ目,Sleep is critical to good health.,睡眠は、健康にとってとても重要だ。
 674,1,noun,作物,,Wheat is the main crop in this area.,小麦はこの地域の主要な作物である。
 675,1,adjective,粗い、未精製の,,Crude oil prices fluctuate daily.,原油価格は日々変動する。
-676,1,verb,押しつぶす,,The machine crushes rocks into gravel.,その機械は岩を砕いて砂利にする。
+676,1,verb,押しつぶす,上から強い力で、押しつぶす,The machine crushes rocks into gravel.,その機械は岩を砕いて砂利にする。
+676,2,noun,片思い、（一時の）恋心,胸が、押しつぶされそうな恋心,My sister has a crush on her teacher.,妹は先生に片思いをしている。
 677,1,verb,耕す、育てる,,Farmers cultivate rice in paddies.,農家は水田で米を栽培する。
 678,1,noun,治療法,,Scientists are searching for a cure for cancer.,科学者たちはがんの治療法を探している。
 678,2,verb,治す,,This medicine will cure your cough.,この薬はあなたのせきを治すだろう。
@@ -798,16 +847,19 @@
 686,2,noun,取引、約束,互いの取り分を、決めること,The two companies made a deal.,2 つの会社は、取引をまとめた。
 686,3,verb,（トランプを）配る,1 人ずつに、分けて渡す,It's your turn to deal the cards.,カードを配るのは、君の番だ。
 687,1,verb,腐敗する,,Fallen leaves decay slowly in cold weather.,落ち葉は寒いとゆっくり腐敗する。
+687,2,noun,腐敗、虫歯,,Too much sugar causes tooth decay.,砂糖の取りすぎは虫歯の原因になる。
 688,1,verb,欺く,,He deceived everyone with his lies.,彼は嘘で皆を欺いた。
 689,1,adjective,まともな、適切な,,He earns a decent salary.,彼はまともな給料を稼いでいる。
 690,1,verb,宣言する,,The country declared independence.,その国は独立を宣言した。
 691,1,noun,行為、証書,,She is remembered for her good deeds.,彼女は善行で記憶されている。
 692,1,noun,債務不履行、初期設定,,The computer uses the default settings.,コンピューターは初期設定を使用している。
 693,1,verb,打ち負かす,,They defeated the opposing team.,彼らは相手チームを打ち負かした。
+693,2,noun,敗北、負け,,It was the team's first defeat this year.,それは、そのチームの今年初めての敗北だった。
 694,1,noun,欠陥,,The product was returned due to a defect.,その製品は欠陥のために返品された。
 695,1,verb,守る,,Soldiers defend their country.,兵士たちは国を守る。
 696,1,noun,赤字,,The government faces a budget deficit.,政府は財政赤字に直面している。
 697,1,verb,遅らせる,,The flight was delayed by two hours.,フライトは2時間遅延した。
+697,2,noun,遅れ、遅延,,The snow caused a two-hour delay.,雪で 2 時間の遅れが出た。
 698,1,verb,委任する,自分の仕事を、人に任せる,She delegated tasks to her team members.,彼女はチームメンバーに業務を委任した。
 698,2,noun,代表者,国などに任されて、送り出された人,Delegates from ten countries attended the meeting.,10 か国の代表者がその会議に出席した。
 699,1,noun,審議,,"After long deliberation, they reached a verdict.",長い審議の末、彼らは評決に達した。
@@ -819,10 +871,12 @@
 702,2,verb,要求する,強い声で、求める,The workers demanded higher pay.,労働者たちは賃上げを要求した。
 703,1,noun,民主主義,,Democracy allows people to vote freely.,民主主義は人々が自由に投票することを可能にする。
 704,1,adjective,人口統計の,,The demographic data revealed interesting trends.,人口統計データは興味深い傾向を明らかにした。
+704,2,noun,（年齢などで分けた）層,,The show is popular with a younger demographic.,その番組は若い層に人気がある。
 705,1,noun,否定,,His denial of the charges was unconvincing.,彼の容疑の否定は説得力がなかった。
 706,1,adjective,密集した,,The forest is very dense.,その森はとても密集している。
 707,1,verb,出発する,,The train departs at 10 a.m.,電車は午前10時に出発する。
 708,1,adjective,依存している,,Children are dependent on their parents.,子供たちは親に依存している。
+708,2,noun,扶養家族,,You can add a dependent to your insurance.,あなたの保険に、扶養家族を 1 人加えられます。
 709,1,verb,配備する,,The army deployed troops to the border.,軍は国境に部隊を配備した。
 710,1,verb,預金する,お金を、銀行に置いておく,She deposited money into her savings account.,彼女は貯金口座にお金を預けた。
 710,2,noun,保証金,約束のしるしに、先に置くお金,You must pay a deposit before you move in.,入居の前に保証金を払わなければならない。
@@ -847,6 +901,7 @@
 728,1,noun,外交官,,The diplomat negotiated a trade deal.,外交官は貿易協定を交渉した。
 729,1,verb,捨てる,,Discard any expired food items.,期限切れの食品は捨ててください。
 730,1,verb,放出する、退院させる,,The patient was discharged from the hospital.,患者は病院から退院した。
+730,2,noun,退院,,She went home right after her discharge from the hospital.,彼女は退院の後、すぐ家に帰った。
 731,1,verb,開示する,,The company must disclose its financial records.,会社は財務記録を開示しなければならない。
 732,1,noun,割引,,Students get a 10 percent discount.,学生は10パーセントの割引を受けられる。
 733,1,noun,談話、論述,,Political discourse has become heated.,政治的な議論は白熱している。
@@ -855,6 +910,7 @@
 736,1,verb,解雇する、退ける,,The judge dismissed the case.,裁判官はその訴訟を棄却した。
 737,1,noun,障害、混乱,,She was diagnosed with a sleep disorder.,彼女は睡眠障害と診断された。
 738,1,verb,派遣する,,Emergency services were dispatched to the scene.,緊急サービスが現場に派遣された。
+738,2,noun,発送、派遣,,Your order is now ready for dispatch.,ご注文の品は、発送の準備ができました。
 739,1,verb,立ち退かせる,,Thousands of people were displaced by the flood.,何千人もの人々が洪水で立ち退かされた。
 740,1,noun,展示、表示,,The artwork is on display at the gallery.,その美術作品はギャラリーに展示されている。
 740,2,verb,展示する,,The shop displays its new shoes in the window.,その店は新しい靴をショーウィンドウに展示している。
@@ -875,6 +931,7 @@
 753,1,verb,寄付する,,She donated blood at the hospital.,彼女は病院で献血した。
 754,1,noun,投与量,,Take one dose of medicine after each meal.,毎食後に1回分の薬を服用してください。
 755,1,verb,排水する、消耗する,,The bathtub took a while to drain.,浴槽の水が抜けるのに時間がかかった。
+755,2,noun,排水口,,My ring fell down the drain.,私の指輪が排水口に落ちてしまった。
 756,1,verb,漂流する,,The boat drifted out to sea.,ボートは沖へ漂流した。
 757,1,noun,干ばつ,,The drought destroyed many crops.,干ばつが多くの作物を壊滅させた。
 758,1,adjective,耐久性のある,,This material is very durable.,この素材はとても耐久性がある。
@@ -887,6 +944,7 @@
 764,1,adjective,優雅な,,She wore an elegant dress to the party.,彼女はパーティーに優雅なドレスを着て行った。
 765,1,adjective,資格がある,,Only members are eligible to vote.,会員のみが投票の資格がある。
 766,1,verb,抱擁する、受け入れる,,The company embraced new technology.,その会社は新しい技術を受け入れた。
+766,2,noun,抱擁,,She held her son in a warm embrace.,彼女は息子を温かい抱擁で包んだ。
 767,1,noun,排出,,Carbon emissions must be reduced.,二酸化炭素の排出量を削減しなければならない。
 768,1,noun,帝国,,The Roman Empire lasted for centuries.,ローマ帝国は何世紀も続いた。
 769,1,adjective,実証的な,,The theory is supported by empirical evidence.,その理論は実証的な証拠に裏付けられている。
@@ -904,6 +962,7 @@
 781,1,verb,侵食する,,Wind and rain erode the rocks.,風と雨が岩を侵食する。
 782,1,noun,誤り,,The report contains several errors.,その報告書にはいくつかの誤りがある。
 783,1,verb,逃げる,,The prisoners escaped from jail.,囚人たちは刑務所から脱獄した。
+783,2,noun,脱出、逃げること,,They planned their escape from the island.,彼らは島からの脱出を計画した。
 784,1,noun,エッセイ,,She wrote an essay on climate change.,彼女は気候変動についてのエッセイを書いた。
 785,1,adjective,永遠の,,Their love seemed eternal.,彼らの愛は永遠のように思えた。
 786,1,adjective,民族の,,The country has diverse ethnic groups.,その国には多様な民族集団がある。
@@ -931,8 +990,11 @@
 802,1,verb,追放する,,The student was expelled from school.,その生徒は学校から退学させられた。
 803,1,noun,専門知識,,Her expertise in finance is invaluable.,彼女の金融に関する専門知識は非常に貴重だ。
 804,1,verb,輸出する,,Japan exports cars to many countries.,日本は多くの国に自動車を輸出している。
+804,2,noun,輸出、輸出品,,Coffee is the country's main export.,コーヒーはその国の主な輸出品だ。
 805,1,verb,抽出する,,They extract oil from the ground.,彼らは地中から石油を抽出する。
+805,2,noun,エキス、（文章の）抜粋,,Add a little vanilla extract to the milk.,牛乳にバニラエキスを少し加えて。
 806,1,adjective,極端な,,The desert has extreme temperatures.,砂漠は極端な気温になる。
+806,2,noun,極端、（反対の）端,,He went from one extreme to the other.,彼は極端から極端へと変わった。
 807,1,noun,布、構造,,The dress is made of silk fabric.,そのドレスは絹の布で作られている。
 808,1,noun,名声,,The actor achieved worldwide fame.,その俳優は世界的な名声を得た。
 809,1,noun,飢饉,,Famine struck the region after the drought.,干ばつの後、その地域を飢饉が襲った。
@@ -983,10 +1045,12 @@
 848,1,noun,ジャンル,,What genre of music do you prefer?,どのジャンルの音楽が好きですか？
 849,1,noun,身振り,,He made a friendly gesture.,彼は親しみのある身振りをした。
 850,1,verb,ちらりと見る,,I glimpsed a deer among the trees.,木々の間に鹿がちらりと見えた。
+850,2,noun,ちらりと見ること,,We caught a glimpse of the queen.,私たちは女王をちらりと見ることができた。
 851,1,noun,地球、球体,,News travels around the globe instantly.,ニュースは瞬時に世界中を駆け巡る。
 852,1,noun,栄光,,The team achieved glory by winning the cup.,そのチームはカップ優勝で栄光を手にした。
 853,1,noun,優雅さ,,She moved with natural grace.,彼女は自然な優雅さで動いた。
 854,1,verb,つかむ、理解する,,She quickly grasped the concept.,彼女はその概念をすぐに理解した。
+854,2,noun,理解,,She has a good grasp of math.,彼女は数学の理解がしっかりしている。
 855,1,adjective,重大な,,This is a grave situation.,これは重大な状況だ。
 855,2,noun,墓,別の語,She put flowers on her grandfather's grave.,彼女は祖父の墓に花を供えた。
 856,1,noun,重力,,Gravity pulls objects toward the Earth.,重力は物体を地球の方へ引き寄せる。
@@ -1005,6 +1069,7 @@
 867,1,noun,ハンデ、障害,,His injury was a serious handicap.,彼の怪我は深刻なハンデだった。
 868,1,noun,港,,Ships docked in the harbor.,船が港に停泊した。
 869,1,verb,収穫する,,Farmers harvest rice in autumn.,農家は秋に米を収穫する。
+869,2,noun,収穫、収穫期,,The rice harvest was good this year.,今年は米の収穫がよかった。
 870,1,noun,危険,,Smoking is a health hazard.,喫煙は健康上の危険だ。
 871,1,verb,癒す,,Time heals all wounds.,時間がすべての傷を癒す。
 872,1,noun,半球,,Australia is in the Southern Hemisphere.,オーストラリアは南半球にある。
@@ -1023,6 +1088,7 @@
 885,1,adjective,帝国の,,The imperial palace is open to visitors.,皇居は来訪者に公開されている。
 886,1,adjective,暗黙の,,There was an implicit agreement between them.,彼らの間には暗黙の合意があった。
 887,1,verb,輸入する,,Japan imports a lot of natural gas.,日本は多くの天然ガスを輸入している。
+887,2,noun,輸入、輸入品,,The country stopped the import of used cars.,その国は、中古車の輸入をやめた。
 888,1,noun,衝動,,She bought the dress on impulse.,彼女は衝動的にそのドレスを買った。
 889,1,noun,動機、報奨金,,The company offers incentives to top performers.,その会社は優秀な社員に報奨金を提供している。
 890,1,noun,発生率,,The incidence of heart disease is rising.,心臓病の発生率が上昇している。
@@ -1050,12 +1116,14 @@
 912,1,verb,指示する,,The teacher instructed the students to sit down.,先生は生徒たちに座るよう指示した。
 913,1,noun,楽器、道具,,She plays several musical instruments.,彼女はいくつかの楽器を演奏する。
 914,1,verb,侮辱する,,He felt insulted by the comment.,彼はその発言に侮辱されたと感じた。
+914,2,noun,侮辱、失礼な言葉,,His words were an insult to the whole class.,彼の言葉は、クラス全体への侮辱だった。
 915,1,noun,保険,,Health insurance is mandatory.,健康保険は義務だ。
 916,1,adjective,無傷の,,The building remained intact after the earthquake.,その建物は地震の後も無傷のままだった。
 917,1,noun,誠実さ、完全性,,She is a person of great integrity.,彼女は非常に誠実な人だ。
 918,1,noun,知能、情報,,Artificial intelligence is advancing rapidly.,人工知能は急速に進歩している。
 919,1,verb,干渉する,,Don't interfere with my work.,私の仕事に干渉しないでください。
 920,1,adjective,内部の,,The interior design of the house is modern.,その家のインテリアデザインはモダンだ。
+920,2,noun,内部、内装,,The hotel has a beautiful interior.,そのホテルは内装が美しい。
 921,1,adjective,中間の,,She is at an intermediate level of English.,彼女は英語の中級レベルだ。
 922,1,adjective,内部の,,The company conducted an internal investigation.,その会社は内部調査を実施した。
 923,1,noun,間隔,,Trains arrive at 10-minute intervals.,電車は10分間隔で到着する。
@@ -1122,6 +1190,7 @@
 982,1,noun,回想録,,She published her memoir last year.,彼女は昨年回想録を出版した。
 983,1,noun,記念碑,,They built a memorial for the victims.,彼らは犠牲者のための記念碑を建てた。
 984,1,verb,言及する,,He didn't mention the meeting.,彼はその会議について言及しなかった。
+984,2,noun,言及、触れること,,There was no mention of the price.,値段への言及は、何もなかった。
 985,1,noun,商人,,The merchant sold spices from the East.,その商人は東方から来た香辛料を売った。
 986,1,noun,慈悲,,The prisoner begged for mercy.,囚人は慈悲を乞うた。
 987,1,verb,合併する,,The two companies merged.,その2つの会社は合併した。
@@ -1464,6 +1533,7 @@
 1291,2,noun,通勤,,My commute takes about forty minutes each way.,私の通勤は片道約 40 分かかる。
 1292,1,noun,通勤者、通学者,,The train was full of commuters going to work.,電車は仕事に向かう通勤者でいっぱいだった。
 1293,1,adjective,比較の、比較による,,She wrote a comparative study of two school systems.,彼女は 2 つの学校制度の比較研究を書いた。
+1293,2,noun,（文法の）比較級,,"The word ""bigger"" is the comparative of ""big"" in English.",英語では、「bigger」は「big」の比較級だ。
 1294,1,noun,区画、収納部分,,Put your bag in the compartment above your seat.,かばんは座席の上の収納部分に入れてください。
 1295,1,adjective,互換性のある、両立できる,,This printer is compatible with most computers.,このプリンターはほとんどのコンピューターと互換性がある。
 1296,1,noun,能力、力量,,The course develops students' competence in writing.,その講座は学生の文章を書く能力を伸ばす。
@@ -1671,6 +1741,7 @@
 1486,1,adverb,階下へ、階下で,,He went downstairs to answer the door.,彼は玄関に出るために階下へ下りた。
 1487,1,adverb,中心街へ、中心街で,,Let's take the bus downtown and have lunch.,バスで中心街へ行って昼食をとろう。
 1487,2,adjective,中心街の,,Our downtown office is close to the main station.,私たちの中心街のオフィスは主要駅に近い。
+1487,3,noun,中心街,,Downtown is always crowded on weekends.,中心街は、週末はいつも混んでいる。
 1488,1,noun,景気の下降、低迷,,Many shops closed during the economic downturn.,景気の低迷の間に多くの店が閉店した。
 1489,1,adverb,大幅に、劇的に,,The new road drastically reduced travel time.,新しい道路は移動時間を大幅に短縮した。
 1490,1,noun,欠点、不利な点,,The main drawback of this phone is its weight.,この電話の主な欠点は重さだ。
@@ -1696,6 +1767,7 @@
 1505,1,noun,有効性、効果,,We tested the effectiveness of the new advertisement.,私たちは新しい広告の効果を調べた。
 1506,1,adverb,効率よく、能率的に,,The new system helps us work more efficiently.,新しいシステムのおかげで、私たちはより効率よく働ける。
 1507,1,adjective,弾力のある、弾性の,,Rubber is elastic and returns to its original shape.,ゴムは弾力があり、元の形に戻る。
+1507,2,noun,（服などの）ゴム、ゴムひも,,The elastic in these socks is loose.,この靴下のゴムは、ゆるんでいる。
 1508,1,noun,弾力性、弾性,,Rubber returns to its shape because of its elasticity.,ゴムは弾性があるので元の形に戻る。
 1509,1,adjective,電気の、電気に関する,,The lights went out because of an electrical problem.,電気の問題で明かりが消えた。
 1510,1,noun,電気技師、電気工事士,,We called an electrician to fix the broken light.,私たちは壊れた照明を直すために電気工事士を呼んだ。
@@ -1826,6 +1898,7 @@
 1628,1,noun,周辺、外れ,,They live on the northern fringe of the city.,彼らは市の北の外れに住んでいる。
 1629,1,verb,いらいらさせる,,Long waits on the phone frustrate many customers.,電話で長く待たされることは、多くの客をいらいらさせる。
 1630,1,verb,油で揚げる、炒める,,Fry the onions in a little oil until they turn brown.,玉ねぎを少量の油で茶色になるまで炒めなさい。
+1630,2,noun,（複数で）フライドポテト,,I'd like a burger and some fries.,ハンバーガーとフライドポテトをください。
 1631,1,adverb,根本的に、基本的に,,The internet has fundamentally changed how we communicate.,インターネットは意思疎通の方法を根本的に変えた。
 1632,1,verb,資金を集める,,The students fundraise for the local hospital every year.,生徒たちは毎年、地元の病院のために資金を集める。
 1633,1,noun,菌類、真菌,,A mushroom is a kind of fungus.,キノコは菌類の一種だ。
@@ -1926,7 +1999,8 @@
 1721,1,noun,身分証明書,,Visitors must show identification at the gate.,訪問者は門で身分証明書を見せなければならない。
 1722,1,adjective,非論理的な,,His argument was illogical and convinced nobody.,彼の主張は非論理的で、誰も納得させられなかった。
 1723,1,adjective,せっかちな、いらいらした,,The customers grew impatient in the long line.,客たちは長い列でいらいらしてきた。
-1724,1,adjective,絶対に必要な,,It is imperative that we meet the deadline.,締め切りを守ることが絶対に必要だ。
+1724,1,adjective,絶対に必要な,命令のように、従うしかない,It is imperative that we meet the deadline.,締め切りを守ることが絶対に必要だ。
+1724,2,noun,（文法の）命令文、命令形,相手に、命令として伝える文,An imperative usually starts with a verb.,命令文はふつう、動詞で始まる。
 1725,1,adverb,重要なことに,,"The plan is cheap and, more importantly, easy to carry out.",その計画は安く、さらに重要なことに、実行しやすい。
 1726,1,adjective,不適切な,,Jeans are inappropriate for a formal dinner.,正式な夕食会にジーンズは不適切だ。
 1727,1,noun,包含、含めること,,The inclusion of older data improved the study.,古いデータを含めることで研究は良くなった。
@@ -2015,9 +2089,11 @@
 1807,1,noun,ジェット機,,The jet flew high above the clouds.,そのジェット機は雲のはるか上を飛んだ。
 1808,1,noun,宝飾品、宝石類,,She keeps her jewelry in a small locked box.,彼女は宝飾品を鍵のかかる小箱にしまっている。
 1809,1,verb,ゆっくり走る,,I jog around the lake before breakfast to stay healthy.,私は健康のために朝食前に湖の周りをゆっくり走る。
+1809,2,noun,ジョギング,,I go for a jog before breakfast.,私は朝食の前にジョギングをする。
 1810,1,noun,報道、ジャーナリズム,,She studied journalism and now works for a newspaper.,彼女はジャーナリズムを学び、今は新聞社で働いている。
 1811,1,noun,ジュース、果汁,,I drink a glass of orange juice every morning.,私は毎朝オレンジジュースを 1 杯飲む。
 1812,1,adjective,下級の、若手の,,A junior employee usually works with an experienced manager.,若手の社員はたいてい経験豊かな上司と働く。
+1812,2,noun,（4 年制の）3 年生,,My sister is a junior in college.,姉は大学の 3 年生だ。
 1813,1,noun,がらくた,,We threw away the old junk in the garage.,私たちは車庫の古いがらくたを捨てた。
 1814,1,noun,正当化、正当な理由,,There is no justification for changing the data.,データを変えることに正当な理由はない。
 1815,1,noun,キーボード,,He spilled coffee on his computer keyboard.,彼はパソコンのキーボードにコーヒーをこぼした。
@@ -2337,6 +2413,7 @@
 2107,1,adjective,極地の、極の,,Polar ice is melting as the earth gets warmer.,地球が温暖化するにつれて極地の氷が解けている。
 2108,1,noun,棒、柱,,The flag was flying from a tall pole.,旗が高い柱の上ではためいていた。
 2109,1,verb,磨く,,He used a soft cloth to polish his shoes.,彼は柔らかい布を使って靴を磨いた。
+2109,2,noun,つや出し、磨き剤,,He put some polish on his shoes.,彼は靴につや出しを塗った。
 2110,1,adjective,礼儀正しい、丁寧な,,The hotel staff were polite and helpful.,ホテルの従業員は礼儀正しく親切だった。
 2111,1,adverb,政治的に,,The two countries are politically independent of each other.,その 2 つの国は互いに政治的に独立している。
 2112,1,verb,汚染する,,Plastic bags pollute rivers and oceans.,ビニール袋は川や海を汚染する。
@@ -2624,6 +2701,7 @@
 2378,1,noun,罪、罪悪,,Many religions teach that stealing is a sin.,多くの宗教は、盗みは罪だと教えている。
 2379,1,adverb,心から,,I sincerely apologize for the late reply.,返信が遅れたことを心からおわびします。
 2380,1,adjective,単数の、単数形の,,"The word ""mouse"" is singular, and ""mice"" is plural.",「mouse」という語は単数形で、「mice」は複数形だ。
+2380,2,noun,単数形,,"The word ""mouse"" is the singular of ""mice"" in English.",英語では、「mouse」は「mice」の単数形だ。
 2381,1,verb,スケートをする,,Children skate on the frozen lake in winter.,冬になると子どもたちは凍った湖でスケートをする。
 2381,2,noun,スケート靴,,One of my skates is too tight.,私のスケート靴の片方はきつすぎる。
 2382,1,noun,スケートボード,,He rides his skateboard in the park after school.,彼は放課後、公園でスケートボードに乗る。
@@ -2739,6 +2817,7 @@
 2484,1,noun,監督者、上司,,Ask your supervisor before you take a day off.,休みを取る前に上司に聞きなさい。
 2485,1,adverb,聞くところでは,,This old house is supposedly over three hundred years old.,この古い家は、聞くところでは築 300 年を超えている。
 2486,1,verb,波乗りする、サーフィンをする,,She learned to surf on the big waves of the island.,彼女はその島の大波でサーフィンをすることを覚えた。
+2486,2,noun,（岸に）打ち寄せる波,,The surf is too rough for swimming today.,今日は打ち寄せる波が荒くて、泳げない。
 2487,1,noun,外科医,,The surgeon operated on his injured knee.,外科医は彼のけがをした膝を手術した。
 2488,1,adjective,外科の、手術の,,The surgical team worked for six hours to save him.,外科のチームは彼を救うために 6 時間働いた。
 2489,1,adjective,かかりやすい、影響を受けやすい,,Small children are susceptible to colds.,小さな子どもは風邪にかかりやすい。
@@ -3273,6 +3352,7 @@
 2893,1,noun,踊ること、ダンス,,My sister loves singing and dancing.,妹は歌うことと踊ることが大好きだ。
 2894,1,adjective,暗い,光がなくて、よく見えない,It's dark in here. Turn on the light.,ここは暗いね。明かりをつけて。
 2894,2,adjective,（色が）濃い,光が少ない、黒に近い色の,She has a dark blue coat.,彼女は、濃い青のコートを持っている。
+2894,3,noun,暗やみ,光が、ほとんど無い所,My little brother is afraid of the dark.,弟は暗やみを怖がる。
 2895,1,noun,日付,1 年の中の、決まった「この日」,What's the date today?,今日の日付は何日ですか？
 2895,2,verb,〜と付き合う、交際する,日を決めて、2 人で何度も会う,They dated for two years before they married.,彼らは結婚する前に 2 年間付き合った。
 2895,3,noun,デート,日を決めて、2 人で会うこと,They went on a date last night.,彼らは昨夜、デートに出かけた。
@@ -3280,6 +3360,7 @@
 2897,1,noun,日、1 日,明るい間と夜を、合わせた長さ,There are seven days in a week.,1 週間は 7 日ある。
 2897,2,noun,昼、昼間,太陽が出て、明るい間,Cats often sleep during the day.,猫は、よく昼間に眠っている。
 2898,1,adjective,親愛なる、大切な,,She is a dear friend of mine.,彼女は私の大切な友人だ。
+2898,2,noun,（親しい呼びかけで）ねえ、あなた,,"Don't worry, dear. Everything will be fine.",ねえ、心配しないで。全部うまくいくよ。
 2899,1,noun,12 月,,Christmas is on December 25.,クリスマスは 12 月 25 日だ。
 2900,1,verb,説明する、（特徴を）述べる,,Can you describe the man you saw?,あなたが見た男性の特徴を述べてくれますか？
 2901,1,noun,デザイン、設計,,I like the simple design of this chair.,このいすのシンプルなデザインが好きだ。
@@ -3470,6 +3551,7 @@
 3018,1,adjective,よい、上手な,目的に、よく合っている,This is a good restaurant for families.,ここは家族連れによいレストランだ。
 3018,2,adjective,行儀のよい、いい子の,その場に合った、ふるまいをする,Be good while your mother is out.,お母さんが出かけている間、いい子にしていて。
 3018,3,adjective,有効な、使える,決まりに合っていて、使える,This ticket is good for two days.,この切符は、2 日間有効だ。
+3018,4,noun,（〜の）ため、利益,その人に、よく合った結果,I'm telling you this for your own good.,あなたのためを思って言っているんだ。
 3019,1,noun,成績、学年,学校で上る段。できばえの段,I got a good grade on my English test.,英語のテストでよい成績を取った。
 3019,2,verb,採点する、等級を付ける,できばえが、どの段かを決める,The teacher is grading our tests.,先生は私たちのテストを採点している。
 3020,1,noun,文法,,English grammar is sometimes difficult.,英語の文法は時々難しい。
@@ -3562,6 +3644,7 @@
 3078,1,noun,氷,,Would you like some ice in your juice?,ジュースに氷を入れましょうか？
 3079,1,noun,考え、アイデア,,That's a good idea. Let's try it.,それはよい考えだ。やってみよう。
 3080,1,adjective,理想的な,,This quiet park is ideal for a picnic.,この静かな公園はピクニックに理想的だ。
+3080,2,noun,理想,,World peace is an ideal we all share.,世界の平和は、私たちみんなが持つ理想だ。
 3081,1,conjunction,もし〜なら,起こるか、まだ分からないことを言う,"If it rains, we will stay home.",もし雨が降ったら、私たちは家にいる。
 3081,2,conjunction,〜かどうか,はいか、いいえか、分からない,Ask her if she wants some tea.,彼女に、お茶が欲しいかどうか聞いて。
 3082,1,verb,想像する,,Imagine you are on a beautiful island.,美しい島にいると想像してみて。
@@ -3574,6 +3657,7 @@
 3085,1,noun,情報,,You can find more information on our website.,もっと多くの情報を私たちのウェブサイトで見られます。
 3086,1,preposition,〜の中に、〜の内側に,,There is a letter inside the box.,箱の中に手紙がある。
 3086,2,adverb,中へ、屋内で,,It's raining. Let's go inside.,雨だ。中へ入ろう。
+3086,3,noun,内側、内部,,The inside of the box was red.,箱の内側は赤かった。
 3087,1,adjective,興味がある,,I'm interested in Japanese history.,私は日本の歴史に興味がある。
 3088,1,adjective,おもしろい、興味深い,,I read an interesting book about whales.,私はクジラについてのおもしろい本を読んだ。
 3089,1,noun,面接、インタビュー,,I have a job interview tomorrow morning.,明日の朝、仕事の面接がある。
@@ -3594,6 +3678,7 @@
 3100,1,verb,跳ぶ、跳びはねる,足で、ぴょんと跳び上がる,My cat can jump onto the table.,うちの猫はテーブルに跳び乗れる。
 3100,2,verb,（値段などが）急に上がる,値段が、ぴょんと跳び上がる,The price of eggs may jump next month.,来月、卵の値段が急に上がるかもしれない。
 3100,3,verb,びくっとする,驚いて、体が跳び上がる,The noise outside made me jump.,外の物音に、びくっとした。
+3100,4,noun,跳ぶこと、ジャンプ,足で、ぴょんと跳び上がること,His best jump was over two meters.,彼のいちばんのジャンプは、2 メートルを超えた。
 3101,1,noun,6 月,,It rains a lot here in June.,ここは 6 月に雨がたくさん降る。
 3102,1,adverb,ちょうど、たった今,時や量が、ぴったり合う,The bus has just left the station.,バスはたった今、駅を出たところだ。
 3102,2,adverb,ただ〜だけ,ぴったりそれだけ、ほかは無い,I'm not sick. I'm just tired.,病気ではない。ただ疲れているだけだ。
@@ -3605,6 +3690,7 @@
 3104,2,adjective,重要な,それが無いと、先が開かない,Sleep is a key part of good health.,睡眠は健康の重要な部分だ。
 3104,3,noun,（成功などの）秘けつ、手がかり,うまくいく道を、開けるもの,Practice is the key to good English.,練習が、英語が上手になる秘けつだ。
 3105,1,verb,蹴る,,Kick the ball to me!,ボールを私のほうに蹴って。
+3105,2,noun,蹴ること、キック,,He gave the ball a hard kick.,彼はボールを思い切りキックした。
 3106,1,noun,子ども,はね回る、元気な子,The kids are playing in the park.,子どもたちが公園で遊んでいる。
 3106,2,verb,冗談を言う、からかう,相手を、子ども扱いしてからかう,You won a car? Are you kidding?,車が当たったの？冗談を言っているの？
 3107,1,verb,殺す、枯らす,,Too much water can kill a plant.,水をやりすぎると植物を枯らすことがある。
@@ -3626,15 +3712,18 @@
 3120,3,adjective,終わりごろの,その月や年が、だいぶ過ぎた,We visit my grandmother in late August.,私たちは、8 月の終わりごろに祖母を訪ねる。
 3121,1,adverb,あとで,,I'm busy now. Can I call you later?,今は忙しいんだ。あとで電話してもいい？
 3122,1,verb,笑う,,His funny stories always make us laugh.,彼のおかしな話は、いつも私たちを笑わせる。
+3122,2,noun,笑い、笑い声,,She has a loud laugh.,彼女は笑い声が大きい。
 3123,1,adjective,怠け者の、怠惰な,,He is lazy and never cleans his room.,彼は怠け者で、部屋を全く掃除しない。
 3124,1,noun,リーダー、指導者,,Our team needs a strong leader.,私たちのチームには強いリーダーが必要だ。
 3125,1,verb,学ぶ、習う,,I want to learn how to swim.,私は泳ぎ方を習いたい。
 3126,1,verb,出発する、去る,場所を、そのままにして離れる,I leave home at seven every morning.,私は毎朝 7 時に家を出発する。
 3126,2,verb,置いていく、残す,物を、そのままにして離れる,Don't leave your bag on the train.,電車にかばんを置いていかないでね。
 3126,3,verb,（〜の）ままにしておく,今の様子を、変えずに離れる,Please leave the window open.,窓は、開けたままにしておいてください。
+3126,4,noun,休暇、休み,別の語,She is on sick leave this week.,彼女は今週、病気で休みを取っている。
 3127,1,adjective,左の,右と、反対の側にある,She writes with her left hand.,彼女は左の手で字を書く。
 3127,2,adverb,左へ,右と、反対の側へ向かって,Turn left at the next corner.,次の角を左へ曲がって。
 3127,3,adjective,残っている,別の語,There is no milk left in the bottle.,瓶に、牛乳は残っていない。
+3127,4,noun,左、左側,右と、反対の側のこと,The bank is on your left.,銀行はあなたの左側にあります。
 3128,1,noun,脚,,He broke his leg and can't walk.,彼は脚を折って歩けない。
 3129,1,noun,授業、レッスン,,I have a piano lesson every Friday.,私は毎週金曜日にピアノのレッスンがある。
 3130,1,verb,〜させてやる、許す,,My parents let me stay up late.,両親は私に夜更かしさせてくれる。
@@ -3671,6 +3760,8 @@
 3146,1,adjective,長い,,She has long black hair.,彼女は長い黒髪をしている。
 3147,1,verb,見る,見たい物に、目を向ける,Look at that beautiful bird!,あのきれいな鳥を見て。
 3147,2,verb,〜に見える,目を向けると、そう見える,You look tired. Are you OK?,疲れているように見えるよ。大丈夫？
+3147,3,noun,（ちょっと）見ること,目を、さっと向けること,Can I have a look at your photos?,あなたの写真を、ちょっと見てもいい？
+3147,4,noun,顔つき、見た目,目を向けたとき、見える様子,She had a sad look on her face.,彼女は悲しそうな顔つきをしていた。
 3148,1,noun,たくさん,大きな、ひとまとまりの量,She has a lot of friends.,彼女には友達がたくさんいる。
 3148,2,noun,（土地の）一区画、敷地,土地を分けた、ひとまとまり,They are building a house on that lot.,彼らは、あの敷地に家を建てている。
 3149,1,verb,愛する、大好きである,,I love my family very much.,私は家族をとても愛している。
@@ -3701,6 +3792,7 @@
 3167,1,verb,意味する,言葉が、その思いを伝える,What does this word mean?,この単語は何を意味するの？
 3167,2,adjective,意地の悪い,別の語,Don't be mean to your little brother.,弟に意地の悪いことをしてはいけない。
 3167,3,verb,〜するつもりである,そうしようと、心の中で思う,I'm sorry. I didn't mean to hurt you.,ごめん。傷つけるつもりはなかった。
+3167,4,noun,平均（値）,別の語,"The mean of 2, 4, and 9 is 5.",2 と 4 と 9 の平均は 5 だ。
 3168,1,noun,肉,,She eats fish but not meat.,彼女は魚は食べるが肉は食べない。
 3169,1,noun,薬,,Take this medicine after dinner.,夕食の後にこの薬を飲んで。
 3170,1,verb,会う,人と人が、顔を合わせて出会う,Let's meet in front of the station.,駅の前で会おう。
@@ -3739,6 +3831,7 @@
 3194,1,verb,動く、動かす,体や物を、今ある所から動かす,Don't move. There is a bee on you.,動かないで。あなたにハチが止まっている。
 3194,2,verb,引っ越す,住まいを、今ある所から移す,We will move to a new house in spring.,私たちは春に新しい家へ引っ越す。
 3194,3,verb,感動させる,静かな心を、揺り動かす,Her story moved everyone.,彼女の話は、みんなを感動させた。
+3194,4,noun,行動、（次の）一手,今ある所から、次へ動くこと,That was a smart move.,それは賢い一手だった。
 3195,1,noun,映画,,Let's go to see a movie tonight.,今夜、映画を見に行こう。
 3196,1,noun,〜さん、〜先生（男性）,,Mr. Brown is our new English teacher.,ブラウン先生は私たちの新しい英語の先生だ。
 3197,1,noun,〜さん（結婚している女性）,,Mrs. White and her husband live next door.,ホワイトさんと夫は隣に住んでいる。
@@ -3808,6 +3901,7 @@
 3241,1,adverb,外へ、外に,,Let's go out and play in the snow.,外へ出て雪の中で遊ぼう。
 3242,1,adverb,外で、外に,,"It's raining, so we can't play outside.",雨が降っているから外で遊べない。
 3242,2,preposition,〜の外に,,A taxi is waiting outside the hotel.,タクシーがホテルの外で待っている。
+3242,3,noun,外側、外,,The outside of the house needs new paint.,その家の外側は、ペンキを塗り直す必要がある。
 3243,1,preposition,〜の上に、〜を越えて,海や山の上を、越えていく,The plane is flying over the sea.,飛行機が海の上を飛んでいる。
 3243,2,adverb,終わって,終わりの線を、もう越えた,The game is over. Let's go home.,試合は終わった。家に帰ろう。
 3243,3,preposition,〜より多く,その数の上を、越える,There were over one hundred people at the party.,パーティーには、100 人より多くの人がいた。
@@ -3851,11 +3945,13 @@
 3269,1,noun,ピアノ,,She plays the piano after school.,彼女は放課後にピアノを弾く。
 3270,1,verb,選ぶ,多くの中から、1 つつまみ取る,"Pick a card, but don't show it to me.",カードを 1 枚選んで、でも私には見せないで。
 3270,2,verb,摘む、もぐ,実や花を、指先でつまみ取る,We picked apples from the tree.,私たちは木からリンゴをもいだ。
+3270,3,noun,選んだもの、おすすめ,多くの中から、つまみ取った 1 つ,This book is my top pick for summer.,この本は、夏に読むならいちばんのおすすめだ。
 3271,1,noun,絵、写真,,My daughter drew a picture of our cat.,娘がうちの猫の絵を描いた。
 3272,1,noun,1 つ、1 切れ,大きい物から取った、1 つ,Would you like a piece of cake?,ケーキを 1 切れいかが？
 3272,2,noun,（音楽・美術などの）作品、曲,作った物の中の、1 つ,She played a short piece on the piano.,彼女はピアノで、短い曲を弾いた。
 3273,1,noun,豚,,The farmer has ten pigs and some cows.,その農家は豚を 10 頭と牛を何頭か飼っている。
 3274,1,adjective,ピンク色の,,She was wearing a pretty pink dress.,彼女はかわいいピンク色のドレスを着ていた。
+3274,2,noun,ピンク色,,Pink is my sister's favorite color.,ピンク色は、妹がいちばん好きな色だ。
 3275,1,noun,場所,人や物が、決まって収まる所,This beach is my favorite place.,この海辺は私の大好きな場所だ。
 3275,2,verb,（きちんと）置く,物を、収まる所に入れる,Please place your bags on the table.,かばんは、テーブルの上に置いてください。
 3275,3,noun,順位、〜位,並びの中で、収まった所,Our school took second place.,私たちの学校は、2 位になった。
@@ -3906,6 +4002,7 @@
 3300,1,adjective,紫色の,,She likes purple flowers best.,彼女は紫色の花がいちばん好きだ。
 3300,2,noun,紫色,,Mix red and blue to make purple.,赤と青を混ぜて紫色を作って。
 3301,1,verb,押す,,Push the button to open the door.,ドアを開けるにはボタンを押して。
+3301,2,noun,押すこと、ひと押し,,Give the door a hard push.,ドアを強くひと押しして。
 3302,1,verb,置く、入れる,かばんや箱を、その場所へ動かす,Put your bag on the chair.,かばんを椅子の上に置いて。
 3302,2,verb,書く、記入する,字を、その場所に置く,Put your name at the top of the page.,ページのいちばん上に、名前を書いて。
 3303,1,noun,4 分の 1,全体を、四つに分けた一つ,I ate a quarter of the pizza.,私はピザの 4 分の 1 を食べた。
@@ -3915,6 +4012,7 @@
 3304,1,noun,質問、問題,,Can I ask you a question?,質問をしてもいいですか？
 3305,1,adverb,速く、急いで,,He ate breakfast quickly and ran to school.,彼は急いで朝食を食べて、学校へ走っていった。
 3306,1,adjective,静かな,,Please be quiet in the library.,図書館では静かにしてください。
+3306,2,noun,静けさ,,I love the quiet of the early morning.,私は早朝の静けさが大好きだ。
 3307,1,noun,ウサギ,,The rabbit is eating a carrot.,ウサギがニンジンを食べている。
 3308,1,noun,ラジオ,,I listen to the news on the radio.,私はラジオでニュースを聞く。
 3309,1,noun,雨,,We stayed home because of the rain.,雨のため、私たちは家にいた。
@@ -3965,6 +4063,7 @@
 3337,2,verb,経営する,店や会社を、動かし続ける,My aunt runs a small restaurant.,おばは小さなレストランを経営している。
 3337,3,verb,流れる,水が、動き続ける,The river runs through the town.,その川は、町の中を流れている。
 3337,4,verb,動く、作動する,機械が、動き続ける,The engine is still running.,エンジンは、まだ動いている。
+3337,5,noun,走ること、ランニング,足で、しばらく動き続けること,I go for a run every morning.,私は毎朝、ランニングに行く。
 3338,1,adjective,悲しい,,I was sad when my dog died.,犬が死んだとき、私は悲しかった。
 3339,1,noun,船員、水兵,,The sailor worked on a big ship.,その船員は大きな船で働いていた。
 3340,1,noun,販売、特売,,These shoes were cheap because of the sale.,特売だったので、この靴は安かった。
@@ -3976,6 +4075,7 @@
 3344,1,noun,のこぎり,,He cut the wood with a saw.,彼はのこぎりで木を切った。
 3345,1,verb,言う,口から、言葉を外に出す,What did you say? I can't hear you.,何て言ったの？聞こえないよ。
 3345,2,verb,〜と書いてある,看板や紙が、言葉を外に出す,The sign says the shop is closed.,看板に、店は閉まっていると書いてある。
+3345,3,noun,発言権、意見を言う機会,自分の言葉を、外に出す機会,Everyone should have a say in the plan.,その計画には、だれもが発言権を持つべきだ。
 3346,1,noun,学校,,I walk to school with my friends.,私は友達と歩いて学校へ行く。
 3347,1,noun,科学、理科,,We learned about the stars in science class.,私たちは理科の授業で星について学んだ。
 3348,1,noun,科学者,,The scientist studies fish in the deep sea.,その科学者は深い海の魚を研究している。
@@ -4001,6 +4101,7 @@
 3358,5,noun,（数学の）集合,決まりに合う数を、そろえた一組,This set has five numbers in it.,この集合には、5 つの数が入っている。
 3359,1,verb,振る、揺れる,物を細かく動かす。家が細かく動く,Shake the bottle before you open it.,開ける前に瓶を振って。
 3359,2,verb,震える,寒さや怖さで、体が細かく動く,His hands were shaking with cold.,彼の手は、寒さで震えていた。
+3359,3,noun,（飲み物の）シェイク,牛乳などを、何度も振って作る飲み物,"I'd like a chocolate shake, please.",チョコレートのシェイクをください。
 3360,1,verb,分け合う、共有する,1 つのものを、みんなで持つ,I share a room with my sister.,私は姉と部屋を共有している。
 3360,2,verb,（考え・情報を）話す、伝える,頭の中のことを、分けて渡す,Please share your ideas with the class.,クラスのみんなに、あなたの考えを話してください。
 3360,3,noun,分け前、（自分の）分,切り分けた、自分の分,He ate his share of the cake.,彼は、ケーキの自分の分を食べた。
@@ -4016,6 +4117,7 @@
 3368,1,adjective,短い,先まで、長さが届かない,She has short brown hair.,彼女は短い茶色の髪をしている。
 3368,2,adjective,背の低い,上まで、高さが届かない,"He is short, but he plays basketball well.",彼は背が低いが、バスケットボールがうまい。
 3368,3,adjective,足りない、不足した,要る分まで、届かない,I'm short of money this month.,今月は、お金が足りない。
+3368,4,noun,（複数で）半ズボン、短パン,足首まで、長さが届かないズボン,He was wearing shorts and a T-shirt.,彼は半ズボンと T シャツを身に着けていた。
 3369,1,noun,肩,,She had a bag on her shoulder.,彼女は肩にかばんをかけていた。
 3370,1,verb,見せる,物を、相手に見えるように出す,Can you show me your new bike?,新しい自転車を見せてくれる？
 3370,2,noun,ショー、番組,大勢の人に、見えるようにしたもの,We enjoyed the animal show at the zoo.,私たちは動物園で動物のショーを楽しんだ。
@@ -4134,7 +4236,9 @@
 3439,1,noun,驚き、思いがけないこと,,Don't tell her about the party. It's a surprise.,彼女にパーティーのことを言わないで。驚かせたいから。
 3439,2,verb,驚かせる,,The news will surprise everyone.,その知らせはみんなを驚かせるだろう。
 3440,1,adjective,甘い,,This cake is too sweet for me.,このケーキは私には甘すぎる。
+3440,2,noun,あめ、甘い菓子（イギリス英語）,,My grandmother gave me a sweet.,祖母があめを 1 つくれた。
 3441,1,verb,泳ぐ,,"Fish can swim, but they can't walk.",魚は泳げるが歩けない。
+3441,2,noun,泳ぐこと、ひと泳ぎ,,Let's go for a swim before lunch.,昼ご飯の前に、ひと泳ぎしよう。
 3442,1,noun,水泳,,Swimming is good exercise for your body.,水泳は体にいい運動だ。
 3443,1,noun,プール,,The children jumped into the swimming pool.,子どもたちはプールに飛び込んだ。
 3444,1,noun,Tシャツ,,He was wearing jeans and a white T-shirt.,彼はジーンズに白いTシャツを着ていた。
@@ -4184,6 +4288,7 @@
 3473,2,preposition,（時間）〜の間ずっと,時の中を、端まで通り抜ける,It rained through the night.,雨は、夜の間ずっと降った。
 3473,3,preposition,（手段）〜を通して,人や物の中を、通って届く,I found this job through a friend.,私は、友だちを通してこの仕事を見つけた。
 3474,1,verb,投げる,,"Throw the ball to me, and I'll catch it.",ボールを私に投げて。捕るから。
+3474,2,noun,投げること、一投,,Her first throw hit the wall.,彼女の最初の一投は、壁に当たった。
 3475,1,noun,木曜日,,"Today is Thursday, so tomorrow is Friday.",今日は木曜日だから、明日は金曜日だ。
 3476,1,noun,切符、券,乗るときに見せる、小さな紙,I bought a train ticket to Osaka.,私は大阪行きの電車の切符を買った。
 3476,2,noun,違反切符,違反した車に貼る、小さな紙,He got a ticket for parking in the wrong place.,彼は、とめてはいけない場所に車をとめて、違反切符を切られた。
@@ -4285,6 +4390,7 @@
 3536,1,noun,週末,,I don't work on the weekend.,私は週末は働かない。
 3537,1,verb,歓迎する、迎える,,We welcome new students every spring.,私たちは毎年春に新入生を歓迎する。
 3537,2,adjective,歓迎される,,You are always welcome at our house.,うちではあなたはいつでも歓迎されるよ。
+3537,3,noun,歓迎,,They gave us a warm welcome.,彼らは私たちを温かく歓迎してくれた。
 3538,1,adverb,上手に、よく,することが、望みどおりに進む,My sister plays the piano very well.,姉はピアノをとても上手に弾く。
 3538,2,adjective,体調がよい、元気な,体が、望みどおりのいい具合,I don't feel well today.,今日は体調がよくない。
 3539,1,noun,車輪,地面の上を、回って進む輪,A bike has two wheels.,自転車には車輪が 2 つある。
@@ -4729,8 +4835,9 @@
 3862,1,verb,（気持ちなどを）表す,心の中を、はっきり外へ出す,He finds it hard to express his feelings.,彼は自分の気持ちを表すのが苦手だ。
 3862,2,noun,急行列車,行き先をはっきり決めて、急ぐ列車,Take the express to get there faster.,早く着くには急行列車に乗って。
 3863,1,noun,表情、表現,,She had a sad expression on her face.,彼女は悲しい表情をしていた。
-3864,1,adjective,余分の、追加の,,Take an extra sweater because it may get cold.,寒くなるかもしれないから、余分のセーターを持っていって。
-3864,2,adverb,余分に、追加で,,You have to pay extra for a bigger room.,広い部屋には追加で払わなければならない。
+3864,1,adjective,余分の、追加の,決まった分の、外に足した,Take an extra sweater because it may get cold.,寒くなるかもしれないから、余分のセーターを持っていって。
+3864,2,adverb,余分に、追加で,決まった分の、外に足して,You have to pay extra for a bigger room.,広い部屋には追加で払わなければならない。
+3864,3,noun,（映画などの）エキストラ,主な役の外にいる、その他の人,She was an extra in a famous movie.,彼女は有名な映画にエキストラで出た。
 3865,1,adverb,極めて、とても,,It is extremely cold in the mountains today.,今日の山は極めて寒い。
 3866,1,noun,事実,,It is a fact that the earth is round.,地球が丸いというのは事実だ。
 3867,1,verb,失敗する、（試験に）落ちる,合格や成功に、届かない,"If you don't study, you will fail the test.",勉強しないと試験に落ちるよ。
@@ -4773,6 +4880,7 @@
 3889,1,noun,漁師、釣り人,,The fisherman goes out to sea at four.,その漁師は 4 時に海へ出る。
 3890,1,verb,（大きさが）合う,服や靴が、体にぴったり合う,These shoes don't fit me anymore.,この靴はもう私の足に合わない。
 3890,2,adjective,体の調子がよい、健康な,体が、動くのにぴったりの様子,I swim every day to keep fit.,私は健康でいるために毎日泳ぐ。
+3890,3,noun,（服などの）合い具合,体に、どれだけぴったり合うか,These jeans are a perfect fit.,このジーンズは、合い具合がちょうどいい。
 3891,1,verb,修理する、固定する,ぐらつく所を、しっかり留める,Can you fix my broken bike?,壊れた自転車を修理してくれる？
 3891,2,noun,解決策,困り事を、ぴたりと止める手,There is no quick fix for this problem.,この問題にすぐ効く解決策はない。
 3891,3,verb,（日時や値段を）決める,日や値段を、動かないように留める,Let's fix a date for our next meeting.,次の会議の日を決めよう。
@@ -4898,6 +5006,7 @@
 3987,1,verb,けがをさせる、傷つける,,Be careful not to injure your knee.,ひざにけがをしないように気をつけて。
 3988,1,adjective,内側の,,There is a small pocket on the inner side.,内側に小さなポケットがある。
 3989,1,adjective,即座の、即席の,,I got an instant reply to my email.,メールに即座の返事が来た。
+3989,2,noun,一瞬、瞬間,,"In an instant, the lights went out.",一瞬のうちに明かりが消えた。
 3990,1,adverb,その代わりに,,"There's no coffee, so let's have tea instead.",コーヒーがないから、代わりに紅茶を飲もう。
 3991,1,adjective,頭のよい、知能の高い,,Dolphins are very intelligent animals.,イルカはとても頭のよい動物だ。
 3992,1,noun,興味、関心,心が、そのこととつながる,He has a great interest in history.,彼は歴史に大きな興味を持っている。
@@ -4960,6 +5069,7 @@
 4031,2,adverb,低く,,The bird flew low over the water.,その鳥は水の上を低く飛んだ。
 4032,1,adverb,幸運にも、運よく,,"Luckily, nobody was hurt in the accident.",幸運にも、その事故でけがをした人はいなかった。
 4033,1,adjective,叙情的な、叙情詩の,,He writes short lyric poems about love.,彼は愛についての短い叙情的な詩を書く。
+4033,2,noun,（複数で）歌詞,,I can't remember the lyrics of that song.,その歌の歌詞が思い出せない。
 4034,1,adjective,怒った、頭がおかしい,,My mom was mad at me for being late.,遅刻したので、母は私に怒っていた。
 4035,1,noun,魔法、手品,,The old woman used magic to help the prince.,そのおばあさんは魔法を使って王子を助けた。
 4035,2,adjective,魔法の,,The girl found a magic ring in the forest.,女の子は森で魔法の指輪を見つけた。
@@ -5024,6 +5134,7 @@
 4081,1,noun,国、国民,,The whole nation watched the game on TV.,国中の人がテレビでその試合を見た。
 4082,1,adjective,国の、国民の,,Baseball is popular as a national sport here.,ここでは野球が国民的なスポーツとして人気だ。
 4083,1,adjective,生まれた土地の、母国の,,English is not my native language.,英語は私の母国語ではない。
+4083,2,noun,（その土地の）生まれの人,,He is a native of this town.,彼は、この町の生まれだ。
 4084,1,adjective,自然の、当然の,手を加えない、生まれたまま。だから当然,The cloth has a natural color.,その布は自然な色をしている。
 4084,2,adjective,生まれつきの,生まれたときから、持っている,She has a natural talent for music.,彼女には、生まれつきの音楽の才能がある。
 4085,1,noun,自然,人の手が入らない、生まれたままの世界,I love walking in the woods and enjoying nature.,森を歩いて自然を楽しむのが大好きだ。
@@ -5064,6 +5175,7 @@
 4110,1,noun,機会、チャンス,,This job is a great opportunity for you.,この仕事はあなたにとってすばらしい機会だ。
 4111,1,adjective,反対の、向かい側の,,He walked away in the opposite direction.,彼は反対の方向へ歩いていった。
 4111,2,preposition,〜の向かいに,,There is a bakery opposite the station.,駅の向かいにパン屋がある。
+4111,3,noun,反対のもの、逆,,Hot is the opposite of cold.,「暑い」は「寒い」の反対だ。
 4112,1,adjective,整理された、手際のよい,,Her desk is always clean and organized.,彼女の机はいつもきれいで整理されている。
 4113,1,adjective,もとの、最初の、独創的な,始まりの。まねせず、自分が始めた,The original color of the house was white.,その家のもとの色は白だった。
 4113,2,noun,原物、原本,写しの、始まりになった物,This is a copy. The original is in Paris.,これは複製だ。原物はパリにある。
@@ -5128,6 +5240,7 @@
 4158,1,adjective,心地よい、感じのよい,,The garden has a pleasing mix of colors.,その庭は色の組み合わせが心地よい。
 4159,1,noun,たくさん、十分な量,,Don't hurry. We have plenty of time.,急がないで。時間はたくさんある。
 4160,1,preposition,〜を足した、〜に加えて,,Two plus three is five.,2 足す 3 は 5 だ。
+4160,2,noun,よい点、プラス,,Experience with children is a plus.,子どもと接した経験はプラスになる。
 4161,1,noun,警察,,Call the police if you see a thief.,泥棒を見たら警察を呼びなさい。
 4162,1,noun,警察官,,A police officer helped me find my wallet.,警察官が財布を探すのを手伝ってくれた。
 4163,1,noun,警察署,,I took the lost bag to the police station.,私は落とし物のかばんを警察署へ届けた。
@@ -5237,6 +5350,7 @@
 4240,1,adverb,おおよそ、だいたい,,The trip takes roughly three hours.,その移動にはおおよそ 3 時間かかる。
 4241,1,adjective,丸い,かどが無く、ぐるっと丸い,We sat at a round table.,私たちは丸いテーブルに着いた。
 4241,2,adverb,ぐるっと、回って,丸をかくように、回って,She turned round and smiled at me.,彼女はぐるっと振り返り、私にほほえんだ。
+4241,3,noun,（試合の）回戦、ラウンド,みんなが、ぐるっとひと回り戦う分,Our team lost in the second round.,私たちのチームは 2 回戦で負けた。
 4242,1,noun,環状交差点,,Turn left at the next roundabout.,次の環状交差点を左に曲がってください。
 4243,1,adjective,王の、王室の,,The royal family lives in this palace.,王室の一家はこの宮殿に住んでいる。
 4244,1,noun,ラグビー,,He plays rugby for the school team.,彼は学校のチームでラグビーをしている。
@@ -5317,6 +5431,7 @@
 4296,1,adjective,たった一つの,それ 1 つだけの,There was a single apple left in the basket.,かごにはたった一つのリンゴが残っていた。
 4296,2,adjective,独身の,結婚せず、1 人でいる,My uncle is still single and lives alone.,おじはまだ独身で、一人で暮らしている。
 4296,3,adjective,1 人用の,1 人だけで、使う,I'd like a single room for two nights.,1 人用の部屋を、2 泊お願いします。
+4296,4,noun,（曲の）シングル,1 曲だけで、売り出す物,The band's new single is very popular.,そのバンドの新しいシングルは大人気だ。
 4297,1,noun,流し台,使った水が、下へ流れる所,Please put the dirty dishes in the sink.,汚れた皿を流し台に置いてください。
 4297,2,verb,沈む,水の中を、下へ下りていく,"Wood floats, but stones sink in water.",木は浮くが、石は水に沈む。
 4298,1,noun,居間,,We watch TV together in the sitting room.,私たちは居間で一緒にテレビを見る。
@@ -5359,6 +5474,7 @@
 4327,2,noun,水のはねる音、水しぶき,,He jumped into the pool with a big splash.,彼は大きな水しぶきを上げてプールに飛び込んだ。
 4328,1,verb,分ける、割る,,Let's split the pizza into four pieces.,ピザを 4 つに分けよう。
 4328,2,adjective,割れた、裂けた,,My lip is split because the air is so dry.,空気がとても乾燥していて、唇が割れている。
+4328,3,noun,分裂、裂け目,,The argument caused a split in the band.,その口論が、バンドの分裂を引き起こした。
 4329,1,noun,スプーン,,I need a spoon to eat my soup.,スープを飲むのにスプーンが必要だ。
 4330,1,noun,スポーツセンター,,We play basketball at the sports center on Sundays.,私たちは日曜日にスポーツセンターでバスケットボールをする。
 4331,1,verb,広げる、広がる,たたんだ地図を、端まで広げる,Spread the map on the table so we can see it.,みんなが見られるように、地図をテーブルに広げて。
@@ -5438,6 +5554,7 @@
 4384,1,noun,（携帯の）メッセージ,,She sent me a text message to say she was late.,彼女は遅れると伝えるメッセージを携帯に送ってきた。
 4385,1,noun,泥棒,,A thief took my wallet on the train.,電車で泥棒に財布をとられた。
 4386,1,adjective,3 番目の,,March is the third month of the year.,3 月は一年の 3 番目の月だ。
+4386,2,noun,3 分の 1,,A third of the students walk to school.,生徒の 3 分の 1 は歩いて学校に行く。
 4387,1,conjunction,〜だけれども,,"Though it was raining, we went for a walk.",雨が降っていたけれども、私たちは散歩に行った。
 4387,2,adverb,（文の終わりで）でも、けれど,,"This bag is expensive. I like it, though.",このかばんは高い。でも気に入っている。
 4388,1,noun,考え,,Do you have any thoughts about my idea?,私の案について何か考えはある？
@@ -5446,6 +5563,7 @@
 4390,1,noun,タイツ,,She wore black tights under her skirt.,彼女はスカートの下に黒いタイツをはいていた。
 4391,1,preposition,〜まで,,The shop is open till nine at night.,その店は夜 9 時まで開いている。
 4391,2,conjunction,〜するまで,,Wait here till I come back.,私が戻るまでここで待って。
+4391,3,noun,（店の）レジ（イギリス英語）,別の語,Please pay at the till.,レジでお支払いください。
 4392,1,noun,こつ、助言,そっと手渡してもらう、役立つ話,He gave me some useful tips for learning English.,彼は英語を学ぶのに役立つこつを教えてくれた。
 4392,2,noun,チップ,お礼に、そっと手渡すお金,We left a tip for the kind waiter.,私たちは親切なウェイターにチップを置いた。
 4393,1,noun,題名,本や絵の、上に付ける名前,I can't remember the title of that book.,あの本の題名が思い出せない。
@@ -5495,6 +5613,7 @@
 4427,1,noun,単位、（教科書の）単元,,A meter is a unit of length.,メートルは長さの単位だ。
 4428,1,noun,大学,,My brother is studying science at university.,兄は大学で科学を学んでいる。
 4429,1,adjective,知られていない、未知の,,The name of the writer is still unknown.,その作者の名前は今も知られていない。
+4429,2,noun,未知のもの,,Many people are afraid of the unknown.,多くの人は未知のものを怖がる。
 4430,1,preposition,〜と違って,,"Unlike my sister, I don't like sweet food.",姉と違って、私は甘い物が好きではない。
 4430,2,adjective,似ていない,,The two brothers are quite unlike in character.,その二人の兄弟は性格がまったく似ていない。
 4431,1,adjective,珍しい、ふつうでない,,It's unusual to see snow here in April.,ここで 4 月に雪を見るのは珍しい。
@@ -5699,12 +5818,14 @@
 4596,1,adjective,苦い,,This coffee is too bitter without sugar.,このコーヒーは砂糖なしでは苦すぎる。
 4597,1,verb,祝福する、神の恵みを祈る,,The priest will bless the new baby on Sunday.,日曜日に司祭が生まれた赤ちゃんを祝福する。
 4598,1,noun,祝福、ありがたいもの,,Good health is a blessing.,健康はありがたいものだ。
-4599,1,adjective,目の見えない,,The dog helps the blind man cross the street.,その犬は目の見えない男性が通りを渡るのを助ける。
+4599,1,adjective,目の見えない,目に、光が入ってこない,The dog helps the blind man cross the street.,その犬は目の見えない男性が通りを渡るのを助ける。
+4599,2,noun,（窓の）ブラインド、日よけ,窓から、光が入らないようにする物,"Could you close the blind, please?",ブラインドを閉めてもらえますか？
 4600,1,noun,ブログ,,She writes about her travels on her blog.,彼女は自分のブログに旅のことを書いている。
 4601,1,noun,ブロガー,,The food blogger posts photos of a new cafe every week.,その食べ物のブロガーは毎週新しいカフェの写真を載せる。
 4602,1,verb,（恥ずかしくて）顔を赤くする,,I blush when people say nice things about me.,人にほめられると、私は顔を赤くしてしまう。
 4602,2,noun,顔が赤くなること,,A blush came to his face when she smiled at him.,彼女がほほえみかけると、彼の顔が赤くなった。
 4603,1,verb,自慢する,,He loves to boast about his expensive car.,彼は自分の高い車を自慢するのが大好きだ。
+4603,2,noun,自慢、自慢話,,His boast turned out to be true.,彼の自慢話は、本当だと分かった。
 4604,1,adverb,大胆に,,She boldly asked the famous actor for a photo.,彼女は大胆にもその有名な俳優に写真を頼んだ。
 4605,1,noun,爆弾,,They found an old bomb from the war under the ground.,地面の下から戦争中の古い爆弾が見つかった。
 4605,2,verb,爆撃する,,The planes flew over to bomb the bridge.,飛行機が橋を爆撃するために飛んできた。
@@ -5745,6 +5866,7 @@
 4637,1,noun,（家に入る）泥棒、空き巣,,A burglar broke into our house while we were away.,留守の間に、泥棒がうちに押し入った。
 4638,1,adjective,燃えている,,Smoke came out of the burning building.,燃えている建物から煙が出ていた。
 4639,1,verb,破裂する、破裂させる,,The balloon will burst if you put in too much air.,空気を入れすぎると、風船は破裂する。
+4639,2,noun,突然わき起こること,,We heard a burst of laughter next door.,隣で突然わき起こる笑い声が聞こえた。
 4640,1,verb,（くだけて）壊す,,Don't kick the door or you'll bust it.,ドアを蹴らないで。壊してしまうよ。
 4641,1,noun,肉屋（の人）,,I bought some fresh beef from the butcher.,私は肉屋で新鮮な牛肉を買った。
 4641,2,verb,（食肉用に）解体する,,The farmers butcher their own pigs for meat.,その農家の人たちは、肉にするために自分の豚を解体する。
@@ -5802,6 +5924,7 @@
 4685,1,noun,合唱団、聖歌隊,,She sings in the church choir every Sunday.,彼女は毎週日曜日、教会の聖歌隊で歌う。
 4686,1,verb,のどを詰まらせる、息が詰まる,,"Eat slowly, or you might choke on your food.",ゆっくり食べないと、食べ物でのどを詰まらせるかもしれない。
 4687,1,adjective,キリスト教の,,Christmas is an important Christian holiday.,クリスマスは大切なキリスト教の祝日だ。
+4687,2,noun,キリスト教徒,,She is a Christian and goes to church every Sunday.,彼女はキリスト教徒で、毎週日曜日に教会へ行く。
 4688,1,adjective,年代順の,,Put these events in chronological order.,これらの出来事を年代順に並べなさい。
 4689,1,verb,静かに笑う、くすっと笑う,,I chuckle every time I read this book.,この本を読むたびに、くすっと笑ってしまう。
 4689,2,noun,くすくす笑い,,He gave a quiet chuckle at the joke.,彼はその冗談に静かなくすくす笑いをもらした。
@@ -5853,6 +5976,7 @@
 4730,1,verb,征服する、克服する,,The king tried to conquer the whole island.,その王は島全体を征服しようとした。
 4731,1,adverb,その結果,,He missed the bus and consequently was late.,彼はバスに乗り遅れ、その結果遅刻した。
 4732,1,adjective,保守的な,,My grandfather has conservative ideas about clothes.,祖父は服装について保守的な考えを持っている。
+4732,2,noun,保守派の人,,He is a conservative and does not want big changes.,彼は保守派の人で、大きな変化を望んでいない。
 4733,1,noun,考慮、思いやり,,"After careful consideration, she took the job.",慎重な考慮の末、彼女はその仕事を引き受けた。
 4734,1,adverb,絶えず、いつも,,My little brother constantly asks questions.,弟は絶えず質問をしてくる。
 4735,1,noun,建設、工事,,The construction of the bridge took five years.,その橋の建設には 5 年かかった。
@@ -5885,7 +6009,8 @@
 4759,1,adjective,好奇心の強い、知りたがる,,Children are curious about everything.,子どもは何に対しても好奇心が強い。
 4760,1,adverb,興味深そうに、不思議なことに,,The cat looked curiously at the new toy.,猫は新しいおもちゃを興味深そうに見た。
 4761,1,adjective,巻き毛の,,My sister has long curly hair.,姉は長い巻き毛の髪をしている。
-4762,1,adjective,現在の、今の,,What is your current address?,あなたの現在の住所はどこですか？
+4762,1,adjective,現在の、今の,今、流れている時の,What is your current address?,あなたの現在の住所はどこですか？
+4762,2,noun,流れ、電流,水や電気が、流れていること,The river has a strong current.,その川は流れが強い。
 4763,1,adverb,現在、今のところ,,The store is currently closed for repairs.,その店は現在、修理のため閉まっている。
 4764,1,noun,カーテン,,Open the curtains and let in some light.,カーテンを開けて光を入れて。
 4765,1,noun,曲線、カーブ,,Slow down before the curve in the road.,道のカーブの手前で速度を落としなさい。
@@ -6029,6 +6154,7 @@
 4893,1,noun,環境保護活動家,,The environmentalist asked people to save the forest.,その環境保護活動家は、森を守ろうと人々に呼びかけた。
 4894,1,adjective,等しい、平等な,,Cut the cake into four equal pieces.,ケーキを 4 つの等しい大きさに切って。
 4894,2,verb,〜に等しい,,Three plus four equals seven.,3 足す 4 は 7 に等しい。
+4894,3,noun,対等な人、同等のもの,,She treats everyone as an equal.,彼女はだれとでも、対等な人として接する。
 4895,1,adverb,同じくらい、平等に,,Both answers are equally good.,どちらの答えも同じくらいよい。
 4896,1,noun,用具、設備,,We need some equipment for camping.,私たちにはキャンプの用具がいくらか必要だ。
 4897,1,noun,設立、施設,,The establishment of a new school took three years.,新しい学校の設立には 3 年かかった。
@@ -6145,6 +6271,7 @@
 4996,1,noun,地理、地理学,,We learned about rivers and mountains in geography class.,地理の授業で川や山について学んだ。
 4997,1,noun,地質学,,He studies rocks because he is interested in geology.,彼は地質学に興味があるので、岩石を研究している。
 4998,1,adjective,巨大な,,We saw a giant tree in the forest.,私たちは森で巨大な木を見た。
+4998,2,noun,巨人、巨大企業,,The boy in the story met a giant.,その物語の少年は巨人に出会った。
 4999,1,adjective,才能のある,,She is a gifted singer with a beautiful voice.,彼女は美しい声を持つ、才能のある歌手だ。
 5000,1,verb,くすくす笑う,,The children always giggle at this story.,子どもたちは、この話でいつもくすくす笑う。
 5000,2,noun,くすくす笑い,,I heard a giggle from the back of the classroom.,教室の後ろからくすくす笑いが聞こえた。
@@ -6337,6 +6464,7 @@
 5174,1,verb,寄りかかる、傾く,,Don't lean against the wall; the paint is wet.,壁に寄りかからないで。ペンキが塗りたてだから。
 5174,2,adjective,脂肪の少ない、引き締まった,別の語,I buy lean meat because it is healthier.,そのほうが体によいので、私は脂肪の少ない肉を買う。
 5175,1,verb,跳ぶ、跳びはねる,,Our dog can leap over that high fence.,うちの犬はあの高い柵を跳び越えることができる。
+5175,2,noun,飛躍、ひと跳び,,"With one leap, the cat reached the roof.",猫はひと跳びで屋根に届いた。
 5176,1,adverb,最も〜でない,,This is the least interesting of the three books.,これは 3 冊の中で最も面白くない本だ。
 5177,1,adjective,法律の、合法の,,You need legal advice before you sign this.,これに署名する前に、法律の助言を受ける必要がある。
 5178,1,adverb,法的に、合法的に,,You can't legally drive without a license.,免許がなければ、法的に運転できない。
@@ -6442,6 +6570,7 @@
 5270,1,noun,マスタード、からし,,I like mustard and ketchup on my hot dog.,私はホットドッグにマスタードとケチャップをかけるのが好きだ。
 5271,1,verb,語る、ナレーションをする,,A famous actor will narrate the film about whales.,有名な俳優が、クジラの映画のナレーションをする。
 5272,1,adjective,物語の、物語風の,,This is a narrative poem about a brave girl.,これは勇敢な少女についての物語風の詩だ。
+5272,2,noun,物語,,The book is a narrative of her journey.,その本は、彼女の旅の物語だ。
 5273,1,adjective,（幅が）狭い,,The street is too narrow for two cars.,その通りは狭すぎて、車 2 台は通れない。
 5274,1,noun,国家主義者、民族主義者,,The nationalist wanted his country to be independent.,その民族主義者は、自分の国の独立を望んでいた。
 5275,1,adverb,自然に、当然,,"Her hair is naturally curly, so she never curls it.",彼女の髪は自然に縮れているので、自分で巻くことはない。
@@ -6463,6 +6592,7 @@
 5291,1,noun,めい,,My niece is my brother's daughter.,私のめいは兄の娘だ。
 5292,1,noun,夜の娯楽、ナイトライフ,,The city is famous for its music and nightlife.,その街は音楽と夜の娯楽で有名だ。
 5293,1,verb,うなずく,,She nodded and said yes to my question.,彼女はうなずいて、私の質問に「はい」と言った。
+5293,2,noun,うなずくこと、会釈,,She answered with a nod.,彼女はうなずいて答えた。
 5294,1,adverb,騒がしく、音を立てて,,The children ran noisily up the stairs.,子どもたちは騒がしく階段を駆け上がった。
 5295,1,noun,ばかげたこと、たわごと,,Don't believe that story; it's complete nonsense.,そんな話を信じるな。まったくばかげたことだ。
 5296,1,conjunction,〜もまた…ない,,He can neither read nor write French.,彼はフランス語を読むことも書くこともできない。
@@ -6557,6 +6687,7 @@
 5375,1,verb,説得する,,I persuaded my father to stop smoking.,私は父を説得して、たばこをやめさせた。
 5376,1,adjective,説得力のある,,"Her speech was persuasive, and we changed our minds.",彼女のスピーチは説得力があり、私たちは考えを変えた。
 5377,1,adjective,幻の、実在しない,,Sailors told stories about a phantom ship.,船乗りたちは幻の船の話をした。
+5377,2,noun,幽霊、幻,,People say a phantom lives in the old theater.,その古い劇場には、幽霊がいると言われている。
 5378,1,noun,不死鳥,,"In the story, the phoenix rises from the fire.",その物語では、不死鳥が火の中からよみがえる。
 5379,1,noun,句動詞（get up など）,,"The phrasal verb ""give up"" means ""stop trying"".",句動詞の give up は「努力をやめる」という意味だ。
 5380,1,noun,句、言い回し,,I learned some useful phrases before my trip.,私は旅行の前に役立つ言い回しをいくつか覚えた。
@@ -6681,6 +6812,7 @@
 5487,1,verb,建て直す、再建する,,They want to rebuild the school after the fire.,彼らは火事の後、学校を建て直したいと思っている。
 5488,1,verb,思い出す,忘れたことを、頭に呼び戻す,"I know her face, but I can't recall her name.",顔は知っているが、彼女の名前を思い出せない。
 5488,2,verb,（不良品を）回収する,売った物を、会社へ呼び戻す,The company had to recall ten thousand cars.,その会社は、1 万台の車を回収しなければならなかった。
+5488,3,noun,（不良品の）回収、リコール,売った物を、会社へ呼び戻すこと,The company announced a recall of its cars.,その会社は、自社の車のリコールを発表した。
 5489,1,verb,暗唱する,,Each student will recite a short poem from memory.,生徒はそれぞれ、短い詩を覚えて暗唱する。
 5490,1,verb,取り戻す、返してもらう,,You can reclaim your lost bag at this desk.,なくしたかばんは、この窓口で返してもらえる。
 5491,1,verb,（見て・聞いて）誰か・何か分かる、認める,,I didn't recognize him with his new haircut.,髪型が新しくなっていて、彼だと分からなかった。
@@ -6694,7 +6826,8 @@
 5499,1,noun,（鏡や水に）映った姿、反射,,The cat looked at its reflection in the mirror.,猫は鏡に映った自分の姿を見た。
 5500,1,noun,軽い飲食物,,Drinks and other refreshments are sold in the theater.,劇場では飲み物などの軽い飲食物が売られている。
 5501,1,noun,拒否、断り,,His refusal to help made everyone angry.,彼が手伝いを拒否したので、みんなが怒った。
-5502,1,verb,断る、拒む,,"I offered him money, but he refused to take it.",私は彼にお金を渡そうとしたが、彼は受け取るのを断った。
+5502,1,verb,断る、拒む,すすめられた物を、いらないとはねのける,"I offered him money, but he refused to take it.",私は彼にお金を渡そうとしたが、彼は受け取るのを断った。
+5502,2,noun,ごみ、廃棄物,いらないと、はねのけられた物,Put your refuse in the bins outside.,ごみは外のごみ箱に入れてください。
 5503,1,verb,取り戻す,,He slowly regained his health after the operation.,彼は手術の後、少しずつ健康を取り戻した。
 5504,1,verb,みなす、考える,目を向けて、そうだと考える,We regard our dog as part of the family.,私たちは犬を家族の一員とみなしている。
 5504,2,noun,敬意、よろしくの気持ち,相手に、心の目を向けること,Please give my regards to your parents.,ご両親に、よろしくお伝えください。
@@ -6848,6 +6981,7 @@
 5626,1,noun,土、土壌,,Plants grow well in this rich soil.,この豊かな土では植物がよく育つ。
 5626,2,verb,汚す,別の語,He soiled his white shirt while fixing the car.,彼は車を直しているときに白いシャツを汚した。
 5627,1,adjective,固体の、固い,,Water becomes solid when it freezes.,水は凍ると固体になる。
+5627,2,noun,固体,,"Ice is a solid, but water is not.",氷は固体だが、水は違う。
 5628,1,adverb,どうにかして、なぜか,,"We were late, but somehow we caught the train.",私たちは遅れたが、どうにかして電車に間に合った。
 5629,1,adverb,どこかに、どこかで,,Let's go someplace warm this winter.,この冬はどこか暖かい所へ行こう。
 5630,1,adverb,時々,,I sometimes walk to work when it's sunny.,晴れているとき、私は時々歩いて仕事に行く。
@@ -6875,6 +7009,7 @@
 5649,1,noun,クモ,,A spider made its home in the corner.,クモが隅に巣を作った。
 5650,1,noun,ほうれん草,,My son doesn't like green vegetables like spinach.,息子はほうれん草のような緑の野菜が好きではない。
 5651,1,adjective,らせん状の、渦巻きの,,We climbed the spiral stairs to the top.,私たちはらせん状の階段をいちばん上まで上った。
+5651,2,noun,らせん,,The stairs go up in a spiral.,その階段は、らせんを描いて上っている。
 5652,1,noun,精神、心,体の中で、息づいている心,"She is ninety, but she is still young in spirit.",彼女は 90 歳だが、心はまだ若い。
 5652,2,noun,霊、精霊,体を離れた、命の息,They believe that spirits live in the old forest.,彼らは古い森に霊がすんでいると信じている。
 5653,1,adjective,精神的な、霊的な,,Visiting the old temple was a spiritual experience.,その古い寺を訪れたのは精神的な体験だった。
@@ -6889,7 +7024,8 @@
 5661,1,noun,蒸気、湯気,,Steam was rising from the hot soup.,熱いスープから湯気が上がっていた。
 5662,1,noun,鋼、鋼鉄,,The bridge is made of steel.,その橋は鋼鉄でできている。
 5663,1,adjective,（坂などが）急な、険しい,,The hill was too steep for my bike.,その丘は私の自転車には急すぎた。
-5664,1,verb,（〜から）生じる、起こる,,Many of his problems stem from a lack of sleep.,彼の問題の多くは睡眠不足から生じている。
+5664,1,verb,（〜から）生じる、起こる,もとになる物から、伸びて出る,Many of his problems stem from a lack of sleep.,彼の問題の多くは睡眠不足から生じている。
+5664,2,noun,茎,根もとから伸びて、花を支える所,Cut the stem of the flower with scissors.,はさみで花の茎を切って。
 5665,1,verb,くっつく、貼る,突き刺さったように、離れない,Stick a stamp on the envelope.,封筒に切手を貼って。
 5665,2,noun,棒、小枝,突き刺せるような、細い棒,The dog ran after the stick I threw.,犬は私が投げた棒を追いかけた。
 5665,3,verb,突き刺す,とがった物を、中へ押し込む,Stick a fork in the potato to check it.,じゃがいもにフォークを突き刺して、確かめなさい。
@@ -6909,7 +7045,8 @@
 5676,1,verb,強くする、強化する,,This exercise will strengthen your legs.,この運動はあなたの脚を強くする。
 5677,1,adjective,ストレスを感じている,,I feel stressed before big exams.,大きな試験の前はストレスを感じる。
 5678,1,adjective,ストレスの多い,,Moving to a new house can be stressful.,新しい家への引っ越しはストレスが多いことがある。
-5679,1,verb,伸ばす、広げる,,Stretch your arms and legs before you run.,走る前に腕と脚を伸ばしなさい。
+5679,1,verb,伸ばす、広げる,体や物を、ぐっと長く伸ばす,Stretch your arms and legs before you run.,走る前に腕と脚を伸ばしなさい。
+5679,2,noun,（道などの）ひと続き、区間,同じ様子で、長く伸びている所,This stretch of road is dangerous at night.,道路のこの区間は、夜は危ない。
 5680,1,adjective,（病気や災害に）襲われた、苦しむ,,They sent food to the stricken area after the flood.,彼らは洪水の後、災害に襲われた地域に食べ物を送った。
 5681,1,noun,細長い切れ,,Cut the paper into thin strips.,紙を細長い切れに切り分けて。
 5681,2,verb,はがす、取り除く,別の語,We stripped the old paint from the door.,私たちはドアから古いペンキをはがした。
@@ -7002,6 +7139,7 @@
 5757,2,noun,スズ（金属）,銀色で、さびにくい金属,"Tin is a soft, silver metal.",スズは、やわらかい銀色の金属だ。
 5758,1,adjective,とても小さい、ちっぽけな,,The baby has tiny hands.,赤ちゃんはとても小さい手をしている。
 5759,1,verb,疲れさせる、疲れる,,Long walks tire my grandfather.,長い散歩は祖父を疲れさせる。
+5759,2,noun,タイヤ,別の語,The front tire of my bike is flat.,自転車の前のタイヤがパンクしている。
 5760,1,adjective,疲れさせる、骨の折れる,,Looking after three children is tiring.,3 人の子どもの世話は疲れる。
 5761,1,noun,たばこ（の葉）,,This shop doesn't sell tobacco to young people.,この店は若者にたばこを売らない。
 5762,1,noun,舌,,I burned my tongue on the hot soup.,熱いスープで舌をやけどした。
@@ -7087,6 +7225,7 @@
 5834,2,noun,容器、うつわ,水や酒を入れておく、うつわ,They carried water in a clay vessel.,彼らは粘土の容器で水を運んだ。
 5835,1,noun,獣医,,I took my sick cat to the vet.,私は病気の猫を獣医に連れていった。
 5836,1,adjective,副〜、代理の,,She is the vice captain of the soccer team.,彼女はサッカーチームの副キャプテンだ。
+5836,2,noun,悪徳、悪い習慣,別の語,Smoking was his only vice.,たばこは、彼のただ一つの悪い習慣だった。
 5837,1,noun,副大統領、副社長,,The vice president spoke because the president was ill.,社長が病気だったので、副社長が話した。
 5838,1,noun,勝利,,The fans celebrated their team's victory.,ファンはチームの勝利を祝った。
 5839,1,noun,短い動画,,He showed me a funny video clip of his dog.,彼は犬の面白い短い動画を見せてくれた。
@@ -7142,6 +7281,7 @@
 5882,1,noun,運動、トレーニング,,I do a short workout before breakfast.,私は朝食の前に短いトレーニングをする。
 5883,1,adjective,すり切れた、使い古した,,These old shoes are worn and need repair.,この古い靴はすり切れていて、修理が必要だ。
 5884,1,adjective,〜の価値がある,,This old coin is worth a lot of money.,この古いコインには大金の価値がある。
+5884,2,noun,（金額の）〜分、価値,,I bought ten dollars' worth of fruit.,私は 10 ドル分の果物を買った。
 5885,1,adjective,ふさわしい、値する,,His brave act is worthy of praise.,彼の勇敢な行動は称賛に値する。
 5886,1,noun,傷、けが,,The nurse cleaned the wound on his leg.,看護師は彼の脚の傷をきれいにした。
 5886,2,verb,傷つける、けがを負わせる,,Ten soldiers were wounded in the battle.,その戦いで 10 人の兵士がけがを負った。
@@ -7208,6 +7348,7 @@
 5933,1,noun,テーマ、主題,,The theme of this festival is peace.,この祭りのテーマは平和だ。
 5934,1,adjective,奇妙な、変な,一つだけ余って、ほかと合わない,I heard an odd noise in the kitchen.,台所で変な音が聞こえた。
 5934,2,adjective,奇数の,二つずつ分けると、一つ余る数の,Three and five are odd numbers.,3 と 5 は奇数だ。
+5934,3,noun,（複数で）見込み、可能性,勝つ側と負ける側を比べて、余った差,The odds of winning are very low.,勝つ見込みは、とても低い。
 5935,1,verb,選挙で選ぶ,,We elect a new class leader every April.,私たちは毎年 4 月に、新しい学級委員を選挙で選ぶ。
 5936,1,noun,投資家,,The investor bought shares in three companies.,その投資家は 3 つの会社の株を買った。
 5937,1,noun,期待、予想,,We had high expectations for the new movie.,私たちは、その新しい映画に大きな期待をしていた。
@@ -7285,6 +7426,7 @@
 6000,1,noun,意見、入力,,We need your input on this plan.,この計画について、あなたの意見が必要だ。
 6001,1,adjective,二次的な、中等教育の,,The color is of secondary importance to me.,私にとって、色の重要さは二次的なものだ。
 6002,1,verb,募集する、採用する,,The company will recruit ten new engineers.,その会社は新しい技術者を 10 人募集する。
+6002,2,noun,新人,,The new recruit starts work on Monday.,その新人は月曜日から働き始める。
 6003,1,adjective,壮大な、堂々とした,,The king lived in a grand palace.,王は壮大な宮殿に住んでいた。
 6004,1,verb,変える、変換する,,They converted the old factory into apartments.,彼らは古い工場をアパートに変えた。
 6005,1,verb,航海する、帆走する,帆に風を受けて、海を進む,They sailed across the Pacific in a small boat.,彼らは小さな船で太平洋を航海した。
@@ -7302,15 +7444,18 @@
 6015,1,noun,制限,,There are restrictions on water use this summer.,この夏は、水の使用に制限がある。
 6016,1,noun,延長、拡張,,The teacher gave us a two-day extension.,先生は私たちに 2 日間の延長を認めてくれた。
 6017,1,adjective,邪悪な,,The hero fights an evil king in the story.,物語の中で、主人公は邪悪な王と戦う。
+6017,2,noun,悪、悪いこと,,The story is about good and evil.,それは善と悪についての物語だ。
 6018,1,noun,モード、方式,,Put your phone in silent mode.,電話をサイレントモードにしなさい。
 6019,1,verb,ポーズをとる,体を、カメラの前に置いて見せる,The family posed for a photo by the lake.,その家族は湖のそばで、写真のポーズをとった。
 6019,2,verb,（問題などを）もたらす,困ったことを、人の前に置く,Plastic waste poses a danger to sea life.,プラスチックごみは、海の生き物に危険をもたらす。
+6019,3,noun,ポーズ、姿勢,カメラの前で、見せる形,Hold that pose for the camera.,カメラに向かって、そのポーズのままでいて。
 6020,1,noun,神,,People built this temple for the god of war.,人々は戦いの神のために、この神殿を建てた。
 6021,1,noun,介入、仲裁,,The fight ended without the intervention of the police.,けんかは警察の介入なしに終わった。
 6022,1,adjective,その後の,,Subsequent tests showed better results.,その後の検査は、より良い結果を示した。
 6023,1,noun,統計の数値,,This statistic shows how many people moved here.,この統計の数値は、何人がここに移ってきたかを示している。
 6024,1,adjective,血まみれの,,His shirt was bloody after the accident.,事故のあと、彼のシャツは血まみれだった。
-6025,1,adjective,平行な,,The two roads are parallel to each other.,その 2 本の道は、互いに平行だ。
+6025,1,adjective,平行な,2 本の線が、並んで同じ方へ進む,The two roads are parallel to each other.,その 2 本の道は、互いに平行だ。
+6025,2,noun,似ている点、共通点,2 つの話が、並んで同じように進む所,I see a parallel between the two stories.,その 2 つの話には、似ている点があると思う。
 6026,1,noun,仲間、友達,,He went fishing with his mates.,彼は仲間と釣りに行った。
 6027,1,noun,株主,,The shareholders voted against the plan.,株主たちは、その計画に反対の票を入れた。
 6028,1,noun,抵抗、反対,,The plan met strong resistance from local people.,その計画は、地元の人々の強い抵抗にあった。
@@ -7318,6 +7463,7 @@
 6030,1,noun,参加、関わり,,Thank you for your involvement in the project.,この計画への参加、ありがとうございます。
 6031,1,noun,さらされること,,Too much exposure to the sun is bad for you.,日光にさらされることが多すぎるのは、体に悪い。
 6032,1,verb,編集する,,I need an hour to edit this video.,この動画を編集するのに 1 時間必要だ。
+6032,2,noun,編集、（文章の）直し,,The video needs one more edit.,その動画には、もう 1 回編集が要る。
 6033,1,noun,形成、隊形,,The formation of ice begins at zero degrees.,氷の形成は 0 度で始まる。
 6034,1,verb,封をする、密閉する,,Seal the envelope before you mail it.,郵送する前に、封筒に封をしなさい。
 6034,2,noun,アザラシ,別の語,A seal was sleeping on the rocks.,アザラシが岩の上で眠っていた。
@@ -7332,6 +7478,7 @@
 6043,1,noun,部分、区分,,This segment of the road is closed.,道路のこの部分は閉鎖されている。
 6044,1,adjective,すばやい、即座の,待たせずに、さっと出てくる,Thank you for your prompt reply.,すばやい返信をありがとう。
 6044,2,verb,促す,人の気持ちを、さっと前へ押す,The news prompted him to call his mother.,その知らせは、母親に電話するよう彼を促した。
+6044,3,noun,（AI などへの）指示、プロンプト,次の動きを、さっと引き出す言葉,Type a short prompt and press Enter.,短い指示を入力して、Enter を押して。
 6045,1,noun,対戦相手、反対者,,Our opponents scored in the first minute.,対戦相手は、最初の 1 分で点を入れた。
 6046,1,noun,能力,,This robot has the capability to learn.,このロボットには学習する能力がある。
 6047,1,noun,脳卒中、一打ち,さっと一度打つ。急に打たれる病気,Her grandfather had a stroke last year.,彼女の祖父は去年、脳卒中を起こした。
@@ -7375,9 +7522,11 @@
 6080,1,noun,しるし、兆候,,There was no indication of a problem.,問題のしるしは何もなかった。
 6081,1,noun,安定,,The country needs political stability now.,その国には今、政治の安定が必要だ。
 6082,1,verb,放っておく、怠る,,Don't neglect your health when you are busy.,忙しいときも、健康を放っておいてはいけない。
+6082,2,noun,放置,,The old house suffered from years of neglect.,その古い家は、何年もの放置で傷んでいた。
 6083,1,noun,炭素,,All living things contain carbon.,すべての生き物は炭素を含む。
 6084,1,adjective,後ろの、後部の,,Please use the rear door of the bus.,バスの後ろのドアを使ってください。
 6084,2,verb,育てる,別の語,They rear sheep on a small farm.,彼らは小さな農場で羊を育てている。
+6084,3,noun,後ろ、後部,,The exit is at the rear of the bus.,出口はバスの後部にあります。
 6085,1,noun,（生物の）種,,Many species of birds live in this forest.,この森には、多くの種の鳥がすんでいる。
 6086,1,adverb,おそらく、たぶん,,"He is not here, so presumably he went home.",彼はここにいないので、おそらく家に帰ったのだろう。
 6087,1,noun,改正、修正,,The amendment to the law passed yesterday.,その法律の改正は昨日、可決された。
@@ -7414,6 +7563,7 @@
 6118,1,adverb,そっと、優しく,,She gently put the baby on the bed.,彼女は赤ちゃんを、そっとベッドに寝かせた。
 6119,1,verb,ふく、ぬぐう,,Please wipe the table after dinner.,夕食のあと、テーブルをふいてください。
 6120,1,verb,見つめる、じっと見る,,We gazed at the stars all night.,私たちは一晩中、星を見つめた。
+6120,2,noun,視線,,He could not escape her cold gaze.,彼は彼女の冷たい視線から逃れられなかった。
 6121,1,adjective,理論的な、理論上の,,This is still only a theoretical possibility.,これはまだ、理論的な可能性にすぎない。
 6122,1,noun,聞き手,,A good friend is a good listener.,良い友人は、良い聞き手だ。
 6123,1,adjective,柔らかい、優しい,,Cook the meat until it is tender.,肉が柔らかくなるまで煮なさい。
@@ -7423,5 +7573,6 @@
 6127,1,noun,持っている人、入れ物,,Card holders can enter the museum for free.,カードを持っている人は、無料で美術館に入れる。
 6128,1,adjective,太陽の,,We put solar panels on our roof.,私たちは屋根に、太陽のエネルギーを使うパネルを付けた。
 6129,1,verb,にっこり笑う,,He grinned when he saw the present.,彼は贈り物を見て、にっこり笑った。
+6129,2,noun,にっこりした笑顔,,He had a big grin on his face.,彼はにっこりした笑顔を浮かべていた。
 6130,1,verb,保険をかける,,You should insure your house against fire.,家に、火災の保険をかけるべきだ。
 6131,1,verb,設立する,,They founded the school in 1950.,彼らは 1950 年に、その学校を設立した。
