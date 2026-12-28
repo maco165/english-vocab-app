@@ -236,6 +236,7 @@ test("訳が 1 つでも同じなら、正解が 2 つになるとみなす", ()
   const word = (id, ...ja) => ({ id, links: {}, senses: ja.map((ja) => ({ ja })) });
   assert.ok(isAmbiguous(word(1, "走る", "動く、経営する"), word(2, "経営する"))); // 2 番目からの意味も比べる
   assert.ok(isAmbiguous(word(1, "始める"), word(2, "始まる"))); // 漢字が同じ
+  assert.ok(isAmbiguous(word(1, "たくさん", "（a lot で）とても"), word(2, "とても"))); // かっこの説明は比べない
   assert.ok(isAmbiguous({ ...word(1, "大きい"), links: { synonym: [2] } }, word(2, "広い")));
   assert.ok(!isAmbiguous(word(1, "走る", "動く"), word(2, "歩く", "進む")));
 });

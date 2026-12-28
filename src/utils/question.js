@@ -6,12 +6,13 @@ const POOL = 20; // 誤答の候補の数。少なすぎると、同じ語がい
 const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
 // 訳と、訳の漢字だけを取り出したもの。「始める」と「始まる」のように漢字が同じ訳は、同じ意味とみなす。
+// 「（a lot で）とても」と「とても」も同じ意味なので、かっこの説明は外して比べる。
 // 1 問ごとに全部の語と比べるので、1 度作ったら覚えておく
 const cache = new WeakMap();
 function meanings(word) {
   if (!cache.has(word)) {
-    const list = word.senses.flatMap((s) => s.ja.split("、"));
-    const kanji = list.map((g) => g.replace(/（[^）]*）/g, "").replace(/[^一-龠々]/g, "")).filter(Boolean);
+    const list = word.senses.flatMap((s) => s.ja.replace(/（[^）]*）/g, "").split("、")).filter(Boolean);
+    const kanji = list.map((g) => g.replace(/[^一-龠々]/g, "")).filter(Boolean);
     cache.set(word, new Set([...list, ...kanji.map((k) => `漢字:${k}`)]));
   }
   return cache.get(word);
