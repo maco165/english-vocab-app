@@ -208,7 +208,7 @@ CREATE TABLE languages (
   name TEXT NOT NULL UNIQUE CHECK (name <> '')
 ) STRICT;
 
--- main はいちばん話される言語 (資料が無ければ空)、lon と lat は名札を置く所、rank は名札を出す順。
+-- main は、おもな言語 (地図の色にする。資料が無ければ空)、lon と lat は名札を置く所、rank は名札を出す順。
 CREATE TABLE countries (
   id         TEXT PRIMARY KEY CHECK (id GLOB '[A-Z][A-Z]'),
   name       TEXT NOT NULL UNIQUE CHECK (name <> ''),
@@ -219,20 +219,22 @@ CREATE TABLE countries (
   rank       INTEGER NOT NULL CHECK (rank > 0)
 ) STRICT;
 
--- 話す人の割合の推計 (人口に占める %)。unused は、英語の推計を使わない理由。
+-- 話す人の割合の推計 (人口に占める %)。0 は、広く話されているか公用語なのに、割合の分からない言語で、名前だけを出す。
+-- official は、国全体での公用語か (法律で決めていない、事実上のものも 1)。unused は、英語の推計を使わない理由。
 CREATE TABLE country_languages (
   country_id  TEXT NOT NULL REFERENCES countries (id),
   language_id TEXT NOT NULL REFERENCES languages (id),
-  percent     REAL NOT NULL CHECK (percent > 0 AND percent <= 100),
+  percent     REAL NOT NULL CHECK (percent >= 0 AND percent <= 100),
   official    INTEGER NOT NULL CHECK (official IN (0, 1)),
   unused      TEXT NOT NULL CHECK (unused IN ('', 'empty', 'count', 'literacy', 'doubt')),
-  CHECK (unused = '' OR language_id = 'en'),
+  CHECK (language_id = 'en' OR unused = ''),
+  CHECK (language_id <> 'en' OR percent > 0),
   PRIMARY KEY (country_id, language_id)
 ) STRICT;
 
--- 英語ができるかを調べた、国勢調査や国際調査。skill は、話せる割合 (speak) か、読み書きのできる割合 (write) か。
+-- 言語ができるかを調べた、国勢調査などの調査。skill は、話せる割合 (speak) か、読み書きのできる割合 (write) か。
 -- who は、だれの、何の割合か (画面には「〜。」の形で出る)。
-CREATE TABLE english_surveys (
+CREATE TABLE language_surveys (
   id    TEXT PRIMARY KEY CHECK (id <> ''),
   name  TEXT NOT NULL CHECK (name <> ''),
   year  TEXT NOT NULL CHECK (year GLOB '20[0-9][0-9]*'),
@@ -241,13 +243,23 @@ CREATE TABLE english_surveys (
   url   TEXT NOT NULL CHECK (url LIKE 'https://%')
 ) STRICT;
 
--- 調査の値。ある国では、country_languages の英語の推計より先に使う。
+-- 英語の割合の、調査の値。ある国では、country_languages の英語の推計より先に使う。
 CREATE TABLE country_english (
   country_id TEXT PRIMARY KEY REFERENCES countries (id),
   country    TEXT NOT NULL, -- 人が読むための写し。countries と食い違えば誤り
   percent    REAL NOT NULL CHECK (percent > 0 AND percent <= 100),
-  survey_id  TEXT NOT NULL REFERENCES english_surveys (id),
+  survey_id  TEXT NOT NULL REFERENCES language_surveys (id),
   note       TEXT NOT NULL
+) STRICT;
+
+-- 英語のほかの言語の割合の、調査の値。ある国では、country_languages のほかの言語の推計を、どれも使わない。
+CREATE TABLE country_spoken (
+  country_id  TEXT NOT NULL REFERENCES countries (id),
+  country     TEXT NOT NULL, -- 人が読むための写し。countries と食い違えば誤り
+  language_id TEXT NOT NULL REFERENCES languages (id) CHECK (language_id <> 'en'),
+  percent     REAL NOT NULL CHECK (percent > 0 AND percent <= 100),
+  survey_id   TEXT NOT NULL REFERENCES language_surveys (id),
+  PRIMARY KEY (country_id, language_id)
 ) STRICT;
 
 -- 世界で話す人の数 (100 万人)。native は母語の人、total はあとから習った人も入れた数。

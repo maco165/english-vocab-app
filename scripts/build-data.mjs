@@ -8,7 +8,7 @@ import { parseCsv } from "./csv.mjs";
 import { showNote, splitWord } from "./word-split.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
-const TABLES = ["words", "senses", "cores", "word_groups", "group_words", "aliases", "links", "lists", "units", "grammar", "grammar_examples", "grammar_needs", "grammar_parts", "etymology", "parts", "word_parts", "word_splits", "pronunciations", "path_words", "tips", "languages", "countries", "country_languages", "english_surveys", "country_english", "world_languages"]; // 参照される表を先に入れる
+const TABLES = ["words", "senses", "cores", "word_groups", "group_words", "aliases", "links", "lists", "units", "grammar", "grammar_examples", "grammar_needs", "grammar_parts", "etymology", "parts", "word_parts", "word_splits", "pronunciations", "path_words", "tips", "languages", "countries", "country_languages", "language_surveys", "country_english", "country_spoken", "world_languages"]; // 参照される表を先に入れる
 
 function readCsv(path, table) {
   try {
@@ -192,36 +192,49 @@ const RULES = [
   ],
   ["やめた id が words.csv に残っている", "SELECT old_id FROM aliases WHERE old_id IN (SELECT id FROM words)"],
   ["単元に入っていない単語 (scripts/assign-units.mjs を走らせる)", "SELECT id, word FROM words WHERE id NOT IN (SELECT word_id FROM units)"],
-  ["country_english.csv の国名が、countries.csv と違う", "SELECT e.country_id, e.country FROM country_english e JOIN countries c ON c.id = e.country_id WHERE c.name <> e.country"],
-  ["どの国にも使っていない調査", "SELECT id FROM english_surveys WHERE id NOT IN (SELECT survey_id FROM country_english)"],
   [
-    "いちばん話される言語 (main) が、その国の言語の中に無い",
-    `SELECT id, name, main FROM countries WHERE id NOT IN (SELECT country_id FROM country_languages WHERE language_id = main)
-       AND (main <> '' OR id IN (SELECT country_id FROM country_languages))`,
+    "調査の表の国名が、countries.csv と違う",
+    `SELECT s.country_id, s.country FROM (SELECT country_id, country FROM country_english UNION SELECT country_id, country FROM country_spoken) s
+     JOIN countries c ON c.id = s.country_id WHERE c.name <> s.country`,
   ],
-  ["どこにも出てこない言語", "SELECT id, name FROM languages WHERE id NOT IN (SELECT language_id FROM country_languages UNION SELECT language_id FROM world_languages)"],
+  ["どの国にも使っていない調査", "SELECT id FROM language_surveys WHERE id NOT IN (SELECT survey_id FROM country_english UNION SELECT survey_id FROM country_spoken)"],
+  ["1 つの国の、英語のほかの言語に、2 つの調査を使っている", "SELECT country_id FROM country_spoken GROUP BY country_id HAVING count(DISTINCT survey_id) > 1"],
+  [
+    "おもな言語 (main) が、その国で出す言語の中に無い", // 調査の値がある国では、英語のほかは調査の値だけを出す
+    `SELECT id, name, main FROM countries c WHERE (main <> '' OR id IN (SELECT country_id FROM country_languages))
+       AND NOT EXISTS (SELECT 1 FROM country_spoken WHERE country_id = c.id AND language_id = main)
+       AND NOT EXISTS (SELECT 1 FROM country_languages WHERE country_id = c.id AND language_id = main
+         AND (main = 'en' OR c.id NOT IN (SELECT country_id FROM country_spoken)))`,
+  ],
+  ["どこにも出てこない言語", "SELECT id, name FROM languages WHERE id NOT IN (SELECT language_id FROM country_languages UNION SELECT language_id FROM country_spoken UNION SELECT language_id FROM world_languages)"],
 ];
 
 // 世界のことば地図 (scripts/world-page.mjs) が使う形
 function worldMap(db) {
   const all = (sql) => db.prepare(sql).all();
-  const surveyed = new Map(all("SELECT e.*, s.skill FROM country_english e JOIN english_surveys s ON s.id = e.survey_id").map((r) => [r.country_id, r]));
-  const spoken = Map.groupBy(all("SELECT * FROM country_languages"), (r) => r.country_id);
+  const surveyed = new Map(all("SELECT e.*, s.skill FROM country_english e JOIN language_surveys s ON s.id = e.survey_id").map((r) => [r.country_id, r]));
+  const spoken = Map.groupBy(all("SELECT * FROM country_spoken"), (r) => r.country_id);
+  const estimates = Map.groupBy(all("SELECT * FROM country_languages"), (r) => r.country_id);
   const countries = all("SELECT * FROM countries ORDER BY population DESC, id").map((c) => {
-    const rows = spoken.get(c.id) ?? [];
+    const rows = estimates.get(c.id) ?? [];
     const estimate = rows.find((r) => r.language_id === "en");
     const survey = surveyed.get(c.id);
     // 英語の割合は、調査の値、使ってよい推計の順に選ぶ。どちらも無ければ、理由 (why) を添えて null
     let english = { percent: null, why: estimate?.unused ?? "" };
     if (survey) english = { percent: survey.percent, survey: survey.survey_id, note: survey.note, write: survey.skill === "write" };
     else if (estimate && !estimate.unused) english = { percent: estimate.percent };
-    const languages = rows.filter((r) => r !== estimate).map((r) => [r.language_id, r.percent, r.official]);
-    if (english.percent !== null) languages.push(["en", english.percent, estimate?.official ?? 0]);
-    return { ...c, english, spoken: languages.sort((a, b) => b[1] - a[1]) };
+    // ほかの言語は、調査の値があれば、それだけを使う。割合の分からない言語 (0) は null にする
+    const others = spoken.get(c.id);
+    const official = (language) => rows.find((r) => r.language_id === language)?.official ?? 0;
+    const languages = (others ?? rows.filter((r) => r !== estimate)).map((r) => [r.language_id, r.percent || null, official(r.language_id)]);
+    if (english.percent !== null || official("en") || c.main === "en") languages.push(["en", english.percent, official("en")]);
+    // 割合の分からない言語は、おもな言語なら先頭に、ほかは 3 割の人が話すと見た所に並べる
+    const place = ([language, percent]) => percent ?? (language === c.main ? 101 : 30);
+    return { ...c, english, others: others?.[0].survey_id, spoken: languages.sort((a, b) => place(b) - place(a)) };
   });
   return {
     languages: Object.fromEntries(all("SELECT * FROM languages").map((l) => [l.id, l.name])),
-    surveys: Object.fromEntries(all("SELECT * FROM english_surveys").map(({ id, ...s }) => [id, s])),
+    surveys: Object.fromEntries(all("SELECT * FROM language_surveys").map(({ id, ...s }) => [id, s])),
     speakers: all("SELECT * FROM world_languages ORDER BY total DESC"),
     countries,
   };
