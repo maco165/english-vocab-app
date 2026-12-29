@@ -150,6 +150,7 @@ test("地図を動かすのに要る部品とファイルが、ページにそ�
   const panels = countryPanel(country("JP"), data);
   for (const [, id] of script.matchAll(/\$\("([\w-]+)"\)/g)) assert.ok(`${page.html}${panels}`.includes(`id="${id}"`), `id ${id}`);
   for (const [, file] of script.matchAll(/from "\.\/([^"]+)"/g)) assert.ok(page.files[file], file);
+  assert.ok(script.includes('addEventListener("pageshow", ask)')); // 「戻る」のあとに描き直す
   // Vite を通さずに配るので、対象のブラウザ (Safari 16・Chrome 107・Firefox 104) に無い命令は使わない
   for (const file of ["map.js", "shapes.js", "text.js"]) assert.doesNotMatch(page.files[file], /\b(groupBy|toSorted|toReversed|toSpliced|roundRect|withResolvers)\b|\(\?<[=!]/, file);
   for (const id of [...data.countries.flatMap((c) => [c.main, ...c.spoken.map(([l]) => l)]), ...world.speakers.map((s) => s.language_id)]) assert.ok(id === "" || data.languages[id], id);
