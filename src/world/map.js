@@ -749,6 +749,7 @@ function listenSearch() {
 }
 
 function listen() {
+  addEventListener("pageshow", ask); // 「戻る」で前のまま出し直したとき、Safari では地図だけが消えることがある
   canvas.addEventListener("pointerdown", press);
   canvas.addEventListener("pointermove", drag);
   canvas.addEventListener("pointerup", lift);

@@ -876,7 +876,8 @@ ${askAi(p)}
 `;
 }
 
-// 画面いっぱいの地図のページ。上の帯は、欄のいちばん下に置く
+// 画面いっぱいの地図のページ。上の帯は、欄のいちばん下に置く。
+// map.js は、色と大きさを CSS から読む。Safari は type="module" のスクリプトを CSS が届く前に走らせることがあるので、CSS を待つふつうのスクリプトから呼ぶ
 function mapPage(p) {
   const styles = `<link rel="stylesheet" href="world.css">
 <link rel="modulepreload" href="map.js">
@@ -889,7 +890,7 @@ function mapPage(p) {
 <main>
 ${p.body.replace("{site}", () => `${askAi(p)}\n${siteHeader(upTo(p.path))}`)}
 </main>
-<script type="module" src="map.js"></script>
+<script>import("./map.js")</script>
 </body>
 </html>
 `;

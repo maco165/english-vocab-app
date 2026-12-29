@@ -227,7 +227,10 @@ test("歴史と研究のページは、つなぎ先・画像・目次の行き�
     for (const [, src] of html.matchAll(/<img src="\.\.\/([^"]+)"/g)) assert.ok(existsSync(join(GUIDE, "../public", src)), src);
   }
   assert.equal(files.get("research/index.html").match(/<i class="on">/g).length, 17);
-  for (const part of ['<link rel="stylesheet" href="world.css">', '<script type="module" src="map.js"></script>']) assert.ok(files.get("world-map/index.html").includes(part), part);
+  const map = files.get("world-map/index.html");
+  assert.ok(map.includes('<link rel="stylesheet" href="world.css">'));
+  // type="module" で読むと、Safari では CSS より先に動いて、地図の色が抜けることがある
+  assert.ok(map.includes('</main>\n<script>import("./map.js")</script>\n</body>') && !map.includes('type="module"'));
 });
 
 test("読み物の目次にすべてのページと章が並び、どのページからも目次へ戻れる", () => {
