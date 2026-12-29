@@ -8,7 +8,7 @@ import { parseCsv } from "./csv.mjs";
 import { showNote, splitWord } from "./word-split.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
-const TABLES = ["words", "senses", "cores", "word_groups", "group_words", "aliases", "links", "lists", "units", "grammar", "grammar_examples", "grammar_needs", "grammar_parts", "etymology", "parts", "word_parts", "word_splits", "pronunciations", "path_words", "tips"]; // 参照される表を先に入れる
+const TABLES = ["words", "senses", "cores", "word_groups", "group_words", "aliases", "links", "lists", "units", "grammar", "grammar_examples", "grammar_needs", "grammar_parts", "etymology", "parts", "word_parts", "word_splits", "pronunciations", "path_words", "tips", "languages", "countries", "country_languages", "english_surveys", "country_english", "world_languages"]; // 参照される表を先に入れる
 
 function readCsv(path, table) {
   try {
@@ -192,7 +192,40 @@ const RULES = [
   ],
   ["やめた id が words.csv に残っている", "SELECT old_id FROM aliases WHERE old_id IN (SELECT id FROM words)"],
   ["単元に入っていない単語 (scripts/assign-units.mjs を走らせる)", "SELECT id, word FROM words WHERE id NOT IN (SELECT word_id FROM units)"],
+  ["country_english.csv の国名が、countries.csv と違う", "SELECT e.country_id, e.country FROM country_english e JOIN countries c ON c.id = e.country_id WHERE c.name <> e.country"],
+  ["どの国にも使っていない調査", "SELECT id FROM english_surveys WHERE id NOT IN (SELECT survey_id FROM country_english)"],
+  [
+    "いちばん話される言語 (main) が、その国の言語の中に無い",
+    `SELECT id, name, main FROM countries WHERE id NOT IN (SELECT country_id FROM country_languages WHERE language_id = main)
+       AND (main <> '' OR id IN (SELECT country_id FROM country_languages))`,
+  ],
+  ["どこにも出てこない言語", "SELECT id, name FROM languages WHERE id NOT IN (SELECT language_id FROM country_languages UNION SELECT language_id FROM world_languages)"],
 ];
+
+// 世界のことば地図 (scripts/world-page.mjs) が使う形
+function worldMap(db) {
+  const all = (sql) => db.prepare(sql).all();
+  const surveyed = new Map(all("SELECT e.*, s.skill FROM country_english e JOIN english_surveys s ON s.id = e.survey_id").map((r) => [r.country_id, r]));
+  const spoken = Map.groupBy(all("SELECT * FROM country_languages"), (r) => r.country_id);
+  const countries = all("SELECT * FROM countries ORDER BY population DESC, id").map((c) => {
+    const rows = spoken.get(c.id) ?? [];
+    const estimate = rows.find((r) => r.language_id === "en");
+    const survey = surveyed.get(c.id);
+    // 英語の割合は、調査の値、使ってよい推計の順に選ぶ。どちらも無ければ、理由 (why) を添えて null
+    let english = { percent: null, why: estimate?.unused ?? "" };
+    if (survey) english = { percent: survey.percent, survey: survey.survey_id, note: survey.note, write: survey.skill === "write" };
+    else if (estimate && !estimate.unused) english = { percent: estimate.percent };
+    const languages = rows.filter((r) => r !== estimate).map((r) => [r.language_id, r.percent, r.official]);
+    if (english.percent !== null) languages.push(["en", english.percent, estimate?.official ?? 0]);
+    return { ...c, english, spoken: languages.sort((a, b) => b[1] - a[1]) };
+  });
+  return {
+    languages: Object.fromEntries(all("SELECT * FROM languages").map((l) => [l.id, l.name])),
+    surveys: Object.fromEntries(all("SELECT * FROM english_surveys").map(({ id, ...s }) => [id, s])),
+    speakers: all("SELECT * FROM world_languages ORDER BY total DESC"),
+    countries,
+  };
+}
 
 export function buildData(dir = join(ROOT, "data")) {
   const db = new DatabaseSync(":memory:"); // 外部キーの検査は既定で有効
@@ -298,7 +331,7 @@ export function buildData(dir = join(ROOT, "data")) {
     const aliases = Object.fromEntries(
       db.prepare("SELECT * FROM aliases").all().map((a) => [a.old_id, a.word_id])
     );
-    return { words, aliases, parts, grammar, groups };
+    return { words, aliases, parts, grammar, groups, world: worldMap(db) };
   } finally {
     db.close();
   }
@@ -309,12 +342,12 @@ export const indexRow = (w) => [w.id, w.cefr, w.order, (w.toeic && 1) | (w.toefl
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
-    const { grammar, aliases, groups, ...data } = buildData();
-    writeFileSync(join(ROOT, "src/data/words.generated.json"), JSON.stringify(data));
-    writeFileSync(join(ROOT, "src/data/index.generated.json"), JSON.stringify({ aliases, words: data.words.map(indexRow) }));
+    const { words, parts, grammar, aliases, groups } = buildData();
+    writeFileSync(join(ROOT, "src/data/words.generated.json"), JSON.stringify({ words, parts }));
+    writeFileSync(join(ROOT, "src/data/index.generated.json"), JSON.stringify({ aliases, words: words.map(indexRow) }));
     writeFileSync(join(ROOT, "src/data/grammar.generated.json"), JSON.stringify(grammar));
     writeFileSync(join(ROOT, "src/data/groups.generated.json"), JSON.stringify(groups));
-    console.log(`単語データ: ${data.words.length} 語、意味の仲間 ${groups.length} 組、文法 ${grammar.length} 項目`);
+    console.log(`単語データ: ${words.length} 語、意味の仲間 ${groups.length} 組、文法 ${grammar.length} 項目`);
   } catch (e) {
     console.error(`単語データの誤り: ${e.message}`);
     process.exit(1);
