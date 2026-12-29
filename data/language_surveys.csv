@@ -1,0 +1,55 @@
+﻿id,name,year,skill,who,url
+acs-pr,アメリカ地域社会調査（ACS）,2020〜2024,speak,5 歳以上で、家で英語だけを話すか、英語を「よく」話せる人,https://data.census.gov/table/ACSDT5Y2024.B16004?g=040XX00US72
+acs-us,アメリカ地域社会調査（ACS）,2025,speak,5 歳以上で、家で英語だけを話すか、英語を「よく」話せる人,https://data.census.gov/table/ACSDT1Y2025.B16005
+aes-no,ノルウェーの成人教育調査,2016,speak,25〜64 歳で、外国語の英語で通じると答えた人（書くほうだけの人も入る）,https://www.ssb.no/utdanning/artikler-og-publikasjoner/spansk-mest-populaert-i-skolen-mindre-utbredt-blant-voksne
+aes-rs,セルビアの成人教育調査,2011,speak,25〜64 歳で、外国語として英語を使える人,https://web.archive.org/web/20211206212140/https://publikacije.stat.gov.rs/G2013/pdfE/G20136005.pdf
+attitude-jm,ジャマイカの言語の意識調査,2005,speak,"18 歳以上の 1,000 人のうち、英語を話すと答えた人",https://www.mona.uwi.edu/dllp/sites/default/files/dllp/The%20Language%20Attitude%20Survey%20of%20Jamaica%20-%20Data%20Analysis.pdf
+barometer-am,コーカサス・バロメーター,2024,speak,18 歳以上で、自分の英語の力を中級か上級と答えた人,https://caucasusbarometer.org/en/cb2024am/KNOWENG/
+barometer-az,コーカサス・バロメーター,2013,speak,18 歳以上で、自分の英語の力を中級か上級と答えた人,https://caucasusbarometer.org/en/cb2013az/KNOWENG/
+barometer-ge,コーカサス・バロメーター,2024,speak,18 歳以上で、自分の英語の力を中級か上級と答えた人,https://caucasusbarometer.org/en/cb2024ge/KNOWENG/
+biare-mx,メキシコの幸福度調査（BIARE）,2014,speak,18 歳以上で、英語で会話ができる人,https://www.redalyc.org/journal/413/41370350010/41370350010.pdf
+census-as,米領サモアの国勢調査,2020,speak,5 歳以上で、家で英語だけを話すか、英語を「とてもよく」話せる人,https://data.census.gov/table/DECENNIALDPAS2020.DP2?g=040XX00US60
+census-au,オーストラリアの国勢調査,2021,speak,家で英語だけを話すか、英語を「とてもよく」「よく」話せる人,https://web.archive.org/web/20240102055356/https://www.abs.gov.au/census/find-census-data/community-profiles/2021/AUS/download/GCP_AUS.xlsx
+census-ba,ボスニア・ヘルツェゴビナの国勢調査,2013,speak,母語に挙げた人,https://unstats.un.org/unsd/demographic/sources/census/wphc/BIH/BIH-2016-06-30.pdf
+census-bz,ベリーズの国勢調査,2022,speak,4 歳以上で、英語を話せる人,https://web.archive.org/web/20260513031258/https://sib.org.bz/wp-content/uploads/CensusKeyFindingsReport_2022.pdf
+census-ca,カナダの国勢調査,2021,speak,施設で暮らす人を除く全員のうち、英語で会話ができる人,https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/details/page.cfm?Lang=E&DGUIDlist=2021A000011124&GENDERlist=1&STATISTIClist=1&HEADERlist=0
+census-cm,カメルーンの国勢調査,2005,speak,12 歳以上で、英語を話せる人,https://www.odsef.fss.ulaval.ca/sites/odsef.fss.ulaval.ca/files/rr_cameroun_19602005_final2_web.pdf
+census-fm,ミクロネシア連邦の国勢調査,2010,write,5 歳以上で、英語の簡単な文を読み書きできる人,https://www.spc.int/DigitalLibrary/Doc/SDD/Census/FM/FSM_2010_Census_Population_Indicators.pdf?attachment=true
+census-gb,イギリスの 3 つの国勢調査,2021〜2022,speak,3 歳以上で、おもな言語が英語か、英語をよく話せる人,https://www.nomisweb.co.uk/datasets/c2021ts029
+census-gh,ガーナの国勢調査,2021,write,6 歳以上で、英語の読み書きができる人,https://census2021.statsghana.gov.gh/gssmain/fileUpload/reportthemesub/2021%20PHC%20General%20Report%20Vol%203D_Literacy%20and%20Education.pdf
+census-gu,グアムの国勢調査,2020,speak,5 歳以上で、家で英語だけを話すか、英語を「とてもよく」話せる人（軍の住宅に住む人を除く）,https://data.census.gov/table/DECENNIALDPGU2020.DP2?g=040XX00US66
+census-gw,ギニアビサウの国勢調査,2009,speak,国籍のある人で、英語を話す人,https://stat-guinebissau.com/Menu_principal/IV_RGPH/rgph1/caracteristicas_socio_cultural.pdf
+census-hk,香港の国勢調査,2021,speak,5 歳以上で、英語を話せる人,https://www.censtatd.gov.hk/en/data/stat_report/product/D5212101/att/D5212101E2021XXXXE.xlsx
+census-in,インドの国勢調査,2011,speak,全員のうち、母語か、ほかに話せる 2 つまでの言語に、英語を挙げた人,https://web.archive.org/web/20191114043215/http://www.censusindia.gov.in/2011census/C-17/DDW-C17-0000.XLSX
+census-kg,キルギスの国勢調査,2022,speak,母語か、第二言語に挙げた人,https://stat.gov.kg/media/publicationarchive/0f717d2d-5078-4e18-8b56-fb2a530462a2.pdf
+census-kz,カザフスタンの国勢調査,2021,speak,5 歳以上で、英語を自由に話せる人,https://new.stat.gov.kz/upload/medialibrary/cee/3rsfg8ps3xo19orb284esg4rx27ihqf7/%D0%9D%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2.pdf
+census-lk,スリランカの国勢調査,2012,speak,10 歳以上で、英語を話せる人,https://www.statistics.gov.lk/abstract2023/CHAP14/14.2a.pdf
+census-ma,モロッコの国勢調査,2024,write,10 歳以上で、英語の読み書きができる人,https://www.hcp.ma/region-rabat/docs/docs/Note%20RGPH%202024-%20Region%20RSK_VF-1.pdf
+census-me,モンテネグロの国勢調査,2023,speak,15 歳以上で、外国語の英語を聞き、話し、読み書きできる人,https://monstat.org/uploads/files/popis%202021/saopstenja/Znanje%20stranih%20jezika%20-%20ENG%20SAOPSTENJE%2026.11.2023.pdf
+census-mo,マカオの国勢調査,2021,speak,3 歳以上で、英語を流ちょうに話せる人,https://www.dsec.gov.mo/getAttachment/6cb29f2f-524a-488f-aed3-4d7207bb109e/E_CEN_PUB_2021_Y.aspx
+census-mp,北マリアナ諸島の国勢調査,2020,speak,5 歳以上で、家で英語だけを話すか、英語を「とてもよく」話せる人,https://data.census.gov/table/DECENNIALDPMP2020.DP2?g=040XX00US69
+census-nz,ニュージーランドの国勢調査,2023,speak,まだ話せない子どもも入れた全員のうち、英語を話せる人,https://tools.summaries.stats.govt.nz/places/nz/new-zealand
+census-pg,パプアニューギニアの国勢調査,2011,write,10 歳以上の国民で、英語の読み書きができる人,https://www.spc.int/DigitalLibrary/Doc/SDD/Census/PG/PNG_2011_Census_National_Report.pdf?attachment=true
+census-ru,ロシアの国勢調査,2021,speak,使える言語を答えた人のうち、英語を挙げた人,https://web.archive.org/web/20260811035748/https://rosstat.gov.ru/storage/mediabank/Tom5_tab4_VPN-2020.xlsx
+census-rw,ルワンダの国勢調査,2022,write,15 歳以上で、英語の読み書きができる人,https://statistics.gov.rw/sites/default/files/documents/2025-02/Education.pdf
+census-sb,ソロモン諸島の国勢調査,2019,write,5 歳以上で、英語の簡単な文を読み書きできる人,https://www.spc.int/DigitalLibrary/Doc/SDD/Census/SB/Solomon_Islands_2019_Census_Report_Basic_Tables_Operations_Vol_2.pdf?attachment=true
+census-sg,シンガポールの国勢調査,2020,write,15 歳以上の国民と永住者で、英語の新聞などを読んで分かる人,https://www.singstat.gov.sg/files/467e88fc-0c55-453c-885f-268b89731904.pdf
+census-sl,シエラレオネの国勢調査,2015,write,10 歳以上で、英語の読み書きができる人,https://sierraleone.unfpa.org/sites/default/files/pub-pdf/National%20Analytical%20Report.pdf
+census-tn,チュニジアの国勢調査,2024,write,10 歳以上で、英語の読み書きができる人,https://www.ins.tn/sites/default/files-ftp3/files/publication/pdf/Education-FR.pdf
+census-to,トンガの国勢調査,2021,write,5 歳以上で、英語の簡単な文を読み書きできる人,https://www.spc.int/DigitalLibrary/Doc/SDD/Census/TO/Tonga_2021_Census_Population_and_Housing_Volume_1_Basic_tables.pdf?attachment=true
+census-tv,ツバルの国勢調査,2022,write,5 歳以上で、英語の読み書きができる人,https://www.spc.int/DigitalLibrary/Doc/SDD/Census/TV/Tuvalu_2022_Census_Report.pdf?attachment=true
+census-tz,タンザニアの国勢調査,2022,write,15 歳以上で、英語の読み書きができる人,https://www.nbs.go.tz/uploads/statistics/documents/en-1752867053-Education%20and%20Literacy%20Monograph.pdf
+census-vu,バヌアツの国勢調査,2020,write,15 歳以上で、英語の読み書きができる人,https://www.spc.int/DigitalLibrary/Doc/SDD/Census/VU/Vanuatu_2020_Census_basic_Tables_Report_Vol_1.pdf?attachment=true
+census-xk,コソボの国勢調査,2011,speak,15 歳以上で、母語のほかに英語を話す人,https://askdata.rks-gov.net/pxweb/en/ASKdata/ASKdata__Census%20population__1_Demographic_Characteristics/census2024_55.px
+cgss-cn,中国総合社会調査（CGSS）,2018,speak,18 歳以上で、英語で話す力を「ふつう」以上と答えた人,https://jgss.daishodai.ac.jp/research/codebook/EASS2018Codebook_j.pdf
+ehpm-cr,コスタリカの世帯調査,2009,speak,10 歳以上で、第 2 の言語として英語ができる人,https://repositorio.conare.ac.cr/bitstreams/eae1e72d-31fe-404a-92c1-1815cfcd0acc/download
+esrk-ch,スイスの言語・宗教・文化調査,2024,speak,15〜64 歳で、おもな言語が英語でない人のうち、英語を話す・書く力を「良い」以上と答えた人,https://dam-api.bfs.admin.ch/hub/api/dam/assets/34788128/master
+eti-uy,ウルグアイの言語の電話調査,2019,speak,"人口 5,000 人以上の町に住む 15〜60 歳で、英語をふつう以上に話せる人",https://www5.ine.gub.uy/documents/Demograf%C3%ADayEESS/PDF/ENCUESTAS%20Especiales/ETI/Principales%20resultados%20Encuesta%20Telef%C3%B3nica%20de%20Idiomas%202019.pdf
+eurobarometer-243,特別ユーロバロメーター 243,2005,speak,15 歳以上で、母語のほかに英語で会話ができる人,https://europa.eu/eurobarometer/api/deliverable/download/file?deliverableId=37732
+eurobarometer-540,特別ユーロバロメーター 540,2023,speak,EU の国の国籍がある 15 歳以上で、英語で会話ができる人（母語の人も入る）,https://europa.eu/eurobarometer/surveys/detail/2979
+jgss,日本版総合的社会調査,2017〜2018,speak,20〜89 歳で、英語でのおしゃべりが「少しでもできる」人,https://csrda.iss.u-tokyo.ac.jp/international/dp/No.121.pdf
+kgss-kr,韓国総合社会調査（KGSS）,2018,speak,18 歳以上で、英語で話す力を「ふつう」以上と答えた人,https://jgss.daishodai.ac.jp/research/codebook/EASS2018Codebook_j.pdf
+literacy-ng,ナイジェリアの識字調査,2010,write,15 歳以上で、英語の読み書きができる人,https://nigerianstat.gov.ng/download/43
+razumkov-ua,ラズムコフ・センターの調査,2023,speak,18 歳以上で、英語で読み書きと会話ができると答えた人,https://sau.in.ua/app/uploads/2023/07/press0723dovira.doc
+social-il,イスラエルの社会調査,2021,speak,20 歳以上で、英語が母語か、日常の会話ができる人,https://www.cbs.gov.il/he/publications/DocLib/2024/1905/h_print.pdf
+tscs-tw,台湾社会変遷調査（TSCS）,2018,speak,18 歳以上で、英語で話す力を「少し良い」以上と答えた人,https://jgss.daishodai.ac.jp/research/codebook/EASS2018Codebook_j.pdf

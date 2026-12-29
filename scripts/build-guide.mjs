@@ -26,6 +26,7 @@ import { block } from "./blocks.mjs";
 import { bars, key, lines, pairs, scatter, stack, track } from "./charts.mjs";
 import { FIGURES, gradeStep } from "./figures.mjs";
 import { BEFORE, HISTORY } from "./reading-cards.mjs";
+import { worldPage } from "./world-page.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 const SITE = "https://maco165.github.io/english-vocab-app/";
@@ -128,7 +129,7 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
   for (const p of PATHS) {
     for (const id of p.grammar) if (!grammar.has(id)) throw new Error(`paths.js の ${p.key}: 文法 ${id} はありません`);
   }
-  return { chapters, sources, extra: [{ ...APPROACH, html: approachPage(grammar) }, { ...GRAMMAR_MAP, html: grammarMapPage(grammar) }, { ...JAPANESE, html: japanesePage(grammar) }, { ...SOUNDS, html: soundsPage() }, { ...IMAGERY, html: imageryPage() }, { ...HOW_MANY, html: howManyPage() }, { ...OVERLAP, html: overlapPage(grammar, data.words) }, { ...COUNTRIES, html: countriesPage() }, { ...CONNECT, html: connectPage() }] };
+  return { chapters, sources, extra: [{ ...APPROACH, html: approachPage(grammar) }, { ...GRAMMAR_MAP, html: grammarMapPage(grammar) }, { ...JAPANESE, html: japanesePage(grammar) }, { ...SOUNDS, html: soundsPage() }, { ...IMAGERY, html: imageryPage() }, { ...HOW_MANY, html: howManyPage() }, { ...OVERLAP, html: overlapPage(grammar, data.words) }, { ...COUNTRIES, html: countriesPage() }, worldPage(data.world), { ...CONNECT, html: connectPage() }] };
 }
 
 // 学び方の枠組みと 4 つの道すじのページ。中身は src/data/paths.js (アプリの進み具合と共通)
@@ -818,8 +819,11 @@ const icon = (size, width, body) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const arrow = icon(18, 2.5, '<path d="M5 12h14M13 6l6 6-6 6"/>');
 
-function page({ path, title, description, body, jsonLd, type, mainClass, image = "og.png" }) {
-  const up = "../".repeat(path.split("/").length - 1);
+// どのページにも要るもの: 頭の部分、サイトの上の帯、AI に聞くリンク
+const upTo = (path) => "../".repeat(path.split("/").length - 1);
+
+const headOf = ({ path, title, description, type, jsonLd, image = "og.png" }, styles) => {
+  const up = upTo(path);
   const url = SITE + path;
   return `<!doctype html>
 <html lang="ja">
@@ -842,22 +846,50 @@ function page({ path, title, description, body, jsonLd, type, mainClass, image =
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${up}guide/guide.css">
+${styles}
 <script type="application/ld+json">${JSON.stringify(jsonLd).replaceAll("<", "\\u003c")}</script>
-</head>
-<body>
-<header class="site-header">
+</head>`;
+};
+
+const siteHeader = (up) => `<header class="site-header">
 <a class="brand" href="${up}"><span class="brand-mark" aria-hidden="true">E</span><span><span lang="ang">Engle</span> 英単語</span></a>
 <nav class="site-nav" aria-label="メニュー">
 ${MENU.map(([key, label, href]) => `<a href="${up}${href}"${key === "guide" ? ' aria-current="page"' : ""}>${label}</a>`).join("\n")}
 </nav>
 <a class="header-icon" href="${up}?page=settings" aria-label="設定">${icon(22, 2, '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>')}</a>
 <a class="repo-link" href="${REPO}" target="_blank" rel="noopener noreferrer" aria-label="GitHubリポジトリを開く（新しいタブ）">${icon(18, 2, '<path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/>')}<span>GitHub</span>${icon(14, 2, '<path d="M7 17L17 7"/><path d="M8 7h9v9"/>')}</a>
-</header>
-<main${mainClass ? ` class="${mainClass}"` : ""}>
-${body}
-<div class="ask-ai"><span>${icon(18, 2, '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.5 10.5h7"/>')}このページを AI に聞く</span>${aiLinks(pagePrompt(title, url)).map(([name, to]) => `<a href="${esc(to)}" target="_blank" rel="noopener noreferrer">${name}</a>`).join("")}</div>
+</header>`;
+
+const askAi = ({ path, title }) => `<div class="ask-ai"><span>${icon(18, 2, '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.5 10.5h7"/>')}このページを AI に聞く</span>${aiLinks(pagePrompt(title, SITE + path)).map(([name, to]) => `<a href="${esc(to)}" target="_blank" rel="noopener noreferrer">${name}</a>`).join("")}</div>`;
+
+function page(p) {
+  const up = upTo(p.path);
+  return `${headOf(p, `<link rel="stylesheet" href="${up}guide/guide.css">`)}
+<body>
+${siteHeader(up)}
+<main${p.mainClass ? ` class="${p.mainClass}"` : ""}>
+${p.body}
+${askAi(p)}
 </main>
+</body>
+</html>
+`;
+}
+
+// 画面いっぱいの地図のページ。上の帯は、欄のいちばん下に置く
+function mapPage(p) {
+  const styles = `<link rel="stylesheet" href="world.css">
+<link rel="modulepreload" href="map.js">
+<link rel="modulepreload" href="shapes.js">
+<link rel="modulepreload" href="text.js">
+<link rel="preload" href="data.json" as="fetch" crossorigin>
+<link rel="preload" href="../maps/world.json" as="fetch" crossorigin>`;
+  return `${headOf(p, styles)}
+<body>
+<main>
+${p.body.replace("{site}", () => `${askAi(p)}\n${siteHeader(upTo(p.path))}`)}
+</main>
+<script type="module" src="map.js"></script>
 </body>
 </html>
 `;
@@ -933,7 +965,8 @@ ${[...c.used].map((k) => `<dt><a href="${sources[k].url}">${esc(sources[k].text)
   });
 
   for (const p of pages) {
-    files.set(`${p.slug}/index.html`, page({
+    for (const [name, text] of Object.entries(p.files ?? {})) files.set(`${p.slug}/${name}`, text);
+    files.set(`${p.slug}/index.html`, (p.full ? mapPage : page)({
       path: `${p.slug}/`,
       title: p.title,
       description: p.description,

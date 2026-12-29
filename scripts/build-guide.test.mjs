@@ -219,7 +219,7 @@ for (const [name, mutate, expected] of broken) {
 
 test("歴史と研究のページは、つなぎ先・画像・目次の行き先がそろっている", () => {
   const files = renderGuide(loadGuide(GUIDE, data));
-  for (const slug of ["approach", "grammar-map", "japanese-learners", "pronunciation", "imagery", "how-many-words", "overlap", "countries", "connect", "history", "research"]) {
+  for (const slug of ["approach", "grammar-map", "japanese-learners", "pronunciation", "imagery", "how-many-words", "overlap", "countries", "world-map", "connect", "history", "research"]) {
     const html = files.get(`${slug}/index.html`);
     assert.equal(html.match(/<h1/g).length, 1, slug);
     assert.ok(files.get("sitemap.xml").includes(`/${slug}/<`), slug);
@@ -227,6 +227,7 @@ test("歴史と研究のページは、つなぎ先・画像・目次の行き�
     for (const [, src] of html.matchAll(/<img src="\.\.\/([^"]+)"/g)) assert.ok(existsSync(join(GUIDE, "../public", src)), src);
   }
   assert.equal(files.get("research/index.html").match(/<i class="on">/g).length, 17);
+  for (const part of ['<link rel="stylesheet" href="world.css">', '<script type="module" src="map.js"></script>']) assert.ok(files.get("world-map/index.html").includes(part), part);
 });
 
 test("読み物の目次にすべてのページと章が並び、どのページからも目次へ戻れる", () => {
