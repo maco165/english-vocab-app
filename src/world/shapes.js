@@ -74,7 +74,7 @@ function trace(path, line) {
 const CELL = 62.5;
 
 // どれも [間引いた線, 細かい線] の 2 つを持つ。cells は、見えている所だけ描くための、線のます目。
-// shapes は国ごとの塗り。main は本土の範囲 (遠い領土を除く)、full は全部の範囲
+// shapes は国ごとの塗り (path) とふち (edge)。main は本土の範囲 (遠い領土を除く)、full は全部の範囲
 export function build(map) {
   const fine = decode(map);
   const rough = fine.map(thin);
@@ -99,6 +99,7 @@ export function build(map) {
 
   const shapes = new Map(map.g.map(([id, polygons]) => {
     const path = [new Path2D(), new Path2D()];
+    const edge = [new Path2D(), new Path2D()];
     const parts = [];
     for (const polygon of polygons) {
       polygon.forEach((numbers, hole) => {
@@ -107,6 +108,7 @@ export function build(map) {
           if (!ring) return;
           ring.forEach(([x, y], i) => (i ? path[level].lineTo(x, y) : path[level].moveTo(x, y)));
           path[level].closePath();
+          trace(edge[level], ring);
         });
         const ring = ringOf(numbers, fine);
         if (!hole) parts.push({ size: area(ring), ...boxOf(ring) });
@@ -115,7 +117,7 @@ export function build(map) {
     parts.sort((a, b) => b.size - a.size);
     const middle = (b) => (b.x0 + b.x1) / 2;
     const near = parts.filter((p) => p.size > parts[0].size * 0.04 && Math.abs(middle(p) - middle(parts[0])) < 70);
-    return [id, { path, main: join(near), full: join(parts) }];
+    return [id, { path, edge, main: join(near), full: join(parts) }];
   }));
   return { cells: [...cells.values()], shapes };
 }

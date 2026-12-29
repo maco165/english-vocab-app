@@ -248,6 +248,11 @@ a {
   opacity: 0;
 }
 
+/* 地図を読み込めなかった知らせ。高さの低い画面でも出す */
+.hint.failed {
+  display: block;
+}
+
 .zoom {
   position: fixed;
   z-index: 1;
@@ -717,13 +722,18 @@ h1 span,
 }
 
 .lang .row {
-  grid-template-columns: 10.8em minmax(0, 1fr) 3.9em;
+  grid-template-columns: 10.8em minmax(0, 1fr) 4.2em;
   min-height: 36px;
 }
 
 .lang .nm {
   flex-wrap: wrap;
   gap: 1px 6px;
+}
+
+.lang .nm span {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .tag {

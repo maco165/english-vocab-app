@@ -227,6 +227,7 @@ test("歴史と研究のページは、つなぎ先・画像・目次の行き�
     for (const [, src] of html.matchAll(/<img src="\.\.\/([^"]+)"/g)) assert.ok(existsSync(join(GUIDE, "../public", src)), src);
   }
   assert.equal(files.get("research/index.html").match(/<i class="on">/g).length, 17);
+  for (const part of ['<link rel="stylesheet" href="world.css">', '<script type="module" src="map.js"></script>']) assert.ok(files.get("world-map/index.html").includes(part), part);
 });
 
 test("読み物の目次にすべてのページと章が並び、どのページからも目次へ戻れる", () => {

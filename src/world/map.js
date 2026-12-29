@@ -1,6 +1,6 @@
 // 世界のことば地図 (/world-map/) の、地図と操作。文と欄の中身は text.js、国の形は shapes.js
 import { build, HEIGHT, toX, toY } from "./shapes.js";
-import { COLORED, colorOf, countryPanel, englishOf, esc, match, pct } from "./text.js";
+import { COLORED, colorOf, countryPanel, englishOf, esc, keysOf, match, speaks, stepOf, tagOf } from "./text.js";
 
 const $ = (id) => document.getElementById(id);
 const canvas = $("map");
@@ -18,12 +18,11 @@ let countries; // 形のある国。形と、いまの色を足してある
 let labelled; // 名札を置く順
 let unnamed; // 国の記号が無い所の形
 
-let mode = "lang"; // 地図の色: lang (いちばん話される言語) か en (英語の普及率)
+let mode = "lang"; // 地図の色: lang (おもな言語) か en (英語の普及率)
 let focus = null; // 強調している言語
 let pick = null; // 選んでいる国
 let sheet = "low"; // 欄の高さ: low か high
 
-const share = (c, language) => c.spoken.find(([id]) => id === language)?.[1] ?? 0;
 const mainLanguage = (c) => data.languages[c.main] ?? "";
 
 /* ---------- 色 ---------- */
@@ -66,11 +65,11 @@ function paint(soft = true) {
     if (mode === "en") {
       const { percent } = c.english;
       if (percent === null) blank = 1;
-      else to = rgb(color[`r${Math.min(4, Math.floor(percent / 20))}`]);
+      else to = rgb(color[`r${stepOf(percent)}`]);
     } else if (focus) {
       const strong = rgb(color[colorOf(focus)]);
       if (c.main === focus) to = strong;
-      else if (share(c, focus) >= 10) to = mix(land, strong, 0.38);
+      else if (speaks(c, focus)) to = mix(land, strong, 0.38);
     } else if (COLORED.includes(c.main)) {
       to = rgb(color[c.main]);
     }
@@ -210,7 +209,7 @@ function widthOf(string, font) {
 // 地図の点が、画面のどこに来るか。turn は、横に何周目か
 const at = (x, y, turn = 0) => [(x + turn * 1000 - view.x) * view.k + centerX(), (y - view.y) * view.k + centerY()];
 
-const dim = (c) => focus && c !== pick && c.main !== focus && share(c, focus) < 10;
+const dim = (c) => focus && c !== pick && c.main !== focus && !speaks(c, focus);
 // 小さくて押せない国は、丸い印にする。引いているときは、人口の多い国だけ
 const isDot = (c) => {
   const { x0, x1, y0, y1 } = c.shape.main;
@@ -276,7 +275,7 @@ function drawWorld(turn) {
   const [ox, oy] = at(0, 0, turn);
   const { k } = view;
   g.setTransform(k * dpr, 0, 0, k * dpr, ox * dpr, oy * dpr);
-  g.lineJoin = "round";
+  g.lineJoin = g.lineCap = "round";
   const visible = (b) => b.x1 * k + ox > -8 && b.x0 * k + ox < W + 8 && b.y1 * k + oy > -8 && b.y0 * k + oy < H + 8;
   const level = k * dpr > 2.6 ? 1 : 0; // 引いているときは、間引いた線
   const near = cells.filter(visible);
@@ -310,14 +309,13 @@ function drawWorld(turn) {
   for (const cell of near) g.stroke(cell.line[level]);
 
   if (pick && visible(pick.shape.full)) {
-    const path = pick.shape.path[level];
     for (const [stroke, width] of [[color.edge, 6], [color.text, 2.6]]) {
       g.strokeStyle = stroke;
       g.lineWidth = width / k;
-      g.stroke(path);
+      g.stroke(pick.shape.edge[level]);
     }
     g.fillStyle = css(pick.now);
-    g.fill(path, "evenodd");
+    g.fill(pick.shape.path[level], "evenodd");
     if (pick.blank > 0.01) blank(pick, pick.blank);
   }
   return seen.map((c) => [c, turn]);
@@ -373,26 +371,31 @@ function put(string, x, y, font, fill, halo = color.halo) {
   g.fillStyle = fill;
   g.fillText(string, x, y);
 }
-// 名札は幅が狭いので、「読み書き」の印は付けない (国を押すと出る)
-const shareText = (c, language) => (language === "en" ? englishOf(c) : `${pct(share(c, language))}%`).replace(/読み書き| /g, "");
 const labelOf = (c) => {
-  if (mode === "en") return c.english.percent === null ? "" : shareText(c, "en");
-  return focus && c.main !== focus ? shareText(c, focus) : mainLanguage(c);
+  if (mode === "en") return c.english.percent === null ? "" : tagOf(c, "en");
+  return focus && c.main !== focus ? tagOf(c, focus) : mainLanguage(c);
 };
 
+let tags = []; // 描いた名札の四角と国。名札を押したら、その国にする
 const SEAS = [["太平洋", -148, 30], ["大西洋", -38, 27], ["インド洋", 80, -24], ["太平洋", 170, 22]];
 
 function drawLabels(seen, first, last) {
   const used = [...solid];
+  tags = [];
   // 画面の中で、ボタンや、ほかの名札と重ならないときだけ置く
-  const take = (x0, y0, x1, y1) => {
+  const take = (x0, y0, x1, y1, c) => {
     if (x0 <= 1 || x1 >= W - 1 || used.some((u) => x0 <= u[2] && x1 >= u[0] && y0 <= u[3] && y1 >= u[1])) return false;
     used.push([x0, y0, x1, y1]);
+    if (c) tags.push([x0, y0, x1, y1, c]);
     return true;
   };
 
   const pin = pick && pinFor(seen);
-  if (pin) used.push([pin.x - pin.width / 2 - 4, pin.y - 20, pin.x + pin.width / 2 + 4, pin.foot + 4]);
+  if (pin) {
+    const box = [pin.x - pin.width / 2 - 4, pin.y - pin.height / 2 - 4, pin.x + pin.width / 2 + 4, pin.foot + 4];
+    used.push(box);
+    tags.push([...box, pick]);
+  }
 
   const turns = new Map(); // 国 → 見えている周
   for (const [c, turn] of seen) turns.set(c, [...(turns.get(c) ?? []), turn]);
@@ -440,7 +443,7 @@ function drawLabel(c, x, y, take) {
     const label = mode === "en" && main ? `${c.name} ${main}` : c.name;
     const w = widthOf(label, text(700, 13));
     const left = x + (dot ? 9 : -w / 2);
-    if (!take(left - 3, y - 9, left + w + 3, y + 9)) return;
+    if (!take(left - 3, y - 9, left + w + 3, y + 9, c)) return;
     g.textAlign = "left";
     put(label, left, y, text(700, 13), color.text);
     g.textAlign = "center";
@@ -448,46 +451,56 @@ function drawLabel(c, x, y, take) {
   }
   const nameWidth = widthOf(c.name, text(500, 13));
   if (!main) {
-    if (nameWidth < width && take(x - nameWidth / 2 - 3, y - 9, x + nameWidth / 2 + 3, y + 9)) put(c.name, x, y, text(500, 13), color["text-sub"]);
+    if (nameWidth < width && take(x - nameWidth / 2 - 3, y - 9, x + nameWidth / 2 + 3, y + 9, c)) put(c.name, x, y, text(500, 13), color["text-sub"]);
     return;
   }
   if (mainWidth > width * 1.32) return;
   const both = width > Math.max(nameWidth * 1.15, 84) && height > 46; // 国名も入る大きさ
   const half = Math.max(mainWidth, both ? nameWidth : 0) / 2 + 3;
-  if (!take(x - half, y - (both ? size * 0.5 + 15 : size * 0.62), x + half, y + size * 0.7)) return;
+  if (!take(x - half, y - (both ? size * 0.5 + 15 : size * 0.62), x + half, y + size * 0.7, c)) return;
   const [fill, halo] = inkOn(c, width > half * 2.6);
   if (both) put(c.name, x, y - size * 0.5 - 7, text(500, 13), fill === color.text ? color["text-sub"] : fill, halo);
   put(main, x, y + (both ? 2 : 0), font, fill, halo);
 }
 
-// 選んだ国の、吹き出しの名札
+// 選んだ国の、吹き出しの名札。1 行に入らない国名は、2 行にする
 function pinFor(seen) {
-  const width = widthOf(pick.name, text(700, 15)) + 26;
+  const font = text(700, 15);
+  const [low, high] = [inset.left + 8, W - (beside.matches ? 8 : 62)];
+  const lines = widthOf(pick.name, font) + 26 > high - low ? pick.name.match(/.*?(?:・|及び)|.+/g) : [pick.name];
+  const width = Math.max(...lines.map((line) => widthOf(line, font))) + 26;
+  const height = 14 + lines.length * 18;
   for (const [c, turn] of seen) {
     if (c !== pick) continue;
     const [tipX, y] = at(c.x, c.y, turn);
     if (tipX < -20 || tipX > W + 20) continue;
     const { y0, y1 } = c.shape.main;
-    const x = clamp(tipX, inset.left + width / 2 + 8, W - width / 2 - (beside.matches ? 8 : 62));
-    return { width, x, y: y - Math.min(34, 20 + (y1 - y0) * view.k * 0.1), tip: clamp(tipX, x - width / 2 + 18, x + width / 2 - 18), foot: y - 6 };
+    const x = clamp(tipX, low + width / 2, high - width / 2);
+    const edge = width / 2 - height / 2 - 2;
+    return { lines, width, height, x, y: y - Math.min(34, 20 + (y1 - y0) * view.k * 0.1) - height / 2 + 16, tip: clamp(tipX, x - edge, x + edge), foot: y - 6 };
   }
   return null;
 }
-function drawPin({ width, x, y, tip, foot }) {
+function drawPin({ lines, width, height, x, y, tip, foot }) {
+  const r = height / 2;
   g.fillStyle = color.text;
   g.beginPath();
-  g.roundRect(x - width / 2, y - 16, width, 32, 16);
-  g.moveTo(tip - 7, y + 14);
-  g.lineTo(tip, Math.max(foot, y + 23));
-  g.lineTo(tip + 7, y + 14);
+  g.arc(x - width / 2 + r, y, r, Math.PI / 2, Math.PI * 1.5);
+  g.arc(x + width / 2 - r, y, r, -Math.PI / 2, Math.PI / 2);
+  g.closePath();
+  g.moveTo(tip + 7, y + r - 2);
+  g.lineTo(tip, Math.max(foot, y + r + 7));
+  g.lineTo(tip - 7, y + r - 2);
   g.fill();
   g.fillStyle = color.bg;
   g.font = text(700, 15);
-  g.fillText(pick.name, x, y + 1);
+  lines.forEach((line, i) => g.fillText(line, x, y + 1 + (i - (lines.length - 1) / 2) * 18));
 }
 
 /* ---------- 押した国 ---------- */
 function countryAt(px, py, finger) {
+  const tag = tags.find(([x0, y0, x1, y1]) => px >= x0 && px <= x1 && py >= y0 && py <= y1);
+  if (tag) return tag[4];
   const wrap = (x) => ((x % 1000) + 1000) % 1000;
   const x = wrap(view.x + (px - centerX()) / view.k);
   const y = view.y + (py - centerY()) / view.k;
@@ -495,18 +508,17 @@ function countryAt(px, py, finger) {
     const b = c.shape.full;
     return qx >= b.x0 && qx <= b.x1 && qy >= b.y0 && qy <= b.y1 && probe.isPointInPath(c.shape.path[1], qx, qy, "evenodd");
   });
-  let dot = null;
-  let far = Infinity;
-  for (const c of countries) {
-    if (!isDot(c)) continue;
+  const away = (c) => {
     const dx = Math.abs(c.x - x);
-    const d = Math.hypot(Math.min(dx, 1000 - dx), c.y - y) * view.k;
-    if (d < far) [far, dot] = [d, c];
-  }
-  if (dot && far < (finger ? 13 : 8)) return dot;
+    return Math.hypot(Math.min(dx, 1000 - dx), c.y - y) * view.k;
+  };
+  const dot = countries.filter(isDot).reduce((near, c) => (near && away(near) <= away(c) ? near : c), null);
+  const far = dot ? away(dot) : Infinity;
   const hit = inside(x, y);
+  // 国の中を押しても、国の真ん中より丸い印のほうが近ければ、印の国にする
+  if (far < (finger ? 13 : 8) && !(hit && away(hit) <= far)) return dot;
   if (hit) return hit;
-  if (dot && far < (finger ? 26 : 12)) return dot;
+  if (far < (finger ? 26 : 12)) return dot;
   if (!finger) return null;
   // 指で岸のすぐ外を押したときは、近い国にする
   for (const r of [6, 12, 18]) {
@@ -516,6 +528,15 @@ function countryAt(px, py, finger) {
     }
   }
   return null;
+}
+
+// 国が、空いている所の真ん中に収まる見え方
+function fitOf(c) {
+  const b = c.shape.main;
+  const fit = Math.min((roomX() * 0.62) / Math.max(b.x1 - b.x0, 0.5), (roomY() * 0.56) / Math.max(b.y1 - b.y0, 0.5));
+  const k = clamp(fit, minimum(), beside.matches ? 5.5 : 4.2);
+  const big = (b.x1 - b.x0) * k > 90;
+  return { k, x: big ? (b.x0 + b.x1) / 2 : c.x, y: (big ? (b.y0 + b.y1) / 2 : c.y) - 8 / k };
 }
 
 function select(c, fromList = false) {
@@ -528,17 +549,13 @@ function select(c, fromList = false) {
   $("country").hidden = !c;
   if (c) $("country").innerHTML = countryPanel(c, data);
   $("scroll").scrollTop = 0;
-  $("say").textContent = c ? `${c.name}。英語 ${englishOf(c)}` : "";
+  $("say").textContent = c ? `${c.name}。英語 ${englishOf(c)}` : "世界全体に戻りました";
   layout();
   if (!c) {
     if (had) go({ ...view }, 300);
     return;
   }
-  const b = c.shape.main;
-  const fit = Math.min((roomX() * 0.62) / Math.max(b.x1 - b.x0, 0.5), (roomY() * 0.56) / Math.max(b.y1 - b.y0, 0.5));
-  const k = clamp(fit, minimum(), beside.matches ? 5.5 : 4.2);
-  const big = (b.x1 - b.x0) * k > 90;
-  go({ k, x: big ? (b.x0 + b.x1) / 2 : c.x, y: (big ? (b.y0 + b.y1) / 2 : c.y) - 8 / k });
+  go(fitOf(c));
   if (fromList) $("name").focus({ preventScroll: true });
 }
 
@@ -551,8 +568,9 @@ function setMode(next, language = null) {
   $("chip").hidden = !focus;
   if (focus) {
     const most = countries.filter((c) => c.main === focus).length;
-    const also = countries.filter((c) => c.main !== focus && share(c, focus) >= 10).length;
-    $("chip").firstElementChild.innerHTML = `<b>${esc(data.languages[focus])}</b>がいちばん話される国と地域は <b class="num">${most}</b>${also ? `、ほかに 10% 以上の人が話す所が <b class="num">${also}</b>` : ""}`;
+    const also = countries.filter((c) => c.main !== focus && speaks(c, focus)).length;
+    $("chip").firstElementChild.innerHTML = `<b>${esc(data.languages[focus])}</b>がおもな言語の国と地域は <b class="num">${most}</b>${also ? `、ほかに 10% 以上の人が話す所が <b class="num">${also}</b>` : ""}`;
+    $("say").textContent = $("chip").textContent;
   }
   for (const row of document.querySelectorAll("#world [data-language]")) row.setAttribute("aria-pressed", row.dataset.language === focus);
   measureSolid();
@@ -572,6 +590,7 @@ const twoFingers = () => {
 };
 
 function press(e) {
+  if (e.button) return; // 右クリックなど
   canvas.setPointerCapture(e.pointerId);
   fingers.set(e.pointerId, [e.clientX, e.clientY]);
   fly = glide = null;
@@ -661,10 +680,12 @@ function listenGrab() {
   let far = 0;
   const end = (e) => {
     if (!from) return;
-    const up = from.y - e.clientY;
+    const cut = e.type === "pointercancel"; // 途中で打ち切られた。このときは click が来ない
+    const up = cut ? 0 : from.y - e.clientY;
     from = null;
     panel.classList.remove("pull");
     if (far <= 6) return;
+    if (cut) far = 0;
     if (Math.abs(up) > 30) sheet = up > 0 ? "high" : "low";
     layout();
     ask();
@@ -683,7 +704,9 @@ function listenGrab() {
   grab.addEventListener("pointerup", end);
   grab.addEventListener("pointercancel", end);
   grab.addEventListener("click", () => {
-    if (far > 6) return; // 引いたあとの click
+    const pulled = far > 6; // 引いたあとの click は、数えない
+    far = 0;
+    if (pulled) return;
     sheet = sheet === "high" ? "low" : "high";
     layout();
     ask();
@@ -697,12 +720,12 @@ function listenGrab() {
 /* ---------- 国を探す ---------- */
 function listenSearch() {
   const list = $("hits");
-  const rows = [...list.querySelectorAll("button")].map((el) => ({ el, name: el.querySelector("b").textContent, language: el.querySelector("small").textContent }));
+  const rows = [...list.querySelectorAll("button")].map((el) => ({ el, keys: keysOf(el.querySelector("b").textContent, el.querySelector("small").textContent) }));
   const search = () => {
     const query = $("q").value;
-    const hits = rows.map((r) => ({ ...r, score: match(query, r.name, r.language) }));
+    const hits = rows.map((r) => ({ ...r, score: match(query, r.keys) }));
     for (const r of hits) r.el.hidden = r.score === 0;
-    list.append(...hits.toSorted((a, b) => b.score - a.score).map((r) => r.el)); // 同じ点なら、人口の多い順のまま
+    list.append(...hits.sort((a, b) => b.score - a.score).map((r) => r.el)); // 同じ点なら、人口の多い順のまま
     $("no-hit").hidden = hits.some((r) => r.score > 0);
     $("find-body").scrollTop = 0;
   };
@@ -757,9 +780,16 @@ function listen() {
   });
   $("byLang").addEventListener("click", () => setMode("lang"));
   $("byEn").addEventListener("click", () => setMode("en"));
-  $("chip").lastElementChild.addEventListener("click", () => setMode("lang"));
+  // 押したボタンが消えるので、キーボードの人が迷わないように、次に使う所へ移る
+  $("chip").lastElementChild.addEventListener("click", () => {
+    const row = document.querySelector(`#world [data-language="${focus}"]`);
+    setMode("lang");
+    row.focus({ preventScroll: true });
+  });
   $("country").addEventListener("click", (e) => {
-    if (e.target.closest("#close")) select(null);
+    if (!e.target.closest("#close")) return;
+    select(null);
+    canvas.focus({ preventScroll: true });
   });
   $("world").addEventListener("click", (e) => {
     const language = e.target.closest("[data-language]")?.dataset.language;
@@ -791,7 +821,7 @@ async function start() {
   data = json;
   cells = built.cells;
   countries = data.countries.map((c) => ({ ...c, x: toX(c.lon), y: toY(c.lat), shape: built.shapes.get(c.id) }));
-  labelled = countries.toSorted((a, b) => a.rank - b.rank || b.population - a.population);
+  labelled = [...countries].sort((a, b) => a.rank - b.rank || b.population - a.population);
   const known = new Set(countries.map((c) => c.id));
   unnamed = [...built.shapes].filter(([id]) => !known.has(id)).map(([, shape]) => shape);
 
@@ -803,7 +833,10 @@ async function start() {
   let width = W;
   new ResizeObserver(() => {
     layout();
-    if (W !== width && !pick) Object.assign(view, home());
+    if (W !== width) {
+      fly = glide = null;
+      Object.assign(view, pick ? fitOf(pick) : home());
+    }
     width = W;
     keepIn(view);
     ask();
@@ -820,5 +853,7 @@ async function start() {
 start().catch((e) => {
   console.error(e);
   if (!canvas.hasAttribute("aria-busy")) return; // 地図は出ている。書体だけが届かなかった
+  $("hint").setAttribute("role", "alert");
+  $("hint").classList.add("failed");
   $("hint").textContent = "地図を読み込めませんでした。ページを読み込み直してください";
 });

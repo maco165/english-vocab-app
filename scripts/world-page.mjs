@@ -33,6 +33,7 @@ export function worldPage({ languages, surveys, speakers, countries }) {
 
   const surveyed = countries.filter((c) => c.english.survey).length;
   const written = countries.filter((c) => c.english.write).length;
+  const others = countries.filter((c) => c.others).length;
   const rough = countries.filter((c) => c.english.percent !== null && !c.english.survey).length;
 
   const html = `<canvas id="map" tabindex="0" role="img" aria-busy="true" aria-label="世界地図。矢印キーで動かせます。国は「国を探す」から選べます。"></canvas>
@@ -56,19 +57,21 @@ export function worldPage({ languages, surveys, speakers, countries }) {
 <div id="country" hidden></div>
 <div id="world">
 <h1><span>世界の${oneIn(share).replace("に 1 人", "に 1 人が、")}</span><span>英語を話す</span></h1>
-<p class="lead"><span>そのうち 4 人に ${Math.round(learned * 4)} 人は、</span><span>あとから習った人です。</span></p>
+<p class="lead"><span>そのうち約 4 人に ${Math.round(learned * 4)} 人は、</span><span>あとから習った人です。</span></p>
 <noscript><p class="note">地図を動かすには、JavaScript を有効にしてください。</p></noscript>
 <div class="cap"><span>世界の人口のうち（推計）</span><span class="key"><i></i><span>母語</span><i></i><span>あとから習った</span></span></div>
 <ol class="list">
 ${listed.map(speakerRow).join("\n")}
 </ol>
 <div class="note">
-<p>言語を押すと、その言語が話される国だけに色が付きます。1 人がいくつも話すので、全部を足すと 100% を超えます。アラビア語は、学校で習う標準語の人数です。</p>
+<p>言語を押すと、その言語が話される国だけに色が付きます。1 人がいくつも話すので、全部を足すと 100% を超えます。中国語は広東語などを除いた人数、アラビア語は、学校で習う標準語の人数です。</p>
 <h2>数字の出どころ</h2>
 <ul>
 <li>世界の割合: ${link("https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers", "Ethnologue 2026 の人数（ウィキペディアの一覧）")}を、世界の人口 ${(people / 1e8).toFixed(1)} 億人で割りました。</li>
-<li>国ごとの英語の割合: ${surveyed} の国と地域は、国勢調査や国際調査の値です。そのうち ${written} は、話せるかを調べた値が見つからないので、読み書きのできる人の割合です。ほかの ${rough} は ${link("https://github.com/unicode-org/cldr", "Unicode CLDR")} の推計で、数字の前に「約」を付けました。どちらも無い所は「資料なし」です。数え方は国ごとに違います。</li>
-<li>英語のほかの言語と人口: おもに Unicode CLDR の推計です。1% に満たない言語や、ほかの資料と大きく食い違う値は載せていません。</li>
+<li>国ごとの英語の割合: ${surveyed} の国と地域は、国勢調査や、国・大学などの調査の値です。そのうち ${written} は、話せるかを調べた値が見つからないので、読み書きのできる人の割合です。ほかの ${rough} は ${link("https://github.com/unicode-org/cldr", "Unicode CLDR")} の推計で、数字の前に「約」を付けました。どちらも無い所は「資料なし」です。数え方は国ごとに違います。</li>
+<li>英語のほかの言語の割合: ${others} の国と地域は、国勢調査などの値です。ほかは「約」を付けた推計で、おもに Unicode CLDR、スペイン語の多くは ${link("https://cvc.cervantes.es/lengua/anuario/anuario_26/moreno-alvarez/cuadros.htm", "セルバンテス協会")} の値です。1 つの国に、多い順に 6 つまで出しました。1% に満たない言語、日本語の呼び名を決められなかった言語、ほかの資料と大きく食い違う値は載せていません。</li>
+<li>「公用語」の印: 国全体での公用語に付けました。法律で決めていない、事実上のものも入ります。</li>
+<li>国ごとの人口: Unicode CLDR の推計です。</li>
 <li>地図: ${link("https://www.naturalearthdata.com/", "Natural Earth")} の、日本の立場で国境を引いた版です。</li>
 <li>${link(`${REPO}/blob/main/data/LICENSE-world.md`, "変えた点とライセンス")}</li>
 </ul>
