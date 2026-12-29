@@ -74,7 +74,7 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
     for (const id of c.grammar) if (!grammar.has(id)) fail(`文法 ${id} はありません`);
     c.grammar = c.grammar.map((id) => grammar.get(id));
     for (const [, to] of c.body.matchAll(/\]\(([^)]*)\)/g)) {
-      if (!slugs.has(/^\.\.\/([^/]+)\/$/.exec(to)?.[1])) fail(`リンク ${to} は開けません (章へは ../章の名前/ と書く)`);
+      if (to !== `../../${COUNTRIES.slug}/` && !slugs.has(/^\.\.\/([^/]+)\/$/.exec(to)?.[1])) fail(`リンク ${to} は開けません (章へは ../章の名前/ と書く)`);
     }
 
     // 事実を述べる節には、出典が 1 つ以上要る。助言の節・確かめる問題と、まとめて末尾に出典を書く部品の表の節は除く

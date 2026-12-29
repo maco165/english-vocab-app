@@ -62,5 +62,41 @@
     "text": "CBSE (2019). English Language and Literature, Class IX-X 2019-20",
     "url": "https://cbseacademic.nic.in/web_material/CurriculumMain20/Language-Secondary/English_Sec_2019-20.pdf",
     "pages": 14
+  },
+  "JPT": {
+    "text": "学校教育法施行規則 別表第一・別表第二（小学校と中学校の、教科ごとの授業時数）",
+    "url": "https://laws.e-gov.go.jp/law/322M40000080011"
+  },
+  "PIRLS": {
+    "text": "Mullis, I. V. S. ほか (2017). PIRLS 2016 International Results in Reading, Exhibit 9.1",
+    "url": "https://pirls2016.org/international-results/wp-content/uploads/structure/PIRLS/9.-classroom-instruction/9_1_instruction-time-on-language-and-reading.pdf",
+    "pages": 257
+  },
+  "PISA": {
+    "text": "OECD (2020). PISA 2018 Results (Volume V), Table V.B1.6.1",
+    "url": "https://doi.org/10.1787/ca768d40-en"
+  },
+  "NIER": {
+    "text": "国立教育政策研究所 (2019). OECD 生徒の学習到達度調査 2018 年調査 (PISA2018) のポイント",
+    "url": "https://www.nier.go.jp/kokusai/pisa/pdf/2018/01_point.pdf",
+    "pages": 16
+  },
+  "SGE": {
+    "text": "PIRLS 2021 Encyclopedia: Singapore",
+    "url": "https://pirls2021.org/wp-content/uploads/2022/files/Singapore.pdf",
+    "pages": 18
+  },
+  "WB": {
+    "text": "World Bank (2020). PISA 2018 Philippines Country Report",
+    "url": "https://documents1.worldbank.org/curated/en/184251593328815913/pdf/Main-Report.pdf",
+    "pages": 107
+  },
+  "PHT": {
+    "text": "Department of Education, Philippines (2024). DepEd Order No. 010, s. 2024。写しで確認",
+    "url": "https://eduknasyon.blogspot.com/2024/07/deped-order-010-s-2024-policy.html"
+  },
+  "INF": {
+    "text": "NCERT (2023). National Curriculum Framework for School Education 2023。写しで確認",
+    "url": "https://ncfse.frappe.cloud/home/chapter-4-time-allocation"
   }
 }
