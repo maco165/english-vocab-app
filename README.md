@@ -18,7 +18,7 @@
 - **文法**: 58 項目を、学ぶ順番の地図で進める。例文を部品に分け、分からない所は前の文法に戻る
 - **読む・話す**: 短い文章 44 本と会話 58 本。読み上げの速さを選んで聞き、AI と役を分けて話す練習へ進む
 - **発音**: 取り違えやすい 5 組の音を、口の図を見て、聞き分ける
-- **読み物**: 何語覚えればよいか、日本とほかの国の差、何とつなげると覚えやすいかを、研究の数字とグラフで読む。つづりや文法の「なぜ」に答えるガイドもある
+- **読み物**: 何語覚えればよいか、日本とほかの国の差、何とつなげると覚えやすいかを、研究の数字とグラフで読む。世界地図の国を押すと、話されている言語と、英語を話す人の割合が出る。つづりや文法の「なぜ」に答えるガイドもある
 
 <table>
   <tr>
@@ -60,6 +60,6 @@ npm run build  # 組み立て
 
 ## ライセンス
 
-[MIT](LICENSE)。ただし、公開の語彙リストから作った `data/lists.csv` と `data/units.csv`（[出典](data/LICENSE-lists.md)）と、Wiktionary をもとにした語源と発音記号のファイル（[出典](data/LICENSE-wiktionary.md)）は CC BY-SA 4.0 です。`public/audio/` の音声は、[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M)（Apache License 2.0）で合成しました。
+[MIT](LICENSE)。ただし、公開の語彙リストから作った `data/lists.csv` と `data/units.csv`（[出典](data/LICENSE-lists.md)）と、Wiktionary をもとにした語源と発音記号のファイル（[出典](data/LICENSE-wiktionary.md)）は CC BY-SA 4.0 です。世界地図の言語のデータは、Unicode CLDR と Natural Earth から作りました（[出典](data/LICENSE-world.md)）。`public/audio/` の音声は、[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M)（Apache License 2.0）で合成しました。
 
 試験の分類は、公開の語彙リストから推した目安です。このサイトは、英検・TOEIC・TOEFL を実施する団体とは関係ありません。
