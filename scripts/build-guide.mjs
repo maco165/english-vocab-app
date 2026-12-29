@@ -74,7 +74,7 @@ export function loadGuide(dir = join(ROOT, "guide"), data = buildData()) {
     for (const id of c.grammar) if (!grammar.has(id)) fail(`文法 ${id} はありません`);
     c.grammar = c.grammar.map((id) => grammar.get(id));
     for (const [, to] of c.body.matchAll(/\]\(([^)]*)\)/g)) {
-      if (!slugs.has(/^\.\.\/([^/]+)\/$/.exec(to)?.[1])) fail(`リンク ${to} は開けません (章へは ../章の名前/ と書く)`);
+      if (to !== `../../${COUNTRIES.slug}/` && !slugs.has(/^\.\.\/([^/]+)\/$/.exec(to)?.[1])) fail(`リンク ${to} は開けません (章へは ../章の名前/ と書く)`);
     }
 
     // 事実を述べる節には、出典が 1 つ以上要る。助言の節・確かめる問題と、まとめて末尾に出典を書く部品の表の節は除く
@@ -926,7 +926,7 @@ ${c.art}
 ${c.html}
 ${related}
 <section class="sources"><h2>出典</h2><dl>
-${[...c.used].map((k) => `<dt><a href="${sources[k].url}">${esc(sources[k].text)}</a></dt><dd>${c.cites.map((x, i) => [i + 1, ...x.split(" ")]).filter(([, key]) => key === k).map(([n, , at]) => `<span id="s${n}"><b>${n}</b> ${at ? `${at.replace("-", "〜")} ページ` : "各語のページ"}</span>`).join("")}</dd>`).join("\n")}
+${[...c.used].map((k) => `<dt><a href="${sources[k].url}">${esc(sources[k].text)}</a></dt><dd>${c.cites.map((x, i) => [i + 1, ...x.split(" ")]).filter(([, key]) => key === k).map(([n, , at]) => `<span id="s${n}"><b>${n}</b> ${at ? `${at.replace("-", "〜")} ページ` : sources[k].at ?? "ページ番号なし"}</span>`).join("")}</dd>`).join("\n")}
 </dl><p>ページは、印刷された番号です。本文は出典をもとに書き下ろしたもので、「学習に使うと」と「確かめる」は当サイトが作りました。</p></section>
 <nav class="pager" aria-label="前後の章">${link(chapters[i - 1], "前の章")}${link(chapters[i + 1], "次の章")}</nav>`,
     }));

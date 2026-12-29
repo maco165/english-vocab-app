@@ -35,7 +35,7 @@ test("本文の出典の番号は、出る順に 1 から付き、章の終わ�
   for (const c of guide.chapters) {
     const html = files.get(`guide/${c.slug}/index.html`);
     const [text, list] = html.split('<section class="sources">');
-    const written = [...c.body.matchAll(/\[((?:HW|J|W|JP|EN[GPC]|US|SGT?|PH|IN|CBSE)(?: [\d-]+)?)\](?!\()/g)].map(([, cite]) => cite);
+    const written = [...c.body.matchAll(new RegExp(`\\[((?:${Object.keys(guide.sources).join("|")})(?: [\\d-]+)?)\\](?!\\()`, "g"))].map(([, cite]) => cite);
     const numbers = [...text.matchAll(/<a class="cite" href="#s(\d+)" aria-label="出典 (\d+)">(\d+)<\/a>/g)].map(([, ...n]) => n.map(Number));
     assert.ok(written.length > 0 && numbers.every(([a, b, c]) => a === b && b === c), c.slug);
     const order = [...new Set(written)];
@@ -44,7 +44,7 @@ test("本文の出典の番号は、出る順に 1 から付き、章の終わ�
       const [key, page] = cite.split(" ");
       const at = new RegExp(`<dt><a href="([^"]+)">[^<]*</a></dt><dd>(?:(?!</dd>)[^])*<span id="s${i + 1}"><b>${i + 1}</b> ([^<]+)</span>`).exec(list);
       assert.equal(at[1], guide.sources[key].url, `${c.slug} ${cite}`);
-      if (page) assert.equal(at[2], `${page.replace("-", "〜")} ページ`, `${c.slug} ${cite}`);
+      assert.equal(at[2], page ? `${page.replace("-", "〜")} ページ` : key === "W" ? "各語のページ" : "ページ番号なし", `${c.slug} ${cite}`);
     });
   }
 });
@@ -63,6 +63,17 @@ test("どの章も、疑問の図 → 答え → 図か表のある節 → 学�
     const html = files.get(`guide/${c.slug}/index.html`);
     assert.equal(html.match(/<\/div>/g).length, html.match(/<div\b/g).length, `${c.slug}: 枠の開きと閉じ`);
   }
+});
+
+test("授業の時間の図は、時間の表の値だけを、長い順に並べる。日本に色を付け、国語は比べる相手として薄く描く", () => {
+  const { html } = loadGuide(GUIDE, data).chapters.find((c) => c.slug === "english-classes-around-the-world");
+  const charts = [...html.matchAll(/<ul class="chart-bars">([^]*?)<\/ul>/g)].map(([, ul]) =>
+    [...ul.matchAll(/<li class="([\w-]+)"><b>(.*?)<\/b><div style="--v:([\d.]+)"><i><\/i><span>([\d.]+) 時間</g)].map(([, cls, name, v, hours]) => ({ cls, name, v: Number(v), hours: Number(hours) })));
+  assert.deepEqual(charts.map((rows) => rows.map((r) => `${r.name} ${r.hours} ${r.cls}`)), [
+    ["アメリカ 301 c1", "シンガポール 278 c1", "イングランド 273 c1", "国語（参考） 184 is-weak", "日本 26 c2"],
+    ["フィリピン 5.2 c1", "シンガポール 4.4 c1", "イギリス 4.3 c1", "アメリカ 4.2 c1", "日本 4 c2", "国語（参考） 3.6 is-weak"],
+  ]);
+  for (const rows of charts) for (const r of rows) assert.ok(Math.abs(r.v - r.hours / rows[0].hours) < 0.001, `${r.name}: 棒の長さ`);
 });
 
 test("章の中の英語には、どこにも言語の印が付いている (読み上げが英語の声になる)", () => {
@@ -181,6 +192,7 @@ const broken = [
   ["無い出典", (s) => s.replace("[HW 177]", "[ZZ 177]"), /出典 ZZ/],
   ["出典の無い節", (s) => s + "\n## 新しい節\n\n出典の無い話。\n", /「新しい節」の節に出典/],
   ["無い章", (s) => s + "\n[次](../nowhere/)\n", /nowhere/],
+  ["章でも国の比較でもないページ", (s) => s + "\n[次](../../words/)\n", /開けません/],
   ["末尾の / が無いリンク", (s) => s + "\n[次](../word-parts)\n", /開けません/],
   ["範囲の外のページ", (s) => s.replace("[HW 177]", "[HW 9999]"), /9999 ページはありません/],
   ["効いていない太字", (s) => s + "\nこれは**「太字」**です。\n", /記号が/],

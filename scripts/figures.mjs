@@ -1,5 +1,5 @@
 // ガイドの本文に {図 名前} と書いた所に入る図。値は、その章の本文か表にあるものだけを使う
-import { key, stack, track } from "./charts.mjs";
+import { bars, key, stack, track } from "./charts.mjs";
 
 const GRADES = ["年長", "小1", "小2", "小3", "小4", "小5", "小6", "中1", "中2", "中3"];
 
@@ -17,6 +17,20 @@ function grades(body, name) {
       : { name: country, text: row[i + 1], at: GRADES.indexOf(row[i + 1]) });
   return track({ rows: rows.sort((a, b) => (a.at ?? a.to) - (b.at ?? b.to)), min: -0.4, max: GRADES.length - 0.6, ticks: GRADES.map((g, i) => [i, g]) });
 }
+
+// 先頭の列の題が head の表の行。同じ国の行がほかの表にもあるので、その表の中だけを読む
+function table(body, head) {
+  const lines = body.split("\n");
+  const rows = lines.slice(lines.findIndex((l) => l.startsWith(`| ${head} |`)) + 2);
+  return rows.slice(0, rows.findIndex((l) => !l.startsWith("|"))).map((l) => l.split("|").slice(1, -1).map((x) => x.trim()));
+}
+
+// 授業の時間の表の 1 列を、長い順の棒にする。「301 時間」のように、時間だけを書いた行が入る
+const classHours = (column) => (body) => bars(table(body, "英語の授業")
+  .map((row) => ({ name: row[0], text: row[column], value: Number(/^([\d.]+) 時間$/.exec(row[column])?.[1]) }))
+  .filter((r) => r.value)
+  .sort((a, b) => b.value - a.value)
+  .map((r) => ({ ...r, cls: { 日本: "c2", "国語（参考）": "is-weak" }[r.name] ?? "c1" })));
 
 // 時代の表の年代を、長さに直す
 function ages(body, now) {
@@ -77,6 +91,8 @@ export const FIGURES = {
     labels: [["is-dark", 206, 66, "ブリテン島"], ["is-latin", 232, 440, "ラテン語"], ["is-latin", 430, 440, "ギリシャ語"]],
   }),
   "受け身を習う学年": (body) => grades(body, "受け身"),
+  "小学 4 年の授業の時間": classHours(1),
+  "15 歳の授業の時間": classHours(2),
   四つの時代: (body, updated) => ages(body, Number(updated.slice(0, 4))),
   強変化動詞のゆくえ: verbs,
   母音の動き: vowels,
