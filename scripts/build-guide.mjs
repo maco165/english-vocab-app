@@ -926,7 +926,7 @@ ${c.art}
 ${c.html}
 ${related}
 <section class="sources"><h2>出典</h2><dl>
-${[...c.used].map((k) => `<dt><a href="${sources[k].url}">${esc(sources[k].text)}</a></dt><dd>${c.cites.map((x, i) => [i + 1, ...x.split(" ")]).filter(([, key]) => key === k).map(([n, , at]) => `<span id="s${n}"><b>${n}</b> ${at ? `${at.replace("-", "〜")} ページ` : "各語のページ"}</span>`).join("")}</dd>`).join("\n")}
+${[...c.used].map((k) => `<dt><a href="${sources[k].url}">${esc(sources[k].text)}</a></dt><dd>${c.cites.map((x, i) => [i + 1, ...x.split(" ")]).filter(([, key]) => key === k).map(([n, , at]) => `<span id="s${n}"><b>${n}</b> ${at ? `${at.replace("-", "〜")} ページ` : sources[k].at ?? "ページ番号なし"}</span>`).join("")}</dd>`).join("\n")}
 </dl><p>ページは、印刷された番号です。本文は出典をもとに書き下ろしたもので、「学習に使うと」と「確かめる」は当サイトが作りました。</p></section>
 <nav class="pager" aria-label="前後の章">${link(chapters[i - 1], "前の章")}${link(chapters[i + 1], "次の章")}</nav>`,
     }));

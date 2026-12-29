@@ -44,7 +44,7 @@ test("本文の出典の番号は、出る順に 1 から付き、章の終わ�
       const [key, page] = cite.split(" ");
       const at = new RegExp(`<dt><a href="([^"]+)">[^<]*</a></dt><dd>(?:(?!</dd>)[^])*<span id="s${i + 1}"><b>${i + 1}</b> ([^<]+)</span>`).exec(list);
       assert.equal(at[1], guide.sources[key].url, `${c.slug} ${cite}`);
-      if (page) assert.equal(at[2], `${page.replace("-", "〜")} ページ`, `${c.slug} ${cite}`);
+      assert.equal(at[2], page ? `${page.replace("-", "〜")} ページ` : key === "W" ? "各語のページ" : "ページ番号なし", `${c.slug} ${cite}`);
     });
   }
 });
