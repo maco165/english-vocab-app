@@ -36,3 +36,9 @@ class Whisper:
         r = self.m.model.align(self.m.encode(f), self.t.sot_sequence, [self.t.encode(" " + text[0].upper() + text[1:])], size)[0]; p = r.text_token_probs
         return sum(math.log(max(q, 1e-9)) for q in p) / len(p)
     def write(self, wave): return " ".join(s.text.strip() for s in self.m.transcribe(np.concatenate([np.zeros(4800, np.float32), wave, np.zeros(4800, np.float32)]), beam_size=5, language="en", condition_on_previous_text=False, temperature=0)[0])
+    def known(self, wave, texts, lead="", size=3000):  # texts のそれぞれが、音の中の語と合う確からしさ (対数の合計)。lead は、前に入れて聞かせた英文
+        f = self.m.feature_extractor(np.concatenate([np.zeros(4800, np.float32), wave, np.zeros(4800, np.float32)]))[:, :size]; f = np.pad(f, ((0, 0), (0, max(0, size - f.shape[1]))))
+        e = np.array(self.m.encode(f)); a = self.t.encode(" " + lead) if lead else []; w = [self.t.encode(" " + (x if lead else x[0].upper() + x[1:])) for x in texts]
+        import ctranslate2
+        r = self.m.model.align(ctranslate2.StorageView.from_array(np.repeat(e, len(w), 0)), self.t.sot_sequence, [a + x for x in w], size)
+        return [sum(math.log(max(q, 1e-9)) for q in x.text_token_probs[len(a):]) for x in r]
