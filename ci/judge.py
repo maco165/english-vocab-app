@@ -42,3 +42,28 @@ class Whisper:
         import ctranslate2
         r = self.m.model.align(ctranslate2.StorageView.from_array(np.repeat(e, len(w), 0)), self.t.sot_sequence, [a + x for x in w], size)
         return [sum(math.log(max(q, 1e-9)) for q in x.text_token_probs[len(a):]) for x in r]
+
+OPT = {"Iəɹ": ["aɪɚ", "aɪ ɚ"], "ɜɹ": ["ɜː", "ɜː ɹ"], "əɹ": ["ɚ", "ɚ ɹ", "ə ɹ"], "ɑɹ": ["ɑːɹ", "ɑː ɹ"], "ɔɹ": ["ɔːɹ", "oːɹ", "ɔː ɹ"], "ɛɹ": ["ɛɹ", "ɛ ɹ"], "æɹ": ["æ ɹ", "ɛɹ", "ɛ ɹ"], "ɪɹ": ["ɪɹ", "iː ɹ", "ɪ ɹ"], "ʊɹ": ["ʊɹ", "ʊ ɹ", "ɔːɹ"], "iɹ": ["iː ɹ", "ɪɹ"],
+       "ᵊl": ["əl", "ə l"], "əl": ["əl", "ə l"], "ˈi": ["iː"], "ˌi": ["iː", "i"], "i": ["i", "iː"], "u": ["uː", "u"], "ɔ": ["ɔː", "ɑː", "ɔ"], "ɑ": ["ɑː", "ɔː"], "ˈɪ": ["ɪ"], "ɪ": ["ɪ", "ᵻ", "ə"], "ᵻ": ["ᵻ", "ɪ", "ə"], "ə": ["ə", "ɐ", "ᵻ"], "ᵊ": ["ə", "ɐ"], "ɐ": ["ɐ", "ə"], "T": ["ɾ", "t"], "ʔ": ["t", "ʔ"]}
+def ways(sounds):
+    s = re.sub(r"[ .,?!;:“”—-]", "", sounds); out = []
+    for m in re.finditer(r"([ˈˌ]?)(Iəɹ|ɜɹ|əɹ|ɑɹ|ɔɹ|ɛɹ|æɹ|ɪɹ|ʊɹ|iɹ|ᵊl|əl|[^ˈˌ])", s):
+        o = OPT.get(m[1] + m[2]) or OPT.get(m[2]) or [TOK.get(m[2], m[2])]; out.append([x.split() for x in o])
+    return out
+flat = lambda w, c: [u for o, i in zip(w, c) for u in o[i]]
+def best(ph, lp, sounds, rounds=2):  # 書き方の候補を 1 か所ずつ替えて、いちばん合う並びとその点 (対数の合計) を返す
+    w = ways(sounds); c = [0] * len(w); top = ph.score(lp, [flat(w, c)])[0]
+    for _ in range(rounds):
+        tries = [[*c[:i], j, *c[i + 1:]] for i, o in enumerate(w) for j in range(len(o)) if j != c[i]]
+        if not tries: break
+        s = ph.score(lp, [flat(w, t) for t in tries]); gain = {}
+        for t, v in zip(tries, s):
+            i = next(i for i in range(len(c)) if t[i] != c[i])
+            if v > top + 1e-3 and v > gain.get(i, (top, 0))[0]: gain[i] = (v, t[i])
+        if not gain: break
+        n = list(c)
+        for i, (_, j) in gain.items(): n[i] = j
+        v = ph.score(lp, [flat(w, n)])[0]
+        if v <= max(g[0] for g in gain.values()): i = max(gain, key=lambda i: gain[i][0]); n = list(c); n[i] = gain[i][1]; v = gain[i][0]
+        c, top = n, v
+    return flat(w, c), top

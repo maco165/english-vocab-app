@@ -4,7 +4,7 @@
 #   要るもの: ffmpeg と scripts/audio-requirements.txt。モデルのフォルダーには kokoro-v1.0.int8.onnx と voices-v1.0.bin を置く
 #   声は Kokoro-82M v1.0 (Apache 2.0) を kokoro-onnx (MIT) で、読みは misaki (Apache 2.0) で: https://github.com/thewh1teagle/kokoro-onnx https://github.com/hexgrad/misaki
 # もうある音声は作らない (読み方や作り方を直したら、その音声を消してから走らせる)。使わなくなった音声は消す (分けて走らせるときは消さない)
-import json, os, re, subprocess, sys
+import json, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{ROOT}/public/audio"
@@ -57,15 +57,31 @@ def read_word(ipa):
     sounds = re.sub(rf"(?<=[{VOWEL}əɹ])t(?=[iəɪ](?!n))", "T", sounds)  # water の t は、軽くはじく (button の t は、はじかない)
     return re.sub(r"(?<=[^AIWYOiuæɑɔɛɜɪʊʌəɹ ])ə(?=l)", "ᵊ", sounds)
 
-# このモデルは短い文が苦手で (公式の VOICES.md: 10〜20 記号より短いと弱い)、単語 1 つだと mouth が mouse に聞こえることがある。
-# 声の調子は文の長さごとに 1 行ずつあるので、まぎらわしかった組と、聞き取りにくかった短い文だけは、いくつかの行で作って音声認識に聞かせ、
-# はっきり聞き分けられた行を audio-takes.json に書いてある。組の語は同じ行にそろえる (片方だけ変えると、長さで答えが分かってしまう)
+# このモデルは短い文が苦手で (公式の VOICES.md: 10〜20 記号より短いと弱い)、単語 1 つだと cup が cap に聞こえることがある。
+# 単語と、文でない言い方は、「The word is:」に続けて言わせて、その後ろだけを切り出す
+LEAD = "ðə wˈɜɹd ɪz: "
+# 声の調子は、文の長さごとに 1 行ずつある。音声認識に聞かせて、別の語に聞こえたものは、いくつかの行で作り直し、はっきり聞こえた行を
+# audio-takes.json に書いてある。聞き分けの組の語は同じ行にそろえる (片方だけ変えると、長さで答えが分かってしまう)
 TAKES = json.load(open(f"{ROOT}/scripts/audio-takes.json"))
+
+def load(folder):  # 語の始まる所が分かるように、モデルが途中で計算している「音ごとの長さ」を、出力に足す
+    import onnx
+    from kokoro_onnx import Kokoro
+    model = onnx.load(f"{folder}/kokoro-v1.0.int8.onnx")
+    model.graph.node.append(onnx.helper.make_node("Identity", ["/encoder/Cast_output_0"], ["duration"]))
+    model.graph.output.append(onnx.helper.make_tensor_value_info("duration", onnx.TensorProto.INT64, None))
+    with tempfile.TemporaryDirectory() as d:
+        onnx.save(model, f"{d}/timed.onnx")
+        return Kokoro(f"{d}/timed.onnx", f"{folder}/voices-v1.0.bin")
 
 def make(model, voice, sounds, row, path):
     rows = model.get_voice_style(voice)
     style = rows if row is None else rows[[row - 1] * len(rows)]
-    samples, rate = model.create(sounds, voice=style, speed=0.9, is_phonemes=True)
+    lead = "" if sounds[-1] in ".?!”" else LEAD
+    samples, rate, spoken = model.create_timed(lead + sounds + "." * bool(lead), voice=style, speed=0.9, is_phonemes=True, sentence_pause=0, clause_pause=0)
+    if lead:  # 「:」の間の、いちばん静かな所で切る
+        start, first, step = int(spoken[len(lead) - 2].start * rate), int(spoken[len(lead)].start * rate), rate // 200
+        samples = samples[min(range(start, first, step), key=lambda i: float((samples[i:i + step] ** 2).sum())):]
     subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-",
                     "-af", "loudnorm=I=-18:TP=-2,aresample=24000", "-c:a", "libmp3lame", "-b:a", "40k", "-f", "mp3", f"{path}.part"],
                    input=samples.astype("float32").tobytes(), check=True)
@@ -96,8 +112,7 @@ def main(folder, part="1/1"):
     print(f"全部 {len(items)}、これから作る {len(todo)}", flush=True)
     if not todo:
         return
-    from kokoro_onnx import Kokoro
-    model, g2p = Kokoro(f"{folder}/kokoro-v1.0.int8.onnx", f"{folder}/voices-v1.0.bin"), readers()
+    model, g2p = load(folder), readers()
     for n, k in enumerate(todo, 1):
         voice, text, *ipa = items[k]
         make(model, voice, read_word(*ipa) if ipa else read_text(g2p[voice[0]], text), TAKES[voice].get(text), f"{OUT}/{k}.mp3")
