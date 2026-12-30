@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { sayPrompt } from "../utils/askAi";
+import { filled, fixed } from "../utils/grammarGoals";
 import AskAi from "./AskAi";
 import Say from "./Say";
 import { ArrowIcon, CircleIcon, XIcon } from "./icons";
@@ -31,7 +32,7 @@ function ChoiceStage({ task, onJudge, onNext }) {
         ) : (
           task.en
         )}
-        {(!blank || picked !== null) && <Say text={task.en.replace("___", task.choices[task.answer])} />}
+        {(!blank || picked !== null) && <Say text={filled(task)} />}
       </p>
       <p>{blank ? task.ja : <b>{task.q}</b>}</p>
       <div className="stage-choices" lang={blank ? "en" : undefined}>
@@ -62,7 +63,7 @@ function ChoiceStage({ task, onJudge, onNext }) {
 // 間違いを直す。どこが間違っているかを押すと、直した文を見せる
 function FixStage({ task, onJudge, onNext }) {
   const [picked, setPicked] = useState(null);
-  const right = task.parts.map((p, i) => (i === task.bad ? task.right : p)).filter(Boolean).join(" ");
+  const right = fixed(task);
   return (
     <>
       <p>

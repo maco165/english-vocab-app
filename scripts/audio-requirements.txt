@@ -1,0 +1,12 @@
+# scripts/make-audio.py が使う道具。ほかに ffmpeg と、pip install --no-deps misaki==0.9.4
+# (misaki は phonemizer-fork を入れようとして、kokoro-onnx の phonemizer とぶつかるので、--no-deps で入れる)
+kokoro-onnx==0.6.1
+onnxruntime==1.32.0
+phonemizer==3.6.0
+espeakng-loader==0.2.4
+numpy==2.5.5
+spacy==3.8.21
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+num2words==0.5.14
+addict==2.4.0
+regex==2026.12.32

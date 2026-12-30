@@ -33,3 +33,7 @@ export function orderTask({ en, ja, also }) {
 }
 
 export const isRightOrder = (task, words) => task.answers.includes(words.join(" "));
+
+// 空所を埋めた文と、間違いを直した文。画面の「聞く」と、音声を作る一覧 (scripts/audio-list.mjs) が使う
+export const filled = (task) => task.en.replace("___", task.choices[task.answer]);
+export const fixed = (task) => task.parts.map((p, i) => (i === task.bad ? task.right : p)).filter(Boolean).join(" ");
