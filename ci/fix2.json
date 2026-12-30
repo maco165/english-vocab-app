@@ -1,0 +1,127 @@
+{
+"words": [
+[
+"146db741",
+"af_heart",
+"send",
+"sˈɛnd",
+"/sɛnd/"
+],
+[
+"20f96b20",
+"af_heart",
+"hook",
+"hˈʊk",
+"/hʊk/"
+],
+[
+"e16a1ea7",
+"af_heart",
+"pest",
+"pˈɛst",
+"/pɛst/"
+],
+[
+"088f1cd2",
+"af_heart",
+"rid",
+"ɹˈɪd",
+"/ɹɪd/"
+],
+[
+"c28762df",
+"af_heart",
+"since",
+"sˈɪns",
+"/sɪns/"
+],
+[
+"8516d898",
+"af_heart",
+"kettle",
+"kˈɛTᵊl",
+"/ˈkɛtəl/"
+],
+[
+"9404f3f3",
+"af_heart",
+"preposition",
+"pɹˌɛpəzˈɪʃən",
+"/ˌpɹɛpəˈzɪʃən/"
+]
+],
+"texts": [],
+"accept": {},
+"same": {
+"compliment": [
+"complement"
+],
+"except": [
+"accept"
+],
+"edition": [
+"addition"
+],
+"poor": [
+"pour"
+],
+"face to face": [
+"face-to-face"
+],
+"Ms.": [
+"Ms",
+"Miz"
+],
+"mum": [
+"mom"
+],
+"merry": [
+"Mary",
+"marry"
+],
+"shore": [
+"sure"
+],
+"sue": [
+"Sue"
+],
+"tour": [
+"tore"
+],
+"incidence": [
+"incidents"
+],
+"organize": [
+"organise"
+]
+},
+"leads": [
+"",
+"next",
+"say",
+"alone"
+],
+"rows": [
+15,
+20,
+30,
+40,
+50,
+60,
+70,
+80,
+90,
+100,
+110,
+125,
+140,
+150,
+175,
+200,
+225,
+250,
+300,
+350,
+400
+]
+}

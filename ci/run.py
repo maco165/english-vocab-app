@@ -39,8 +39,8 @@ def text_(k, voice, text, sounds, take):
     r.update(far=d, pts=round(-d + max(r["ctc"], -6) - 0.05 * r["off"], 2), ok=d == 0 and r["ctc"] > -1.2); return r
 t0 = time.time(); log = []
 def done(kind, n, of): print(kind, n, "/", of, round(time.time() - t0), "秒 作り直し", sum(len(x["tried"]) > 1 for x in log), "残り", sum(not x["ok"] for x in log), flush=True); json.dump(log, open(f"out/log-{at}.json", "w"), ensure_ascii=False)
-ROWS = (100, 50, 150, 75, 25, 40, 60, 90, 125, 200, 250)
-WORD = (None, 100, 50, 150, "next", "alone", "next 100", "alone 50", "alone 100") if not FIX else (None, *ROWS, "next", *(f"next {r}" for r in ROWS), "alone", *(f"alone {r}" for r in ROWS))
+ROWS = tuple(A.get("rows", (100, 50, 150, 75, 25, 40, 60, 90, 125, 200, 250)))
+WORD = (None, 100, 50, 150, "next", "alone", "next 100", "alone 50", "alone 100") if not FIX else tuple(t for w in A.get("leads", ["", "next", "alone"]) for t in (w or None, *((f"{w} {r}" if w else r) for r in ROWS)))
 TEXT = (None, 50, 100, 150, 75) if not FIX else (None, *ROWS, 30, 300)
 for kind, items, how, takes in (("word", words, word, WORD), ("text", texts, text_, TEXT)):
     for n, (k, voice, text, sounds, *_) in enumerate(items, 1):
@@ -49,6 +49,7 @@ for kind, items, how, takes in (("word", words, word, WORD), ("text", texts, tex
             try: r = how(k, voice, text, sounds, take)
             except Exception as e: print("失敗", text, take, repr(e)[:300], flush=True); continue
             tried.append(r)
+            if "leads" in A: os.makedirs("out/all", exist_ok=True); shutil.copyfile(f"tmp/{k}.mp3", f"out/all/{text}-{take}.mp3")
             if top is None or (r["ok"], r["pts"]) > (top["ok"], top["pts"]): top = r; shutil.move(f"tmp/{k}.mp3", f"out/audio/{k}.mp3")
             if r["ok"] and (not FIX or take is None): break  # 残ったものは、全部の作り方を試して一番よいものを選ぶ
         log.append({"kind": kind, "key": k, "text": text, "sounds": sounds, "take": top and top["take"], "ok": bool(top and top["ok"]), "tried": tried})

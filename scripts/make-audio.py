@@ -59,7 +59,7 @@ def read_word(ipa):
 
 # このモデルは短い文が苦手で (公式の VOICES.md: 10〜20 記号より短いと弱い)、単語 1 つだと cup が cap に聞こえることがある。
 # 単語と、文でない言い方は、「The word is:」に続けて言わせて、その後ろだけを切り出す
-LEADS = {"": "ðə wˈɜɹd ɪz: ", "next": "ðə nˈɛkst wˈɜɹd ɪz: ", "alone": ""}
+LEADS = {"": "ðə wˈɜɹd ɪz: ", "next": "ðə nˈɛkst wˈɜɹd ɪz: ", "say": "plˈiz sˈA ðə wˈɜɹd: ", "alone": ""}
 # できた音声は音声認識に聞かせ、別の語に聞こえたものは作り方を替えて作り直し、はっきり聞こえた作り方を audio-takes.json に書いてある。
 # 数字は、声の調子の行 (文の長さごとに 1 行ずつある)。next は別の文に続けたもの、alone は 1 語だけで言わせたもの。
 # 聞き分けの組の語は同じ作り方にそろえる (片方だけ変えると、長さで答えが分かってしまう)
@@ -76,7 +76,7 @@ def load(folder):  # 語の始まる所が分かるように、モデルが途�
         return Kokoro(f"{d}/timed.onnx", f"{folder}/voices-v1.0.bin")
 
 def make(model, voice, sounds, take, path):
-    way, row = re.fullmatch(r"(next|alone|) ?(\d*)", str(take or "")).groups()
+    way, row = re.fullmatch(r"(next|say|alone|) ?(\d*)", str(take or "")).groups()
     lead = "" if sounds[-1] in ".?!”" else LEADS[way]
     rows = model.get_voice_style(voice)
     x, rate, spoken = model.create_timed(lead + sounds + "." * bool(lead), voice=rows[[int(row) - 1] * len(rows)] if row else rows,

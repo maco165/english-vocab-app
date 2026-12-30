@@ -33,7 +33,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+        part: [1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,8 +42,8 @@ jobs:
       - run: for i in 1 2 3; do timeout 120 sudo apt-get update -q && timeout 180 sudo apt-get install -y -q ffmpeg && break; sleep 5; done; ffmpeg -version | head -1
       - uses: actions/cache/restore@v4
         with: { path: /home/runner/models, key: models-1, fail-on-cache-miss: true }
-      - run: python ci/run.py ${{ matrix.part }} 20
-        env: { HF_HUB_OFFLINE: "1", TH: "4", PILOT: "1", LIST: fix.json }
+      - run: python ci/run.py ${{ matrix.part }} 7
+        env: { HF_HUB_OFFLINE: "1", TH: "4", PILOT: "1", LIST: fix2.json }
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "out-${{ matrix.part }}", path: out, retention-days: 7 }
