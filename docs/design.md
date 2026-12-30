@@ -85,7 +85,6 @@
 - `/connect/`: 単語を何とつなげると覚えやすいか。8 つのつなげ方の効き目と、逆効果になるつなげ方
 - `/japanese-learners/`: 日本人がつまずきやすい所を、6 つの言語の語順と並べて見せる
 - `/pronunciation/`: 発音の進め方を、論文をもとに順番で説明する。アプリの「音の聞き分け」（`?page=sounds`）で、合成した 4 人の声のうち、2 語の違いがはっきり聞こえる声（組ごとに 2〜4 人）を使って練習できる。組ごとの、これまでの最高点を残す。音声は外へ送らない。5 組の音は、舌と唇の位置を横から見た図で見せる
-- 端末の読み上げの声は、端末によって違う。Mac と iPhone は、わざとおかしくした声（Albert・Bells など）も英語の声として返すので、並びの先頭を使わず、話す人ごとに決めた名前の声から選ぶ。文を外へ送って作る声（Chrome の Google など）は、ほかに英語の声が無いときだけ使う（`src/utils/deviceVoice.js`）
 - `/imagery/`: 前置詞の中心のイメージと、絵・由来・身ぶりの使い分け
 
 ### 読む練習・会話の練習
@@ -94,7 +93,17 @@
 - 文を押すと、訳と手がかりのほかに、その文の言い方と単語が、その文での意味で出る。`Excuse me` のように分けると意味が変わる言い方は、1 つのかたまりで見せる。押すと、発音・語源・中の語が出る（[決まり](#文の言い方と単語)）
 - 文字を隠して、耳だけで聞くこともできる。読み上げの速さ（0.6 倍・0.8 倍・ふつう・1.2 倍）を選べて、ほかの画面の「聞く」にも効く
 - 文章は `src/data/readings/`、会話は `src/data/conversations.json`、文の中の言い方と意味は `src/data/linePhrases.json`
-- 音声は、前もって合成したファイル（`public/audio/`）を鳴らす。英文を直したら `node scripts/audio-list.mjs | <kokoro-onnx の入った python> scripts/make-audio.py <モデルのフォルダー>` で、変わった文だけ作り直す。日付・時刻・記号などの読み方の直しは、`make-audio.py` の `SPOKEN` と `SOUNDS` に書く。聞き分けの組を変えたら、相手の語と聞き分けられるかを確かめ、まぎらわしい組は、作り方を `audio-takes.json` で組ごとに選び直す。それでも違いがはっきりしない声は、`src/data/sounds.js` の `UNCLEAR` に書くと、その組で使わない。音声の無い文は、端末の読み上げで鳴る
+
+### 「聞く」の音声
+- 「聞く」で鳴る英文（単語・例文・文法・会話・文章・聞き分け）は、どれも前もって合成した音声（`public/audio/`）を鳴らす。どの端末でも同じ声になる。画面を開いたときには読み込まず、押したときに 1 本だけ読み込む
+- 鳴らす英文の一覧は `scripts/audio-list.mjs` が作る。音声の無い文や、もう使わない音声があると、テストが落ちる
+- 英文を直したら、変わった文だけを作り直す: `node scripts/audio-list.mjs | python scripts/make-audio.py <モデルのフォルダー>`。要る道具は `scripts/audio-requirements.txt` と `make-audio.py` の頭に書いてある
+- 単語 1 つは、画面に出す発音記号のとおりに読む。文は、品詞を見て読み分ける道具（misaki）で読む。日付・時刻・記号の読み方の直しは `make-audio.py` の `SPOKEN` に、まちがえる語（`I read books.` の read など）の読みは `scripts/audio-readings.json` に書く
+- 合成のモデルは短い文が苦手で、単語 1 つだけを言わせると、cup が cap に聞こえることがある。単語と、文でない言い方（at all など）は、「The word is:」に続けて言わせて、間の無音で切り、後ろだけを使う
+- できた音声は、音声認識に聞かせて確かめる。別の語に聞こえたものは、作り方（声の調子の行、続けて言わせる文）を替えて作り直し、はっきり聞こえた作り方を `scripts/audio-takes.json` に書く
+- 会話・文章・聞き分けの音声は、単語・例文・文法の音声より前に、単語も 1 語だけで言わせて作ったもの。消して走らせると、今の作り方で作り直す
+- 聞き分けの組を変えたら、相手の語と聞き分けられるかを確かめ、まぎらわしい組は、作り方を `audio-takes.json` で組ごとに選び直す。それでも違いがはっきりしない声は、`src/data/sounds.js` の `UNCLEAR` に書くと、その組で使わない
+- つながらないなどで音声を読み込めないときだけ、端末の読み上げで鳴らす。端末の声は、端末によって違う。Mac と iPhone は、わざとおかしくした声（Albert・Bells など）も英語の声として返すので、並びの先頭を使わず、話す人ごとに決めた名前の声から選ぶ。文を外へ送って作る声（Chrome の Google など）は、ほかに英語の声が無いときだけ使う（`src/utils/deviceVoice.js`）
 
 ### AI に聞く
 - 単語・文法・解説・静的なページから、質問の文を入れた状態で Claude か ChatGPT を新しいタブで開く。サイトからは何も送らない
@@ -316,7 +325,7 @@ english-vocab-app/
 ├── guide/                    # ガイドの本文（Markdown）、出典（sources.json）、章のトップの絵（art/）
 ├── pages/                    # 「英語の歴史」と「調べて分かったこと」の本文、ホームと共通の地図（europe-map.html）
 ├── public/maps/              # 地図（Natural Earth から作成）。world.json は、世界のことば地図の国の形
-├── public/audio/             # 会話・文章・聞き分けの音声（合成）。ファイル名は、声と英文から決まる鍵
+├── public/audio/             # 「聞く」の音声（合成）。ファイル名は、声と英文から決まる鍵
 ├── scripts/
 │   ├── build-guide.mjs       # 読み物の静的なページと目次、sitemap.xml を作る
 │   ├── world-page.mjs        # 世界のことば地図のページを組み立てる
@@ -334,8 +343,10 @@ english-vocab-app/
 │   ├── build-data.test.mjs   # 壊したデータで検査が落ちることを確かめる
 │   ├── count-overlap.py      # 語彙リストの重なりと、文法が実際の英文に出る割合を数える
 │   ├── count-coverage.py     # 段階ごとの語で、実際の英文の何割が分かるかを数える
-│   ├── audio-list.mjs        # 音声を作る英文の一覧
-│   ├── make-audio.py         # 音声を作る（Kokoro-82M。無くても、端末の読み上げで動く）
+│   ├── audio-list.mjs        # 「聞く」で鳴らす英文の一覧
+│   ├── make-audio.py         # 音声を作る（Kokoro-82M）
+│   ├── audio-requirements.txt # make-audio.py が使う道具
+│   ├── audio-readings.json   # まちがえて読まれる語の、正しい読み
 │   ├── audio-takes.json      # まぎらわしい組と短い文の、選んだ作り方
 │   ├── render-og.cjs         # ガイドの章の共有用の画像を作る（playwright が要る）
 │   ├── render-readme.cjs     # README の看板と画面の写真を作る（playwright が要る）
@@ -403,7 +414,7 @@ english-vocab-app/
     │   ├── GrammarGoals.jsx  # 文法のゴールと到達度
     │   ├── GrammarStage.jsx  # 並べる以外の工程の問題
     │   ├── GrammarReview.jsx # 文法の復習
-    │   ├── Say.jsx           # 「聞く」ボタン（作った音声か、端末の読み上げ）
+    │   ├── Say.jsx           # 「聞く」ボタン
     │   ├── GrammarCheck.jsx  # 例文の並べ替え
     │   ├── Find.jsx          # どこで詰まっているかを見つける 3 問と解説
     │   ├── Scene.jsx         # その絵（人や動物が役割の場所へ動く）
@@ -436,8 +447,8 @@ english-vocab-app/
         ├── paths.test.mjs    # 理由・タネ・単語の数のテスト
         ├── findWords.js      # 英文の中の語を、収録語に結びつける
         ├── openRow.js        # 単語一覧で、開いて出す行の決まり
-        ├── deviceVoice.js    # 端末の読み上げの声の選び方（おかしな声を避ける）
-        ├── speak.js          # 英語を鳴らす（作った音声か、端末の読み上げ）
+        ├── deviceVoice.js    # 音声を読み込めないときに使う、端末の声の選び方（おかしな声を避ける）
+        ├── speak.js          # 英語を鳴らす
         ├── voice.js          # 作った音声の声と、ファイル名の決まり
         ├── practice.js       # 読んだ・話した・聞き分けた・試した記録と、やった数
         ├── practice.test.mjs # その記録のテスト

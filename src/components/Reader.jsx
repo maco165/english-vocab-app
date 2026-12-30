@@ -4,7 +4,7 @@ import { shortTitle } from "../data/grammarRoles";
 import { sentencePrompt } from "../utils/askAi";
 import { SPEED_CHOICES } from "../utils/backup";
 import { getSettings } from "../utils/settings";
-import { canSpeak, setSpeed, speak, stopSpeaking } from "../utils/speak";
+import { setSpeed, speak, stopSpeaking } from "../utils/speak";
 import AskAi from "./AskAi";
 import Breakdown from "./Breakdown";
 import Say from "./Say";
@@ -140,18 +140,16 @@ export default function Reader({ title, kind, lines, questions, translate = [], 
         <h1>{title}</h1>
         <p>{kind}</p>
       </header>
-      {canSpeak && (
-        <div className="reader-play">
-          <button className="btn-secondary" onClick={toggle}>
-            <SpeakerIcon size={18} />
-            {playing ? "止める" : "通して聞く"}
-          </button>
-          <button className="btn-secondary" aria-pressed={hidden} onClick={() => setHidden(!hidden)}>
-            {hidden ? "文字を出す" : "文字を隠して聞く"}
-          </button>
-          <Speed />
-        </div>
-      )}
+      <div className="reader-play">
+        <button className="btn-secondary" onClick={toggle}>
+          <SpeakerIcon size={18} />
+          {playing ? "止める" : "通して聞く"}
+        </button>
+        <button className="btn-secondary" aria-pressed={hidden} onClick={() => setHidden(!hidden)}>
+          {hidden ? "文字を出す" : "文字を隠して聞く"}
+        </button>
+        <Speed />
+      </div>
       <ol className="reader-lines">
         {lines.map((line, i) => (
           <Line key={i} line={line} voice={voiceFor(line)} hidden={hidden} />

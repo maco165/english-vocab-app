@@ -3,7 +3,7 @@ import { mouth, MOUTH_BOX } from "../data/mouths";
 import { CONTRASTS, voicesFor } from "../data/sounds";
 import { addSounds, getPractice } from "../utils/practice";
 import { shuffleArray } from "../utils/shuffle";
-import { canSpeak, hasAudio, speak } from "../utils/speak";
+import { speak } from "../utils/speak";
 import PracticeSwitch from "./PracticeSwitch";
 import { ArrowIcon, CircleIcon, SpeakerIcon, XIcon } from "./icons";
 import "../mouth.css";
@@ -97,7 +97,7 @@ function Listening({ contrast, onEnd }) {
   );
 }
 
-// 音の聞き分け。作った音声 (無ければ端末の読み上げ) を使い、音声はどこにも送らない
+// 音の聞き分け
 export default function Sounds({ onOpen }) {
   const [key, setKey] = useState(CONTRASTS[0].key);
   const [run, setRun] = useState(0); // 0 は始める前
@@ -111,17 +111,6 @@ export default function Sounds({ onOpen }) {
     setScore(right);
   };
 
-  if (!canSpeak) {
-    return (
-      <>
-        <PracticeSwitch page="sounds" onOpen={onOpen} />
-        <div className="sounds">
-          <h1>音の聞き分け</h1>
-          <p>この端末のブラウザでは、読み上げが使えません。別のブラウザで開いてください。</p>
-        </div>
-      </>
-    );
-  }
   return (
     <>
       <PracticeSwitch page="sounds" onOpen={onOpen} />
@@ -184,9 +173,7 @@ export default function Sounds({ onOpen }) {
           </div>
         )}
         <p className="sounds-note">
-          {hasAudio(contrast.pairs[0][0], voicesFor(contrast.pairs[0])[0])
-            ? "アメリカとイギリスの、男女 4 人の声のうち、2 語の違いがはっきり聞こえる声を使います。どれも合成した声なので、慣れてきたら人の声でも確かめてください。"
-            : "声は端末の読み上げです。慣れてきたら、人の声でも確かめてください。"}
+          アメリカとイギリスの、男女 4 人の声のうち、2 語の違いがはっきり聞こえる声を使います。どれも合成した声なので、慣れてきたら人の声でも確かめてください。
         </p>
       </div>
     </>

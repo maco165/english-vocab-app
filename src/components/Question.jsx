@@ -3,7 +3,7 @@ import { groupsOf } from "../data/groups";
 import words from "../data/words";
 import { getSettings } from "../utils/settings";
 import { knownIds, saveResult } from "../utils/storage";
-import { canSpeak, speak } from "../utils/speak";
+import { speak } from "../utils/speak";
 import { clozeOf, makeChoices, nuanceOf } from "../utils/question";
 import Result from "./Result";
 import { CircleIcon, SpeakerIcon, XIcon } from "./icons";
@@ -29,8 +29,7 @@ export default function Question({ word, form = "en-ja", free, note, onAnswer, o
 
   const wanted = form === "nuance" && !nuance ? "cloze" : form; // 似た語が足りなければ、穴埋めにする
   const cloze = wanted === "cloze" ? clozeOf(word) : null;
-  // 音を出せない端末か、いま聞けないときは、文字で出す
-  const [mute, setMute] = useState(!canSpeak);
+  const [mute, setMute] = useState(false); // いま聞けないときは、文字で出す
   const shown = wanted === "cloze" && !cloze ? "ja-en" : wanted === "listen" && mute ? "en-ja" : wanted;
   // 話せるようになりたい人には、選ぶ前に声に出して言ってもらう
   const [sayFirst, setSayFirst] = useState(() => shown === "ja-en" && getSettings().aim === "speak");
