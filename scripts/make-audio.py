@@ -4,7 +4,7 @@
 #   要るもの: ffmpeg と scripts/audio-requirements.txt。モデルのフォルダーには kokoro-v1.0.int8.onnx と voices-v1.0.bin を置く
 #   声は Kokoro-82M v1.0 (Apache 2.0) を kokoro-onnx (MIT) で、読みは misaki (Apache 2.0) で: https://github.com/thewh1teagle/kokoro-onnx https://github.com/hexgrad/misaki
 # もうある音声は作らない (読み方や作り方を直したら、その音声を消してから走らせる)。使わなくなった音声は消す (分けて走らせるときは消さない)
-import json, os, re, subprocess, sys
+import json, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{ROOT}/public/audio"
@@ -57,18 +57,41 @@ def read_word(ipa):
     sounds = re.sub(rf"(?<=[{VOWEL}əɹ])t(?=[iəɪ](?!n))", "T", sounds)  # water の t は、軽くはじく (button の t は、はじかない)
     return re.sub(r"(?<=[^AIWYOiuæɑɔɛɜɪʊʌəɹ ])ə(?=l)", "ᵊ", sounds)
 
-# このモデルは短い文が苦手で (公式の VOICES.md: 10〜20 記号より短いと弱い)、単語 1 つだと mouth が mouse に聞こえることがある。
-# 声の調子は文の長さごとに 1 行ずつあるので、まぎらわしかった組と、聞き取りにくかった短い文だけは、いくつかの行で作って音声認識に聞かせ、
-# はっきり聞き分けられた行を audio-takes.json に書いてある。組の語は同じ行にそろえる (片方だけ変えると、長さで答えが分かってしまう)
+# このモデルは短い文が苦手で (公式の VOICES.md: 10〜20 記号より短いと弱い)、単語 1 つだと cup が cap に聞こえることがある。
+# 単語と、文でない言い方は、「The word is:」に続けて言わせて、その後ろだけを切り出す
+LEADS = {"": "ðə wˈɜɹd ɪz: ", "next": "ðə nˈɛkst wˈɜɹd ɪz: ", "say": "plˈiz sˈA ðə wˈɜɹd: ", "alone": ""}
+# できた音声は音声認識に聞かせ、別の語に聞こえたものは作り方を替えて作り直し、はっきり聞こえた作り方を audio-takes.json に書いてある。
+# 数字は、声の調子の行 (文の長さごとに 1 行ずつある)。next と say は別の文に続けたもの、alone は 1 語だけで言わせたもの。
+# 聞き分けの組の語は同じ作り方にそろえる (片方だけ変えると、長さで答えが分かってしまう)
 TAKES = json.load(open(f"{ROOT}/scripts/audio-takes.json"))
 
-def make(model, voice, sounds, row, path):
+def load(folder):  # 語の始まる所が分かるように、モデルが途中で計算している「音ごとの長さ」を、出力に足す
+    import onnx
+    from kokoro_onnx import Kokoro
+    model = onnx.load(f"{folder}/kokoro-v1.0.int8.onnx")
+    model.graph.node.append(onnx.helper.make_node("Identity", ["/encoder/Cast_output_0"], ["duration"]))
+    model.graph.output.append(onnx.helper.make_tensor_value_info("duration", onnx.TensorProto.INT64, None))
+    with tempfile.TemporaryDirectory() as d:
+        onnx.save(model, f"{d}/timed.onnx")
+        return Kokoro(f"{d}/timed.onnx", f"{folder}/voices-v1.0.bin")
+
+def make(model, voice, sounds, take, path):
+    way, row = re.fullmatch(r"(next|say|alone|) ?(\d*)", str(take or "")).groups()
+    lead = "" if sounds[-1] in ".?!”" else LEADS[way]
     rows = model.get_voice_style(voice)
-    style = rows if row is None else rows[[row - 1] * len(rows)]
-    samples, rate = model.create(sounds, voice=style, speed=0.9, is_phonemes=True)
+    x, rate, spoken = model.create_timed(lead + sounds + "." * bool(lead), voice=rows[[int(row) - 1] * len(rows)] if row else rows,
+                                         speed=0.9, is_phonemes=True, sentence_pause=0, clause_pause=0)
+    if lead:  # 「:」の間の、いちばん静かな所で切る
+        start, first, step = int(spoken[len(lead) - 2].start * rate), int(spoken[len(lead)].start * rate), rate // 200
+        x = x[min(range(start, first, step), key=lambda i: float((x[i:i + step] ** 2).sum())):]
+    # 母音で始まる語は、声の出だしの一瞬だけが強く出て、それに合わせて全体が小さくなる。飛び抜けた山を抑えてから、音量をそろえる
+    frame = rate // 100
+    peaks = sorted((float(abs(x[i:i + frame]).max()) for i in range(0, len(x), frame)), reverse=True)
+    limit = min(1, 1.12 * peaks[min(4 + sum(p > peaks[0] / 30 for p in peaks) // 50, len(peaks) - 1)] / peaks[0])
     subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-",
-                    "-af", "loudnorm=I=-18:TP=-2,aresample=24000", "-c:a", "libmp3lame", "-b:a", "40k", "-f", "mp3", f"{path}.part"],
-                   input=samples.astype("float32").tobytes(), check=True)
+                    "-af", f"alimiter=limit={max(limit, 0.07):.4f}:attack=2:release=20:level=0,loudnorm=I=-18:TP=-2,aresample=24000",
+                    "-c:a", "libmp3lame", "-b:a", "40k", "-f", "mp3", f"{path}.part"],
+                   input=(x / peaks[0]).astype("float32").tobytes(), check=True)
     os.replace(f"{path}.part", path)
 
 def readers():
@@ -96,8 +119,7 @@ def main(folder, part="1/1"):
     print(f"全部 {len(items)}、これから作る {len(todo)}", flush=True)
     if not todo:
         return
-    from kokoro_onnx import Kokoro
-    model, g2p = Kokoro(f"{folder}/kokoro-v1.0.int8.onnx", f"{folder}/voices-v1.0.bin"), readers()
+    model, g2p = load(folder), readers()
     for n, k in enumerate(todo, 1):
         voice, text, *ipa = items[k]
         make(model, voice, read_word(*ipa) if ipa else read_text(g2p[voice[0]], text), TAKES[voice].get(text), f"{OUT}/{k}.mp3")

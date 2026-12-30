@@ -2,6 +2,7 @@
 # (misaki は phonemizer-fork を入れようとして、kokoro-onnx の phonemizer とぶつかるので、--no-deps で入れる)
 kokoro-onnx==0.6.1
 onnxruntime==1.32.0
+onnx==1.19.1
 phonemizer==3.6.0
 espeakng-loader==0.2.4
 numpy==2.5.5
