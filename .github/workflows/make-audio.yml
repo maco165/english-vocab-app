@@ -43,7 +43,7 @@ jobs:
       - uses: actions/cache/restore@v4
         with: { path: /home/runner/models, key: models-1, fail-on-cache-miss: true }
       - run: python ci/run.py ${{ matrix.part }} 20
-        env: { HF_HUB_OFFLINE: "1", TH: "4", PILOT: "15" }
+        env: { HF_HUB_OFFLINE: "1", TH: "4", PILOT: "1" }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "out-${{ matrix.part }}", path: out, retention-days: 3 }
+        with: { name: "out-${{ matrix.part }}", path: out, retention-days: 7 }

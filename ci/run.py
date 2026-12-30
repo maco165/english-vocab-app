@@ -19,14 +19,16 @@ def phones(w, sounds, near=()):  # 音の並びだけを聞く聞き手
     other = [best(ph, lp, p) for p in near]; other = [v for q, v in other if json.dumps(q) not in mine]; h = ph.heard(lp)
     return {"ctc": round(top / len(seq), 3), "gap": round(top - max(other), 2) if other else None, "off": same(h, seq), "n": len(seq), "heard": " ".join(h)}
 def spell(t): return list(dict.fromkeys([t, *SAME.get(t, []), t.replace("-", " "), t.replace("-", "")]))
-def word(k, voice, text, sounds, row):
-    f = f"tmp/{k}-{row or 0}.mp3"; ma.make(model, voice, sounds, row, f); w = wave(f); near = N.get(text, []); r = {"row": row, "f": f, "sec": round(len(w) / 16000, 2), "loud": loud(w), **phones(w, sounds, [p for _, p in near])}
+def hear_word(w, text, sounds):  # 単語 1 つを 2 人の聞き手に聞かせ、別の語に聞こえないかを見る
+    near = N.get(text, []); r = {"sec": round(len(w) / 16000, 2), "loud": loud(w), **phones(w, sounds, [p for _, p in near])}
     me = spell(text); s = small.known(np.concatenate([HEAD, w]), me + [n for n, _ in near], "The word is"); p = math.log(sum(math.exp(v) for v in s[: len(me)])); r.update(wh=round(p, 2), whgap=round(p - max(s[len(me):]), 2) if near else None)
-    r["pts"] = round(max(r["ctc"], -6) + 0.3 * min(r["gap"] if near and r["gap"] is not None else 3, 3) + 0.3 * min(r["whgap"] if near else 3, 3) + 0.3 * max(p, -12) - 0.3 * r["off"], 2)
-    r["ok"] = r["ctc"] > -1.0 and (r["gap"] is None or r["gap"] > 0.5) and (r["whgap"] is None or r["whgap"] > 0.5) and p > -4 and r["off"] <= 1 and r["loud"] > -16.5
-    return r
-def text_(k, voice, text, sounds, row):
-    f = f"tmp/{k}-{row or 0}.mp3"; ma.make(model, voice, sounds, row, f); w = wave(f); r = {"row": row, "f": f, "sec": round(len(w) / 16000, 2), "loud": loud(w), **phones(w, sounds)}; alone = sounds[-1] not in ".?!”"; d = 99
+    r["pts"] = round(max(r["ctc"], -6) + 0.3 * min(r["gap"] if r["gap"] is not None else 3, 3) + 0.3 * min(r["whgap"] if near else 3, 3) + 0.3 * max(p, -12) - 0.3 * r["off"], 2)
+    # 別の語に聞こえないこと。そのうえで、音の並び・違いの数・語の確からしさの 3 つのうち 2 つがそろうこと
+    r["ok"] = (r["gap"] is None or r["gap"] > 0.5) and (r["whgap"] is None or r["whgap"] > 0.5) and (r["ctc"] > -1.0) + (r["off"] <= 1) + (p > -3) >= 2 and r["loud"] > -16.5; return r
+def word(k, voice, text, sounds, take):
+    f = f"tmp/{k}.mp3"; ma.make(model, voice, sounds, take, f); return {"take": take, **hear_word(wave(f), text, sounds)}
+def text_(k, voice, text, sounds, take):
+    f = f"tmp/{k}.mp3"; ma.make(model, voice, sounds, take, f); w = wave(f); r = {"take": take, "sec": round(len(w) / 16000, 2), "loud": loud(w), **phones(w, sounds)}; alone = sounds[-1] not in ".?!”"; d = 99
     for name, m in (("base", base), ("small", small)):  # 短い言い方は「The word is」の後ろに入れて聞かせ、その部分を外して比べる
         said = m.write(np.concatenate([HEAD, w])) if alone else m.write(w)
         if alone: said = re.sub(r"^\W*the word is\W*", "", said, flags=re.I)
@@ -35,16 +37,31 @@ def text_(k, voice, text, sounds, row):
         if d == 0: break
     r.update(far=d, pts=round(-d + max(r["ctc"], -6) - 0.05 * r["off"], 2), ok=d == 0 and r["ctc"] > -1.2); return r
 t0 = time.time(); log = []
-for kind, items, how, rows in (("word", words, word, (None, 100, 50, 75, 150)), ("text", texts, text_, (None, 50, 100, 150))):
+def done(kind, n, of): print(kind, n, "/", of, round(time.time() - t0), "秒 作り直し", sum(len(x["tried"]) > 1 for x in log), "残り", sum(not x["ok"] for x in log), flush=True); json.dump(log, open(f"out/log-{at}.json", "w"), ensure_ascii=False)
+for kind, items, how, takes in (("word", words, word, (None, 100, 50, 150, "next", "alone", "next 100", "alone 50", "alone 100")), ("text", texts, text_, (None, 50, 100, 150, 75))):
     for n, (k, voice, text, sounds, *_) in enumerate(items, 1):
-        tried = []
-        for row in rows:
-            tried.append(how(k, voice, text, sounds, row))
-            if tried[-1]["ok"]: break
-        top = max(tried, key=lambda r: (r["ok"], r["pts"])); shutil.move(top["f"], f"out/audio/{k}.mp3")
-        for r in tried:
-            if os.path.exists(r["f"]): os.remove(r["f"])
-            r.pop("f")
-        log.append({"kind": kind, "key": k, "text": text, "sounds": sounds, "row": top["row"], "ok": top["ok"], "tried": tried})
-        if n % 20 == 0 or n == len(items): print(kind, n, "/", len(items), round(time.time() - t0), "秒 作り直し", sum(len(x["tried"]) > 1 for x in log), "残り", sum(not x["ok"] for x in log), flush=True); json.dump(log, open(f"out/log-{at}.json", "w"), ensure_ascii=False)
-json.dump(log, open(f"out/log-{at}.json", "w"), ensure_ascii=False)
+        tried, top = [], None
+        for take in takes:
+            try: r = how(k, voice, text, sounds, take)
+            except Exception as e: print("失敗", text, take, repr(e)[:300], flush=True); continue
+            tried.append(r)
+            if top is None or (r["ok"], r["pts"]) > (top["ok"], top["pts"]): top = r; shutil.move(f"tmp/{k}.mp3", f"out/audio/{k}.mp3")
+            if r["ok"]: break
+        log.append({"kind": kind, "key": k, "text": text, "sounds": sounds, "take": top and top["take"], "ok": bool(top and top["ok"]), "tried": tried})
+        if n % 20 == 0 or n == len(items): done(kind, n, len(items))
+done("全部", len(log), len(log))
+
+# すでに公開している音声の点検。作り直さず、報告だけに使う
+old = [q for n, q in enumerate(json.load(open(f"{C}/old.json"))[at - 1 :: of]) if n % skip == 0]; P = json.load(open(f"{C}/near.json"))["ipa"]
+for n, (k, voice, text) in enumerate(old, 1):
+    try:
+        w = wave(f"{ROOT}/public/audio/{k}.mp3"); r = {"kind": "old", "key": k, "voice": voice, "text": text, "loud": loud(w)}
+        if " " in text:
+            for name, m in (("base", base), ("small", small)):
+                r[name] = m.write(w); r["far"] = min(r.get("far", 99), far(read, text, read(text), r[name]))
+                if r["far"] == 0: break
+            if voice[0] == "a": r.update(phones(w, read(text)))
+        elif voice[0] == "a" and text in P: r["now"] = hear_word(w, text, P[text]); r["new"] = word(k, voice, text, P[text], None); os.makedirs("out/drill", exist_ok=True); shutil.move(f"tmp/{k}.mp3", f"out/drill/{k}.mp3")
+        log.append({"tried": [], "ok": True, **r})
+    except Exception as e: print("失敗", text, repr(e)[:300], flush=True)
+done("公開中", len(old), len(old))

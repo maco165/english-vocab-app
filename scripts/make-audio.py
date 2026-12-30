@@ -59,9 +59,10 @@ def read_word(ipa):
 
 # このモデルは短い文が苦手で (公式の VOICES.md: 10〜20 記号より短いと弱い)、単語 1 つだと cup が cap に聞こえることがある。
 # 単語と、文でない言い方は、「The word is:」に続けて言わせて、その後ろだけを切り出す
-LEAD = "ðə wˈɜɹd ɪz: "
-# 声の調子は、文の長さごとに 1 行ずつある。音声認識に聞かせて、別の語に聞こえたものは、いくつかの行で作り直し、はっきり聞こえた行を
-# audio-takes.json に書いてある。聞き分けの組の語は同じ行にそろえる (片方だけ変えると、長さで答えが分かってしまう)
+LEADS = {"": "ðə wˈɜɹd ɪz: ", "next": "ðə nˈɛkst wˈɜɹd ɪz: ", "alone": ""}
+# できた音声は音声認識に聞かせ、別の語に聞こえたものは作り方を替えて作り直し、はっきり聞こえた作り方を audio-takes.json に書いてある。
+# 数字は、声の調子の行 (文の長さごとに 1 行ずつある)。next は別の文に続けたもの、alone は 1 語だけで言わせたもの。
+# 聞き分けの組の語は同じ作り方にそろえる (片方だけ変えると、長さで答えが分かってしまう)
 TAKES = json.load(open(f"{ROOT}/scripts/audio-takes.json"))
 
 def load(folder):  # 語の始まる所が分かるように、モデルが途中で計算している「音ごとの長さ」を、出力に足す
@@ -74,17 +75,23 @@ def load(folder):  # 語の始まる所が分かるように、モデルが途�
         onnx.save(model, f"{d}/timed.onnx")
         return Kokoro(f"{d}/timed.onnx", f"{folder}/voices-v1.0.bin")
 
-def make(model, voice, sounds, row, path):
+def make(model, voice, sounds, take, path):
+    way, row = re.fullmatch(r"(next|alone|) ?(\d*)", str(take or "")).groups()
+    lead = "" if sounds[-1] in ".?!”" else LEADS[way]
     rows = model.get_voice_style(voice)
-    style = rows if row is None else rows[[row - 1] * len(rows)]
-    lead = "" if sounds[-1] in ".?!”" else LEAD
-    samples, rate, spoken = model.create_timed(lead + sounds + "." * bool(lead), voice=style, speed=0.9, is_phonemes=True, sentence_pause=0, clause_pause=0)
+    x, rate, spoken = model.create_timed(lead + sounds + "." * bool(lead), voice=rows[[int(row) - 1] * len(rows)] if row else rows,
+                                         speed=0.9, is_phonemes=True, sentence_pause=0, clause_pause=0)
     if lead:  # 「:」の間の、いちばん静かな所で切る
         start, first, step = int(spoken[len(lead) - 2].start * rate), int(spoken[len(lead)].start * rate), rate // 200
-        samples = samples[min(range(start, first, step), key=lambda i: float((samples[i:i + step] ** 2).sum())):]
+        x = x[min(range(start, first, step), key=lambda i: float((x[i:i + step] ** 2).sum())):]
+    # 母音で始まる語は、声の出だしの一瞬だけが強く出て、それに合わせて全体が小さくなる。飛び抜けた山を抑えてから、音量をそろえる
+    frame = rate // 100
+    peaks = sorted((float(abs(x[i:i + frame]).max()) for i in range(0, len(x), frame)), reverse=True)
+    limit = min(1, 1.12 * peaks[min(4 + sum(p > peaks[0] / 30 for p in peaks) // 50, len(peaks) - 1)] / peaks[0])
     subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-",
-                    "-af", "loudnorm=I=-18:TP=-2,aresample=24000", "-c:a", "libmp3lame", "-b:a", "40k", "-f", "mp3", f"{path}.part"],
-                   input=samples.astype("float32").tobytes(), check=True)
+                    "-af", f"alimiter=limit={max(limit, 0.07):.4f}:attack=2:release=20:level=0,loudnorm=I=-18:TP=-2,aresample=24000",
+                    "-c:a", "libmp3lame", "-b:a", "40k", "-f", "mp3", f"{path}.part"],
+                   input=(x / peaks[0]).astype("float32").tobytes(), check=True)
     os.replace(f"{path}.part", path)
 
 def readers():
