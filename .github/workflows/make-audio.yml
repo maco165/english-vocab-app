@@ -1,0 +1,49 @@
+name: make-audio
+on:
+  push:
+    branches: [83-audio-make]
+permissions:
+  contents: read
+concurrency:
+  group: make-audio
+  cancel-in-progress: true
+env:
+  MODELS: /home/runner/models
+  HF_HOME: /home/runner/models/hf
+  HF_HUB_DISABLE_TELEMETRY: "1"
+jobs:
+  models:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ci }
+      - id: cache
+        uses: actions/cache@v4
+        with: { path: /home/runner/models, key: models-1 }
+      - if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: ci/requirements.txt }
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: pip install -q -r ci/requirements.txt && pip install -q --no-deps misaki==0.9.4 && bash ci/models.sh
+  work:
+    needs: models
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: ci/requirements.txt }
+      - run: pip install -q -r ci/requirements.txt && pip install -q --no-deps misaki==0.9.4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - uses: actions/cache/restore@v4
+        with: { path: /home/runner/models, key: models-1, fail-on-cache-miss: true }
+      - run: python ci/run.py ${{ matrix.part }} 20
+        env: { HF_HUB_OFFLINE: "1", TH: "4" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "out-${{ matrix.part }}", path: out, retention-days: 3 }

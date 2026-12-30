@@ -1,0 +1,1292 @@
+[
+{
+"id": 0,
+"text": "fry",
+"ipa": "fɹˈI",
+"mis": "fɹˈI",
+"near": [
+"ɹˈIt",
+"ɹˈIt",
+"fɹˈi",
+"fˈɔɹ",
+"fˈIəɹ",
+"fˈIl",
+"flˈI",
+"ɹˈId"
+],
+"old": "38983cee"
+},
+{
+"id": 1,
+"text": "ban",
+"ipa": "bˈæn",
+"mis": "bˈæn",
+"near": [
+"mˈæn",
+"bˈæk",
+"bˈæd",
+"ˈænd",
+"ðˈæn",
+"bˈænd",
+"bˈæɡ",
+"fˈæn"
+],
+"old": "dbd07bcc"
+},
+{
+"id": 2,
+"text": "hold",
+"ipa": "hˈOld",
+"mis": "hˈOld",
+"near": [
+"ˈOld",
+"kˈOld",
+"hˈOl",
+"hˈOl",
+"ɡˈOld",
+"fˈOld",
+"bˈOld",
+"hˈOli"
+],
+"old": "4dfbf08e"
+},
+{
+"id": 3,
+"text": "van",
+"ipa": "vˈæn",
+"mis": "vˈæn",
+"near": [
+"mˈæn",
+"ˈænd",
+"ðˈæn",
+"fˈæn",
+"ˈænt",
+"kˈæn",
+"pˈæn",
+"vˈAn"
+],
+"old": "79cb5008"
+},
+{
+"id": 4,
+"text": "think",
+"ipa": "θˈɪŋk",
+"mis": "θˈɪŋk",
+"near": [
+"θˈɪŋ",
+"θˈæŋk",
+"θˈɪk",
+"pˈɪŋk",
+"sˈɪŋk",
+"lˈɪŋk",
+"ˈɪŋk"
+],
+"old": "92407761"
+},
+{
+"id": 5,
+"text": "fat",
+"ipa": "fˈæt",
+"mis": "fˈæt",
+"near": [
+"ðˈæt",
+"ˈæt",
+"fˈæst",
+"fˈæn",
+"kˈæt",
+"hˈæt",
+"ɹˈæt",
+"ˈænt"
+],
+"old": "33736436"
+},
+{
+"id": 6,
+"text": "heel",
+"ipa": "hˈil",
+"mis": "hˈil",
+"near": [
+"fˈil",
+"mˈil",
+"hˈɔl",
+"hˈOl",
+"hˈɪl",
+"wˈil",
+"hˈOl",
+"hˈit"
+],
+"old": "b6041751"
+},
+{
+"id": 7,
+"text": "fly",
+"ipa": "flˈI",
+"mis": "flˈI",
+"near": [
+"lˈIk",
+"lˈIf",
+"fˈil",
+"lˈIn",
+"lˈIt",
+"fˈʊl",
+"fˈIəɹ",
+"fˈIl"
+],
+"old": "3c93c60c"
+},
+{
+"id": 8,
+"text": "face",
+"ipa": "fˈAs",
+"mis": "fˈAs",
+"near": [
+"kˈAs",
+"vˈAs",
+"bˈAs",
+"fˈAl",
+"ɹˈAs",
+"pˈAs",
+"fˈAd",
+"fˈAk"
+],
+"old": "6186b42e"
+},
+{
+"id": 9,
+"text": "vote",
+"ipa": "vˈOt",
+"mis": "vˈOt",
+"near": [
+"nˈOt",
+"bˈOt",
+"kˈOt",
+"vˈɛt",
+"ɡˈOt"
+],
+"old": "579ee2ff"
+},
+{
+"id": 10,
+"text": "sink",
+"ipa": "sˈɪŋk",
+"mis": "sˈɪŋk",
+"near": [
+"θˈɪŋk",
+"sˈɪŋ",
+"sˈɪk",
+"sˈɪŋəɹ",
+"pˈɪŋk",
+"lˈɪŋk",
+"stˈɪk",
+"ˈɪŋk"
+],
+"old": "312025f8"
+},
+{
+"id": 11,
+"text": "right",
+"ipa": "ɹˈIt",
+"mis": "ɹˈIt",
+"near": [
+"nˈIt",
+"lˈIt",
+"wˈIt",
+"sˈIt",
+"ˈɑɹt",
+"ɹˈId",
+"dɹˈI",
+"sˈIt"
+],
+"old": "f966f613"
+},
+{
+"id": 12,
+"text": "hall",
+"ipa": "hˈɔl",
+"mis": "hˈɔl",
+"near": [
+"wˈɔl",
+"bˈɔl",
+"hˈOl",
+"hˈɪl",
+"tˈɔl",
+"ˈɔl",
+"kˈɔl",
+"hˈOl"
+],
+"old": "843bc13c"
+},
+{
+"id": 13,
+"text": "boat",
+"ipa": "bˈOt",
+"mis": "bˈOt",
+"near": [
+"bˈOθ",
+"nˈOt",
+"bˈʌt",
+"blˈO",
+"bˈOn",
+"kˈOt",
+"bˈOl",
+"bˈæt"
+],
+"old": "c2a6f125"
+},
+{
+"id": 14,
+"text": "bug",
+"ipa": "bˈʌɡ",
+"mis": "bˈʌɡ",
+"near": [
+"bˈʌt",
+"bˈʌs",
+"bˈæɡ",
+"bˈɛɡ",
+"hˈʌɡ",
+"mˈʌɡ",
+"ʤˈʌɡ",
+"ɹˈʌɡ"
+],
+"old": "e4ee9f0b"
+},
+{
+"id": 15,
+"text": "very",
+"ipa": "vˈɛɹi",
+"mis": "vˈɛɹi",
+"near": [
+"fˈɛɹi",
+"mˈɛɹi",
+"ˈɛɹiə",
+"bˈɛɹi",
+"fˈɛɹi"
+],
+"old": "e065e38b"
+},
+{
+"id": 16,
+"text": "sing",
+"ipa": "sˈɪŋ",
+"mis": "sˈɪŋ",
+"near": [
+"θˈɪŋ",
+"sˈɪt",
+"sˈɔŋ",
+"sˈɪk",
+"kˈɪŋ",
+"sˈɪŋəɹ",
+"ɹˈɪŋ",
+"sˈɪŋk"
+],
+"old": "2d201fac"
+},
+{
+"id": 17,
+"text": "hut",
+"ipa": "hˈʌt",
+"mis": "hˈʌt",
+"near": [
+"bˈʌt",
+"kˈʌt",
+"hˈɑt",
+"hˈɜɹt",
+"hˈæt",
+"hˈit",
+"hˈAt",
+"ʃˈʌt"
+],
+"old": "342e9714"
+},
+{
+"id": 18,
+"text": "grass",
+"ipa": "ɡɹˈæs",
+"mis": "ɡɹˈæs",
+"near": [
+"ɡlˈæs",
+"ɡˈæs",
+"ɡɹˈæm",
+"ɡɹˈAs",
+"ɡɹˈæb",
+"ɡɹˈæf",
+"bɹˈæs",
+"ɡɹˈæsp"
+],
+"old": "a50aaee3"
+},
+{
+"id": 19,
+"text": "feel",
+"ipa": "fˈil",
+"mis": "fˈil",
+"near": [
+"fɹˈi",
+"fˈʊl",
+"fˈild",
+"fˈIl",
+"fˈɪl",
+"flˈI",
+"mˈil",
+"wˈil"
+],
+"old": "0b6d3dbb"
+},
+{
+"id": 20,
+"text": "fold",
+"ipa": "fˈOld",
+"mis": "fˈOld",
+"near": [
+"ˈOld",
+"fˈild",
+"kˈOld",
+"hˈOld",
+"ɡˈOld",
+"flˈʌd",
+"fˈOldəɹ",
+"bˈOld"
+],
+"old": "9ed35bd4"
+},
+{
+"id": 21,
+"text": "hat",
+"ipa": "hˈæt",
+"mis": "hˈæt",
+"near": [
+"hˈæf",
+"ðˈæt",
+"ˈæt",
+"hˈɑt",
+"hˈɜɹt",
+"fˈæt",
+"kˈæt",
+"ɹˈæt"
+],
+"old": "2411fbd0"
+},
+{
+"id": 22,
+"text": "curve",
+"ipa": "kˈɜɹv",
+"mis": "kˈɜɹv",
+"near": [
+"sˈɜɹv",
+"kˈɜɹi",
+"kˈɜɹs",
+"əkˈɜɹ",
+"kˈAv",
+"nˈɜɹv"
+],
+"old": "d4f9d4b6"
+},
+{
+"id": 23,
+"text": "cup",
+"ipa": "kˈʌp",
+"mis": "kˈʌp",
+"near": [
+"kˈʌm",
+"kˈip",
+"kˈʌt",
+"kˈæp",
+"kˈɑp",
+"ˈʌp",
+"kˈʌpᵊl",
+"ˈʌpəɹ"
+],
+"old": "875bea01"
+},
+{
+"id": 24,
+"text": "read",
+"ipa": "ɹˈid",
+"mis": "ɹˈid",
+"near": [
+"fɹˈi",
+"tɹˈi",
+"ɹˈɛd",
+"ɹˈId",
+"ɹˈidəɹ",
+"ɹˈud",
+"nˈid",
+"ɹˈiʧ"
+],
+"old": "f21b1d1b"
+},
+{
+"id": 25,
+"text": "thing",
+"ipa": "θˈɪŋ",
+"mis": "θˈɪŋ",
+"near": [
+"θˈɪŋk",
+"sˈɪŋ",
+"θˈɪn",
+"kˈɪŋ",
+"θˈɪk",
+"ɹˈɪŋ",
+"wˈɪŋ",
+"ˈOɪŋ"
+],
+"old": "8e407115"
+},
+{
+"id": 26,
+"text": "funny",
+"ipa": "fˈʌni",
+"mis": "fˈʌni",
+"near": [
+"mˈʌni",
+"fˈʌn",
+"sˈʌni",
+"hˈʌni",
+"fˈʌnd"
+],
+"old": "16e96125"
+},
+{
+"id": 27,
+"text": "collect",
+"ipa": "kᵊlˈɛkt",
+"mis": "kəlˈɛkt",
+"near": [
+"kəɹˈɛkt",
+"kᵊlˈɛktəɹ"
+],
+"old": "4e7c6283"
+},
+{
+"id": 28,
+"text": "match",
+"ipa": "mˈæʧ",
+"mis": "mˈæʧ",
+"near": [
+"mˈæn",
+"mˈʌʧ",
+"kˈæʧ",
+"mˈæp",
+"mˈæθ",
+"mˈæd",
+"bˈæʧ",
+"hˈæʧ"
+],
+"old": "ffbc4a70"
+},
+{
+"id": 29,
+"text": "uncle",
+"ipa": "ˈʌŋkᵊl",
+"mis": "ˈʌŋkəl",
+"near": [
+"ʤˈʌŋk",
+"ˈæŋkᵊl",
+"ʧˈʌkᵊl",
+"mˈʌŋk",
+"ʧˈʌŋk"
+],
+"old": "70b49e96"
+},
+{
+"id": 30,
+"text": "bag",
+"ipa": "bˈæɡ",
+"mis": "bˈæɡ",
+"near": [
+"bˈɪɡ",
+"bˈæk",
+"bˈæd",
+"bˈæθ",
+"bˈæt",
+"bˈʌɡ",
+"bˈæʧ",
+"bˈɛɡ"
+],
+"old": "e4d089f7"
+},
+{
+"id": 31,
+"text": "ankle",
+"ipa": "ˈæŋkᵊl",
+"mis": "ˈæŋkᵊl",
+"near": [
+"θˈæŋk",
+"bˈæŋk",
+"ˈʌŋkᵊl",
+"ɹˈæŋk",
+"tˈæŋk",
+"ˈæŋɡᵊl",
+"tˈækᵊl"
+],
+"old": "b9b9b7f2"
+},
+{
+"id": 32,
+"text": "long",
+"ipa": "lˈɔŋ",
+"mis": "lˈɔŋ",
+"near": [
+"ɹˈɔŋ",
+"sˈɔŋ",
+"lˈɔ",
+"lˈɔs",
+"lˈɔɡ",
+"lˈʌŋ",
+"lˈɔn",
+"flˈɔ"
+],
+"old": "05d9f6b1"
+},
+{
+"id": 33,
+"text": "cap",
+"ipa": "kˈæp",
+"mis": "kˈæp",
+"near": [
+"kˈip",
+"kˈæʧ",
+"kˈæmp",
+"mˈæp",
+"kˈʌp",
+"kˈæt",
+"ˈæpᵊl",
+"kˈɑp"
+],
+"old": "7f8d7a35"
+},
+{
+"id": 34,
+"text": "web",
+"ipa": "wˈɛb",
+"mis": "wˈɛb",
+"near": [
+"wˈɛn",
+"wˈɛl",
+"wˈɛɹ",
+"wˈɛɹ",
+"wˈɛt",
+"wˈɛd"
+],
+"old": null
+},
+{
+"id": 35,
+"text": "script",
+"ipa": "skɹˈɪpt",
+"mis": "skɹˈɪpt",
+"near": [
+"sˈikɹɪt"
+],
+"old": null
+},
+{
+"id": 36,
+"text": "jazz",
+"ipa": "ʤˈæz",
+"mis": "ʤˈæz",
+"near": [
+"ˈæz",
+"ʤˈæm"
+],
+"old": null
+},
+{
+"id": 37,
+"text": "stance",
+"ipa": "stˈæns",
+"mis": "stˈæns",
+"near": [
+"stˈænd"
+],
+"old": null
+},
+{
+"id": 38,
+"text": "blood",
+"ipa": "blˈʌd",
+"mis": "blˈʌd",
+"near": [
+"flˈʌd",
+"bˈYld",
+"blˈid",
+"bˈOld",
+"bˈɔld",
+"bˈʌdi",
+"blˈʌdi",
+"blˈʌʃ"
+],
+"old": null
+},
+{
+"id": 39,
+"text": "fare",
+"ipa": "fˈɛɹ",
+"mis": "fˈɛɹ",
+"near": [
+"ðˈɛɹ",
+"wˈɛɹ",
+"kˈɛɹ",
+"ʃˈɛɹ",
+"fɹˈi",
+"fˈɔɹ",
+"bˈɛɹ",
+"wˈɛɹ"
+],
+"old": null
+},
+{
+"id": 40,
+"text": "lease",
+"ipa": "lˈis",
+"mis": "lˈis",
+"near": [
+"lˈiv",
+"ˈɜɹli",
+"pˈis",
+"ˈɛls",
+"pˈis",
+"lˈif",
+"lˈɛs",
+"ˈist"
+],
+"old": null
+},
+{
+"id": 41,
+"text": "tail",
+"ipa": "tˈAl",
+"mis": "tˈAl",
+"near": [
+"tˈAk",
+"tˈɛl",
+"stˈA",
+"sˈAl",
+"tˈul",
+"mˈAl",
+"tˈɔl",
+"fˈAl"
+],
+"old": null
+},
+{
+"id": 42,
+"text": "flag",
+"ipa": "flˈæɡ",
+"mis": "flˈæɡ",
+"near": [
+"flˈæt",
+"flˈæʃ",
+"lˈæɡ"
+],
+"old": null
+},
+{
+"id": 43,
+"text": "couch",
+"ipa": "kˈWʧ",
+"mis": "kˈWʧ",
+"near": [
+"kˈæʧ",
+"kˈOʧ",
+"kˈW"
+],
+"old": null
+},
+{
+"id": 44,
+"text": "car",
+"ipa": "kˈɑɹ",
+"mis": "kˈɑɹ",
+"near": [
+"kˈɛɹ",
+"ˈɑɹm",
+"ˈɑɹt",
+"kˈɑɹd",
+"bˈɑɹ",
+"kˈɑp",
+"fˈɑɹ",
+"kɹˈI"
+],
+"old": null
+},
+{
+"id": 45,
+"text": "shop",
+"ipa": "ʃˈɑp",
+"mis": "ʃˈɑp",
+"near": [
+"tˈɑp",
+"ʃˈɪp",
+"pˈɑp",
+"ʃˈip",
+"kˈɑp",
+"ʃˈAp",
+"ʃˈɑt",
+"ʃˈɑɹp"
+],
+"old": null
+},
+{
+"id": 46,
+"text": "graph",
+"ipa": "ɡɹˈæf",
+"mis": "ɡɹˈæf",
+"near": [
+"ɡɹˈæs",
+"ɡɹˈæm",
+"ɡɹˈæb",
+"ɡɹˈif"
+],
+"old": null
+},
+{
+"id": 47,
+"text": "bean",
+"ipa": "bˈin",
+"mis": "bˈin",
+"near": [
+"mˈin",
+"bˈiʧ",
+"bˈOn",
+"bˈi",
+"bˈif",
+"sˈin",
+"bˈit",
+"bˈɜɹn"
+],
+"old": null
+},
+{
+"id": 48,
+"text": "flood",
+"ipa": "flˈʌd",
+"mis": "flˈʌd",
+"near": [
+"fˈild",
+"blˈʌd",
+"fˈʌnd",
+"fˈOld"
+],
+"old": null
+},
+{
+"id": 49,
+"text": "bank",
+"ipa": "bˈæŋk",
+"mis": "bˈæŋk",
+"near": [
+"bˈæk",
+"θˈæŋk",
+"blˈæk",
+"blˈæŋk",
+"ˈæŋkᵊl",
+"ɹˈæŋk",
+"tˈæŋk",
+"bˈæŋ"
+],
+"old": null
+},
+{
+"id": 50,
+"text": "turn",
+"ipa": "tˈɜɹn",
+"mis": "tˈɜɹn",
+"near": [
+"lˈɜɹn",
+"tˈWn",
+"ˈɜɹn",
+"tˈOn",
+"tˈun",
+"tˈɜɹm",
+"bˈɜɹn",
+"stˈɜɹ"
+],
+"old": null
+},
+{
+"id": 51,
+"text": "say",
+"ipa": "sˈA",
+"mis": "sˈA",
+"near": [
+"sˈɔ",
+"sˈi",
+"wˈA",
+"dˈA",
+"mˈA",
+"sˈAm",
+"pˈA",
+"ˈAʤ"
+],
+"old": null
+},
+{
+"id": 52,
+"text": "limp",
+"ipa": "lˈɪmp",
+"mis": "lˈɪmp",
+"near": [
+"lˈɪp",
+"lˈæmp",
+"slˈɪm",
+"slˈɪp",
+"klˈɪp",
+"lˈɪm",
+"flˈɪp"
+],
+"old": null
+},
+{
+"id": 53,
+"text": "due",
+"ipa": "dˈu",
+"mis": "dˈu",
+"near": [
+"nˈu",
+"dˈA",
+"tˈu",
+"tˈu",
+"ˈæd",
+"ʃˈu",
+"zˈu",
+"dˈI"
+],
+"old": null
+},
+{
+"id": 54,
+"text": "staff",
+"ipa": "stˈæf",
+"mis": "stˈæf",
+"near": [
+"stˈʌf",
+"stˈæk"
+],
+"old": null
+},
+{
+"id": 55,
+"text": "warmth",
+"ipa": "wˈɔɹmθ",
+"mis": "wˈɔɹmθ",
+"near": [
+"wˈɔɹm",
+"swˈɔɹm"
+],
+"old": null
+},
+{
+"id": 56,
+"text": "hand",
+"ipa": "hˈænd",
+"mis": "hˈænd",
+"near": [
+"ˈænd",
+"bˈænd",
+"hˈændᵊl",
+"kˈænd",
+"lˈænd",
+"sˈænd",
+"hˈændi"
+],
+"old": null
+},
+{
+"id": 57,
+"text": "print",
+"ipa": "pɹˈɪnt",
+"mis": "pɹˈɪnt",
+"near": [
+"pɹˈɪns",
+"pɹˈɪntəɹ"
+],
+"old": null
+},
+{
+"id": 58,
+"text": "breathe",
+"ipa": "bɹˈið",
+"mis": "bɹˈið",
+"near": [
+"bˈɛɹi",
+"bɹˈiz",
+"bɹˈif",
+"bɹˈid"
+],
+"old": null
+},
+{
+"id": 59,
+"text": "gross",
+"ipa": "ɡɹˈOs",
+"mis": "ɡɹˈOs",
+"near": [
+"ɡɹˈO",
+"ɡɹˈæs",
+"ɡˈOst",
+"ɡɹˈAs",
+"ɹˈOst",
+"ɡɹˈOθ"
+],
+"old": null
+},
+{
+"id": 60,
+"text": "deal",
+"ipa": "dˈil",
+"mis": "dˈil",
+"near": [
+"fˈil",
+"mˈil",
+"Idˈil",
+"wˈil",
+"dˈɑl",
+"Idˈi",
+"dˈiləɹ",
+"dˈʌl"
+],
+"old": null
+},
+{
+"id": 61,
+"text": "bind",
+"ipa": "bˈInd",
+"mis": "bˈInd",
+"near": [
+"fˈInd",
+"kˈInd",
+"mˈInd",
+"bˈænd",
+"bˈɛnd",
+"bɹˈId",
+"bˈɑnd",
+"blˈInd"
+],
+"old": null
+},
+{
+"id": 62,
+"text": "embarrassed",
+"ipa": "ɪmbˈæɹəst",
+"mis": "əmbˈɛɹəst",
+"near": [
+"ɪmbˈæɹəs"
+],
+"old": null
+},
+{
+"id": 63,
+"text": "carrot",
+"ipa": "kˈæɹət",
+"mis": "kˈɛɹət",
+"near": [
+"pˈæɹət"
+],
+"old": null
+},
+{
+"id": 64,
+"text": "married",
+"ipa": "mˈæɹid",
+"mis": "mˈɛɹid",
+"near": [
+"mˈæɹi"
+],
+"old": null
+},
+{
+"id": 65,
+"text": "paradigm",
+"ipa": "pˈæɹədIm",
+"mis": "pˈɛɹədˌIm",
+"near": [
+"pˈæɹədIs"
+],
+"old": null
+},
+{
+"id": 66,
+"text": "paragraph",
+"ipa": "pˈæɹəɡɹæf",
+"mis": "pˈɛɹəɡɹˌæf",
+"near": [],
+"old": null
+},
+{
+"id": 67,
+"text": "embarrassment",
+"ipa": "ɪmbˈæɹəsmənt",
+"mis": "əmbˈɛɹəsmənt",
+"near": [],
+"old": null
+},
+{
+"id": 68,
+"text": "parallel",
+"ipa": "pˈæɹəlˌɛl",
+"mis": "pˈɛɹəlˌɛl",
+"near": [],
+"old": null
+},
+{
+"id": 69,
+"text": "parachute",
+"ipa": "pˈæɹəʃut",
+"mis": "pˈɛɹəʃˌut",
+"near": [],
+"old": null
+},
+{
+"id": 70,
+"text": "bank account",
+"ipa": "bˈæŋk əkˈWnt",
+"mis": "bˈæŋk əkˈWnt",
+"near": [],
+"old": null
+},
+{
+"id": 71,
+"text": "make-up",
+"ipa": "mˈAkˌʌp",
+"mis": "mˈAkˌʌp",
+"near": [],
+"old": null
+},
+{
+"id": 72,
+"text": "digital camera",
+"ipa": "dˈɪʤɪTᵊl kˈæməɹə",
+"mis": "dˈɪʤəTᵊl kˈæməɹə",
+"near": [],
+"old": null
+},
+{
+"id": 73,
+"text": "video clip",
+"ipa": "vˈɪdiO klɪp",
+"mis": "vˈɪdiO klˈɪp",
+"near": [],
+"old": null
+},
+{
+"id": 74,
+"text": "next-door",
+"ipa": "nˌɛkstdˈɔɹ",
+"mis": "nˈɛkstdˌɔɹ",
+"near": [],
+"old": null
+},
+{
+"id": 75,
+"text": "middle-aged",
+"ipa": "mˌɪdᵊlˈAʤd",
+"mis": "mˌɪdᵊlˈAʤd",
+"near": [],
+"old": null
+},
+{
+"id": 76,
+"text": "well-known",
+"ipa": "wˌɛlnˈOn",
+"mis": "wˌɛlnˈOn",
+"near": [],
+"old": null
+},
+{
+"id": 77,
+"text": "full-time",
+"ipa": "fˌʊl tˈIm",
+"mis": "fˌʊltˈIm",
+"near": [],
+"old": null
+},
+{
+"id": 78,
+"text": "locally",
+"ipa": "lˈOkᵊli",
+"mis": "lˈOkəli",
+"near": [
+"lˈOkᵊl"
+],
+"old": null
+},
+{
+"id": 79,
+"text": "collective",
+"ipa": "kᵊlˈɛktɪv",
+"mis": "kəlˈɛktɪv",
+"near": [
+"sᵊlˈɛktɪv"
+],
+"old": null
+},
+{
+"id": 80,
+"text": "enable",
+"ipa": "ɪnˈAbᵊl",
+"mis": "ɪnˈAbᵊl",
+"near": [],
+"old": null
+},
+{
+"id": 81,
+"text": "barman",
+"ipa": "bˈɑɹmæn",
+"mis": "bˈɑɹmən",
+"near": [],
+"old": null
+},
+{
+"id": 82,
+"text": "pullover",
+"ipa": "pˈʊlOvəɹ",
+"mis": "pˈʊlˌOvəɹ",
+"near": [],
+"old": null
+},
+{
+"id": 83,
+"text": "maximize",
+"ipa": "mˈæksəmIz",
+"mis": "mˈæksəmˌIz",
+"near": [],
+"old": null
+},
+{
+"id": 84,
+"text": "relaxing",
+"ipa": "ɹɪlˈæksɪŋ",
+"mis": "ɹəlˈæksɪŋ",
+"near": [],
+"old": null
+},
+{
+"id": 85,
+"text": "research",
+"ipa": "ɹˈisˌɜɹʧ",
+"mis": "ɹˈisˌɜɹʧ",
+"near": [
+"ɹˈisˌɜɹʧəɹ"
+],
+"old": null
+},
+{
+"id": 86,
+"text": "cashier",
+"ipa": "kæʃˈɪɹ",
+"mis": "kæʃˈɪɹ",
+"near": [],
+"old": null
+},
+{
+"id": 87,
+"text": "unlikely",
+"ipa": "ʌnlˈIkli",
+"mis": "ˌʌnlˈIkli",
+"near": [],
+"old": null
+},
+{
+"id": 88,
+"text": "nowhere",
+"ipa": "nˈOwɛɹ",
+"mis": "nˈOhwˌɛɹ",
+"near": [],
+"old": null
+},
+{
+"id": 89,
+"text": "disability",
+"ipa": "dɪsəbˈɪlɪTi",
+"mis": "dˌɪsəbˈɪləTi",
+"near": [],
+"old": null
+},
+{
+"id": 90,
+"text": "portable",
+"ipa": "pˈɔɹTəbᵊl",
+"mis": "pˈɔɹTəbᵊl",
+"near": [],
+"old": null
+},
+{
+"id": 91,
+"text": "camera",
+"ipa": "kˈæməɹə",
+"mis": "kˈæməɹə",
+"near": [],
+"old": null
+},
+{
+"id": 92,
+"text": "trivial",
+"ipa": "tɹˈɪviəl",
+"mis": "tɹˈɪviəl",
+"near": [],
+"old": null
+},
+{
+"id": 93,
+"text": "mainstream",
+"ipa": "mˈAnstɹim",
+"mis": "mˈAnstɹˌim",
+"near": [],
+"old": null
+},
+{
+"id": 94,
+"text": "dangerous",
+"ipa": "dˈAnʤəɹəs",
+"mis": "dˈAnʤəɹəs",
+"near": [],
+"old": null
+},
+{
+"id": 95,
+"text": "discrimination",
+"ipa": "dɪskɹˌɪmənˈAʃən",
+"mis": "dəskɹˌɪmənˈAʃən",
+"near": [],
+"old": null
+},
+{
+"id": 96,
+"text": "exemption",
+"ipa": "ɪɡzˈɛmpʃən",
+"mis": "ɪɡzˈɛmpʃən",
+"near": [],
+"old": null
+},
+{
+"id": 97,
+"text": "airport",
+"ipa": "ˈɛɹpɔɹt",
+"mis": "ˈɛɹpˌɔɹt",
+"near": [
+"ɹɪpˈɔɹt"
+],
+"old": null
+},
+{
+"id": 98,
+"text": "increasingly",
+"ipa": "ɪnkɹˈisɪŋli",
+"mis": "ɪnkɹˈisɪŋli",
+"near": [],
+"old": null
+},
+{
+"id": 99,
+"text": "county",
+"ipa": "kˈWnti",
+"mis": "kˈWnti",
+"near": [
+"əkˈWnt",
+"kˈWnt",
+"kˈWntəɹ"
+],
+"old": null
+}
+]

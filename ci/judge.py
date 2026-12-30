@@ -1,0 +1,38 @@
+# 音声を聞いて点を付ける。2 人の聞き手: wav2vec2 (音の並びだけを聞く) と whisper (英語として聞く)
+import json, math, os, re
+import numpy as np, torch
+from transformers import Wav2Vec2ForCTC
+W2V, REV = "facebook/wav2vec2-lv-60-espeak-cv-ft", "ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4"
+TOK = {"A": "eɪ", "I": "aɪ", "W": "aʊ", "Y": "ɔɪ", "O": "oʊ", "ʧ": "tʃ", "ʤ": "dʒ", "T": "ɾ", "i": "iː", "u": "uː", "ɑ": "ɑː", "ɔ": "ɔː", "ᵊ": "ə", "ɐ": "ə"}
+def units(sounds):  # Kokoro の記号の並び → wav2vec2 の記号の並び
+    s = re.sub(r"[ˈˌ .,?!;:“”-]", "", sounds).replace("ɜɹ", "3").replace("əɹ", "4").replace("ᵊl", "5")
+    return [{"3": "ɜː", "4": "ɚ", "5": "əl"}.get(c, TOK.get(c, c)) for c in s]
+class Phones:
+    def __init__(self, vocab):
+        torch.set_num_threads(int(os.environ.get("TH", "2"))); self.m = Wav2Vec2ForCTC.from_pretrained(W2V, revision=REV).eval(); self.v = json.load(open(vocab)); self.r = {i: s for s, i in self.v.items()}
+    def listen(self, wave):  # 16 kHz。前後に 0.25 秒の無音を足す
+        x = np.concatenate([np.zeros(4000, np.float32), wave, np.zeros(4000, np.float32)]); x = (x - x.mean()) / (x.std() + 1e-7)
+        with torch.inference_mode(): return self.m(torch.from_numpy(x)[None]).logits[0].float().log_softmax(-1)
+    def heard(self, lp):
+        ids = lp.argmax(-1).tolist(); return [self.r[i] for n, i in enumerate(ids) if i != 0 and (n == 0 or ids[n - 1] != i)]
+    def score(self, lp, seqs):  # それぞれの並びの、CTC の対数確率 (大きいほど、そう聞こえる)
+        t = [torch.tensor([self.v[u] for u in s]) for s in seqs]; n = len(t)
+        loss = torch.nn.functional.ctc_loss(lp[:, None].expand(-1, n, -1), torch.cat(t), torch.full((n,), lp.shape[0]), torch.tensor([len(x) for x in t]), blank=0, reduction="none", zero_infinity=True)
+        return (-loss).tolist()
+def same(a, b):  # 聞こえた並びと正しい並びの違いの数。ゆれる音 (弱い母音・長さ・はじく t) は同じとみなす
+    c = {"iː": "i", "uː": "u", "ɑː": "a", "ɑ": "a", "ɔː": "a", "ɔ": "a", "ɐ": "ə", "ᵻ": "ə", "ʌ": "ə", "ɪ": "ə", "ɾ": "t", "əl": "l", "ɚ": "ɹ", "ɜː": "ɹ", "ɛɹ": "ɛ", "eə": "ɛ"}
+    f = lambda s: [x for u in s for x in ([c.get(u, u)] if u not in ("ɑːɹ", "ɔːɹ", "oːɹ", "ɪɹ", "ʊɹ", "aɪɚ", "iə") else {"ɑːɹ": ["a", "ɹ"], "ɔːɹ": ["a", "ɹ"], "oːɹ": ["a", "ɹ"], "ɪɹ": ["ə", "ɹ"], "ʊɹ": ["ʊ", "ɹ"], "aɪɚ": ["aɪ", "ɹ"], "iə": ["i", "ə"]}[u])]
+    a, b = [x for x in f(a) if x != "ə"], [x for x in f(b) if x != "ə"]; d = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        p, d[0] = d[0], i
+        for j, y in enumerate(b, 1): p, d[j] = d[j], min(d[j] + 1, d[j - 1] + 1, p + (x != y))
+    return d[-1]
+class Whisper:
+    def __init__(self, name):
+        from faster_whisper import WhisperModel; from faster_whisper.tokenizer import Tokenizer
+        self.m = WhisperModel(name, device="cpu", compute_type="int8", cpu_threads=int(os.environ.get("TH", "2"))); self.t = Tokenizer(self.m.hf_tokenizer, self.m.model.is_multilingual, task="transcribe", language="en")
+    def sure(self, wave, text, size=300):  # 正しい語と聞く確からしさ (対数、語の切れ端の平均)
+        f = self.m.feature_extractor(np.concatenate([np.zeros(4800, np.float32), wave, np.zeros(4800, np.float32)]))[:, :size]; f = np.pad(f, ((0, 0), (0, max(0, size - f.shape[1]))))
+        r = self.m.model.align(self.m.encode(f), self.t.sot_sequence, [self.t.encode(" " + text[0].upper() + text[1:])], size)[0]; p = r.text_token_probs
+        return sum(math.log(max(q, 1e-9)) for q in p) / len(p)
+    def write(self, wave): return " ".join(s.text.strip() for s in self.m.transcribe(np.concatenate([np.zeros(4800, np.float32), wave, np.zeros(4800, np.float32)]), beam_size=5, language="en", condition_on_previous_text=False, temperature=0)[0])
