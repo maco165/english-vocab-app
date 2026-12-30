@@ -3,7 +3,7 @@ import { seedOf } from "../data/paths";
 import { seedPrompt } from "../utils/askAi";
 import { addTried, getPractice } from "../utils/practice";
 import { dayOf } from "../utils/srs";
-import { canSpeak, speak } from "../utils/speak";
+import { speak } from "../utils/speak";
 import AskAi from "./AskAi";
 import { CheckIcon, SeedIcon, SpeakerIcon } from "./icons";
 import "./Seed.css";
@@ -65,7 +65,7 @@ export default function Seed({ path }) {
             {tried.includes(seed.en) ? "試した" : "試してみた"}
           </button>
         )}
-        {canSpeak && path.aim === "speak" && (
+        {path.aim === "speak" && (
           <button className="btn-secondary" onClick={() => speak(seed.en)}>
             <SpeakerIcon size={18} />
             聞く

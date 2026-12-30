@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { buildData } from "../../scripts/build-data.mjs";
@@ -48,29 +48,50 @@ test("会話は、文法の地図の順に、全部の項目に 1 つずつあ�
   }
 });
 
-test("音声の鍵は重ならず、一覧に載せた音声は全部ある", () => {
-  const list = audioList();
-  const keys = new Set(list.map(([voice, text]) => audioKey(voice, text)));
-  assert.equal(keys.size, list.length);
-  for (const key of read("audio.json")) {
-    assert.ok(keys.has(key), `使っていない音声 ${key}`);
-    assert.ok(existsSync(join(import.meta.dirname, `../../public/audio/${key}.mp3`)), key);
-  }
+test("「聞く」で鳴らす英文には、どれも作った音声がある。使わない音声は残さない", () => {
+  const keys = new Map(audioList().map(([voice, text]) => [audioKey(voice, text), `${voice} ${text}`]));
+  assert.equal(keys.size, audioList().length, "音声の鍵が重なった");
+  const files = new Set(readdirSync(join(import.meta.dirname, "../../public/audio")));
+  // 無いと、その文だけ端末の声になり、声が 2 種類になる。scripts/make-audio.py で作る
+  const missing = [...keys].filter(([key]) => !files.has(`${key}.mp3`)).map(([, said]) => said);
+  assert.equal(missing.length, 0, `音声が無い: ${missing.slice(0, 5).join(" / ")}`);
+  assert.deepEqual([...files].filter((f) => !keys.has(f.replace(".mp3", ""))), []);
 });
 
-test("聞き分けの組は、2 語の違いがはっきりした声だけを 2 人以上使い、その音声が全部ある", () => {
+test("画面の「聞く」が鳴らす英文は、どれも音声の一覧に入っている", () => {
+  const dir = join(import.meta.dirname, "../components");
+  const said = readdirSync(dir).filter((f) => f.endsWith(".jsx")).flatMap((f) =>
+    [...readFileSync(join(dir, f), "utf8").matchAll(/<Say text=\{((?:[^{}]|\{[^{}]*\})+?)\}(?: |\/)|\bspeak\(([^,)]+(?:\([^)]*\))?)/g)].map((m) => `${f.slice(0, -4)} ${m[1] ?? m[2]}`)
+  );
+  // 「聞く」を足したら、鳴らす英文を scripts/audio-list.mjs にも足してから、ここに書く
+  assert.deepEqual([...new Set(said)].sort(), [
+    "GrammarCheck task.answers[0]", "GrammarList orderTask(ex).answers[0]", "GrammarStage filled(task)", "GrammarStage right", "GrammarStage task.en",
+    "LineWords phrase", "LineWords word.english", "Meaning s.example", "NewWords w.english", "Question word.english", "Reader line.en", "Reader lines[i].en",
+    "Result correctWord.english", "Say text", "Seed seed.en", "Settings SAMPLE", "Sounds word", "Talk role.starter", "WordList w.english",
+  ]);
+  const sample = /const SAMPLE = "([^"]+)"/.exec(readFileSync(join(dir, "Settings.jsx"), "utf8"))[1];
+  assert.ok(audioList().some(([voice, text]) => voice === VOICES[0] && text === sample), sample);
+});
+
+test("読みの直しは、いま使う英文と、その中の語にだけ書いてある", () => {
+  const { words: always, texts } = JSON.parse(readFileSync(join(import.meta.dirname, "../../scripts/audio-readings.json"), "utf8"));
+  const list = audioList().filter((x) => x.length === 2).map(([, text]) => text);
+  const has = (text, word) => new RegExp(`(?<![\\w-])${word}(?![\\w-])`).test(text);
+  assert.deepEqual(Object.keys(always).filter((word) => !list.some((text) => has(text, word))), []);
+  assert.deepEqual(Object.entries(texts).filter(([text, fix]) => !list.includes(text) || Object.keys(fix).some((word) => !has(text, word))), []);
+});
+
+test("聞き分けの組は、2 語の違いがはっきりした声だけを 2 人以上使う", () => {
   const pairs = CONTRASTS.flatMap((c) => c.pairs);
   // 組や声の名前を書き違えると、外したはずの声が残る
   assert.deepEqual(Object.keys(UNCLEAR).filter((k) => !pairs.some((p) => p.join(" ") === k)), []);
   assert.deepEqual(Object.values(UNCLEAR).flat().filter((v) => !VOICES.includes(v)), []);
-  const made = new Set(read("audio.json"));
   for (const pair of pairs) {
     const voices = voicesFor(pair).map((i) => VOICES[i]);
     assert.ok(voices.length >= 2, pair.join("/"));
     assert.deepEqual(VOICES.filter((v) => !voices.includes(v)), UNCLEAR[pair.join(" ")] ?? [], pair.join("/"));
-    for (const v of voices) for (const w of pair) assert.ok(made.has(audioKey(v, w)), `${v} ${w}`);
   }
-  // 画面も、組の声だけを鳴らす (外した声の音声は、もう無いので、端末の読み上げになってしまう)
+  // 画面も、組の声だけを鳴らす (外した声の音声は無いので、端末の読み上げになってしまう)
   assert.match(readFileSync(join(import.meta.dirname, "../components/Sounds.jsx"), "utf8"), /const voices = voicesFor\(pair\);\s+const say = \(word\) => speak\(word, \{ voice: voices\[at % voices\.length\]/);
 });
 
